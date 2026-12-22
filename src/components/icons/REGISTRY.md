@@ -13,6 +13,9 @@ Driven by CSS variables (`--ni-main`, `--ni-soft`, `--ni-cut`, `--ni-eye`) with 
 | `AdminShieldNavIcon.tsx` | `AdminShieldNavIcon` | Admin dashboard portal navigation / header badge |
 | `AdminCategoriesTabIcon.tsx` | `AdminCategoriesTabIcon` | Admin Categories management tab |
 | `AdminStickersTabIcon.tsx` | `AdminStickersTabIcon` | Admin Stickers management tab |
+| `LandingStepShootIcon.tsx` | `LandingStepShootIcon` | Landing 3-step guide: Step 1 Capture / Mix Mode |
+| `LandingStepDecorIcon.tsx` | `LandingStepDecorIcon` | Landing 3-step guide: Step 2 Frame, filter, text & stickers |
+| `LandingStepPrintIcon.tsx` | `LandingStepPrintIcon` | Landing 3-step guide: Step 3 Print Reveal, HD, Story & QR |
 
 ## Tier 2 — Crisp `2.2px` Rounded-Stroke Icons (Camera/Editor Toolbar & UI Chrome)
 Driven by `currentColor`, `strokeWidth={2.2}`, `strokeLinecap="round"`, `strokeLinejoin="round"`.
@@ -90,3 +93,11 @@ Driven by `currentColor`, `strokeWidth={2.2}`, `strokeLinecap="round"`, `strokeL
 | `BasicColorPaletteIcon.tsx` | `BasicColorPaletteIcon` | Basic Frame pastel color & pattern picker section header |
 | `AddTextLayerIcon.tsx` | `AddTextLayerIcon` | Add a new Vietnamese `Aa` text layer in Editor |
 | `DeleteLayerIcon.tsx` | `DeleteLayerIcon` | Delete currently selected Text or Sticker layer |
+| `DownloadHdIcon.tsx` | `DownloadHdIcon` | Save exported 2x HD PNG strip to device |
+| `StoryExportIcon.tsx` | `StoryExportIcon` | Open/export 9:16 Story layout (1080×1920) |
+| `QuickShareIcon.tsx` | `QuickShareIcon` | Share exported strip via native Web Share API |
+| `QrTransferIcon.tsx` | `QrTransferIcon` | Generate 24h temporary R2 QR code transfer |
+| `CopyLinkIcon.tsx` | `CopyLinkIcon` | Copy 24h temporary QR download URL to clipboard |
+| `NewSessionIcon.tsx` | `NewSessionIcon` | Start a brand-new photobooth session after printing |
+| `ClearGalleryIcon.tsx` | `ClearGalleryIcon` | Clear all locally saved captures in IndexedDB Gallery |
+| `PrivacyShieldIcon.tsx` | `PrivacyShieldIcon` | Private local browser storage indicator badge |

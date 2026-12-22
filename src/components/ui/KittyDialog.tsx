@@ -14,6 +14,7 @@ interface KittyDialogProps {
   children: ReactNode;
   footer?: ReactNode;
   className?: string;
+  nested?: boolean;
 }
 
 export function KittyDialog({
@@ -24,7 +25,11 @@ export function KittyDialog({
   children,
   footer,
   className,
+  nested = false,
 }: KittyDialogProps) {
+  const overlayZ = nested ? "z-[var(--z-popover)]" : "z-[var(--z-overlay)]";
+  const contentZ = nested ? "z-[var(--z-popover)]" : "z-[var(--z-modal)]";
+
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <AnimatePresence>
@@ -36,7 +41,10 @@ export function KittyDialog({
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.18, ease: "easeOut" }}
-                className="fixed inset-0 z-[var(--z-overlay)] h-dvh w-screen bg-[var(--kb-scrim)] backdrop-blur-[2px]"
+                className={cn(
+                  "fixed inset-0 h-dvh w-screen bg-[var(--kb-scrim)] backdrop-blur-[2px]",
+                  overlayZ,
+                )}
               />
             </Dialog.Overlay>
 
@@ -50,7 +58,8 @@ export function KittyDialog({
                   ease: [0.32, 0.72, 0, 1],
                 }}
                 className={cn(
-                  "kb-scroll-contain fixed top-1/2 left-1/2 z-[var(--z-modal)] max-h-[85dvh] w-[min(448px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-5 shadow-[0_6px_0_var(--kb-ink-line-strong),0_24px_40px_-20px_rgba(35,25,22,0.35)]",
+                  "kb-scroll-contain fixed top-1/2 left-1/2 max-h-[85dvh] w-[min(448px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-5 shadow-[0_6px_0_var(--kb-ink-line-strong),0_24px_40px_-20px_rgba(35,25,22,0.35)]",
+                  contentZ,
                   className,
                 )}
               >
