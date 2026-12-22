@@ -84,20 +84,20 @@ export function GalleryDetailDialog({
         title={record?.frameName ?? "Chi tiết ảnh đã chụp"}
         description={
           record
-            ? `${formatCapturedDate(record.createdAt)} • ${record.width}×${record.height}px`
+            ? `${formatCapturedDate(record.createdAt)} • ${record.width} × ${record.height} px`
             : undefined
         }
         className="w-[min(520px,calc(100vw-24px))]"
       >
         {record && (
           <div className="space-y-3.5">
-            <div className="kb-checkerboard flex max-h-[340px] items-center justify-center overflow-hidden rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] p-3">
+            <div className="bg-[var(--kb-paper-grid)] flex max-h-[48dvh] items-center justify-center overflow-hidden rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] p-3">
               {fullImageUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={fullImageUrl}
                   alt={record.frameName}
-                  className="max-h-[312px] max-w-full rounded-[var(--kb-radius-sm)] object-contain shadow-md"
+                  className="max-h-[44dvh] max-w-full rounded-[var(--kb-radius-sm)] object-contain shadow-md"
                 />
               ) : (
                 <div className="kb-skeleton h-56 w-36 rounded-[var(--kb-radius-control)]" />
@@ -125,27 +125,29 @@ export function GalleryDetailDialog({
                 leftIcon={<DownloadHdIcon className="h-4 w-4" />}
                 onClick={exportFlow.downloadHd}
               >
-                Tải lại ảnh HD ({record.filename})
+                Tải ảnh HD
               </KittyButton>
 
               <div className="grid grid-cols-2 gap-2">
                 <KittyButton
                   variant="butter"
                   size="sm"
+                  className="min-h-11 px-1"
                   leftIcon={<StoryExportIcon className="h-4 w-4" />}
                   onClick={() => setStoryOpen((v) => !v)}
                 >
-                  {storyOpen ? "Ẩn Story 9:16" : "Xuất Story 9:16"}
+                  {storyOpen ? "Ẩn Story 9:16" : "Story 9:16"}
                 </KittyButton>
 
                 <KittyButton
                   variant="neutral"
                   size="sm"
+                  className="min-h-11 px-1"
                   disabled={exportFlow.sharing}
                   leftIcon={<QuickShareIcon className="h-4 w-4" />}
                   onClick={() => void exportFlow.shareHd()}
                 >
-                  Chia sẻ nhanh
+                  Chia sẻ
                 </KittyButton>
               </div>
 
@@ -153,26 +155,32 @@ export function GalleryDetailDialog({
                 <KittyButton
                   variant="neutral"
                   size="sm"
+                  className="min-h-11 px-1"
                   leftIcon={<QrTransferIcon className="h-4 w-4" />}
                   onClick={handleOpenQr}
                 >
-                  Mã QR (24h)
+                  Tạo mã QR
                 </KittyButton>
 
                 <KittyButton
-                  variant="danger"
+                  variant="ghost"
                   size="sm"
+                  className="min-h-11 px-1"
                   leftIcon={<DeleteRecordIcon className="h-4 w-4" />}
                   onClick={handleDeleteCurrent}
                 >
-                  Xóa tấm này
+                  Xóa ảnh
                 </KittyButton>
               </div>
 
+              <p className="mt-1 text-center text-xs text-[var(--kb-ink-soft)]">
+                Khi tạo mã QR, ảnh được tải lên máy chủ trong 24 giờ.
+              </p>
               {record.videoBlob && record.videoFilename && (
                 <KittyButton
                   variant="butter"
                   size="sm"
+                  className="min-h-11 px-1"
                   leftIcon={<DownloadClipIcon className="h-4 w-4" />}
                   onClick={exportFlow.downloadVideo}
                 >

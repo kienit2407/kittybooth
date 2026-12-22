@@ -1,5 +1,6 @@
 "use client";
 
+import "./editor.css";
 import { useEffect, useState } from "react";
 import type { EditorToolTab } from "../../core/editor-types";
 import { useEditorAssets } from "../../hooks/useEditorAssets";
@@ -50,15 +51,11 @@ function MobileEditorContent({ initialFrameId }: MobileEditorViewProps) {
   };
 
   return (
-    <div className="flex h-full w-full flex-col overflow-hidden bg-[var(--kb-surface-studio)]">
+    <div data-tool-open={activeTab ?? undefined} className="kb-mobile-edit flex h-full w-full flex-col overflow-hidden bg-[var(--kb-surface-studio)]">
       <EditorTopBar
         activeFrame={studio.activeFrame}
         shotCount={studio.shots.length}
         onBackToCapture={handleBackToCapture}
-        onOpenExport={() => {
-          setActiveTab(null);
-          setExportOpen(true);
-        }}
       />
 
       <EditorLiveStage
@@ -68,10 +65,15 @@ function MobileEditorContent({ initialFrameId }: MobileEditorViewProps) {
       />
 
       <EditorToolDock
+        canPrint={Boolean(assets.frameImage && !assets.frameLoading)}
+        onOpenExport={() => setExportOpen(true)}
         activeTab={activeTab}
-        onSelectTab={(tab) =>
-          setActiveTab((current) => (current === tab ? null : tab))
-        }
+        onSelectTab={(tab) => {
+          if (tab !== "slots" && editor.selectedTarget?.kind === "slot") {
+            editor.setSelectedTarget(null);
+          }
+          setActiveTab(tab);
+        }}
         hasFilter={
           editor.activeFilterId !== "original" && editor.filterIntensity > 0
         }

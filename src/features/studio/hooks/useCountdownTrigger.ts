@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { kittyToast } from "@/components/ui/KittyToast";
+import { canCommitCapture } from "../core/booth-sequence";
 import type { CaptureAudioEngine } from "../core/capture-audio";
 import type { StudioShot } from "../core/studio-types";
 import type { BeautyCanvasRenderer } from "../core/webgl-beauty";
@@ -27,6 +29,7 @@ export function useCountdownTrigger({
   const isMountedRef = useRef(true);
   const isCameraReadyRef = useRef(isCameraReady);
   const captureTokenRef = useRef(0);
+  const busyRef = useRef(false);
 
   const [countdown, setCountdown] = useState<number | null>(null);
   const [flashActive, setFlashActive] = useState(false);
@@ -38,6 +41,7 @@ export function useCountdownTrigger({
 
   const cancelCountdown = useCallback(() => {
     captureTokenRef.current += 1;
+    busyRef.current = false;
     if (timerRef.current !== null) {
       window.clearTimeout(timerRef.current);
       timerRef.current = null;
@@ -55,31 +59,30 @@ export function useCountdownTrigger({
     isMountedRef.current = true;
     return () => {
       isMountedRef.current = false;
-      captureTokenRef.current += 1;
-      if (timerRef.current !== null) {
-        window.clearTimeout(timerRef.current);
-        timerRef.current = null;
-      }
+      cancelCountdown();
       if (flashTimerRef.current !== null) {
         window.clearTimeout(flashTimerRef.current);
         flashTimerRef.current = null;
       }
-      const reject = rejectRef.current;
-      rejectRef.current = null;
-      reject?.();
     };
-  }, []);
+  }, [cancelCountdown]);
 
   const triggerCapture = useCallback(
     async (targetSlotIndex: number): Promise<StudioShot | null> => {
       if (!isCameraReadyRef.current || !rendererRef.current || !canvasRef.current) {
         return null;
       }
-      if (isCapturing) return null;
+      if (busyRef.current || !isMountedRef.current || document.hidden) return null;
 
+      const before = useStudioStore.getState();
       const token = ++captureTokenRef.current;
+      busyRef.current = true;
       setIsCapturing(true);
-      const timerSeconds = useStudioStore.getState().toolbar.timerSeconds;
+      const timerSeconds = before.toolbar.timerSeconds;
+      const isCurrent = () =>
+        isMountedRef.current && isCameraReadyRef.current && !document.hidden &&
+        token === captureTokenRef.current &&
+        canCommitCapture(before, useStudioStore.getState(), targetSlotIndex);
 
       try {
         if (timerSeconds > 0) {
@@ -107,13 +110,7 @@ export function useCountdownTrigger({
           });
         }
 
-        if (
-          !isMountedRef.current ||
-          !isCameraReadyRef.current ||
-          token !== captureTokenRef.current ||
-          !rendererRef.current ||
-          !canvasRef.current
-        ) {
+        if (!isCurrent() || !rendererRef.current || !canvasRef.current) {
           return null;
         }
 
@@ -135,18 +132,12 @@ export function useCountdownTrigger({
           if (isMountedRef.current) setFlashActive(false);
         }, 180);
 
+        const { width, height } = canvasRef.current;
+        const { mirror } = useStudioStore.getState().toolbar;
         const blob = await rendererRef.current.captureBlob("image/jpeg", 0.94);
-
-        if (
-          !isMountedRef.current ||
-          !isCameraReadyRef.current ||
-          token !== captureTokenRef.current
-        ) {
-          return null;
-        }
+        if (!isCurrent()) return null;
 
         const objectUrl = URL.createObjectURL(blob);
-        const { toolbar } = useStudioStore.getState();
 
         const shot: StudioShot = {
           id: `cam-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
@@ -154,24 +145,32 @@ export function useCountdownTrigger({
           source: "camera",
           blob,
           objectUrl,
-          width: canvasRef.current?.width || 1280,
-          height: canvasRef.current?.height || 960,
-          mirrored: toolbar.mirror,
+          width,
+          height,
+          mirrored: mirror,
           createdAt: Date.now(),
         };
 
         onShotCaptured?.(shot);
         return shot;
       } catch {
+        if (isCurrent()) {
+          kittyToast.error({
+            id: "capture-error",
+            title: "Chưa lưu được ảnh",
+            description: "Bấm chụp để thử lại. Các ảnh trước vẫn còn.",
+          });
+        }
         return null;
       } finally {
         if (isMountedRef.current && token === captureTokenRef.current) {
+          busyRef.current = false;
           setIsCapturing(false);
           setCountdown(null);
         }
       }
     },
-    [audioRef, canvasRef, isCapturing, onShotCaptured, rendererRef],
+    [audioRef, canvasRef, onShotCaptured, rendererRef],
   );
 
   return {

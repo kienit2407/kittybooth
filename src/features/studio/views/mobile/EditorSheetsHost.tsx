@@ -1,6 +1,5 @@
 "use client";
 
-import { kittyToast } from "@/components/ui/KittyToast";
 import type { EditorToolTab } from "../../core/editor-types";
 import type { StudioFrame } from "../../core/studio-types";
 import type { EditorAssetsState } from "../../hooks/useEditorAssets";
@@ -50,10 +49,6 @@ export function EditorSheetsHost({
   const handleSelectFrame = (frame: StudioFrame) => {
     studio.setActiveFrame(frame, false);
     editor.syncSlotsWithShots(frame.slots.length, studio.shots);
-    kittyToast.success({
-      id: "editor-frame-picked",
-      title: `Đã đổi khung "${frame.name}"`,
-    });
   };
 
   return (
@@ -111,10 +106,6 @@ export function EditorSheetsHost({
         onSelectText={(id) => editor.setSelectedTarget({ kind: "text", id })}
         onAddText={() => {
           editor.addTextLayer();
-          kittyToast.success({
-            id: "text-added",
-            title: "Đã thêm lớp chữ tiếng Việt",
-          });
         }}
         onUpdateText={editor.updateTextLayer}
         onDeleteText={(id) => deleteEditorLayerWithUndo("text", id)}
@@ -129,10 +120,6 @@ export function EditorSheetsHost({
         activeStickers={editor.stickerLayers}
         onAddSticker={(item) => {
           editor.addStickerLayer(item);
-          kittyToast.success({
-            id: "sticker-added",
-            title: `Đã dán sticker "${item.name}"`,
-          });
         }}
         onDeleteSticker={(id) => deleteEditorLayerWithUndo("sticker", id)}
       />

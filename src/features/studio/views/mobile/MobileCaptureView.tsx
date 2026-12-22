@@ -1,5 +1,6 @@
 "use client";
 
+import "../../components/capture/booth.css";
 import { useCallback, useRef, useState } from "react";
 import { kittyToast } from "@/components/ui/KittyToast";
 import {
@@ -237,6 +238,12 @@ function MobileCaptureContent({ initialFrameId }: MobileCaptureViewProps) {
         engineMode={camera.engineMode}
         catalog={catalog}
         onSelectFrame={handlers.handleSelectFrame}
+        onFreeLayout={() => {
+          store.setFlowMode("shoot-first");
+          const url = new URL(window.location.href);
+          url.searchParams.delete("frameId");
+          window.history.replaceState(null, "", url.toString());
+        }}
       />
     </div>
   );

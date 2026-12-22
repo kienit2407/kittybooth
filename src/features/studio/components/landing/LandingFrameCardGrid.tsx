@@ -32,13 +32,13 @@ export function LandingFrameCardGrid({
 }: LandingFrameCardGridProps) {
   if (loading) {
     return (
-      <div className="mt-4 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4">
+      <div className="mt-4 grid grid-cols-2 gap-3.5 sm:grid-cols-4 lg:grid-cols-6">
         {Array.from({ length: 8 }).map((_, idx) => (
           <div
             key={idx}
             className="rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-2.5"
           >
-            <div className="kb-skeleton aspect-[3/4] w-full rounded-[var(--kb-radius-tile)]" />
+            <div className="kb-skeleton aspect-[2/3] w-full rounded-[var(--kb-radius-tile)]" />
             <div className="kb-skeleton mt-2.5 h-3.5 w-4/5 rounded-full" />
             <div className="kb-skeleton mt-1.5 h-3 w-1/2 rounded-full" />
           </div>
@@ -91,40 +91,28 @@ export function LandingFrameCardGrid({
 
   return (
     <>
-      <div className="mt-4 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4">
+      <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
         {frames.map((frame) => (
           <Link
             key={frame.id}
             href={`/studio?frameId=${frame.id}`}
-            style={{ ["--kb-bento-edge" as string]: "var(--kb-ink-line-strong)" }}
-            className="group flex flex-col overflow-hidden rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-2.5 shadow-[var(--kb-shadow-soft)] transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-[var(--kb-strawberry)] hover:shadow-[0_6px_0_var(--kb-strawberry-soft),0_16px_26px_-18px_rgba(204,76,97,0.35)]"
+            className="group flex flex-col rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-2.5 shadow-[var(--kb-shadow-btn-neutral)] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--kb-strawberry)]/60"
           >
-            <div className="kb-checkerboard relative aspect-[3/4] w-full overflow-hidden rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] p-2">
+            <div className="relative aspect-[2/3] w-full overflow-hidden rounded-[var(--kb-radius-tile)] bg-[var(--kb-paper-grid)] p-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={frame.thumbnailUrl}
                 alt={frame.name}
                 loading="lazy"
-                className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-[1.04]"
+                className="h-full w-full object-contain drop-shadow-sm transition-transform duration-200 group-hover:scale-[1.04]"
               />
-              <span className="kb-tabular absolute top-2 left-2 rounded-[var(--kb-radius-pill)] bg-[var(--kb-surface-card)]/95 px-2 py-0.5 text-[10px] font-black text-[var(--kb-ink-deep)] shadow-sm">
+            </div>
+            <p className="mt-2.5 flex items-center gap-1.5 px-0.5 text-xs font-extrabold text-[var(--kb-ink-deep)] group-hover:text-[var(--kb-strawberry)] sm:text-sm">
+              <span className="min-w-0 flex-1 truncate">{frame.name}</span>
+              <span className="kb-tabular shrink-0 rounded-full bg-[var(--kb-paper-grid)] px-2 py-0.5 text-[10px] font-extrabold text-[var(--kb-ink-soft)]">
                 {frame.slotCount} ô
               </span>
-            </div>
-
-            <div className="mt-2.5 flex items-center justify-between gap-2 px-0.5">
-              <div className="min-w-0">
-                <p className="truncate text-xs font-black text-[var(--kb-ink-deep)] sm:text-[13px]">
-                  {frame.name}
-                </p>
-                <p className="truncate text-[11px] font-bold text-[var(--kb-ink-soft)]">
-                  {frame.category.name}
-                </p>
-              </div>
-              <span className="shrink-0 rounded-[var(--kb-radius-sm)] bg-[var(--kb-strawberry-soft)] px-2 py-1 text-[10px] font-black text-[var(--kb-strawberry-deep)] transition-colors group-hover:bg-[var(--kb-strawberry)] group-hover:text-[var(--kb-strawberry-fg)]">
-                Chụp →
-              </span>
-            </div>
+            </p>
           </Link>
         ))}
       </div>

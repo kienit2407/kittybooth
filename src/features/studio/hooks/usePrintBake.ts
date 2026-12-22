@@ -181,11 +181,6 @@ export function usePrintBake({
           });
           if (!cancelled) {
             setSavedToGallery(true);
-            kittyToast.success({
-              id: "auto-saved-gallery",
-              title: "Đã tự động lưu vào Ảnh đã chụp",
-              description: "Riêng tư 100% trên trình duyệt của bạn.",
-            });
           }
         } catch (saveErr) {
           if (!cancelled) {

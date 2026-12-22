@@ -3,6 +3,7 @@
 import { KittySheet } from "@/components/ui/KittySheet";
 import { KittySwitch } from "@/components/ui/KittySwitch";
 import { cn } from "@/lib/utils";
+import { STAMP_COLORS } from "../../core/editor-ink";
 import type { DateStampConfig, DateStampCorner } from "../../core/editor-types";
 
 interface EditorDateStampSheetProps {
@@ -19,14 +20,6 @@ const CORNERS: ReadonlyArray<{ id: DateStampCorner; label: string }> = [
   { id: "top-left", label: "Góc trên trái" },
 ];
 
-const STAMP_COLORS: ReadonlyArray<{ label: string; value: string }> = [
-  { label: "Cam phim", value: "#FF8A3D" },
-  { label: "Vàng cổ điển", value: "#F6C959" },
-  { label: "Trắng kem", value: "#FFFDF7" },
-  { label: "Hồng dâu", value: "#EE6C7F" },
-  { label: "Mực đậm", value: "#352824" },
-];
-
 export function EditorDateStampSheet({
   open,
   onOpenChange,
@@ -35,10 +28,11 @@ export function EditorDateStampSheet({
 }: EditorDateStampSheetProps) {
   return (
     <KittySheet
+      className="kb-editor-drawer"
       open={open}
       onOpenChange={onOpenChange}
-      title="Tem ngày chụp máy phim"
-      description="In dấu ngày kiểu máy ảnh phim (DD.MM.YYYY) lên viền khung ảnh"
+      title="Ngày chụp"
+      description="Chọn vị trí và màu mực."
     >
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-3 rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-3.5">

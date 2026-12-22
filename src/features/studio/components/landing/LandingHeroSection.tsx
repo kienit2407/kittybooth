@@ -1,180 +1,144 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import { ArrowRightPillIcon } from "@/components/icons/ArrowRightPillIcon";
-import { GalleryAlbumNavIcon } from "@/components/icons/GalleryAlbumNavIcon";
-import { PawTrailDecorIcon } from "@/components/icons/PawTrailDecorIcon";
-import {
-  KittyMascot,
-  type MascotExpression,
-} from "@/components/ui/KittyMascot";
+import { StudioCameraNavIcon } from "@/components/icons/StudioCameraNavIcon";
+import { KittyMascot } from "@/components/ui/KittyMascot";
 
-const EXPRESSIONS: readonly MascotExpression[] = [
-  "camera",
-  "happy",
-  "peek",
-  "sleepy",
-];
-
-interface LandingHeroSectionProps {
-  totalFramesCount: number | null;
-  galleryCount: number | null;
-}
-
-export function LandingHeroSection({
-  totalFramesCount,
-  galleryCount,
-}: LandingHeroSectionProps) {
-  const [exprIndex, setExprIndex] = useState(0);
-  const currentExpression = EXPRESSIONS[exprIndex] ?? "camera";
-
+export function LandingHeroSection() {
   return (
-    <section className="relative flex min-h-[84dvh] w-full items-center overflow-hidden bg-gradient-to-b from-[var(--kb-paper)] via-[var(--kb-peach-soft)]/70 to-[var(--kb-butter-soft)]/80 pt-24 pb-24 lg:min-h-[88dvh] lg:pt-28 lg:pb-28">
-      {/* Ambient soft clouds & pastel sun glow */}
-      <div
+    <section
+      className="relative overflow-hidden pt-24 pb-28 sm:pt-28 sm:pb-36"
+      style={{
+        background:
+          "linear-gradient(180deg, var(--kb-sky-hero-top) 0%, var(--kb-sky-hero-mid) 52%, var(--kb-sky-hero-low) 100%)",
+      }}
+    >
+      {/* Floating soft sky clouds & twinkling butter stars */}
+      <svg
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-[8%] h-80 w-80 rounded-full bg-[var(--kb-butter)]/30 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-28 -left-20 h-72 w-72 rounded-full bg-[var(--kb-strawberry-soft)]/70 blur-3xl"
-      />
-
-      {/* Right viewport paw-print trail accent (desktop) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-32 right-5 hidden flex-col gap-6 text-[var(--kb-peach-deep)]/35 xl:flex"
+        viewBox="0 0 1440 420"
+        className="pointer-events-none absolute inset-x-0 top-12 h-[320px] w-full opacity-75"
       >
-        <PawTrailDecorIcon className="h-5 w-5 -rotate-12" />
-        <PawTrailDecorIcon className="ml-3 h-5 w-5 rotate-12" />
-        <PawTrailDecorIcon className="h-5 w-5 -rotate-6" />
-        <PawTrailDecorIcon className="ml-3 h-5 w-5 rotate-6" />
-      </div>
+        <g fill="var(--kb-surface-card)">
+          <ellipse cx="140" cy="110" rx="95" ry="34" />
+          <circle cx="105" cy="96" r="36" />
+          <circle cx="155" cy="90" r="44" />
+          <ellipse cx="1290" cy="128" rx="110" ry="36" />
+          <circle cx="1245" cy="112" r="38" />
+          <circle cx="1310" cy="104" r="46" />
+          <ellipse cx="760" cy="64" rx="76" ry="24" opacity="0.7" />
+        </g>
+        <g fill="var(--kb-butter)">
+          <path d="M290 78L294 88L304 92L294 96L290 106L286 96L276 92L286 88Z" />
+          <path d="M1110 74L1113 82L1121 85L1113 88L1110 96L1107 88L1099 85L1107 82Z" />
+        </g>
+      </svg>
 
-      {/* Main fullwidth hero content container (max-w-6xl, no cramped card box) */}
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-6">
-        {/* Left: Bold Display Headline & Tactile Pill CTAs */}
-        <div className="text-center lg:col-span-7 lg:text-left">
-          <div className="inline-flex items-center gap-2 rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)]/90 px-3.5 py-1.5 text-xs font-extrabold text-[var(--kb-ink-deep)] shadow-[var(--kb-shadow-soft)]">
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-[var(--kb-strawberry)]"
-            />
-            <span>
-              {totalFramesCount !== null
-                ? `${totalFramesCount}+ khung Idol & Pastel • 100% miễn phí`
-                : "Photobooth Pastel Online • 100% miễn phí"}
-            </span>
-          </div>
-
-          <h1 className="mt-5 text-4xl leading-[1.06] font-black tracking-tight text-[var(--kb-ink-deep)] sm:text-5xl lg:text-[58px]">
-            Cùng KittyBooth
-            <span className="mt-1 block text-[var(--kb-strawberry)]">
-              Chụp ảnh xinh hết nấc
-            </span>
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-6">
+        <div className="mx-auto max-w-3xl text-center">
+          <h1 className="font-[family-name:var(--font-display)] text-[clamp(2.65rem,6.2vw,4.6rem)] leading-[1.02] font-extrabold tracking-tight text-[var(--kb-ink-deep)]">
+            Chụp photobooth{" "}
+            <em className="not-italic text-[var(--kb-strawberry)] sm:italic">
+              cùng Kitty.
+            </em>
           </h1>
 
-          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed font-bold text-[var(--kb-ink-soft)] sm:text-lg lg:mx-0">
-            Mở trình duyệt là vào buồng chụp ngay — khung ảnh Idol trong suốt, 14 filter Hàn Quốc, chữ Việt, sticker kéo thả và in ảnh HD riêng tư trên máy bạn.
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed font-semibold text-[var(--kb-ink)] sm:text-lg">
+            Đặt máy xuống, rủ bạn vào khung hình. Kitty đếm ngược, bật flash sáng
+            màn hình và in trọn dải ảnh nét căng kèm hơn 240 khung idol miễn phí.
           </p>
 
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
             <Link
               href="/studio"
-              className="group inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-3 whitespace-nowrap rounded-[var(--kb-radius-pill)] bg-[var(--kb-strawberry)] pr-3 pl-6 text-base font-black text-[var(--kb-strawberry-fg)] shadow-[var(--kb-shadow-btn-primary)] transition-[transform,box-shadow,filter] duration-[var(--kb-dur-fast)] hover:brightness-[1.03] active:translate-y-[3px] active:shadow-[var(--kb-shadow-btn-primary-pressed)] sm:w-auto"
+              className="group inline-flex min-h-14 items-center gap-3 rounded-[var(--kb-radius-pill)] bg-[var(--kb-ink-deep)] pr-3 pl-6 font-[family-name:var(--font-display)] text-lg font-extrabold text-[var(--kb-surface-card)] shadow-[var(--kb-shadow-stamp)] transition-transform hover:-translate-y-0.5 active:translate-y-[2px]"
             >
-              <span>Vào chụp ngay</span>
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--kb-surface-card)] text-[var(--kb-strawberry-deep)] transition-transform group-hover:translate-x-0.5">
-                <ArrowRightPillIcon className="h-4 w-4" />
+              <StudioCameraNavIcon
+                className="size-6"
+                style={{
+                  ["--ni-main" as string]: "var(--kb-butter)",
+                  ["--ni-cut" as string]: "var(--kb-ink-deep)",
+                  ["--ni-eye" as string]: "var(--kb-surface-card)",
+                }}
+              />
+              <span>Vào buồng chụp</span>
+              <span className="flex size-9 items-center justify-center rounded-full bg-[var(--kb-strawberry)] text-[var(--kb-surface-card)] transition-transform group-hover:translate-x-0.5">
+                <ArrowRightPillIcon className="size-4" />
               </span>
             </Link>
 
-            <Link
-              href="/gallery"
-              className="group inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap rounded-[var(--kb-radius-pill)] border-2 border-[var(--kb-ink-line-strong)] bg-[var(--kb-surface-card)] px-5 text-sm font-extrabold text-[var(--kb-ink-deep)] shadow-[var(--kb-shadow-btn-neutral)] transition-transform hover:-translate-y-0.5 active:translate-y-[2px] sm:w-auto"
+            <a
+              href="#kho-khung"
+              className="inline-flex min-h-14 items-center rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] px-6 font-[family-name:var(--font-display)] text-base font-extrabold text-[var(--kb-ink-deep)] shadow-[var(--kb-shadow-btn-neutral)] transition-transform hover:-translate-y-0.5 active:translate-y-[2px]"
             >
-              <GalleryAlbumNavIcon
-                className="h-5 w-5"
-                style={{ ["--ni-main" as string]: "var(--kb-peach-deep)" }}
-              />
-              <span>Ảnh đã chụp</span>
-              {galleryCount !== null && (
-                <span className="kb-tabular rounded-[var(--kb-radius-pill)] bg-[var(--kb-butter-soft)] px-2.5 py-0.5 text-xs font-black text-[var(--kb-ink-deep)]">
-                  {galleryCount}
-                </span>
-              )}
-            </Link>
+              Xem kho khung
+            </a>
           </div>
         </div>
 
-        {/* Right: Oversized Interactive Mascot + Floating Photobooth Strips */}
-        <div className="relative flex items-center justify-center lg:col-span-5">
-          {/* Decorative tilted photobooth strip left */}
-          <div
-            aria-hidden="true"
-            className="hidden -rotate-6 flex-col gap-1.5 rounded-[var(--kb-radius-tile)] border-2 border-[var(--kb-ink-line-strong)] bg-[var(--kb-surface-card)] p-2 shadow-[0_18px_36px_-18px_rgba(53,40,36,0.32)] sm:flex"
-          >
-            <div className="h-14 w-20 rounded-[var(--kb-radius-sm)] bg-[var(--kb-strawberry-soft)]" />
-            <div className="h-14 w-20 rounded-[var(--kb-radius-sm)] bg-[var(--kb-butter-soft)]" />
-            <div className="h-14 w-20 rounded-[var(--kb-radius-sm)] bg-[var(--kb-mint-soft)]" />
-            <p className="pt-0.5 text-center text-[9px] font-black tracking-wider text-[var(--kb-ink-soft)] uppercase">
-              KittyBooth
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setExprIndex((idx) => (idx + 1) % EXPRESSIONS.length)}
-            aria-label="Chạm vào mèo KittyBooth để đổi biểu cảm"
-            className="group relative z-10 -mx-3 cursor-pointer rounded-full p-2 transition-transform duration-300 hover:scale-105 active:scale-95"
-          >
-            <KittyMascot
-              expression={currentExpression}
-              size={250}
-              className="h-52 w-52 sm:h-64 sm:w-64 lg:h-[300px] lg:w-[300px]"
+        {/* Iconic NyanEnglish-Spirit Stage: Giant Mochi Cat peeking over the cloud bank + floating tilted prints */}
+        <div className="relative mx-auto mt-8 flex max-w-4xl items-end justify-center pt-4">
+          {/* Left floating Polaroid preview */}
+          <div className="hidden -rotate-6 rounded-[var(--kb-radius-card)] border-4 border-[var(--kb-surface-card)] bg-[var(--kb-surface-card)] p-1.5 shadow-[6px_6px_0_rgba(47,38,35,0.14)] md:block md:w-[220px] lg:w-[250px]">
+            <Image
+              src="/kittybooth-prints.webp"
+              alt="Dải ảnh chụp nhóm KittyBooth"
+              width={1402}
+              height={1122}
+              priority
+              className="h-auto w-full rounded-[14px] object-cover"
             />
-            <span className="pointer-events-none absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] px-3 py-1 text-[11px] font-extrabold text-[var(--kb-ink-soft)] shadow-sm">
-              Chạm vào mèo để đổi biểu cảm
-            </span>
-          </button>
+          </div>
 
-          {/* Decorative tilted photobooth strip right */}
-          <div
-            aria-hidden="true"
-            className="hidden rotate-6 flex-col gap-1.5 rounded-[var(--kb-radius-tile)] border-2 border-[var(--kb-ink-line-strong)] bg-[var(--kb-butter)] p-2 shadow-[0_18px_36px_-18px_rgba(53,40,36,0.32)] sm:flex"
-          >
-            <div className="h-14 w-20 rounded-[var(--kb-radius-sm)] bg-[var(--kb-surface-card)]/90" />
-            <div className="h-14 w-20 rounded-[var(--kb-radius-sm)] bg-[var(--kb-peach-soft)]" />
-            <div className="h-14 w-20 rounded-[var(--kb-radius-sm)] bg-[var(--kb-lavender-soft)]" />
-            <p className="pt-0.5 text-center text-[9px] font-black tracking-wider text-[var(--kb-ink-deep)] uppercase">
-              HD 2×
+          {/* Center Giant Mochi Kitty Mascot */}
+          <div className="group relative z-20 -mb-14 sm:-mb-20">
+            <KittyMascot
+              expression="camera"
+              size={250}
+              className="kb-mascot-hop drop-shadow-[0_18px_24px_rgba(47,38,35,0.14)] sm:h-[310px] sm:w-[310px]"
+            />
+          </div>
+
+          {/* Right playful floating mini strip card */}
+          <div className="hidden rotate-6 rounded-[var(--kb-radius-card)] border-4 border-[var(--kb-surface-card)] bg-[var(--kb-butter-soft)] p-3.5 shadow-[6px_6px_0_rgba(47,38,35,0.14)] md:block md:w-[200px]">
+            <div className="flex items-center justify-between text-[11px] font-extrabold text-[var(--kb-ink-deep)]">
+              <span>Dải 1×4 Hàn Quốc</span>
+              <span className="rounded-full bg-[var(--kb-strawberry)] px-2 py-0.5 text-[10px] text-[var(--kb-surface-card)]">
+                HD 2×
+              </span>
+            </div>
+            <div className="mt-2.5 grid grid-cols-2 gap-1.5">
+              <div className="aspect-[3/4] rounded-lg bg-[var(--kb-peach-soft)]" />
+              <div className="aspect-[3/4] rounded-lg bg-[var(--kb-mint-soft)]" />
+              <div className="aspect-[3/4] rounded-lg bg-[var(--kb-lavender-soft)]" />
+              <div className="aspect-[3/4] rounded-lg bg-[var(--kb-strawberry-soft)]" />
+            </div>
+            <p className="mt-2 text-center font-[family-name:var(--font-display)] text-xs font-extrabold text-[var(--kb-ink-soft)]">
+              3 · 2 · 1 · Cười lên nào!
             </p>
           </div>
         </div>
       </div>
 
-      {/* Layered bottom pastel cloud horizon transitioning seamlessly into Section 2 */}
-      <div
+      {/* Multi-layered Soft Cream Cloud Bank rising over the mascot bottom */}
+      <svg
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 overflow-hidden sm:h-20"
+        viewBox="0 0 1440 130"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-20 w-full sm:h-28"
       >
-        <svg
-          viewBox="0 0 1440 120"
-          preserveAspectRatio="none"
-          className="h-full w-full"
-        >
-          <path
-            d="M0,72 C120,24 240,24 360,64 C480,104 600,18 740,56 C880,94 1020,20 1160,58 C1280,90 1370,40 1440,58 L1440,120 L0,120 Z"
-            fill="var(--kb-paper-grid)"
-            opacity="0.7"
-          />
-          <path
-            d="M0,88 C160,44 300,96 480,68 C660,40 820,98 1020,66 C1180,40 1320,86 1440,68 L1440,120 L0,120 Z"
-            fill="var(--kb-paper)"
-          />
-        </svg>
-      </div>
+        <path
+          d="M0,74 C110,18 230,24 350,64 C470,8 610,12 730,58 C860,10 1010,16 1135,62 C1255,20 1355,28 1440,56 L1440,130 L0,130 Z"
+          fill="var(--kb-surface-card)"
+          opacity="0.82"
+        />
+        <path
+          d="M0,96 C150,46 310,66 470,88 C620,38 790,48 945,84 C1105,40 1280,52 1440,80 L1440,130 L0,130 Z"
+          fill="var(--kb-paper)"
+        />
+      </svg>
     </section>
   );
 }

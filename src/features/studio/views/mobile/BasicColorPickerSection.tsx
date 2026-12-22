@@ -27,13 +27,13 @@ export function BasicColorPickerSection({
 }: BasicColorPickerSectionProps) {
   return (
     <section
-      aria-label="Đổi màu nền khung Basic"
-      className="space-y-2.5 rounded-[var(--kb-radius-tile)] border border-[var(--kb-strawberry)]/35 bg-[var(--kb-strawberry-soft)]/35 p-3"
+      aria-label="Đổi nền khung"
+      className="space-y-2 border-b border-[var(--kb-ink-line)] pb-3"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 text-xs font-black text-[var(--kb-ink-deep)]">
           <BasicColorPaletteIcon className="h-4 w-4 text-[var(--kb-strawberry-deep)]" />
-          <span>Màu &amp; hoa văn khung Basic</span>
+          <span>Nền khung</span>
         </div>
         {basicBg.enabled && (
           <button
@@ -46,13 +46,14 @@ export function BasicColorPickerSection({
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex snap-x items-center gap-1 overflow-x-auto pb-1">
         {BASIC_BG_PRESETS.map((preset) => {
           const active = basicBg.enabled && basicBg.color === preset.color;
           return (
             <button
               key={preset.id}
               type="button"
+              aria-pressed={active}
               aria-label={`Chọn màu nền ${preset.label}`}
               onClick={() =>
                 onChangeBasicBg({
@@ -62,7 +63,7 @@ export function BasicColorPickerSection({
                 })
               }
               className={cn(
-                "flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-2 transition-transform active:scale-95",
+                "flex size-11 shrink-0 snap-start cursor-pointer items-center justify-center rounded-full border-2 transition-transform active:scale-95",
                 active
                   ? "scale-105 border-[var(--kb-strawberry)] ring-2 ring-[var(--kb-strawberry-soft)]"
                   : "border-[var(--kb-ink-line-strong)]",
@@ -73,19 +74,20 @@ export function BasicColorPickerSection({
         })}
       </div>
 
-      <div className="flex flex-wrap items-center gap-1.5">
+      <div className="flex snap-x items-center gap-1 overflow-x-auto">
         {PATTERN_OPTIONS.map((pat) => {
           const active = basicBg.enabled && basicBg.pattern === pat.id;
           return (
             <button
               key={pat.id}
               type="button"
+              aria-pressed={active}
               onClick={() => onChangeBasicBg({ enabled: true, pattern: pat.id })}
               className={cn(
-                "min-h-8 cursor-pointer rounded-[var(--kb-radius-pill)] border px-2.5 text-[11px] font-extrabold",
+                "min-h-11 shrink-0 snap-start cursor-pointer rounded-[var(--kb-radius-control)] px-2.5 text-xs font-extrabold",
                 active
-                  ? "border-[var(--kb-strawberry-deep)] bg-[var(--kb-strawberry)] text-[var(--kb-strawberry-fg)]"
-                  : "border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] text-[var(--kb-ink-deep)]",
+                  ? "bg-[var(--kb-butter)] text-[var(--kb-butter-fg)]"
+                  : "bg-[var(--kb-paper-grid)] text-[var(--kb-ink-deep)]",
               )}
             >
               {pat.label}

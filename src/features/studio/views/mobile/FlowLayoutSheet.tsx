@@ -41,8 +41,8 @@ export function FlowLayoutSheet({
     <KittySheet
       open={open}
       onOpenChange={onOpenChange}
-      title="Bố cục chụp & Shoot Extra"
-      description="Flow A: Chụp thoải mái trước, chọn khung và ghép ô ở bước sau"
+      title="Bố cục ảnh"
+      description="Chọn cách xếp ảnh. Bạn vẫn có thể đổi khung sau khi chụp."
     >
       <div className="space-y-4">
         <div className="grid grid-cols-3 gap-2.5">
@@ -61,6 +61,9 @@ export function FlowLayoutSheet({
                     : "border-[var(--kb-ink-line)] bg-[var(--kb-paper)] hover:bg-[var(--kb-paper-grid)]/60",
                 )}
               >
+                <span aria-hidden className="mb-2 grid h-14 gap-0.5 rounded-sm bg-kb-ink p-1" style={{gridTemplateColumns: preset.id === "1x4" ? "1fr" : "1fr 1fr", width: preset.id === "1x4" ? 24 : 46}}>
+                  {Array.from({length:preset.baseShotCount}, (_,i) => <span key={i} className="rounded-xs bg-kb-paper"/>)}
+                </span>
                 <span className="text-base font-black text-[var(--kb-ink-deep)]">
                   {preset.id}
                 </span>
@@ -78,7 +81,7 @@ export function FlowLayoutSheet({
         <div className="flex items-center justify-between gap-3 rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-butter-soft)]/65 p-3.5">
           <div>
             <p className="text-sm font-black text-[var(--kb-ink-deep)]">
-              Chế độ Shoot Extra (Chụp dư chọn lọc)
+              Chụp thêm hai tấm
             </p>
             <p className="mt-0.5 text-xs font-bold text-[var(--kb-ink-soft)]">
               Chụp thêm 2 tấm dự phòng (6–8 tấm) để tự do chọn khoảnh khắc xinh
@@ -88,13 +91,13 @@ export function FlowLayoutSheet({
           <KittySwitch
             checked={shootExtra}
             onCheckedChange={onToggleShootExtra}
-            ariaLabel="Bật hoặc tắt chế độ chụp dư Shoot Extra"
+            ariaLabel="Bật hoặc tắt chụp thêm"
           />
         </div>
 
         <div className="space-y-2">
           <p className="text-xs font-extrabold text-[var(--kb-ink-deep)]">
-            Gợi ý tạo dáng (Pose Guide)
+            Gợi ý tạo dáng
           </p>
           <div className="grid grid-cols-4 gap-2">
             {POSE_OPTIONS.map((opt) => (
@@ -103,7 +106,7 @@ export function FlowLayoutSheet({
                 type="button"
                 onClick={() => onSelectPoseGuide(opt.id)}
                 className={cn(
-                  "min-h-10 cursor-pointer rounded-[var(--kb-radius-control)] border text-xs font-extrabold transition-colors",
+                  "min-h-11 cursor-pointer rounded-[var(--kb-radius-control)] border text-xs font-extrabold transition-colors",
                   poseGuide === opt.id
                     ? "border-[var(--kb-strawberry-deep)] bg-[var(--kb-strawberry)] text-[var(--kb-strawberry-fg)]"
                     : "border-[var(--kb-ink-line)] bg-[var(--kb-paper)] text-[var(--kb-ink-deep)]",

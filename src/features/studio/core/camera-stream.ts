@@ -35,7 +35,7 @@ export function mapCameraError(error: unknown): CameraErrorState {
       [
         "Nhấn vào biểu tượng ổ khóa hoặc cài đặt trang web cạnh thanh địa chỉ.",
         "Chọn mục Camera → Cho phép (Allow), sau đó nhấn Thử mở lại bên dưới.",
-        "Hoặc chọn tải ảnh có sẵn từ thư viện máy ở chế độ Mix Mode ngay bên dưới.",
+        "Hoặc chọn tải ảnh có sẵn từ thư viện máy ngay bên dưới.",
       ],
       true,
     );
@@ -48,7 +48,7 @@ export function mapCameraError(error: unknown): CameraErrorState {
       "Máy của bạn hiện không có camera khả dụng hoặc camera đã bị ngắt kết nối.",
       [
         "Kiểm tra lại kết nối webcam hoặc thử đổi sang camera khác.",
-        "Bạn vẫn có thể dùng nút Tải ảnh từ thư viện (Mix Mode) để ghép khung ngay!",
+        "Bạn vẫn có thể dùng nút Tải ảnh từ thư viện để ghép khung ngay!",
       ],
       true,
     );

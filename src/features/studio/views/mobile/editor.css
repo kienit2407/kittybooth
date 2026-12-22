@@ -1,0 +1,42 @@
+/* Keep the print visible and color-accurate behind the editing drawer. */
+.kb-mobile-edit[data-tool-open] {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: 54dvh;
+}
+
+.kb-mobile-edit[data-tool-open] :is(header, nav, .kb-editor-hint) {
+  display: none;
+}
+
+.kb-editor-drawer[data-vaul-drawer] {
+  height: 54dvh;
+  max-height: 54dvh;
+  max-width: 640px;
+  box-shadow: var(--kb-shadow-soft);
+}
+
+.kb-editor-drawer button {
+  min-height: 44px;
+}
+
+.kb-editor-drawer button[aria-label="Đóng bảng chọn"] {
+  width: 44px;
+}
+
+.kb-editor-drawer input {
+  font-size: 16px;
+}
+
+@media (min-height: 700px) {
+  .kb-mobile-edit[data-tool-open="filter"] { padding-bottom: 348px; }
+  .kb-editor-drawer.kb-filter-drawer[data-vaul-drawer] {
+    height: 348px;
+    max-height: 348px;
+  }
+}
+
+@media (max-height: 480px) {
+  .kb-mobile-edit .kb-editor-hint { display: none; }
+  .kb-mobile-edit[data-tool-open] { padding-bottom: 64dvh; }
+  .kb-editor-drawer[data-vaul-drawer] { height: 64dvh; max-height: 64dvh; }
+}

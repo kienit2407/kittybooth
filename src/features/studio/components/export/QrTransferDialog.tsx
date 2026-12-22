@@ -27,8 +27,8 @@ export function QrTransferDialog({
       open={open}
       onOpenChange={onOpenChange}
       nested
-      title="Tải ảnh bằng mã QR (24h)"
-      description="Mở camera điện thoại quét mã để tải ngay dải ảnh HD không giảm chất lượng."
+      title="Quét mã QR để tải ảnh"
+      description="Dùng máy ảnh điện thoại để mở liên kết tải ảnh."
     >
       {qrState.kind === "uploading" || qrState.kind === "idle" ? (
         <div className="flex flex-col items-center py-4 text-center">
@@ -37,7 +37,7 @@ export function QrTransferDialog({
             Đang tạo mã QR tải ảnh...
           </p>
           <p className="mt-1 text-xs font-semibold text-[var(--kb-ink-soft)]">
-            Ảnh tạm sẽ tự động xóa sạch khỏi máy chủ sau 24 giờ.
+            Liên kết tải ảnh có hiệu lực trong 24 giờ.
           </p>
         </div>
       ) : qrState.kind === "error" ? (
@@ -71,7 +71,7 @@ export function QrTransferDialog({
           </div>
 
           <span className="kb-tabular mt-3 inline-flex rounded-[var(--kb-radius-pill)] bg-[var(--kb-butter-soft)] px-3 py-1 text-xs font-extrabold text-[var(--kb-ink-deep)]">
-            Hiệu lực trong {qrState.data.expiresInHours} giờ • Tự xóa sau 24h
+            Hiệu lực trong {qrState.data.expiresInHours} giờ
           </span>
 
           <p className="mt-2 w-full truncate rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] px-3 py-2 text-xs font-bold text-[var(--kb-ink-soft)]">
@@ -85,15 +85,15 @@ export function QrTransferDialog({
               leftIcon={<CopyLinkIcon className="h-4 w-4" />}
               onClick={onCopyLink}
             >
-              Sao chép link
+              Sao chép
             </KittyButton>
             <a
               href={qrState.data.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-10 items-center justify-center rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] px-3 text-xs font-extrabold text-[var(--kb-ink-deep)] shadow-[var(--kb-shadow-btn-neutral)] transition-transform active:translate-y-[2px]"
+              className="inline-flex min-h-11 items-center justify-center rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] px-3 text-xs font-extrabold text-[var(--kb-ink-deep)] shadow-[var(--kb-shadow-btn-neutral)] transition-transform active:translate-y-[2px]"
             >
-              Mở ảnh trực tiếp
+              Mở ảnh
             </a>
           </div>
         </div>

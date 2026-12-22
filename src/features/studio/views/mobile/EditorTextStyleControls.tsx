@@ -1,5 +1,6 @@
 "use client";
 
+import { TEXT_COLORS, PILL_BG_COLORS } from "../../core/editor-ink";
 import { KittySlider } from "@/components/ui/KittySlider";
 import { cn } from "@/lib/utils";
 import {
@@ -13,26 +14,6 @@ interface EditorTextStyleControlsProps {
   onUpdate: (patch: Partial<Omit<TextLayer, "id">>) => void;
 }
 
-const TEXT_COLORS = [
-  "#352824",
-  "#FFFFFF",
-  "#EE6C7F",
-  "#D9465B",
-  "#F6C959",
-  "#4E9A7B",
-  "#5B8FD4",
-  "#8C74CF",
-] as const;
-
-const PILL_BG_COLORS: ReadonlyArray<{ label: string; value: string | null }> = [
-  { label: "Không nền", value: null },
-  { label: "Kem bơ", value: "#FFF6D6" },
-  { label: "Hồng dâu", value: "#FFE5E9" },
-  { label: "Trắng sữa", value: "#FFFFFF" },
-  { label: "Mực đậm", value: "#352824" },
-  { label: "Xanh mint", value: "#E3F4EC" },
-];
-
 export function EditorTextStyleControls({
   layer,
   onUpdate,
@@ -41,7 +22,7 @@ export function EditorTextStyleControls({
     <div className="space-y-3.5">
       <div className="space-y-1.5">
         <p className="text-xs font-black text-[var(--kb-ink-deep)]">
-          Kiểu chữ tiếng Việt
+          Kiểu chữ
         </p>
         <div className="grid grid-cols-2 gap-2">
           {EDITOR_FONT_OPTIONS.map((font) => {
@@ -52,7 +33,7 @@ export function EditorTextStyleControls({
                 type="button"
                 onClick={() => onUpdate({ fontId: font.id as EditorFontId })}
                 className={cn(
-                  "cursor-pointer rounded-[var(--kb-radius-control)] border-2 px-3 py-2 text-left transition-all",
+                  "cursor-pointer rounded-[var(--kb-radius-control)] border-2 px-3 py-2 text-left transition-colors",
                   selected
                     ? "border-[var(--kb-strawberry)] bg-[var(--kb-strawberry-soft)]/50"
                     : "border-[var(--kb-ink-line)] bg-[var(--kb-paper)]",
@@ -81,7 +62,7 @@ export function EditorTextStyleControls({
           <span className="text-xs font-black text-[var(--kb-ink-deep)]">
             Màu chữ
           </span>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex snap-x items-center gap-1 overflow-x-auto pb-1">
             {TEXT_COLORS.map((hex) => (
               <button
                 key={hex}
@@ -89,7 +70,7 @@ export function EditorTextStyleControls({
                 aria-label={`Chọn màu chữ ${hex}`}
                 onClick={() => onUpdate({ color: hex })}
                 className={cn(
-                  "h-8 w-8 cursor-pointer rounded-full border-2",
+                  "size-11 shrink-0 snap-start cursor-pointer rounded-full border-2",
                   layer.color === hex
                     ? "scale-110 border-[var(--kb-strawberry)] ring-2 ring-[var(--kb-strawberry-soft)]"
                     : "border-[var(--kb-ink-line-strong)]",
@@ -102,7 +83,7 @@ export function EditorTextStyleControls({
 
         <div className="space-y-1.5">
           <span className="text-xs font-black text-[var(--kb-ink-deep)]">
-            Màu nền pill
+            Nền chữ
           </span>
           <div className="flex flex-wrap items-center gap-1.5">
             {PILL_BG_COLORS.map((bg) => {
@@ -113,7 +94,7 @@ export function EditorTextStyleControls({
                   type="button"
                   onClick={() => onUpdate({ bgColor: bg.value })}
                   className={cn(
-                    "min-h-8 cursor-pointer rounded-[var(--kb-radius-pill)] border px-2.5 text-[11px] font-extrabold",
+                    "min-h-11 cursor-pointer rounded-[var(--kb-radius-pill)] border px-2.5 text-[11px] font-extrabold",
                     active
                       ? "border-[var(--kb-strawberry-deep)] bg-[var(--kb-strawberry)] text-[var(--kb-strawberry-fg)]"
                       : "border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] text-[var(--kb-ink-deep)]",

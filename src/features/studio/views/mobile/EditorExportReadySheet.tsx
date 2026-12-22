@@ -86,31 +86,33 @@ export function EditorExportReadySheet({
   return (
     <>
       <KittySheet
+        className="max-h-[94dvh]"
         open={open}
         onOpenChange={handleOpenChange}
-        title="Ảnh của bạn đã in xong!"
+        title={bake.bakeError ? "Không thể in ảnh" : bake.rendered ? "Ảnh của bạn" : "Đang in ảnh"}
         description={
           bake.rendered
-            ? `${bake.rendered.width} × ${bake.rendered.height}px • ${bake.rendered.filename}`
+            ? `${bake.rendered.width} × ${bake.rendered.height} px · PNG`
             : bake.bakeError
-              ? "Không thể xuất ảnh HD"
-              : "Đang xuất dải ảnh HD 2×..."
+              ? "Kiểm tra lại khung ảnh."
+              : "Đang ghép ảnh vào khung…"
         }
       >
         <div className="space-y-3.5">
-          <PrintRevealStage
-            previewUrl={bake.previewUrl}
-            rendering={bake.rendering}
-            errorMessage={bake.bakeError}
-            revealed={revealed}
-            onRetry={bake.retryBake}
-            onRevealComplete={() => setRevealed(true)}
-            onSkipReveal={() => setRevealed(true)}
-          />
-
+          <div hidden={storyOpen}>
+            <PrintRevealStage
+              previewUrl={bake.previewUrl}
+              rendering={bake.rendering}
+              errorMessage={bake.bakeError}
+              revealed={revealed}
+              onRetry={bake.retryBake}
+              onRevealComplete={() => setRevealed(true)}
+              onSkipReveal={() => setRevealed(true)}
+            />
+          </div>
           {bake.savedToGallery && (
             <p className="text-center text-[11px] font-extrabold text-[var(--kb-mint-deep)]">
-              Đã tự lưu 1 bản riêng tư vào mục &ldquo;Ảnh đã chụp&rdquo; trên máy
+              Đã lưu trong mục “Ảnh đã chụp”
             </p>
           )}
 
@@ -130,9 +132,6 @@ export function EditorExportReadySheet({
 
           <PrintExportActions
             ready={Boolean(bake.rendered && !bake.rendering)}
-            dimensionsLabel={
-              bake.rendered ? `${bake.rendered.width}×${bake.rendered.height}` : "PNG"
-            }
             storyOpen={storyOpen}
             sharing={exportFlow.sharing}
             recordedClip={recordedClip}

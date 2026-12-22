@@ -36,11 +36,12 @@ export function EditorTextSheet({
 
   return (
     <KittySheet
+      className="kb-editor-drawer"
       open={open}
       onOpenChange={onOpenChange}
-      title="Thêm chữ tiếng Việt (Aa)"
-      description="8 font hỗ trợ đầy đủ dấu tiếng Việt • Kéo trực tiếp chữ trên khung"
-      headerRight={
+      title="Chữ"
+      description="Kéo chữ trên ảnh để di chuyển."
+      headerRight={activeLayer && (
         <KittyButton
           variant="primary"
           size="sm"
@@ -49,7 +50,7 @@ export function EditorTextSheet({
         >
           Thêm chữ
         </KittyButton>
-      }
+      )}
     >
       <div className="space-y-4">
         {textLayers.length > 0 && (
@@ -81,7 +82,7 @@ export function EditorTextSheet({
               Chưa có lớp chữ nào trên khung
             </p>
             <p className="mt-1 text-xs font-bold text-[var(--kb-ink-soft)]">
-              Nhấn nút &quot;Thêm chữ&quot; để viết kỷ niệm tiếng Việt có dấu thật xinh nhé!
+              Viết tên bạn bè hoặc để lại lời nhắn.
             </p>
             <KittyButton
               variant="primary"
@@ -105,7 +106,7 @@ export function EditorTextSheet({
                 onChange={(e) =>
                   onUpdateText(activeLayer.id, { text: e.target.value })
                 }
-                placeholder="Nhập chữ tiếng Việt có dấu..."
+                placeholder="Viết lời nhắn"
                 aria-label="Nội dung lớp chữ"
                 className="h-11 min-w-0 flex-1 rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-input)] px-3 text-sm font-bold text-[var(--kb-ink-deep)]"
               />

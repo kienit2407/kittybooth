@@ -11,28 +11,23 @@ import { LandingNavbar } from "./LandingNavbar";
 import { LandingShowcaseBento } from "./LandingShowcaseBento";
 
 export function LandingPage() {
-  const [totalFramesCount, setTotalFramesCount] = useState<number | null>(null);
-  const [selectedCategorySlug, setSelectedCategorySlug] = useState<string>("all");
+  const [selectedCategorySlug, setSelectedCategorySlug] = useState("all");
   const galleryCount = useGalleryCount();
 
   return (
-    <KittyErrorBoundary fallbackTitle="Trang chủ KittyBooth vừa gặp trục trặc nhỏ">
-      <div className="min-h-dvh w-full overflow-x-clip bg-[var(--kb-paper)]">
-        <LandingNavbar galleryCount={galleryCount} />
+    <KittyErrorBoundary fallbackTitle="Chưa mở được trang chủ">
+      <div className="min-h-dvh bg-[var(--kb-paper)]">
+        <LandingNavbar galleryCount={galleryCount ?? 0} />
         <main>
-          <LandingHeroSection
-            totalFramesCount={totalFramesCount}
-            galleryCount={galleryCount}
-          />
-          <LandingModesBento onPickCategorySlug={setSelectedCategorySlug} />
+          <LandingHeroSection />
+          <LandingModesBento onPickCategory={setSelectedCategorySlug} />
           <LandingShowcaseBento />
           <LandingFeaturedFrames
             selectedSlug={selectedCategorySlug}
             onSelectSlug={setSelectedCategorySlug}
-            onTotalFramesResolved={setTotalFramesCount}
           />
-          <LandingFaqFooter />
         </main>
+        <LandingFaqFooter />
       </div>
     </KittyErrorBoundary>
   );

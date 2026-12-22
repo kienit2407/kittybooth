@@ -97,7 +97,7 @@ export const useStudioStore = create<StudioState>((set, get) => ({
   },
 
   setShootExtra(enabled) {
-    set({ shootExtra: enabled });
+    set({ shootExtra: enabled, retakeSlotIndex: null });
   },
 
   setActiveFrame(frame, switchFlow = true) {

@@ -37,18 +37,18 @@ export function StoryExportPanel({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-xs font-black text-[var(--kb-ink-deep)]">
-            Xuất Story 9:16 (1080×1920)
+            Story 9:16
           </p>
           <p className="text-[11px] font-bold text-[var(--kb-ink-soft)]">
-            Chuẩn đăng Instagram, TikTok & Zalo Story
+            1080 × 1920 px
           </p>
         </div>
 
         <div className="flex rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-0.5">
           {(
             [
-              { id: "pastel", label: "Nền Pastel" },
-              { id: "blur", label: "Mờ mềm" },
+              { id: "pastel", label: "Nền màu" },
+              { id: "blur", label: "Nền mờ" },
             ] as const
           ).map((opt) => (
             <button
@@ -56,7 +56,7 @@ export function StoryExportPanel({
               type="button"
               onClick={() => onChangeMode(opt.id)}
               className={cn(
-                "min-h-10 cursor-pointer rounded-[var(--kb-radius-sm)] px-3 text-xs font-extrabold transition-colors",
+                "min-h-11 cursor-pointer rounded-[var(--kb-radius-sm)] px-3 text-xs font-extrabold transition-colors",
                 mode === opt.id
                   ? "bg-[var(--kb-strawberry)] text-[var(--kb-strawberry-fg)]"
                   : "text-[var(--kb-ink-soft)] hover:text-[var(--kb-ink-deep)]",
@@ -69,17 +69,18 @@ export function StoryExportPanel({
       </div>
 
       {mode === "pastel" && (
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-1 overflow-x-auto pb-1">
           {STORY_PASTEL_PRESETS.map((preset) => {
             const active = pastelColor === preset.color;
             return (
               <button
                 key={preset.id}
                 type="button"
+                aria-pressed={active}
                 aria-label={`Chọn nền ${preset.label}`}
                 onClick={() => onChangePastelColor(preset.color)}
                 className={cn(
-                  "flex min-h-10 cursor-pointer items-center gap-1.5 rounded-[var(--kb-radius-pill)] border px-3 py-1.5 text-xs font-extrabold transition-transform active:scale-95",
+                  "flex min-h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 transition-colors",
                   active
                     ? "border-[var(--kb-strawberry)] bg-[var(--kb-surface-card)] text-[var(--kb-ink-deep)] shadow-[0_2px_0_var(--kb-strawberry)]"
                     : "border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)]/75 text-[var(--kb-ink-soft)]",
@@ -87,10 +88,9 @@ export function StoryExportPanel({
               >
                 <span
                   aria-hidden="true"
-                  className="h-3.5 w-3.5 rounded-full border border-[var(--kb-ink-line-strong)]"
+                  className="size-8 rounded-full border border-[var(--kb-ink-line-strong)]"
                   style={{ backgroundColor: preset.color }}
                 />
-                <span>{preset.label}</span>
               </button>
             );
           })}
@@ -98,7 +98,7 @@ export function StoryExportPanel({
       )}
 
       <div className="flex items-center gap-3">
-        <div className="relative aspect-[9/16] w-28 shrink-0 overflow-hidden rounded-[var(--kb-radius-tile)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] shadow-[var(--kb-shadow-soft)]">
+        <div className="relative aspect-[9/16] w-[min(40%,112px)] shrink-0 overflow-hidden rounded-[var(--kb-radius-tile)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] shadow-[var(--kb-shadow-soft)]">
           {generating || !previewUrl ? (
             <div className="kb-skeleton h-full w-full" />
           ) : (
@@ -106,22 +106,24 @@ export function StoryExportPanel({
             <img
               src={previewUrl}
               alt="Xem trước ảnh Story 9:16"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-contain"
             />
           )}
         </div>
 
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <KittyButton
+            className="min-h-11 px-1"
             variant="primary"
             size="sm"
             disabled={generating || !previewUrl}
             leftIcon={<StoryExportIcon className="h-4 w-4" />}
             onClick={onDownloadStory}
           >
-            Tải Story 9:16
+            Tải Story
           </KittyButton>
           <KittyButton
+            className="min-h-11 px-1"
             variant="neutral"
             size="sm"
             disabled={generating || !previewUrl || sharing}

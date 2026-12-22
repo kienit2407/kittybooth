@@ -45,13 +45,8 @@ export function BeautyControlSheet({
     <KittySheet
       open={open}
       onOpenChange={onOpenChange}
-      title="Làm đẹp & Đèn bù sáng"
-      description="Hiệu ứng làm đẹp dịu mắt theo thời gian thực 60fps"
-      headerRight={
-        <span className="rounded-[var(--kb-radius-pill)] bg-[var(--kb-mint-soft)] px-2.5 py-1 text-[10px] font-black text-[var(--kb-mint-deep)]">
-          {engineMode === "webgl" ? "WebGL 60fps" : "Canvas 2D"}
-        </span>
-      }
+      title="Làm đẹp và ánh sáng"
+      description={engineMode === "webgl" ? "Thay đổi được áp dụng ngay trên camera." : "Máy này chỉ hỗ trợ chỉnh ánh sáng cơ bản."}
     >
       <div className="space-y-4">
         <div className="flex flex-wrap gap-2">
@@ -60,7 +55,7 @@ export function BeautyControlSheet({
               key={preset.label}
               type="button"
               onClick={() => onApplyPreset(preset.values)}
-              className="min-h-9 cursor-pointer rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] px-3 text-xs font-extrabold text-[var(--kb-ink-deep)] transition-colors hover:bg-[var(--kb-strawberry-soft)]"
+              className="min-h-11 cursor-pointer rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] px-3 text-xs font-extrabold text-[var(--kb-ink-deep)] transition-colors hover:bg-[var(--kb-strawberry-soft)]"
             >
               {preset.label}
             </button>
@@ -69,19 +64,19 @@ export function BeautyControlSheet({
 
         <div className="space-y-4 rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-3.5">
           <KittySlider
-            label="Mịn da dịu (Soft Smooth)"
+            label="Mịn da"
             value={beauty.smooth}
             tone="peach"
             onValueChange={(v) => onChangeBeauty("smooth", v)}
           />
           <KittySlider
-            label="Sáng da (Brighten)"
+            label="Sáng da"
             value={beauty.brighten}
             tone="butter"
             onValueChange={(v) => onChangeBeauty("brighten", v)}
           />
           <KittySlider
-            label="Hồng hào (Rosy Tone)"
+            label="Hồng hào"
             value={beauty.rosy}
             tone="strawberry"
             onValueChange={(v) => onChangeBeauty("rosy", v)}
@@ -124,7 +119,7 @@ export function BeautyControlSheet({
 
         <div className="flex justify-end">
           <KittyButton variant="neutral" size="sm" onClick={onResetBeauty}>
-            Đặt lại làm đẹp về 0%
+            Tắt làm đẹp
           </KittyButton>
         </div>
       </div>

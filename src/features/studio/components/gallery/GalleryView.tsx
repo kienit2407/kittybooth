@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ClearGalleryIcon } from "@/components/icons/ClearGalleryIcon";
 import { DeleteRecordIcon } from "@/components/icons/DeleteRecordIcon";
-import { GalleryAlbumNavIcon } from "@/components/icons/GalleryAlbumNavIcon";
+import { KittyMascot } from "@/components/ui/KittyMascot";
 import { PrivacyShieldIcon } from "@/components/icons/PrivacyShieldIcon";
 import { ReturnHomeIcon } from "@/components/icons/ReturnHomeIcon";
 import { StudioCameraNavIcon } from "@/components/icons/StudioCameraNavIcon";
@@ -47,71 +47,55 @@ function GalleryContent() {
   };
 
   return (
-    <main className="mx-auto min-h-dvh max-w-5xl px-4 py-6 sm:px-6 lg:py-10">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <Link
-            href="/"
-            aria-label="Về trang chủ KittyBooth"
-            className="flex h-11 w-11 items-center justify-center rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] text-[var(--kb-ink-deep)] shadow-[var(--kb-shadow-btn-neutral)] transition-transform active:translate-y-[2px]"
-          >
-            <ReturnHomeIcon className="h-5 w-5" />
-          </Link>
-
-          <div className="group flex items-center gap-2.5">
-            <div className="flex h-11 w-11 items-center justify-center rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-peach-soft)]">
-              <GalleryAlbumNavIcon
-                className="h-6 w-6"
-                style={{ ["--ni-main" as string]: "var(--kb-peach-deep)" }}
-              />
-            </div>
-            <div>
-              <h1 className="text-xl leading-tight font-black text-[var(--kb-ink-deep)] sm:text-2xl">
-                Ảnh đã chụp
-              </h1>
-              <p className="kb-tabular text-xs font-bold text-[var(--kb-ink-soft)]">
-                {gallery.status === "ready"
-                  ? `${gallery.totalCount} khoảnh khắc trên trình duyệt này`
-                  : "Kho ảnh cá nhân cục bộ"}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          {gallery.status === "ready" && gallery.totalCount > 0 && (
-            <KittyButton
-              variant="neutral"
-              size="sm"
-              leftIcon={<ClearGalleryIcon className="h-4 w-4 text-[var(--kb-danger)]" />}
-              onClick={() => setConfirmClearOpen(true)}
-            >
-              Xóa tất cả
-            </KittyButton>
-          )}
-
+    <main className="mx-auto min-h-dvh max-w-6xl px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-12">
+      <header className="flex items-center justify-between gap-2 border-b border-[var(--kb-ink-line)] pb-4">
+        <Link
+          href="/"
+          aria-label="Về trang chủ KittyBooth"
+          className="flex min-h-11 items-center gap-2 text-lg font-black text-[var(--kb-ink-deep)]"
+        >
+          <ReturnHomeIcon />
+          KittyBooth
+        </Link>
+        {gallery.totalCount > 0 && (
           <Link
             href="/studio"
-            className="group inline-flex min-h-10 items-center gap-2 rounded-[var(--kb-radius-control)] bg-[var(--kb-strawberry)] px-4 text-sm font-extrabold text-[var(--kb-strawberry-fg)] shadow-[var(--kb-shadow-btn-primary)] transition-transform active:translate-y-[2px]"
+            className="group inline-flex min-h-11 items-center gap-2 rounded-[var(--kb-radius-control)] bg-[var(--kb-strawberry)] px-4 text-sm font-extrabold text-[var(--kb-strawberry-fg)] shadow-[var(--kb-shadow-btn-primary)] transition-transform active:translate-y-[2px]"
           >
             <StudioCameraNavIcon
-              className="h-4 w-4"
               style={{
-                ["--ni-main" as string]: "var(--kb-surface-card)",
+                ["--ni-main" as string]: "var(--kb-strawberry-fg)",
                 ["--ni-cut" as string]: "var(--kb-strawberry)",
               }}
             />
-            <span>Chụp ảnh mới</span>
+            Chụp ảnh
           </Link>
-        </div>
+        )}
       </header>
-
-      <div className="mt-5 flex items-center gap-2.5 rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-mint-soft)]/70 px-3.5 py-2.5 text-xs font-bold text-[var(--kb-ink-deep)]">
-        <PrivacyShieldIcon className="h-4 w-4 shrink-0 text-[var(--kb-mint-deep)]" />
-        <span>
-          Ảnh & video trong mục này được lưu <strong>100% riêng tư trên máy bạn (IndexedDB)</strong> — không gửi lên máy chủ, xem lại ngay cả khi ngoại tuyến.
-        </span>
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <h1 className="text-[clamp(1.5rem,4vw,2.25rem)] font-extrabold">
+            Ảnh đã chụp
+          </h1>
+          {gallery.totalCount > 0 && <KittyMascot expression="peek" size={36} animate={false} />}
+        </div>
+        {gallery.totalCount > 0 && (
+          <KittyButton
+            variant="ghost"
+            className="px-0 text-xs text-[var(--kb-ink-soft)] hover:text-[var(--kb-danger)]"
+            leftIcon={<ClearGalleryIcon className="size-4" />}
+            onClick={() => setConfirmClearOpen(true)}
+          >
+            Xóa tất cả
+          </KittyButton>
+        )}
       </div>
+      <p className="mt-1 flex items-center gap-2 text-sm text-[var(--kb-ink-soft)]">
+        <PrivacyShieldIcon className="size-4 shrink-0" />
+        {gallery.totalCount > 0
+          ? `${gallery.totalCount} bộ ảnh lưu trên trình duyệt này`
+          : "Ảnh in được lưu trên trình duyệt này"}
+      </p>
 
       {gallery.status === "loading" && <GalleryLoadingSkeleton />}
 
@@ -127,22 +111,22 @@ function GalleryContent() {
       )}
 
       {gallery.status === "ready" && gallery.items.length > 0 && (
-        <section className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4">
+        <section className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(min(100%,clamp(126px,35vw,224px)),1fr))] gap-4">
           {gallery.items.map(({ record, thumbnailUrl }) => (
             <article
               key={record.id}
-              className="group flex flex-col overflow-hidden rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-2.5 shadow-[var(--kb-shadow-soft)] transition-transform duration-200 hover:-translate-y-1"
+              className="group flex min-w-0 flex-col"
             >
               <button
                 type="button"
                 onClick={() => setSelectedRecord(record)}
-                className="kb-checkerboard relative aspect-[3/4] w-full cursor-pointer overflow-hidden rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] p-2 text-left"
+                className="relative aspect-[3/4] w-full cursor-pointer overflow-hidden rounded-[var(--kb-radius-tile)] bg-[var(--kb-paper-grid)] p-3 text-left transition-colors hover:bg-[var(--kb-paper-deep)]"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={thumbnailUrl}
                   alt={record.frameName}
-                  className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+                  className="mx-auto h-full w-auto object-contain drop-shadow-[0_4px_4px_var(--kb-ink-line-strong)]"
                 />
                 {record.videoBlob && (
                   <span className="absolute top-2 right-2 rounded-[var(--kb-radius-pill)] bg-[var(--kb-butter)] px-2 py-0.5 text-[10px] font-black text-[var(--kb-ink-deep)] shadow-sm">
@@ -151,12 +135,12 @@ function GalleryContent() {
                 )}
               </button>
 
-              <div className="mt-2.5 flex items-start justify-between gap-1.5 px-0.5">
+              <div className="mt-2 flex items-center justify-between gap-1">
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-xs font-black text-[var(--kb-ink-deep)]">
+                  <p className="truncate text-sm font-extrabold text-[var(--kb-ink-deep)]">
                     {record.frameName}
                   </p>
-                  <p className="kb-tabular mt-0.5 text-[11px] font-bold text-[var(--kb-ink-soft)]">
+                  <p className="kb-tabular mt-0.5 text-xs font-bold text-[var(--kb-ink-soft)]">
                     {formatShortDate(record.createdAt)}
                   </p>
                 </div>
@@ -184,8 +168,8 @@ function GalleryContent() {
       <KittyDialog
         open={confirmClearOpen}
         onOpenChange={setConfirmClearOpen}
-        title="Xóa toàn bộ Ảnh đã chụp?"
-        description="Hành động này sẽ xóa hết ảnh và video đang lưu trong bộ nhớ trình duyệt này và không thể hoàn tác."
+        title="Xóa tất cả ảnh và video?"
+        description="Bạn không thể khôi phục ảnh và video đã xóa ở bước này."
         footer={
           <>
             <KittyButton
@@ -207,7 +191,7 @@ function GalleryContent() {
         }
       >
         <p className="text-sm font-semibold text-[var(--kb-ink-soft)]">
-          Nếu có tấm ảnh nào bạn muốn giữ, hãy bấm tải về máy trước khi dọn sạch thư viện nhé.
+          Tải những ảnh cần giữ về máy trước khi xóa.
         </p>
       </KittyDialog>
     </main>
@@ -216,7 +200,7 @@ function GalleryContent() {
 
 export function GalleryView() {
   return (
-    <KittyErrorBoundary fallbackTitle="Kho Ảnh đã chụp vừa gặp trục trặc nhỏ">
+    <KittyErrorBoundary fallbackTitle="Không mở được thư viện ảnh">
       <GalleryContent />
     </KittyErrorBoundary>
   );

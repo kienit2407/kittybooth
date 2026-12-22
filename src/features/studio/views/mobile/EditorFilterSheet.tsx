@@ -30,10 +30,11 @@ export function EditorFilterSheet({
 }: EditorFilterSheetProps) {
   return (
     <KittySheet
+      className="kb-editor-drawer kb-filter-drawer"
       open={open}
       onOpenChange={onOpenChange}
-      title="Bộ lọc màu Hàn Quốc"
-      description="14 tone màu photobooth pastel & máy phim kèm thanh cường độ"
+      title="Bộ lọc"
+      description="Chọn màu rồi chỉnh cường độ."
     >
       <div className="space-y-4">
         <div className="rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-3">
@@ -48,7 +49,7 @@ export function EditorFilterSheet({
           />
         </div>
 
-        <div className="grid grid-cols-3 gap-2.5">
+        <div className="flex snap-x snap-mandatory gap-2 overflow-x-auto pb-2">
           {COLOR_FILTER_PRESETS.map((preset) => {
             const isSelected = activeFilterId === preset.id;
             const cssFilter = buildCanvasFilterString(preset.id, 100);
@@ -57,9 +58,10 @@ export function EditorFilterSheet({
               <button
                 key={preset.id}
                 type="button"
+                aria-pressed={isSelected}
                 onClick={() => onSelectFilter(preset.id)}
                 className={cn(
-                  "flex cursor-pointer flex-col overflow-hidden rounded-[var(--kb-radius-tile)] border-2 bg-[var(--kb-surface-card)] p-1.5 text-left transition-all active:scale-95",
+                  "flex w-28 shrink-0 snap-start cursor-pointer flex-col overflow-hidden rounded-[var(--kb-radius-tile)] border-2 bg-[var(--kb-surface-card)] p-1.5 text-left transition-colors active:scale-95",
                   isSelected
                     ? "border-[var(--kb-strawberry)] ring-2 ring-[var(--kb-strawberry-soft)]"
                     : "border-[var(--kb-ink-line)]",
@@ -83,9 +85,6 @@ export function EditorFilterSheet({
                       style={{ backgroundColor: preset.swatch }}
                     />
                   )}
-                  <span className="absolute right-1 bottom-1 rounded bg-[var(--kb-ink-deep)]/65 px-1.5 py-0.5 text-[9px] font-extrabold text-[var(--kb-surface-card)]">
-                    {preset.tag}
-                  </span>
                 </div>
                 <p className="mt-1.5 truncate text-[11px] font-black text-[var(--kb-ink-deep)]">
                   {preset.label}

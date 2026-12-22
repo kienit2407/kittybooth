@@ -64,16 +64,16 @@ export function FramePickerSheet({
     <KittySheet
       open={open}
       onOpenChange={onOpenChange}
-      title="Chọn khung ảnh chụp ngay"
-      description="Flow B: Hiện khung Idol mờ trực tiếp trên khung ngắm để căn dáng chuẩn"
+      title="Chọn khung ảnh"
+      description="Chạm vào khung để dùng ngay."
     >
       <div className="space-y-3.5">
-        {/* Ghost Overlay Controls */}
+        {/* Controls */}
         <div className="space-y-2.5 rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-3">
           <div className="flex items-center justify-between gap-3">
             <div>
               <p className="text-xs font-black text-[var(--kb-ink-deep)]">
-                Lớp khung mờ Ghost Overlay
+                Lớp khung mờ
               </p>
               <p className="text-[11px] font-semibold text-[var(--kb-ink-soft)]">
                 Giúp căn góc mặt chuẩn cùng nhân vật / Idol trong khung
@@ -82,7 +82,7 @@ export function FramePickerSheet({
             <KittySwitch
               checked={ghostOverlayEnabled}
               onCheckedChange={onToggleGhost}
-              ariaLabel="Bật hoặc tắt lớp khung mờ Ghost Overlay"
+              ariaLabel="Bật hoặc tắt lớp khung mờ"
             />
           </div>
           {ghostOverlayEnabled && (
@@ -118,7 +118,7 @@ export function FramePickerSheet({
             type="button"
             onClick={() => onSelectCategory("all")}
             className={cn(
-              "min-h-9 shrink-0 cursor-pointer rounded-[var(--kb-radius-pill)] border px-3 text-xs font-extrabold",
+              "min-h-11 shrink-0 cursor-pointer rounded-[var(--kb-radius-pill)] border px-3 text-xs font-extrabold",
               selectedCategory === "all"
                 ? "border-[var(--kb-strawberry-deep)] bg-[var(--kb-strawberry)] text-[var(--kb-strawberry-fg)]"
                 : "border-[var(--kb-ink-line)] bg-[var(--kb-paper)] text-[var(--kb-ink-deep)]",
@@ -132,7 +132,7 @@ export function FramePickerSheet({
               type="button"
               onClick={() => onSelectCategory(cat.slug)}
               className={cn(
-                "min-h-9 shrink-0 cursor-pointer rounded-[var(--kb-radius-pill)] border px-3 text-xs font-extrabold",
+                "min-h-11 shrink-0 cursor-pointer rounded-[var(--kb-radius-pill)] border px-3 text-xs font-extrabold",
                 selectedCategory === cat.slug
                   ? "border-[var(--kb-strawberry-deep)] bg-[var(--kb-strawberry)] text-[var(--kb-strawberry-fg)]"
                   : "border-[var(--kb-ink-line)] bg-[var(--kb-paper)] text-[var(--kb-ink-deep)]",
@@ -210,7 +210,7 @@ export function FramePickerSheet({
                         : "border-[var(--kb-ink-line)] hover:border-[var(--kb-strawberry)]",
                     )}
                   >
-                    <div className="kb-checkerboard flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-[var(--kb-radius-control)] p-1">
+                    <div className="bg-kb-paper-grid flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-[var(--kb-radius-control)] p-1">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={frame.thumbnailUrl}

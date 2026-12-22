@@ -17,6 +17,7 @@ interface CaptureSheetsHostProps {
   onFrameOpenChange: (open: boolean) => void;
   engineMode: BeautyEngineMode;
   catalog: UseStudioCatalogResult;
+  onFreeLayout: () => void;
   onSelectFrame: (frame: StudioFrame) => void;
 }
 
@@ -29,6 +30,7 @@ export function CaptureSheetsHost({
   onFrameOpenChange,
   engineMode,
   catalog,
+  onFreeLayout,
   onSelectFrame,
 }: CaptureSheetsHostProps) {
   const store = useStudioStore();
@@ -59,8 +61,8 @@ export function CaptureSheetsHost({
         layoutPreset={store.layoutPreset}
         shootExtra={store.shootExtra}
         poseGuide={store.toolbar.poseGuide}
-        onSelectLayout={store.setLayoutPreset}
-        onToggleShootExtra={store.setShootExtra}
+        onSelectLayout={preset => { onFreeLayout(); store.setLayoutPreset(preset); onLayoutOpenChange(false); }}
+        onToggleShootExtra={enabled => { onFreeLayout(); store.setShootExtra(enabled); }}
         onSelectPoseGuide={(poseGuide) => store.updateToolbar({ poseGuide })}
       />
 

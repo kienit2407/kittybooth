@@ -21,12 +21,12 @@ export function CameraPermissionGate({
   if (status.kind === "requesting") {
     return (
       <div className="flex h-full w-full flex-col items-center justify-center bg-[var(--kb-paper)] px-5 text-center">
-        <KittyMascot expression="camera" size={96} />
-        <p className="mt-3 text-base font-black text-[var(--kb-ink-deep)]">
+        <KittyMascot expression="camera" size={112} />
+        <p className="mt-3 font-[family-name:var(--font-display)] text-xl font-extrabold text-[var(--kb-ink-deep)]">
           Đang mở ống kính KittyBooth...
         </p>
-        <p className="mt-1 text-xs font-bold text-[var(--kb-ink-soft)]">
-          Hãy nhấn &ldquo;Cho phép&rdquo; trên hộp thoại của trình duyệt nhé.
+        <p className="mt-1 text-xs font-semibold text-[var(--kb-ink-soft)] sm:text-sm">
+          Nhấn &ldquo;Cho phép&rdquo; trên hộp thoại của trình duyệt nhé.
         </p>
       </div>
     );
@@ -35,21 +35,21 @@ export function CameraPermissionGate({
   if (status.kind === "paused-background") {
     return (
       <div className="flex h-full w-full flex-col items-center justify-center bg-[var(--kb-paper)] px-5 text-center">
-        <KittyMascot expression="sleepy" size={96} />
-        <h2 className="mt-3 text-base font-black text-[var(--kb-ink-deep)]">
+        <KittyMascot expression="sleepy" size={108} />
+        <h2 className="mt-3 font-[family-name:var(--font-display)] text-xl font-extrabold text-[var(--kb-ink-deep)]">
           Camera đang tạm nghỉ
         </h2>
-        <p className="mt-1 max-w-[260px] text-xs font-bold text-[var(--kb-ink-soft)]">
-          KittyBooth đã tự ngắt máy ảnh khi bạn rời tab để bảo vệ quyền riêng tư.
+        <p className="mt-1 max-w-xs text-xs font-semibold text-[var(--kb-ink-soft)] sm:text-sm">
+          KittyBooth đã tự ngắt máy ảnh khi bạn rời tab để giữ quyền riêng tư.
         </p>
         <KittyButton
           variant="primary"
-          size="sm"
+          size="md"
           className="mt-4"
           leftIcon={<CameraPermissionIcon className="h-4 w-4" />}
           onClick={onRequestCamera}
         >
-          Mở lại Camera
+          Mở lại máy ảnh
         </KittyButton>
       </div>
     );
@@ -57,38 +57,35 @@ export function CameraPermissionGate({
 
   if (status.kind === "pre-prompt") {
     return (
-      <div className="flex h-full w-full flex-col items-center justify-center bg-[var(--kb-paper)] px-5 py-4 text-center">
-        <KittyMascot expression="camera" size={98} />
-        <span className="mt-2 rounded-[var(--kb-radius-pill)] bg-[var(--kb-butter-soft)] px-3 py-0.5 text-[11px] font-extrabold text-[var(--kb-ink-deep)]">
-          Xử lý 100% trên máy • Riêng tư tuyệt đối
-        </span>
-        <h1 className="mt-2.5 text-lg leading-snug font-black text-[var(--kb-ink-deep)]">
-          Cho phép mở Camera để vào buồng chụp
-        </h1>
-        <p className="mt-1.5 max-w-[280px] text-xs leading-relaxed font-bold text-[var(--kb-ink-soft)]">
-          Mèo Kitty cần quyền máy ảnh để hiện khung ngắm làm đẹp 60fps. Không có
-          camera? Bạn vẫn có thể tải ảnh từ thư viện ngay!
-        </p>
-
-        <div className="mt-4 flex w-full max-w-[280px] flex-col gap-2.5">
-          <KittyButton
-            variant="primary"
-            size="md"
-            className="w-full"
-            leftIcon={<CameraPermissionIcon className="h-4 w-4" />}
-            onClick={onRequestCamera}
-          >
-            Bật Camera ngay
-          </KittyButton>
-          <KittyButton
-            variant="neutral"
-            size="sm"
-            className="w-full"
-            leftIcon={<UploadSlotPhotoIcon className="h-4 w-4" />}
-            onClick={onTriggerUpload}
-          >
-            Tải ảnh từ thư viện (Mix Mode)
-          </KittyButton>
+      <div className="flex h-full w-full flex-col items-center justify-center bg-[var(--kb-paper)] px-5 py-6 text-center">
+        <div className="relative flex w-full max-w-sm flex-col items-center rounded-[var(--kb-radius-bento)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] px-6 pt-6 pb-6 shadow-[var(--kb-shadow-soft)]">
+          <KittyMascot expression="camera" size={136} />
+          <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-extrabold text-[var(--kb-ink-deep)]">
+            Sẵn sàng vào buồng chụp?
+          </h2>
+          <p className="mt-1.5 max-w-[280px] text-xs leading-relaxed font-semibold text-[var(--kb-ink-soft)] sm:text-sm">
+            Bật máy ảnh để xem gương trực tiếp và chụp liên tiếp, hoặc chọn ảnh có sẵn từ thiết bị.
+          </p>
+          <div className="mt-5 flex w-full flex-col gap-2.5 sm:flex-row">
+            <KittyButton
+              variant="primary"
+              size="md"
+              className="w-full flex-1"
+              leftIcon={<CameraPermissionIcon className="size-4" />}
+              onClick={onRequestCamera}
+            >
+              Bật máy ảnh
+            </KittyButton>
+            <KittyButton
+              variant="neutral"
+              size="md"
+              className="w-full flex-1"
+              leftIcon={<UploadSlotPhotoIcon className="size-4" />}
+              onClick={onTriggerUpload}
+            >
+              Tải ảnh lên
+            </KittyButton>
+          </div>
         </div>
       </div>
     );
@@ -96,15 +93,15 @@ export function CameraPermissionGate({
 
   return (
     <div className="kb-scroll-contain flex h-full w-full flex-col items-center justify-center overflow-y-auto bg-[var(--kb-paper)] px-5 py-4 text-center">
-      <KittyMascot expression="oops" size={86} />
-      <h2 className="mt-2 text-base font-black text-[var(--kb-ink-deep)]">
+      <KittyMascot expression="oops" size={96} />
+      <h2 className="mt-2 font-[family-name:var(--font-display)] text-lg font-extrabold text-[var(--kb-ink-deep)]">
         {status.title}
       </h2>
-      <p className="mt-1 max-w-[280px] text-xs font-bold text-[var(--kb-ink-soft)]">
+      <p className="mt-1 max-w-[290px] text-xs font-semibold text-[var(--kb-ink-soft)]">
         {status.message}
       </p>
 
-      <ol className="mt-3 w-full max-w-[290px] space-y-1.5 rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-3 text-left text-[11px] leading-snug font-bold text-[var(--kb-ink)]">
+      <ol className="mt-3 w-full max-w-[300px] space-y-1.5 rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-3 text-left text-[11px] leading-snug font-bold text-[var(--kb-ink)]">
         {status.recoverySteps.map((step, index) => (
           <li key={step} className="flex items-start gap-2">
             <span className="kb-tabular flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--kb-strawberry-soft)] text-[10px] font-black text-[var(--kb-strawberry-deep)]">
@@ -115,26 +112,26 @@ export function CameraPermissionGate({
         ))}
       </ol>
 
-      <div className="mt-3.5 flex w-full max-w-[290px] flex-col gap-2">
+      <div className="mt-3.5 flex w-full max-w-[300px] flex-col gap-2 sm:flex-row">
         {status.canRetry && (
           <KittyButton
             variant="primary"
             size="sm"
-            className="w-full"
+            className="w-full flex-1"
             leftIcon={<RetryActionIcon className="h-4 w-4" />}
             onClick={onRequestCamera}
           >
-            Thử mở lại Camera
+            Thử mở lại
           </KittyButton>
         )}
         <KittyButton
           variant="butter"
           size="sm"
-          className="w-full"
+          className="w-full flex-1"
           leftIcon={<UploadSlotPhotoIcon className="h-4 w-4" />}
           onClick={onTriggerUpload}
         >
-          Dùng ảnh từ thư viện (Mix Mode)
+          Tải ảnh từ máy
         </KittyButton>
       </div>
     </div>

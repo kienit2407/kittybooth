@@ -1,0 +1,250 @@
+/* ==========================================================================
+   KittyBooth Shared Capture Studio Surfaces & Tactile Controls
+   ========================================================================== */
+
+.booth-lens {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--kb-radius-bento);
+  border: 2px solid var(--kb-ink-line);
+  background: var(--kb-surface-card);
+  box-shadow: var(--kb-shadow-soft);
+  transition: background-color 220ms ease, padding 220ms ease;
+}
+
+.booth-window {
+  position: relative;
+  display: flex;
+  height: 100%;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: calc(var(--kb-radius-bento) - 4px);
+  background: var(--kb-paper);
+  container-type: size;
+}
+
+.booth-window[data-ready="true"] {
+  background: var(--kb-film);
+}
+
+.booth-crop {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--kb-radius-tile);
+  box-shadow: 0 12px 30px -16px rgba(47, 38, 35, 0.45);
+}
+
+/* --- Tactile Pill Toolbar --- */
+.booth-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.booth-tools button,
+.booth-tools a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 14px;
+  border-radius: var(--kb-radius-pill);
+  border: 1px solid var(--kb-ink-line);
+  background: var(--kb-surface-card);
+  color: var(--kb-ink-deep);
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 3px 0 var(--kb-ink-line-strong);
+  transition:
+    transform var(--kb-dur-fast) var(--kb-ease-standard),
+    background-color var(--kb-dur-fast) ease,
+    border-color var(--kb-dur-fast) ease;
+}
+
+.booth-tools button:hover:not(:disabled),
+.booth-tools a:hover {
+  background: var(--kb-paper-grid);
+  transform: translateY(-1px);
+}
+
+.booth-tools button:active:not(:disabled),
+.booth-tools a:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--kb-ink-line-strong);
+}
+
+.booth-tools button[aria-pressed="true"] {
+  border-color: var(--kb-butter-deep);
+  background: var(--kb-butter);
+  color: var(--kb-butter-fg);
+  box-shadow: 0 3px 0 var(--kb-butter-deep);
+}
+
+.booth-tools button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.booth-tools button.booth-cta-edit {
+  border-color: var(--kb-butter-deep);
+  background: var(--kb-butter);
+  color: var(--kb-butter-fg);
+  box-shadow: var(--kb-shadow-btn-butter);
+}
+
+.booth-tools button.booth-cta-edit:hover:not(:disabled) {
+  filter: brightness(1.02);
+}
+
+/* --- Primary Tactile 3D Shutter Button --- */
+.booth-shutter {
+  display: inline-flex;
+  min-height: 56px;
+  min-width: 176px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 26px;
+  border-radius: var(--kb-radius-pill);
+  border: 2px solid var(--kb-strawberry-deep);
+  background: var(--kb-strawberry);
+  color: var(--kb-strawberry-fg);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  box-shadow: var(--kb-shadow-btn-primary);
+  transition:
+    transform var(--kb-dur-fast) var(--kb-ease-spring),
+    box-shadow var(--kb-dur-fast) ease,
+    background-color var(--kb-dur-fast) ease;
+}
+
+.booth-shutter:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.booth-shutter:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: var(--kb-shadow-btn-primary-pressed);
+}
+
+.booth-shutter[data-stop="true"] {
+  border-color: var(--kb-ink-deep);
+  background: var(--kb-ink-deep);
+  color: var(--kb-surface-card);
+  box-shadow: 0 4px 0 var(--kb-film-muted);
+}
+
+.booth-shutter[data-ready-edit="true"] {
+  border-color: var(--kb-butter-deep);
+  background: var(--kb-butter);
+  color: var(--kb-butter-fg);
+  box-shadow: var(--kb-shadow-btn-butter);
+}
+
+.booth-shutter:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* --- Live Shot Status Pill --- */
+.booth-status {
+  display: flex;
+  min-height: 36px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--kb-ink-soft);
+}
+
+.booth-status button {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  border-radius: var(--kb-radius-pill);
+  border: 1px solid var(--kb-ink-line);
+  background: var(--kb-surface-card);
+  color: var(--kb-ink-deep);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* --- Filmstrip Slot Cell --- */
+.booth-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 2px dashed var(--kb-ink-line-strong);
+  background: var(--kb-paper-grid);
+  color: var(--kb-ink-soft);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.booth-slot:hover:not(:disabled) {
+  border-color: var(--kb-strawberry);
+}
+
+.booth-slot[aria-pressed="true"] {
+  border-style: solid;
+  border-color: var(--kb-strawberry);
+  background: var(--kb-strawberry-soft);
+  color: var(--kb-strawberry-deep);
+  box-shadow: 0 0 0 3px var(--kb-strawberry-soft);
+}
+
+/* --- Settings Sheet Options --- */
+.booth-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.booth-options > label {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--kb-ink-line);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--kb-ink-deep);
+}
+
+.booth-options [role="group"] button {
+  min-height: 40px;
+  border-radius: var(--kb-radius-control);
+  border: 1px solid var(--kb-ink-line);
+  background: var(--kb-surface-card);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--kb-ink);
+}
+
+.booth-options [role="group"] button[aria-pressed="true"] {
+  border-color: var(--kb-strawberry-deep);
+  background: var(--kb-strawberry);
+  color: var(--kb-strawberry-fg);
+}

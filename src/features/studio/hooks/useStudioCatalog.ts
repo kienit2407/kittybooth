@@ -45,7 +45,7 @@ export function useStudioCatalog(
   const [error, setError] = useState<string | null>(null);
   const [reloadNonce, setReloadNonce] = useState(0);
 
-  const framesRef = useRef<readonly StudioFrame[]>([]);
+
   const loadMoreControllerRef = useRef<AbortController | null>(null);
   const setActiveFrame = useStudioStore((s) => s.setActiveFrame);
   const hasValidInitialFrameId = Boolean(
@@ -89,17 +89,14 @@ export function useStudioCatalog(
         state.markFrameBootstrapped(initialFrameId);
         if (frame) {
           setActiveFrame(frame, true);
-        } else if (!state.activeFrame && framesRef.current[0]) {
-          setActiveFrame(framesRef.current[0], false);
+        } else {
+          kittyToast.warning({ id:"frame-missing", title:"Khung này không còn trong kho", description:"Bạn có thể chọn khung khác hoặc chụp tự do." });
         }
       })
       .catch(() => {
         if (controller.signal.aborted) return;
-        const state = useStudioStore.getState();
-        state.markFrameBootstrapped(initialFrameId);
-        if (!state.activeFrame && framesRef.current[0]) {
-          setActiveFrame(framesRef.current[0], false);
-        }
+        useStudioStore.getState().markFrameBootstrapped(initialFrameId);
+        kittyToast.error({ id:"frame-error", title:"Chưa tải được khung", description:"Kiểm tra kết nối và chọn lại khung." });
       });
     return () => controller.abort();
   }, [hasValidInitialFrameId, initialFrameId, setActiveFrame]);
@@ -121,18 +118,12 @@ export function useStudioCatalog(
     })
       .then((result) => {
         if (controller.signal.aborted) return;
-        framesRef.current = result.items;
+
         setFrames(result.items);
         setTotalFrames(result.total);
         setPage(result.page);
         setHasMore(result.hasMore);
 
-        const state = useStudioStore.getState();
-        const waitingForBootstrap =
-          hasValidInitialFrameId && state.bootstrappedFrameId !== initialFrameId;
-        if (!state.activeFrame && result.items[0] && !waitingForBootstrap) {
-          setActiveFrame(result.items[0], false);
-        }
       })
       .catch((err) => {
         if (controller.signal.aborted) return;

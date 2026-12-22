@@ -96,18 +96,18 @@ export function DesktopExportDialog({
       <KittyDialog
         open={open}
         onOpenChange={handleOpenChange}
-        title="Ảnh HD của bạn đã in xong!"
+        title={bake.bakeError ? "Không thể in ảnh" : bake.rendered ? "Ảnh của bạn" : "Đang in ảnh"}
         description={
           bake.rendered
-            ? `${bake.rendered.width} × ${bake.rendered.height}px • ${bake.rendered.filename}`
+            ? `${bake.rendered.width} × ${bake.rendered.height} px · PNG`
             : bake.bakeError
-              ? "Không thể xuất ảnh HD"
-              : "Đang xuất dải ảnh HD 2×..."
+              ? "Kiểm tra lại khung ảnh."
+              : "Đang ghép ảnh vào khung…"
         }
-        className="w-[min(780px,calc(100vw-48px))]"
+        className="w-[min(840px,calc(100vw-48px))]"
       >
-        <div className="grid items-start gap-5 md:grid-cols-12">
-          <div className="space-y-2 md:col-span-5">
+        <div className="grid grid-cols-2 items-center gap-6">
+          <div className="space-y-3 [--kb-print-height:clamp(200px,44dvh,460px)]">
             <PrintRevealStage
               previewUrl={bake.previewUrl}
               rendering={bake.rendering}
@@ -119,12 +119,12 @@ export function DesktopExportDialog({
             />
             {bake.savedToGallery && (
               <p className="text-center text-xs font-extrabold text-[var(--kb-mint-deep)]">
-                Đã tự lưu vào mục &ldquo;Ảnh đã chụp&rdquo; trên trình duyệt
+                Đã lưu trong mục “Ảnh đã chụp”
               </p>
             )}
           </div>
 
-          <div className="space-y-3.5 md:col-span-7">
+          <div className="space-y-4">
             {storyOpen && (
               <StoryExportPanel
                 mode={exportFlow.storyMode}
@@ -141,9 +141,6 @@ export function DesktopExportDialog({
 
             <PrintExportActions
               ready={Boolean(bake.rendered && !bake.rendering)}
-              dimensionsLabel={
-                bake.rendered ? `${bake.rendered.width}×${bake.rendered.height}` : "PNG"
-              }
               storyOpen={storyOpen}
               sharing={exportFlow.sharing}
               recordedClip={recordedClip}

@@ -61,7 +61,7 @@ export function EditorStageOverlay({
               className={cn(
                 "absolute inset-y-0 w-[1.5px] -translate-x-1/2",
                 guide.kind === "center"
-                  ? "bg-[var(--kb-strawberry)] shadow-[0_0_6px_var(--kb-strawberry)]"
+                  ? "bg-[var(--kb-strawberry)]"
                   : "border-l border-dashed border-[var(--kb-mint)]",
               )}
             />
@@ -72,7 +72,7 @@ export function EditorStageOverlay({
               className={cn(
                 "absolute inset-x-0 h-[1.5px] -translate-y-1/2",
                 guide.kind === "center"
-                  ? "bg-[var(--kb-strawberry)] shadow-[0_0_6px_var(--kb-strawberry)]"
+                  ? "bg-[var(--kb-strawberry)]"
                   : "border-t border-dashed border-[var(--kb-mint)]",
               )}
             />
@@ -91,7 +91,7 @@ export function EditorStageOverlay({
             key={layer.id}
             role="button"
             tabIndex={0}
-            aria-label={`Sticker ${layer.name}, kéo để di chuyển`}
+            aria-label={`Nhãn ${layer.name}, kéo để di chuyển`}
             onPointerDown={(e) => onStartLayerDrag(e, "sticker", layer)}
             onPointerMove={onPointerMove}
             onPointerUp={onPointerEnd}
@@ -115,24 +115,24 @@ export function EditorStageOverlay({
               <>
                 <button
                   type="button"
-                  aria-label={`Xóa sticker ${layer.name}`}
+                  aria-label={`Xóa nhãn ${layer.name}`}
                   onPointerDown={(e) => e.stopPropagation()}
                   onClick={(e) => {
                     e.stopPropagation();
                     onDeleteLayer("sticker", layer.id);
                   }}
-                  className="absolute -top-3 -right-3 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-danger)] text-[var(--kb-strawberry-fg)] shadow-sm"
+                  className="absolute -top-4 -right-4 flex size-7 after:absolute after:-inset-2 cursor-pointer items-center justify-center rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-danger)] text-[var(--kb-strawberry-fg)] shadow-sm"
                 >
                   <DeleteLayerIcon className="h-3.5 w-3.5" />
                 </button>
                 <button
                   type="button"
-                  aria-label="Kéo để phóng to hoặc xoay sticker"
+                  aria-label="Kéo để phóng to hoặc xoay nhãn"
                   onPointerDown={(e) => onStartLayerTransform(e, "sticker", layer)}
                   onPointerMove={onPointerMove}
                   onPointerUp={onPointerEnd}
                   onPointerCancel={onPointerEnd}
-                  className="absolute -right-3 -bottom-3 flex h-6 w-6 cursor-nwse-resize items-center justify-center rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-strawberry)] text-[var(--kb-strawberry-fg)] shadow-sm"
+                  className="absolute -right-4 -bottom-4 flex size-7 after:absolute after:-inset-2 cursor-nwse-resize items-center justify-center rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-strawberry)] text-[var(--kb-strawberry-fg)] shadow-sm"
                 >
                   <LayerScaleRotateIcon className="h-3.5 w-3.5" />
                 </button>
@@ -186,7 +186,7 @@ export function EditorStageOverlay({
                     e.stopPropagation();
                     onDeleteLayer("text", layer.id);
                   }}
-                  className="absolute -top-3 -right-3 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-danger)] text-[var(--kb-strawberry-fg)] shadow-sm"
+                  className="absolute -top-4 -right-4 flex size-7 after:absolute after:-inset-2 cursor-pointer items-center justify-center rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-danger)] text-[var(--kb-strawberry-fg)] shadow-sm"
                 >
                   <DeleteLayerIcon className="h-3.5 w-3.5" />
                 </button>
@@ -197,7 +197,7 @@ export function EditorStageOverlay({
                   onPointerMove={onPointerMove}
                   onPointerUp={onPointerEnd}
                   onPointerCancel={onPointerEnd}
-                  className="absolute -right-3 -bottom-3 flex h-6 w-6 cursor-nwse-resize items-center justify-center rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-strawberry)] text-[var(--kb-strawberry-fg)] shadow-sm"
+                  className="absolute -right-4 -bottom-4 flex size-7 after:absolute after:-inset-2 cursor-nwse-resize items-center justify-center rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-strawberry)] text-[var(--kb-strawberry-fg)] shadow-sm"
                 >
                   <LayerScaleRotateIcon className="h-3.5 w-3.5" />
                 </button>

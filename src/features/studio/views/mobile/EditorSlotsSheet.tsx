@@ -57,7 +57,7 @@ export function EditorSlotsSheet({
         onSwapSlots(swapSourceSlot, idx);
         kittyToast.success({
           id: "slot-swapped",
-          title: `Đã hoán đổi Ô #${swapSourceSlot + 1} ↔ Ô #${idx + 1}`,
+          title: `Đã hoán đổi ô ${swapSourceSlot + 1} và ô ${idx + 1}`,
         });
       }
       setSwapSourceSlot(null);
@@ -68,13 +68,14 @@ export function EditorSlotsSheet({
 
   return (
     <KittySheet
+      className="kb-editor-drawer"
       open={open}
       onOpenChange={(next) => {
         if (!next) setSwapSourceSlot(null);
         onOpenChange(next);
       }}
-      title="Gán ảnh & căn khung từng ô"
-      description="Chọn ô ảnh để thay tấm từ bộ chụp dư (Shoot Extra), hoán đổi 2 ô hoặc phóng to"
+      title="Căn ảnh"
+      description="Chọn ô để thay ảnh hoặc đổi chỗ."
     >
       <div className="space-y-4">
         {/* Frame Slots Selector + Swap Mode */}
@@ -82,7 +83,7 @@ export function EditorSlotsSheet({
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-black text-[var(--kb-ink-deep)]">
               {swapSourceSlot !== null
-                ? `Chạm ô muốn đổi với Ô #${swapSourceSlot + 1}`
+                ? `Chạm ô muốn đổi với ô ${swapSourceSlot + 1}`
                 : `Các ô trong khung (${slotCount} ô)`}
             </span>
             {slotCount >= 2 && (
@@ -112,7 +113,7 @@ export function EditorSlotsSheet({
                   type="button"
                   onClick={() => handleSlotTap(idx)}
                   className={cn(
-                    "relative h-16 w-16 shrink-0 cursor-pointer overflow-hidden rounded-[var(--kb-radius-control)] border-2 bg-[var(--kb-paper)] transition-all",
+                    "relative h-16 w-16 shrink-0 cursor-pointer overflow-hidden rounded-[var(--kb-radius-control)] border-2 bg-[var(--kb-paper)] transition-colors",
                     isSwapOrigin
                       ? "border-[var(--kb-butter-deep)] ring-2 ring-[var(--kb-butter)]"
                       : isSelected
@@ -133,7 +134,7 @@ export function EditorSlotsSheet({
                     </span>
                   )}
                   <span className="kb-tabular absolute bottom-0.5 left-0.5 rounded bg-[var(--kb-ink-deep)]/75 px-1.5 py-0.5 text-[9.5px] font-black text-[var(--kb-surface-card)]">
-                    Ô #{idx + 1}
+                    ô {idx + 1}
                   </span>
                 </button>
               );
@@ -144,7 +145,7 @@ export function EditorSlotsSheet({
         {/* Captured Shots Picker (Shoot Extra 6-8 selection) */}
         <div className="space-y-2 rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-3">
           <p className="text-xs font-black text-[var(--kb-ink-deep)]">
-            Chọn ảnh gán vào Ô #{safeSlot + 1} ({shots.length} tấm đã chụp)
+            Chọn ảnh cho ô {safeSlot + 1}
           </p>
           <div className="grid grid-cols-4 gap-2">
             {shots.map((shot, idx) => {
@@ -179,7 +180,7 @@ export function EditorSlotsSheet({
         {/* Zoom & Pan Reset Controls for Selected Slot */}
         <div className="space-y-3 rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-3">
           <KittySlider
-            label={`Phóng to Ô #${safeSlot + 1}`}
+            label={`Phóng to ô ${safeSlot + 1}`}
             min={100}
             max={260}
             step={5}
@@ -192,7 +193,7 @@ export function EditorSlotsSheet({
 
           <div className="flex items-center justify-between gap-2">
             <p className="text-[11px] font-bold text-[var(--kb-ink-soft)]">
-              Mẹo: Kéo trực tiếp ảnh trên khung để dịch góc mặt chuẩn.
+              Kéo ảnh trên khung để căn lại.
             </p>
             <KittyButton
               variant="ghost"

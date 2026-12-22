@@ -104,3 +104,6 @@ Driven by `currentColor`, `strokeWidth={2.2}`, `strokeLinecap="round"`, `strokeL
 | `FaqPlusIcon.tsx` | `FaqPlusIcon` | Expand/collapse toggle icon on Landing FAQ accordion items |
 | `ArrowRightPillIcon.tsx` | `ArrowRightPillIcon` | Directional arrow inside Landing Pill CTA badges |
 | `PawTrailDecorIcon.tsx` | `PawTrailDecorIcon` | Decorative paw-print trail accent on Landing Page |
+| `CameraShutterIcon.tsx` | `CameraShutterIcon` | Primary shutter capture icon in Studio Capture |
+| `ShutterStopIcon.tsx` | `ShutterStopIcon` | Stop active auto-sequence capture button icon |
+| `BoothSettingsIcon.tsx` | `BoothSettingsIcon` | Open photobooth capture settings popover/sheet |

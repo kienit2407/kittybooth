@@ -13,7 +13,6 @@ import type { RecordedVideoClip } from "../../core/studio-types";
 
 interface PrintExportActionsProps {
   ready: boolean;
-  dimensionsLabel: string;
   storyOpen: boolean;
   sharing: boolean;
   recordedClip: RecordedVideoClip | null;
@@ -28,7 +27,6 @@ interface PrintExportActionsProps {
 
 export function PrintExportActions({
   ready,
-  dimensionsLabel,
   storyOpen,
   sharing,
   recordedClip,
@@ -41,84 +39,76 @@ export function PrintExportActions({
   onNewSession,
 }: PrintExportActionsProps) {
   return (
-    <>
-      <div className="grid grid-cols-1 gap-2">
+    <div className="grid gap-3">
+      <KittyButton
+        size="lg"
+        disabled={!ready}
+        leftIcon={<DownloadHdIcon />}
+        onClick={onDownloadHd}
+      >
+        Tải ảnh HD
+      </KittyButton>
+      <div className="grid grid-cols-3 gap-1">
         <KittyButton
-          variant="primary"
-          size="md"
+          variant={storyOpen ? "butter" : "ghost"}
           disabled={!ready}
-          leftIcon={<DownloadHdIcon className="h-4 w-4" />}
-          onClick={onDownloadHd}
+          className="min-h-16 flex-col gap-1 px-1 text-[13px]"
+          aria-expanded={storyOpen}
+          leftIcon={<StoryExportIcon />}
+          onClick={onToggleStory}
         >
-          Lưu ảnh HD ({dimensionsLabel})
+          {storyOpen ? "Ẩn Story" : "Story 9:16"}
         </KittyButton>
-
-        <div className="grid grid-cols-2 gap-2">
-          <KittyButton
-            variant="butter"
-            size="sm"
-            disabled={!ready}
-            leftIcon={<StoryExportIcon className="h-4 w-4" />}
-            onClick={onToggleStory}
-          >
-            {storyOpen ? "Ẩn Story 9:16" : "Xuất Story 9:16"}
-          </KittyButton>
-
-          <KittyButton
-            variant="neutral"
-            size="sm"
-            disabled={!ready || sharing}
-            leftIcon={<QuickShareIcon className="h-4 w-4" />}
-            onClick={onShareHd}
-          >
-            Chia sẻ nhanh
-          </KittyButton>
-        </div>
-
         <KittyButton
-          variant="neutral"
-          size="sm"
+          variant="ghost"
+          disabled={!ready || sharing}
+          className="min-h-16 flex-col gap-1 px-1 text-[13px]"
+          leftIcon={<QuickShareIcon />}
+          onClick={onShareHd}
+        >
+          Chia sẻ
+        </KittyButton>
+        <KittyButton
+          variant="ghost"
           disabled={!ready}
-          leftIcon={<QrTransferIcon className="h-4 w-4" />}
+          className="min-h-16 flex-col gap-1 px-1 text-[13px]"
+          leftIcon={<QrTransferIcon />}
           onClick={onOpenQr}
         >
-          Tải bằng mã QR (24h)
+          Tạo mã QR
         </KittyButton>
-
-        {recordedClip && (
-          <KittyButton
-            variant="butter"
-            size="sm"
-            leftIcon={<DownloadClipIcon className="h-4 w-4" />}
-            onClick={onDownloadVideo}
-          >
-            Tải video hậu trường ({recordedClip.extension.toUpperCase()})
-          </KittyButton>
-        )}
       </div>
-
+      <p className="text-center text-xs text-[var(--kb-ink-soft)]">
+        Khi tạo mã QR, ảnh được tải lên máy chủ trong 24 giờ.
+      </p>
+      {recordedClip && (
+        <KittyButton
+          variant="neutral"
+          leftIcon={<DownloadClipIcon />}
+          onClick={onDownloadVideo}
+        >
+          Tải video hậu trường ({recordedClip.extension.toUpperCase()})
+        </KittyButton>
+      )}
       <div className="grid grid-cols-2 gap-2 border-t border-[var(--kb-ink-line)] pt-3">
         <Link
           href="/gallery"
           onClick={onCloseSheet}
-          className="group inline-flex min-h-10 items-center justify-center gap-1.5 rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] px-3 text-xs font-extrabold text-[var(--kb-ink-deep)] shadow-[var(--kb-shadow-btn-neutral)] transition-transform active:translate-y-[2px]"
+          className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-[var(--kb-radius-control)] text-sm font-extrabold hover:bg-[var(--kb-paper-grid)]"
         >
-          <GalleryAlbumNavIcon
-            className="h-4 w-4"
-            style={{ ["--ni-main" as string]: "var(--kb-peach)" }}
-          />
-          <span>Ảnh đã chụp</span>
+          <GalleryAlbumNavIcon className="size-5" />
+          Ảnh đã chụp
         </Link>
-
         <KittyButton
-          variant="ghost"
-          size="sm"
-          leftIcon={<NewSessionIcon className="h-4 w-4" />}
+          variant="neutral"
+          className="px-1 text-sm"
+          disabled={!ready}
+          leftIcon={<NewSessionIcon />}
           onClick={onNewSession}
         >
           Chụp bộ mới
         </KittyButton>
       </div>
-    </>
+    </div>
   );
 }

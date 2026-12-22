@@ -1,0 +1,94 @@
+.desk-capture {
+  display: flex;
+  height: 100dvh;
+  width: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--kb-surface-studio);
+}
+
+.desk-header {
+  display: flex;
+  min-height: 64px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--kb-ink-line);
+  background: var(--kb-surface-card);
+  padding: 8px 20px;
+}
+
+.desk-stage {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 348px;
+  gap: 18px;
+  padding: 16px 20px;
+}
+
+.desk-mirror {
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.desk-shutter-row {
+  display: grid;
+  flex-shrink: 0;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  border-radius: var(--kb-radius-card);
+  border: 1px solid var(--kb-ink-line);
+  background: var(--kb-surface-card);
+  padding: 10px 16px;
+  box-shadow: var(--kb-shadow-soft);
+}
+
+.desk-tray {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: var(--kb-radius-bento);
+  border: 1px solid var(--kb-ink-line);
+  background: var(--kb-surface-card);
+  padding: 16px;
+  box-shadow: var(--kb-shadow-soft);
+}
+
+.desk-film-area {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+  container-type: size;
+}
+
+.desk-film {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--kb-radius-tile);
+  background: var(--kb-paper);
+  box-shadow: var(--kb-print-shadow);
+}
+
+.desk-extra {
+  display: flex;
+  gap: 8px;
+}
+
+.desk-extra .booth-slot {
+  height: 50px;
+  width: 50px;
+  font-size: 13px;
+}

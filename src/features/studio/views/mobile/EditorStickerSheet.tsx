@@ -42,10 +42,11 @@ export function EditorStickerSheet({
 }: EditorStickerSheetProps) {
   return (
     <KittySheet
+      className="kb-editor-drawer"
       open={open}
       onOpenChange={onOpenChange}
-      title="Kho Sticker KittyBooth"
-      description="Chạm để dán lên khung • Kéo xuống thùng rác cạnh dưới để xóa nhanh"
+      title="Nhãn dán"
+      description="Chọn nhãn rồi kéo đến vị trí bạn muốn."
     >
       <div className="space-y-3.5">
         {/* Category Chips */}
@@ -84,7 +85,7 @@ export function EditorStickerSheet({
           <div className="flex flex-col items-center rounded-[var(--kb-radius-tile)] border border-[var(--kb-danger)]/30 bg-[var(--kb-danger-soft)]/50 p-5 text-center">
             <KittyMascot expression="oops" size={64} />
             <p className="mt-2 text-sm font-black text-[var(--kb-ink-deep)]">
-              Chưa tải được kho sticker
+              Chưa tải được kho nhãn dán
             </p>
             <p className="mt-1 text-xs font-bold text-[var(--kb-ink-soft)]">
               {stickerCatalog.error}
@@ -112,7 +113,7 @@ export function EditorStickerSheet({
           <div className="flex flex-col items-center rounded-[var(--kb-radius-tile)] border-2 border-dashed border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-5 text-center">
             <KittyMascot expression="peek" size={60} />
             <p className="mt-2 text-xs font-bold text-[var(--kb-ink-soft)]">
-              Nhóm này chưa có sticker nào.
+              Nhóm này chưa có nhãn dán.
             </p>
           </div>
         ) : (
@@ -145,7 +146,7 @@ export function EditorStickerSheet({
         {activeStickers.length > 0 && (
           <div className="space-y-2 rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-3">
             <p className="text-xs font-black text-[var(--kb-ink-deep)]">
-              Sticker đang dán ({activeStickers.length})
+              Nhãn trên ảnh ({activeStickers.length})
             </p>
             <div className="flex flex-wrap gap-1.5">
               {activeStickers.map((layer) => (
@@ -162,7 +163,7 @@ export function EditorStickerSheet({
                   <span className="max-w-[90px] truncate">{layer.name}</span>
                   <button
                     type="button"
-                    aria-label={`Xóa sticker ${layer.name}`}
+                    aria-label={`Xóa nhãn ${layer.name}`}
                     onClick={() => onDeleteSticker(layer.id)}
                     className="flex h-5 w-5 cursor-pointer items-center justify-center rounded-full bg-[var(--kb-danger-soft)] text-[var(--kb-danger)]"
                   >

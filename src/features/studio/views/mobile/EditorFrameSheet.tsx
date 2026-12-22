@@ -38,14 +38,11 @@ export function EditorFrameSheet({
 
   return (
     <KittySheet
+      className="kb-editor-drawer"
       open={open}
       onOpenChange={onOpenChange}
-      title="Kho khung ảnh KittyBooth"
-      description={
-        catalog.totalFrames > 0
-          ? `Đang hiển thị ${catalog.frames.length}/${catalog.totalFrames} khung`
-          : "Chọn khung yêu thích hoặc đổi màu khung Basic"
-      }
+      title="Khung ảnh"
+      description="Chọn khung để xem trước trên ảnh."
     >
       <div className="space-y-3.5">
         {showBasicPicker && (
@@ -63,8 +60,8 @@ export function EditorFrameSheet({
             type="search"
             value={catalog.searchQuery}
             onChange={(e) => catalog.setSearchQuery(e.target.value)}
-            placeholder="Tìm khung Basic, Idol, Cartoon..."
-            aria-label="Tìm kiếm khung ảnh trong Editor"
+            placeholder="Tìm khung ảnh"
+            aria-label="Tìm khung ảnh"
             className="h-11 w-full rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-input)] pr-3 pl-9 text-sm font-bold text-[var(--kb-ink-deep)] placeholder:text-[var(--kb-ink-muted)]"
           />
         </div>
@@ -118,7 +115,7 @@ export function EditorFrameSheet({
               Thử tải lại
             </KittyButton>
           </div>
-        ) : catalog.loading ? (
+        ) : catalog.loading && catalog.frames.length === 0 ? (
           <div className="grid grid-cols-3 gap-2.5">
             {Array.from({ length: 6 }).map((_, idx) => (
               <div
@@ -153,13 +150,13 @@ export function EditorFrameSheet({
                     type="button"
                     onClick={() => onSelectFrame(frame)}
                     className={cn(
-                      "flex cursor-pointer flex-col overflow-hidden rounded-[var(--kb-radius-tile)] border-2 bg-[var(--kb-paper)] p-1.5 text-left transition-all",
+                      "flex cursor-pointer flex-col overflow-hidden rounded-[var(--kb-radius-tile)] border-2 bg-[var(--kb-paper)] p-1.5 text-left transition-colors",
                       selected
                         ? "border-[var(--kb-strawberry)] ring-2 ring-[var(--kb-strawberry-soft)]"
                         : "border-[var(--kb-ink-line)] hover:border-[var(--kb-strawberry)]",
                     )}
                   >
-                    <div className="kb-checkerboard flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-[var(--kb-radius-control)] p-1">
+                    <div className="bg-[var(--kb-paper-grid)] flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-[var(--kb-radius-control)] p-1">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={frame.thumbnailUrl}
@@ -170,7 +167,7 @@ export function EditorFrameSheet({
                         className="max-h-full max-w-full object-contain"
                       />
                     </div>
-                    <p className="mt-1.5 truncate text-[11px] font-black text-[var(--kb-ink-deep)]">
+                    <p className="mt-1.5 w-full truncate text-[11px] font-black text-[var(--kb-ink-deep)]">
                       {frame.name}
                     </p>
                     <p className="kb-tabular text-[10px] font-bold text-[var(--kb-ink-soft)]">

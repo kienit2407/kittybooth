@@ -1,21 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Be_Vietnam_Pro, Nunito } from "next/font/google";
+import { Baloo_2, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { KittyToaster } from "@/components/ui/KittyToast";
 import { OfflineBanner } from "@/components/ui/OfflineBanner";
 import "./globals.css";
 
-const nunito = Nunito({
+const baloo2 = Baloo_2({
   subsets: ["latin", "vietnamese"],
-  weight: ["500", "600", "700", "800", "900"],
-  variable: "--font-nunito",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-baloo-2",
   display: "swap",
 });
 
-const beVietnamPro = Be_Vietnam_Pro({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin", "vietnamese"],
-  weight: ["500", "600", "700"],
-  variable: "--font-be-vietnam-pro",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-plus-jakarta",
   display: "swap",
 });
 
@@ -40,14 +40,15 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#fffaf0",
+  themeColor: "#faf6ee",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="vi"
-      className={`${nunito.variable} ${beVietnamPro.variable}`}
+      data-cursor="kitty"
+      className={`${baloo2.variable} ${plusJakartaSans.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-dvh bg-[var(--kb-paper)] text-[var(--kb-ink)] antialiased">
