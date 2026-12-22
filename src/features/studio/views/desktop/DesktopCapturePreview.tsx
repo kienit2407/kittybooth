@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ReturnHomeIcon } from "@/components/icons/ReturnHomeIcon";
 import { KittyMascot } from "@/components/ui/KittyMascot";
-import { MobileCaptureView } from "../mobile/MobileCaptureView";
+import { MobileStudioShell } from "../mobile/MobileStudioShell";
 
 interface DesktopCapturePreviewProps {
   initialFrameId?: number | null;
@@ -26,17 +26,17 @@ export function DesktopCapturePreview({
         <KittyMascot expression="camera" size={96} />
 
         <h1 className="text-2xl font-black text-[var(--kb-ink-deep)]">
-          Buồng chụp KittyBooth (Phase 4 Mobile)
+          KittyBooth Studio (Capture + Editor Mobile)
         </h1>
         <p className="text-sm font-bold text-[var(--kb-ink-soft)]">
           Bố cục Desktop 3 cột chuyên biệt sẽ triển khai ở Phase 7. Hiện tại bạn
-          có thể trải nghiệm đầy đủ Buồng chụp Mobile ngay trong khung xem bên
-          phải hoặc mở trên điện thoại.
+          có thể trải nghiệm đầy đủ Buồng chụp &amp; Trình chỉnh sửa Mobile ngay
+          trong khung xem bên phải hoặc mở trên điện thoại.
         </p>
       </div>
 
       <div className="h-[min(844px,92dvh)] w-[390px] shrink-0 overflow-hidden rounded-[34px] border-[6px] border-[var(--kb-ink-deep)] bg-[var(--kb-surface-studio)] shadow-[0_24px_60px_-20px_rgba(35,25,22,0.4)]">
-        <MobileCaptureView initialFrameId={initialFrameId} />
+        <MobileStudioShell initialFrameId={initialFrameId} />
       </div>
     </div>
   );

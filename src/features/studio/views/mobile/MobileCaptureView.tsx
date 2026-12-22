@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { kittyToast } from "@/components/ui/KittyToast";
 import {
   computeFillLightColor,
@@ -30,7 +30,7 @@ function MobileCaptureContent({ initialFrameId }: MobileCaptureViewProps) {
   const [beautySheetOpen, setBeautySheetOpen] = useState(false);
   const [layoutSheetOpen, setLayoutSheetOpen] = useState(false);
   const [frameSheetOpen, setFrameSheetOpen] = useState(false);
-  const [nextSheetOpen, setNextSheetOpen] = useState(false);
+  const proceedingToEditorRef = useRef(false);
 
   const store = useStudioStore();
   const catalog = useStudioCatalog(initialFrameId);
@@ -62,6 +62,8 @@ function MobileCaptureContent({ initialFrameId }: MobileCaptureViewProps) {
   return (
     <div className="flex h-full w-full flex-col overflow-hidden bg-[var(--kb-surface-studio)]">
       <input
+        id="kb-mix-mode-upload"
+        name="mixModeUpload"
         ref={handlers.fileInputRef}
         type="file"
         accept="image/*"
@@ -207,7 +209,21 @@ function MobileCaptureContent({ initialFrameId }: MobileCaptureViewProps) {
             ? setFrameSheetOpen(true)
             : setLayoutSheetOpen(true)
         }
-        onProceedEditor={() => setNextSheetOpen(true)}
+        onProceedEditor={() => {
+          if (proceedingToEditorRef.current) return;
+          proceedingToEditorRef.current = true;
+          camera.cancelCountdown();
+          void (async () => {
+            try {
+              if (camera.isRecording) {
+                await camera.toggleRecording();
+              }
+              store.setStudioStep("editor");
+            } finally {
+              proceedingToEditorRef.current = false;
+            }
+          })();
+        }}
         onDownloadClip={handlers.handleDownloadClip}
       />
 
@@ -218,13 +234,9 @@ function MobileCaptureContent({ initialFrameId }: MobileCaptureViewProps) {
         onLayoutOpenChange={setLayoutSheetOpen}
         frameOpen={frameSheetOpen}
         onFrameOpenChange={setFrameSheetOpen}
-        nextOpen={nextSheetOpen}
-        onNextOpenChange={setNextSheetOpen}
         engineMode={camera.engineMode}
-        targetShotCount={targetShotCount}
         catalog={catalog}
         onSelectFrame={handlers.handleSelectFrame}
-        onDownloadClip={handlers.handleDownloadClip}
       />
     </div>
   );

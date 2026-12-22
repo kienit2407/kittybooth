@@ -1,0 +1,103 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import type { EditorToolTab } from "../../core/editor-types";
+import { useEditorAssets } from "../../hooks/useEditorAssets";
+import { useEditorStore } from "../../hooks/useEditorStore";
+import { useStickerCatalog } from "../../hooks/useStickerCatalog";
+import { useStudioCatalog } from "../../hooks/useStudioCatalog";
+import { useStudioStore } from "../../hooks/useStudioStore";
+import { EditorLiveStage } from "./EditorLiveStage";
+import { EditorSheetsHost } from "./EditorSheetsHost";
+import { EditorToolDock } from "./EditorToolDock";
+import { EditorTopBar } from "./EditorTopBar";
+import { StudioErrorBoundary } from "./StudioErrorBoundary";
+
+interface MobileEditorViewProps {
+  initialFrameId?: number | null;
+}
+
+function MobileEditorContent({ initialFrameId }: MobileEditorViewProps) {
+  const [activeTab, setActiveTab] = useState<EditorToolTab | null>(null);
+  const [exportOpen, setExportOpen] = useState(false);
+
+  const studio = useStudioStore();
+  const editor = useEditorStore();
+  const catalog = useStudioCatalog(initialFrameId);
+  const stickerCatalog = useStickerCatalog();
+
+  const assets = useEditorAssets({
+    activeFrame: studio.activeFrame,
+    shots: studio.shots,
+    stickerLayers: editor.stickerLayers,
+    textLayers: editor.textLayers,
+  });
+
+  const slotCount = studio.activeFrame?.slots.length ?? 0;
+  const syncSlotsWithShots = editor.syncSlotsWithShots;
+
+  // Keep slot assignments synchronized when frame changes or new shots arrive
+  useEffect(() => {
+    if (slotCount > 0) {
+      syncSlotsWithShots(slotCount, studio.shots);
+    }
+  }, [slotCount, studio.shots, syncSlotsWithShots]);
+
+  const handleBackToCapture = () => {
+    setActiveTab(null);
+    setExportOpen(false);
+    studio.setStudioStep("capture");
+  };
+
+  return (
+    <div className="flex h-full w-full flex-col overflow-hidden bg-[var(--kb-surface-studio)]">
+      <EditorTopBar
+        activeFrame={studio.activeFrame}
+        shotCount={studio.shots.length}
+        onBackToCapture={handleBackToCapture}
+        onOpenExport={() => {
+          setActiveTab(null);
+          setExportOpen(true);
+        }}
+      />
+
+      <EditorLiveStage
+        activeFrame={studio.activeFrame}
+        assets={assets}
+        onQuickOpenSlots={() => setActiveTab("slots")}
+      />
+
+      <EditorToolDock
+        activeTab={activeTab}
+        onSelectTab={(tab) =>
+          setActiveTab((current) => (current === tab ? null : tab))
+        }
+        hasFilter={
+          editor.activeFilterId !== "original" && editor.filterIntensity > 0
+        }
+        textCount={editor.textLayers.length}
+        stickerCount={editor.stickerLayers.length}
+        dateStampEnabled={editor.dateStamp.enabled}
+      />
+
+      <EditorSheetsHost
+        activeTab={activeTab}
+        onCloseTab={() => setActiveTab(null)}
+        exportOpen={exportOpen}
+        onExportOpenChange={setExportOpen}
+        catalog={catalog}
+        stickerCatalog={stickerCatalog}
+        assets={assets}
+        onBackToCapture={handleBackToCapture}
+      />
+    </div>
+  );
+}
+
+export function MobileEditorView(props: MobileEditorViewProps) {
+  return (
+    <StudioErrorBoundary>
+      <MobileEditorContent {...props} />
+    </StudioErrorBoundary>
+  );
+}

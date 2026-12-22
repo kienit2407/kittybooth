@@ -1,6 +1,7 @@
 "use client";
 
 import { create } from "zustand";
+import type { StudioStep } from "../core/editor-types";
 import {
   clampBeautyValue,
   computeTargetShotCount,
@@ -25,6 +26,8 @@ function safeRevokeUrl(url: string | undefined | null): void {
 }
 
 export interface StudioState {
+  studioStep: StudioStep;
+  bootstrappedFrameId: number | null;
   flowMode: CaptureFlowMode;
   layoutPreset: CaptureLayoutPresetId;
   shootExtra: boolean;
@@ -35,6 +38,8 @@ export interface StudioState {
   toolbar: CaptureToolbarSettings;
   recordedClip: RecordedVideoClip | null;
 
+  setStudioStep: (step: StudioStep) => void;
+  markFrameBootstrapped: (frameId: number) => void;
   setFlowMode: (mode: CaptureFlowMode) => void;
   setLayoutPreset: (preset: CaptureLayoutPresetId) => void;
   setShootExtra: (enabled: boolean) => void;
@@ -63,6 +68,8 @@ export interface StudioState {
 const TIMER_CYCLE = [3, 5, 10, 0] as const;
 
 export const useStudioStore = create<StudioState>((set, get) => ({
+  studioStep: "capture",
+  bootstrappedFrameId: null,
   flowMode: "shoot-first",
   layoutPreset: "1x4",
   shootExtra: false,
@@ -72,6 +79,14 @@ export const useStudioStore = create<StudioState>((set, get) => ({
   beauty: { ...DEFAULT_BEAUTY_SETTINGS },
   toolbar: { ...DEFAULT_TOOLBAR_SETTINGS },
   recordedClip: null,
+
+  setStudioStep(step) {
+    set({ studioStep: step });
+  },
+
+  markFrameBootstrapped(frameId) {
+    set({ bootstrappedFrameId: frameId });
+  },
 
   setFlowMode(mode) {
     set({ flowMode: mode, retakeSlotIndex: null });

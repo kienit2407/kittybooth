@@ -74,3 +74,19 @@ Driven by `currentColor`, `strokeWidth={2.2}`, `strokeLinecap="round"`, `strokeL
 | `ProceedEditorIcon.tsx` | `ProceedEditorIcon` | Proceed from Capture to Studio Editor |
 | `DownloadClipIcon.tsx` | `DownloadClipIcon` | Download recorded behind-the-scenes video clip |
 | `CameraPermissionIcon.tsx` | `CameraPermissionIcon` | Request camera permission CTA on Pre-prompt |
+| `EditorBackCaptureIcon.tsx` | `EditorBackCaptureIcon` | Return from Studio Editor back to Capture screen |
+| `EditorFrameTabIcon.tsx` | `EditorFrameTabIcon` | Studio Editor bottom dock "Khung ảnh" tab |
+| `EditorSlotsTabIcon.tsx` | `EditorSlotsTabIcon` | Studio Editor bottom dock "Ô ảnh" tab |
+| `EditorFilterTabIcon.tsx` | `EditorFilterTabIcon` | Studio Editor bottom dock "Bộ lọc" tab |
+| `EditorTextTabIcon.tsx` | `EditorTextTabIcon` | Studio Editor bottom dock "Chữ Aa" tab |
+| `EditorStickerTabIcon.tsx` | `EditorStickerTabIcon` | Studio Editor bottom dock "Sticker" tab |
+| `EditorDateTabIcon.tsx` | `EditorDateTabIcon` | Studio Editor bottom dock "Ngày chụp" tab |
+| `ExportPrintIcon.tsx` | `ExportPrintIcon` | Studio Editor primary "In ảnh / Xuất" CTA button |
+| `SwapSlotsIcon.tsx` | `SwapSlotsIcon` | Swap photos between two frame slots in Editor |
+| `ResetSlotCropIcon.tsx` | `ResetSlotCropIcon` | Reset pan & zoom crop on selected slot |
+| `TrashDropZoneIcon.tsx` | `TrashDropZoneIcon` | Drag-to-trash deletion zone for Sticker & Text layers |
+| `LayerScaleRotateIcon.tsx` | `LayerScaleRotateIcon` | Corner drag handle to scale & rotate active Sticker/Text |
+| `LoadMoreFramesIcon.tsx` | `LoadMoreFramesIcon` | Paginated "Tải thêm khung" catalog action |
+| `BasicColorPaletteIcon.tsx` | `BasicColorPaletteIcon` | Basic Frame pastel color & pattern picker section header |
+| `AddTextLayerIcon.tsx` | `AddTextLayerIcon` | Add a new Vietnamese `Aa` text layer in Editor |
+| `DeleteLayerIcon.tsx` | `DeleteLayerIcon` | Delete currently selected Text or Sticker layer |

@@ -1,0 +1,233 @@
+"use client";
+
+import { AnimatePresence, motion } from "motion/react";
+import { DeleteLayerIcon } from "@/components/icons/DeleteLayerIcon";
+import { LayerScaleRotateIcon } from "@/components/icons/LayerScaleRotateIcon";
+import { TrashDropZoneIcon } from "@/components/icons/TrashDropZoneIcon";
+import { cn } from "@/lib/utils";
+import type {
+  SelectedEditorTarget,
+  SnapGuide,
+  StickerLayer,
+  TextLayer,
+} from "../../core/editor-types";
+
+interface EditorStageOverlayProps {
+  textLayers: readonly TextLayer[];
+  stickerLayers: readonly StickerLayer[];
+  selectedTarget: SelectedEditorTarget;
+  snapGuides: readonly SnapGuide[];
+  draggingLayer: boolean;
+  overTrash: boolean;
+  trashRef: React.RefObject<HTMLDivElement | null>;
+  onStartLayerDrag: (
+    e: React.PointerEvent,
+    kind: "text" | "sticker",
+    layer: TextLayer | StickerLayer,
+  ) => void;
+  onStartLayerTransform: (
+    e: React.PointerEvent,
+    kind: "text" | "sticker",
+    layer: TextLayer | StickerLayer,
+  ) => void;
+  onDeleteLayer: (kind: "text" | "sticker", id: string) => void;
+  onPointerMove: (e: React.PointerEvent) => void;
+  onPointerEnd: (e: React.PointerEvent) => void;
+}
+
+export function EditorStageOverlay({
+  textLayers,
+  stickerLayers,
+  selectedTarget,
+  snapGuides,
+  draggingLayer,
+  overTrash,
+  trashRef,
+  onStartLayerDrag,
+  onStartLayerTransform,
+  onDeleteLayer,
+  onPointerMove,
+  onPointerEnd,
+}: EditorStageOverlayProps) {
+  return (
+    <>
+      {/* Snap Alignment Guides */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        {snapGuides.map((guide, idx) =>
+          guide.axis === "x" ? (
+            <div
+              key={`${guide.axis}-${guide.position}-${idx}`}
+              style={{ left: `${guide.position * 100}%` }}
+              className={cn(
+                "absolute inset-y-0 w-[1.5px] -translate-x-1/2",
+                guide.kind === "center"
+                  ? "bg-[var(--kb-strawberry)] shadow-[0_0_6px_var(--kb-strawberry)]"
+                  : "border-l border-dashed border-[var(--kb-mint)]",
+              )}
+            />
+          ) : (
+            <div
+              key={`${guide.axis}-${guide.position}-${idx}`}
+              style={{ top: `${guide.position * 100}%` }}
+              className={cn(
+                "absolute inset-x-0 h-[1.5px] -translate-y-1/2",
+                guide.kind === "center"
+                  ? "bg-[var(--kb-strawberry)] shadow-[0_0_6px_var(--kb-strawberry)]"
+                  : "border-t border-dashed border-[var(--kb-mint)]",
+              )}
+            />
+          ),
+        )}
+      </div>
+
+      {/* Interactive Hit Handles for Stickers */}
+      {stickerLayers.map((layer) => {
+        const isSelected =
+          selectedTarget?.kind === "sticker" && selectedTarget.id === layer.id;
+        const boxPct = Math.max(16, Math.min(46, 21 * layer.scale));
+
+        return (
+          <div
+            key={layer.id}
+            role="button"
+            tabIndex={0}
+            aria-label={`Sticker ${layer.name}, kéo để di chuyển`}
+            onPointerDown={(e) => onStartLayerDrag(e, "sticker", layer)}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerEnd}
+            onPointerCancel={onPointerEnd}
+            style={{
+              left: `${layer.x * 100}%`,
+              top: `${layer.y * 100}%`,
+              width: `${boxPct}%`,
+              aspectRatio: "1 / 1",
+              transform: `translate(-50%, -50%) rotate(${layer.rotation}deg)`,
+              zIndex: 10 + layer.zIndex,
+            }}
+            className={cn(
+              "absolute touch-none select-none rounded-[var(--kb-radius-control)] transition-shadow",
+              isSelected
+                ? "cursor-grab border-2 border-[var(--kb-strawberry)] bg-[var(--kb-strawberry)]/8 active:cursor-grabbing"
+                : "cursor-pointer border border-transparent",
+            )}
+          >
+            {isSelected && (
+              <>
+                <button
+                  type="button"
+                  aria-label={`Xóa sticker ${layer.name}`}
+                  onPointerDown={(e) => e.stopPropagation()}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onDeleteLayer("sticker", layer.id);
+                  }}
+                  className="absolute -top-3 -right-3 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-danger)] text-[var(--kb-strawberry-fg)] shadow-sm"
+                >
+                  <DeleteLayerIcon className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Kéo để phóng to hoặc xoay sticker"
+                  onPointerDown={(e) => onStartLayerTransform(e, "sticker", layer)}
+                  onPointerMove={onPointerMove}
+                  onPointerUp={onPointerEnd}
+                  onPointerCancel={onPointerEnd}
+                  className="absolute -right-3 -bottom-3 flex h-6 w-6 cursor-nwse-resize items-center justify-center rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-strawberry)] text-[var(--kb-strawberry-fg)] shadow-sm"
+                >
+                  <LayerScaleRotateIcon className="h-3.5 w-3.5" />
+                </button>
+              </>
+            )}
+          </div>
+        );
+      })}
+
+      {/* Interactive Hit Handles for Text Layers */}
+      {textLayers.map((layer) => {
+        const isSelected =
+          selectedTarget?.kind === "text" && selectedTarget.id === layer.id;
+        const estWidthPct = Math.max(
+          26,
+          Math.min(82, (layer.text.length * 4.2 + 12) * layer.scale),
+        );
+
+        return (
+          <div
+            key={layer.id}
+            role="button"
+            tabIndex={0}
+            aria-label={`Chữ ${layer.text}, kéo để di chuyển`}
+            onPointerDown={(e) => onStartLayerDrag(e, "text", layer)}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerEnd}
+            onPointerCancel={onPointerEnd}
+            style={{
+              left: `${layer.x * 100}%`,
+              top: `${layer.y * 100}%`,
+              width: `${estWidthPct}%`,
+              height: `${Math.max(9, Math.min(24, 10 * layer.scale))}%`,
+              transform: `translate(-50%, -50%) rotate(${layer.rotation}deg)`,
+              zIndex: 10 + layer.zIndex,
+            }}
+            className={cn(
+              "absolute touch-none select-none rounded-[var(--kb-radius-control)]",
+              isSelected
+                ? "cursor-grab border-2 border-dashed border-[var(--kb-strawberry)] bg-[var(--kb-strawberry)]/8 active:cursor-grabbing"
+                : "cursor-pointer border border-transparent",
+            )}
+          >
+            {isSelected && (
+              <>
+                <button
+                  type="button"
+                  aria-label="Xóa lớp chữ"
+                  onPointerDown={(e) => e.stopPropagation()}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onDeleteLayer("text", layer.id);
+                  }}
+                  className="absolute -top-3 -right-3 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-danger)] text-[var(--kb-strawberry-fg)] shadow-sm"
+                >
+                  <DeleteLayerIcon className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Kéo để phóng to hoặc xoay chữ"
+                  onPointerDown={(e) => onStartLayerTransform(e, "text", layer)}
+                  onPointerMove={onPointerMove}
+                  onPointerUp={onPointerEnd}
+                  onPointerCancel={onPointerEnd}
+                  className="absolute -right-3 -bottom-3 flex h-6 w-6 cursor-nwse-resize items-center justify-center rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-strawberry)] text-[var(--kb-strawberry-fg)] shadow-sm"
+                >
+                  <LayerScaleRotateIcon className="h-3.5 w-3.5" />
+                </button>
+              </>
+            )}
+          </div>
+        );
+      })}
+
+      {/* Drag-to-Trash Drop Zone */}
+      <AnimatePresence>
+        {draggingLayer && (
+          <motion.div
+            ref={trashRef}
+            initial={{ opacity: 0, y: 24, scale: 0.92 }}
+            animate={{ opacity: 1, y: 0, scale: overTrash ? 1.08 : 1 }}
+            exit={{ opacity: 0, y: 20, scale: 0.92 }}
+            transition={{ duration: 0.18 }}
+            className={cn(
+              "pointer-events-none fixed bottom-24 left-1/2 z-[var(--z-popover)] flex -translate-x-1/2 items-center gap-2 rounded-[var(--kb-radius-pill)] border-2 px-4 py-2 text-xs font-black shadow-lg",
+              overTrash
+                ? "border-[var(--kb-danger-edge)] bg-[var(--kb-danger)] text-[var(--kb-strawberry-fg)]"
+                : "border-[var(--kb-danger)]/50 bg-[var(--kb-surface-card)] text-[var(--kb-danger)]",
+            )}
+          >
+            <TrashDropZoneIcon className="h-4 w-4" />
+            <span>{overTrash ? "Thả tay để xóa!" : "Kéo xuống đây để xóa"}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}

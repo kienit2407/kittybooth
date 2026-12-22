@@ -5,7 +5,6 @@ import type { BeautyEngineMode } from "../../core/webgl-beauty";
 import type { UseStudioCatalogResult } from "../../hooks/useStudioCatalog";
 import { useStudioStore } from "../../hooks/useStudioStore";
 import { BeautyControlSheet } from "./BeautyControlSheet";
-import { CaptureNextStepSheet } from "./CaptureNextStepSheet";
 import { FlowLayoutSheet } from "./FlowLayoutSheet";
 import { FramePickerSheet } from "./FramePickerSheet";
 
@@ -16,13 +15,9 @@ interface CaptureSheetsHostProps {
   onLayoutOpenChange: (open: boolean) => void;
   frameOpen: boolean;
   onFrameOpenChange: (open: boolean) => void;
-  nextOpen: boolean;
-  onNextOpenChange: (open: boolean) => void;
   engineMode: BeautyEngineMode;
-  targetShotCount: number;
   catalog: UseStudioCatalogResult;
   onSelectFrame: (frame: StudioFrame) => void;
-  onDownloadClip: () => void;
 }
 
 export function CaptureSheetsHost({
@@ -32,13 +27,9 @@ export function CaptureSheetsHost({
   onLayoutOpenChange,
   frameOpen,
   onFrameOpenChange,
-  nextOpen,
-  onNextOpenChange,
   engineMode,
-  targetShotCount,
   catalog,
   onSelectFrame,
-  onDownloadClip,
 }: CaptureSheetsHostProps) {
   const store = useStudioStore();
 
@@ -78,6 +69,9 @@ export function CaptureSheetsHost({
         onOpenChange={onFrameOpenChange}
         categories={catalog.categories}
         frames={catalog.frames}
+        totalFrames={catalog.totalFrames}
+        hasMore={catalog.hasMore}
+        loadingMore={catalog.loadingMore}
         activeFrame={store.activeFrame}
         selectedCategory={catalog.selectedCategory}
         searchQuery={catalog.searchQuery}
@@ -87,6 +81,7 @@ export function CaptureSheetsHost({
         ghostOpacity={store.toolbar.ghostOpacity}
         onSelectCategory={catalog.setSelectedCategory}
         onChangeSearch={catalog.setSearchQuery}
+        onLoadMore={catalog.loadMore}
         onResetFilters={catalog.resetFilters}
         onRetry={catalog.retry}
         onSelectFrame={onSelectFrame}
@@ -96,18 +91,6 @@ export function CaptureSheetsHost({
         onChangeGhostOpacity={(ghostOpacity) =>
           store.updateToolbar({ ghostOpacity })
         }
-      />
-
-      <CaptureNextStepSheet
-        open={nextOpen}
-        onOpenChange={onNextOpenChange}
-        flowMode={store.flowMode}
-        activeFrame={store.activeFrame}
-        shots={store.shots}
-        targetShotCount={targetShotCount}
-        recordedClip={store.recordedClip}
-        onDownloadClip={onDownloadClip}
-        onClearShots={store.clearShots}
       />
     </>
   );

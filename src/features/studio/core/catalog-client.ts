@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { frameSlotSchema } from "@/lib/db/schema";
+import type { StickerCatalogItem } from "./editor-types";
 import type { StudioCategory, StudioFrame } from "./studio-types";
 
 const studioCategorySchema = z.object({
@@ -49,6 +50,24 @@ const framesResponseSchema = z.object({
 const singleFrameResponseSchema = z.object({
   data: studioFrameSchema,
 });
+
+const stickerItemSchema = z.object({
+  id: z.number().int(),
+  name: z.string(),
+  category: z.string(),
+  imageUrl: z.string().url(),
+  sortOrder: z.number().int(),
+});
+
+const stickersResponseSchema = z.object({
+  data: z.array(stickerItemSchema),
+  categories: z.array(z.string()),
+});
+
+export interface StudioStickersResponse {
+  readonly items: readonly StickerCatalogItem[];
+  readonly categories: readonly string[];
+}
 
 export interface StudioFramesPage {
   readonly items: readonly StudioFrame[];
@@ -124,4 +143,34 @@ export async function fetchStudioFrameById(
     throw new Error("Dữ liệu khung ảnh không hợp lệ.");
   }
   return parsed.data.data;
+}
+
+export async function fetchStudioStickers(params?: {
+  category?: string;
+  q?: string;
+  signal?: AbortSignal;
+}): Promise<StudioStickersResponse> {
+  const search = new URLSearchParams();
+  if (params?.category && params.category !== "all") {
+    search.set("category", params.category);
+  }
+  if (params?.q?.trim()) {
+    search.set("q", params.q.trim());
+  }
+  const qs = search.toString();
+  const res = await fetch(qs ? `/api/v1/stickers?${qs}` : "/api/v1/stickers", {
+    signal: params?.signal,
+  });
+  if (!res.ok) {
+    throw new Error("Không thể tải kho sticker.");
+  }
+  const json: unknown = await res.json();
+  const parsed = stickersResponseSchema.safeParse(json);
+  if (!parsed.success) {
+    throw new Error("Dữ liệu sticker không hợp lệ.");
+  }
+  return {
+    items: parsed.data.data,
+    categories: parsed.data.categories,
+  };
 }

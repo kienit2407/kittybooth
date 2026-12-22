@@ -1,5 +1,6 @@
 "use client";
 
+import { LoadMoreFramesIcon } from "@/components/icons/LoadMoreFramesIcon";
 import { RetryActionIcon } from "@/components/icons/RetryActionIcon";
 import { SearchCatalogIcon } from "@/components/icons/SearchCatalogIcon";
 import { KittyButton } from "@/components/ui/KittyButton";
@@ -15,6 +16,9 @@ interface FramePickerSheetProps {
   onOpenChange: (open: boolean) => void;
   categories: readonly StudioCategory[];
   frames: readonly StudioFrame[];
+  totalFrames: number;
+  hasMore: boolean;
+  loadingMore: boolean;
   activeFrame: StudioFrame | null;
   selectedCategory: string;
   searchQuery: string;
@@ -24,6 +28,7 @@ interface FramePickerSheetProps {
   ghostOpacity: number;
   onSelectCategory: (slug: string) => void;
   onChangeSearch: (query: string) => void;
+  onLoadMore: () => void;
   onResetFilters: () => void;
   onRetry: () => void;
   onSelectFrame: (frame: StudioFrame) => void;
@@ -36,6 +41,9 @@ export function FramePickerSheet({
   onOpenChange,
   categories,
   frames,
+  totalFrames,
+  hasMore,
+  loadingMore,
   activeFrame,
   selectedCategory,
   searchQuery,
@@ -45,6 +53,7 @@ export function FramePickerSheet({
   ghostOpacity,
   onSelectCategory,
   onChangeSearch,
+  onLoadMore,
   onResetFilters,
   onRetry,
   onSelectFrame,
@@ -92,6 +101,8 @@ export function FramePickerSheet({
         <div className="relative">
           <SearchCatalogIcon className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[var(--kb-ink-soft)]" />
           <input
+            id="kb-capture-frame-search"
+            name="captureFrameSearch"
             type="search"
             value={searchQuery}
             onChange={(e) => onChangeSearch(e.target.value)}
@@ -180,42 +191,60 @@ export function FramePickerSheet({
             </KittyButton>
           </div>
         ) : (
-          <div className="grid grid-cols-3 gap-2.5">
-            {frames.map((frame) => {
-              const selected = activeFrame?.id === frame.id;
-              return (
-                <button
-                  key={frame.id}
-                  type="button"
-                  onClick={() => {
-                    onSelectFrame(frame);
-                    onOpenChange(false);
-                  }}
-                  className={cn(
-                    "group flex cursor-pointer flex-col overflow-hidden rounded-[var(--kb-radius-tile)] border-2 bg-[var(--kb-paper)] p-1.5 text-left transition-all",
-                    selected
-                      ? "border-[var(--kb-strawberry)] ring-2 ring-[var(--kb-strawberry-soft)]"
-                      : "border-[var(--kb-ink-line)] hover:border-[var(--kb-strawberry)]",
-                  )}
+          <div className="space-y-3">
+            <div className="grid grid-cols-3 gap-2.5">
+              {frames.map((frame) => {
+                const selected = activeFrame?.id === frame.id;
+                return (
+                  <button
+                    key={frame.id}
+                    type="button"
+                    onClick={() => {
+                      onSelectFrame(frame);
+                      onOpenChange(false);
+                    }}
+                    className={cn(
+                      "group flex cursor-pointer flex-col overflow-hidden rounded-[var(--kb-radius-tile)] border-2 bg-[var(--kb-paper)] p-1.5 text-left transition-all",
+                      selected
+                        ? "border-[var(--kb-strawberry)] ring-2 ring-[var(--kb-strawberry-soft)]"
+                        : "border-[var(--kb-ink-line)] hover:border-[var(--kb-strawberry)]",
+                    )}
+                  >
+                    <div className="kb-checkerboard flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-[var(--kb-radius-control)] p-1">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={frame.thumbnailUrl}
+                        alt={frame.name}
+                        width={120}
+                        height={160}
+                        loading="lazy"
+                        className="max-h-full max-w-full object-contain"
+                      />
+                    </div>
+                    <p className="mt-1.5 truncate text-[11px] font-black text-[var(--kb-ink-deep)]">
+                      {frame.name}
+                    </p>
+                    <p className="kb-tabular text-[10px] font-bold text-[var(--kb-ink-soft)]">
+                      {frame.slotCount} ô • {frame.category.name}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+
+            {hasMore && (
+              <div className="flex justify-center pt-1">
+                <KittyButton
+                  variant="neutral"
+                  size="sm"
+                  loading={loadingMore}
+                  leftIcon={<LoadMoreFramesIcon className="h-4 w-4" />}
+                  onClick={onLoadMore}
                 >
-                  <div className="kb-checkerboard flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-[var(--kb-radius-control)] p-1">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={frame.thumbnailUrl}
-                      alt={frame.name}
-                      loading="lazy"
-                      className="max-h-full max-w-full object-contain"
-                    />
-                  </div>
-                  <p className="mt-1.5 truncate text-[11px] font-black text-[var(--kb-ink-deep)]">
-                    {frame.name}
-                  </p>
-                  <p className="kb-tabular text-[10px] font-bold text-[var(--kb-ink-soft)]">
-                    {frame.slotCount} ô • {frame.category.name}
-                  </p>
-                </button>
-              );
-            })}
+                  Tải thêm khung ({frames.length}/{totalFrames})
+                </KittyButton>
+              </div>
+            )}
           </div>
         )}
       </div>

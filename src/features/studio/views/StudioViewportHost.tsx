@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { DesktopCapturePreview } from "./desktop/DesktopCapturePreview";
-import { MobileCaptureView } from "./mobile/MobileCaptureView";
+import { MobileStudioShell } from "./mobile/MobileStudioShell";
 
 interface StudioViewportHostProps {
   initialFrameId?: number | null;
@@ -29,7 +29,7 @@ export function StudioViewportHost({ initialFrameId }: StudioViewportHostProps) 
 
   return (
     <div className="h-dvh w-full overflow-hidden">
-      <MobileCaptureView initialFrameId={initialFrameId} />
+      <MobileStudioShell initialFrameId={initialFrameId} />
     </div>
   );
 }
