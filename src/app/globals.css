@@ -175,33 +175,35 @@
    Base Document & Custom Browser Defaults (Zero Default Smells)
    ========================================================================== */
 
-html {
-  background-color: var(--kb-paper);
-  color: var(--kb-ink);
-  scrollbar-gutter: stable;
-  -webkit-text-size-adjust: 100%;
-}
+@layer base {
+  html {
+    background-color: var(--kb-paper);
+    color: var(--kb-ink);
+    scrollbar-gutter: stable;
+    -webkit-text-size-adjust: 100%;
+  }
 
-body {
-  min-height: 100dvh;
-  background-color: var(--kb-paper);
-  color: var(--kb-ink);
-  font-family: var(--font-sans);
-  font-weight: 700;
-  line-height: 1.5;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-}
+  body {
+    min-height: 100dvh;
+    background-color: var(--kb-paper);
+    color: var(--kb-ink);
+    font-family: var(--font-sans);
+    font-weight: 700;
+    line-height: 1.5;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
 
-h1, h2, h3, h4 {
-  color: var(--kb-ink-deep);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
+  h1, h2, h3, h4 {
+    color: var(--kb-ink-deep);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
 
-p {
-  text-wrap: pretty;
+  p {
+    text-wrap: pretty;
+  }
 }
 
 /* --- Brand Text Selection & Caret --- */

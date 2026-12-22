@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { DesktopCapturePreview } from "./desktop/DesktopCapturePreview";
+import { DesktopStudioShell } from "./desktop/DesktopStudioShell";
 import { MobileStudioShell } from "./mobile/MobileStudioShell";
 
 interface StudioViewportHostProps {
   initialFrameId?: number | null;
 }
 
-const DESKTOP_MIN_WIDTH = 900;
+const DESKTOP_MIN_WIDTH = 1024;
 
 export function StudioViewportHost({ initialFrameId }: StudioViewportHostProps) {
   const [isDesktop, setIsDesktop] = useState<boolean>(() =>
@@ -24,7 +24,7 @@ export function StudioViewportHost({ initialFrameId }: StudioViewportHostProps) 
   }, []);
 
   if (isDesktop) {
-    return <DesktopCapturePreview initialFrameId={initialFrameId} />;
+    return <DesktopStudioShell initialFrameId={initialFrameId} />;
   }
 
   return (

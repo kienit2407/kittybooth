@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { FrameCatalogNavIcon } from "@/components/icons/FrameCatalogNavIcon";
+import { PawTrailDecorIcon } from "@/components/icons/PawTrailDecorIcon";
 import { kittyToast } from "@/components/ui/KittyToast";
 import { cn } from "@/lib/utils";
 import {
@@ -13,16 +13,19 @@ import type { StudioCategory, StudioFrame } from "../../core/studio-types";
 import { LandingFrameCardGrid } from "./LandingFrameCardGrid";
 
 interface LandingFeaturedFramesProps {
+  selectedSlug: string;
+  onSelectSlug: (slug: string) => void;
   onTotalFramesResolved?: (total: number) => void;
 }
 
 const INITIAL_LIMIT = 12;
 
 export function LandingFeaturedFrames({
+  selectedSlug,
+  onSelectSlug,
   onTotalFramesResolved,
 }: LandingFeaturedFramesProps) {
   const [categories, setCategories] = useState<readonly StudioCategory[]>([]);
-  const [selectedSlug, setSelectedSlug] = useState<string>("all");
   const [frames, setFrames] = useState<readonly StudioFrame[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
@@ -35,28 +38,25 @@ export function LandingFeaturedFrames({
   const catAbortRef = useRef<AbortController | null>(null);
   const reportedTotalRef = useRef(false);
 
-  const loadCategories = useCallback(
-    async () => {
-      catAbortRef.current?.abort();
-      const controller = new AbortController();
-      catAbortRef.current = controller;
-      try {
-        const list = await fetchStudioCategories(controller.signal);
-        if (controller.signal.aborted) return;
-        setCategories(list);
-        if (!reportedTotalRef.current) {
-          const sum = list.reduce((acc, item) => acc + item.frameCount, 0);
-          if (sum > 0) {
-            reportedTotalRef.current = true;
-            onTotalFramesResolved?.(sum);
-          }
+  const loadCategories = useCallback(async () => {
+    catAbortRef.current?.abort();
+    const controller = new AbortController();
+    catAbortRef.current = controller;
+    try {
+      const list = await fetchStudioCategories(controller.signal);
+      if (controller.signal.aborted) return;
+      setCategories(list);
+      if (!reportedTotalRef.current) {
+        const sum = list.reduce((acc, item) => acc + item.frameCount, 0);
+        if (sum > 0) {
+          reportedTotalRef.current = true;
+          onTotalFramesResolved?.(sum);
         }
-      } catch {
-        // Categories chips recover cleanly when frames retry
       }
-    },
-    [onTotalFramesResolved],
-  );
+    } catch {
+      // Categories chips recover cleanly when frames retry
+    }
+  }, [onTotalFramesResolved]);
 
   const loadFrames = useCallback(
     async (slug: string, nextPage: number, append: boolean) => {
@@ -134,45 +134,42 @@ export function LandingFeaturedFrames({
   };
 
   return (
-    <section className="mt-10">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="group flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-strawberry-soft)]">
-            <FrameCatalogNavIcon
-              className="h-5 w-5"
-              style={{ ["--ni-main" as string]: "var(--kb-strawberry)" }}
-            />
-          </div>
-          <div>
-            <h2 className="text-xl font-black text-[var(--kb-ink-deep)] sm:text-2xl">
-              Khung nổi bật — Chọn là chụp ngay
-            </h2>
-            <p className="text-xs font-bold text-[var(--kb-ink-soft)] sm:text-sm">
-              Chạm vào bất kỳ khung nào để vào buồng chụp kèm khung mờ tạo dáng (Flow B)
-            </p>
-          </div>
+    <section
+      id="kho-khung"
+      className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-14 sm:px-6 lg:py-20"
+    >
+      <div className="text-center">
+        <div className="flex items-center justify-center gap-3">
+          <PawTrailDecorIcon className="h-6 w-6 -rotate-12 text-[var(--kb-mint)]" />
+          <h2 className="text-3xl font-black tracking-tight text-[var(--kb-ink-deep)] sm:text-5xl">
+            Chọn khung là chụp ngay.
+          </h2>
+          <PawTrailDecorIcon className="h-6 w-6 rotate-12 text-[var(--kb-mint)]" />
         </div>
-
-        <Link
-          href="/studio"
-          className="text-xs font-extrabold text-[var(--kb-strawberry-deep)] underline-offset-4 hover:underline sm:text-sm"
-        >
-          Mở buồng chụp tự do →
-        </Link>
+        <p className="mx-auto mt-3 max-w-xl text-sm font-bold text-[var(--kb-ink-soft)] sm:text-base">
+          Chạm vào bất kỳ khung nào để vào thẳng buồng chụp với khung mờ Ghost Overlay — hoặc{" "}
+          <Link
+            href="/studio"
+            className="text-[var(--kb-strawberry-deep)] underline underline-offset-4"
+          >
+            mở buồng chụp tự do
+          </Link>
+          .
+        </p>
       </div>
 
       <div
         role="tablist"
         aria-label="Lọc khung theo danh mục"
-        className="mt-4 flex snap-x gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-visible md:pb-0"
+        className="mt-7 flex snap-x gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:justify-center md:overflow-visible md:pb-0"
       >
         <button
           type="button"
           role="tab"
           aria-selected={selectedSlug === "all"}
-          onClick={() => setSelectedSlug("all")}
+          onClick={() => onSelectSlug("all")}
           className={cn(
-            "min-h-10 shrink-0 snap-start cursor-pointer rounded-[var(--kb-radius-pill)] border px-3.5 text-xs font-extrabold transition-all",
+            "min-h-10 shrink-0 snap-start cursor-pointer rounded-[var(--kb-radius-pill)] border px-4 text-xs font-extrabold transition-all sm:text-sm",
             selectedSlug === "all"
               ? "border-[var(--kb-strawberry-deep)] bg-[var(--kb-strawberry)] text-[var(--kb-strawberry-fg)] shadow-[0_3px_0_var(--kb-strawberry-deep)]"
               : "border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] text-[var(--kb-ink)] hover:bg-[var(--kb-paper-grid)]",
@@ -189,9 +186,9 @@ export function LandingFeaturedFrames({
               type="button"
               role="tab"
               aria-selected={active}
-              onClick={() => setSelectedSlug(cat.slug)}
+              onClick={() => onSelectSlug(cat.slug)}
               className={cn(
-                "flex min-h-10 shrink-0 snap-start cursor-pointer items-center gap-1.5 rounded-[var(--kb-radius-pill)] border px-3.5 text-xs font-extrabold transition-all",
+                "flex min-h-10 shrink-0 snap-start cursor-pointer items-center gap-1.5 rounded-[var(--kb-radius-pill)] border px-4 text-xs font-extrabold transition-all sm:text-sm",
                 active
                   ? "border-[var(--kb-strawberry-deep)] bg-[var(--kb-strawberry)] text-[var(--kb-strawberry-fg)] shadow-[0_3px_0_var(--kb-strawberry-deep)]"
                   : "border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] text-[var(--kb-ink)] hover:bg-[var(--kb-paper-grid)]",
@@ -221,7 +218,7 @@ export function LandingFeaturedFrames({
         loadingMore={loadingMore}
         error={error}
         onRetry={handleRetry}
-        onResetCategory={() => setSelectedSlug("all")}
+        onResetCategory={() => onSelectSlug("all")}
         onLoadMore={() => void loadFrames(selectedSlug, page + 1, true)}
       />
     </section>
