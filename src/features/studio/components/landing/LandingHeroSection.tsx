@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRightPillIcon } from "@/components/icons/ArrowRightPillIcon";
 import { StudioCameraNavIcon } from "@/components/icons/StudioCameraNavIcon";
 import { KittyMascot } from "@/components/ui/KittyMascot";
+import { HeroSkyAtmosphere } from "./HeroSkyAtmosphere";
 
 export function LandingHeroSection() {
   return (
@@ -15,26 +16,7 @@ export function LandingHeroSection() {
           "linear-gradient(180deg, var(--kb-sky-hero-top) 0%, var(--kb-sky-hero-mid) 52%, var(--kb-sky-hero-low) 100%)",
       }}
     >
-      {/* Floating soft sky clouds & twinkling butter stars */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1440 420"
-        className="pointer-events-none absolute inset-x-0 top-12 h-[320px] w-full opacity-75"
-      >
-        <g fill="var(--kb-surface-card)">
-          <ellipse cx="140" cy="110" rx="95" ry="34" />
-          <circle cx="105" cy="96" r="36" />
-          <circle cx="155" cy="90" r="44" />
-          <ellipse cx="1290" cy="128" rx="110" ry="36" />
-          <circle cx="1245" cy="112" r="38" />
-          <circle cx="1310" cy="104" r="46" />
-          <ellipse cx="760" cy="64" rx="76" ry="24" opacity="0.7" />
-        </g>
-        <g fill="var(--kb-butter)">
-          <path d="M290 78L294 88L304 92L294 96L290 106L286 96L276 92L286 88Z" />
-          <path d="M1110 74L1113 82L1121 85L1113 88L1110 96L1107 88L1099 85L1107 82Z" />
-        </g>
-      </svg>
+      <HeroSkyAtmosphere />
 
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-6">
         <div className="mx-auto max-w-3xl text-center">

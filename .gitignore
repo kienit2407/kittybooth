@@ -38,3 +38,6 @@ next-env.d.ts
 .venv/
 __pycache__/
 *.pyc
+
+# Local design reference dumps (NEVER commit)
+nyan_dump/
