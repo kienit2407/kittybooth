@@ -1,0 +1,21 @@
+# AGENTS.md — KittyBooth Iron Rules
+
+Read this file first at the start of every session, along with `HANDOFF.md`, `DECISIONS.md`, and `.agents/skills/production-ui-ux-craft/SKILL.md`.
+
+## 1. Architecture & Code Discipline
+1. **Hard Desktop vs. Mobile Separation:** Never mix PC and Mobile studio layouts via `sm:/md:/lg:` responsive chains in one component. Mobile UI lives exclusively in `src/features/studio/views/mobile/`; PC UI lives exclusively in `src/features/studio/views/desktop/`.
+2. **Hard Logic vs. UI Separation:** Never place Canvas drawing, WebGL filter math, camera streams, or direct `fetch` calls inside UI components. Pure logic belongs in `core/`; stateful React bindings belong in `hooks/`.
+3. **Next.js SSR & Hydration Safety:** Every component touching Camera, Canvas, WebGL, Konva, IndexedDB, or `window` MUST start with `'use client'` and be imported via `dynamic(..., { ssr: false })`.
+4. **File Size Cap:** Keep files under ~200 lines. Split into focused modules if a file grows beyond that.
+5. **Verification Gate:** Run `npm run typecheck` (`tsc --noEmit`) and verify zero errors before claiming any task is done.
+
+## 2. UI, Animation & Custom SVG Icon Rules
+6. **Library-First Behavior + 100% Bespoke KittyBooth Skin (No Reinventing, Zero Default Look):** Never use native browser controls (`alert()`, `confirm()`, `prompt()`, raw `<select>`, raw `<input type="file">`, native `title` tooltips) and **do NOT hand-roll complex interactive primitives or physics from scratch** (modals, drawers, popovers, dropdowns, tooltips, sliders, toast queues, data tables, complex gallery animations). Always build on proven external UI & animation libraries (Radix UI / Ark UI / Base UI, Vaul, Sonner, `motion`, Motion Primitives, React Bits, TanStack Table) as headless/structural foundations (`unstyled`, `toast.custom(...)`), while **NEVER shipping default/template library styling or built-in library icons**—100% of the visual skin MUST follow the KittyBooth cartoon style in `DESIGN_REFERENCE.md` (warm cream/pastel, 3D bottom-lip shadows, bold `Nunito`, custom SVG icons) driven strictly via CSS tokens in `globals.css` (never hard-code hex colors in components).
+7. **Motion-First Overlays:** Every popup, modal, dropdown, popover, drawer, and toast MUST have smooth enter/exit animations, render via Portal on the fixed Z-Index token scale, and respect `prefers-reduced-motion`.
+8. **100% Custom Unique SVG Icons (Zero Reuse, 2-Tier System):** STRICTLY FORBIDDEN to install or import `lucide-react`, `heroicons`, `react-icons`, or use emojis as UI icons. Every function MUST have its own unique hand-drawn SVG component in `src/components/icons/` named strictly by function (e.g., `CameraShutterIcon.tsx`, `FlipCameraIcon.tsx`, `FramePickerIcon.tsx`), using `viewBox="0 0 24 24"`, following the locked 2-tier system in `DESIGN_REFERENCE.md` & `DECISIONS.md`: (1) **Duotone filled cat-accented icons** driven by CSS variables (`--ni-main`, `--ni-soft`, `--ni-cut`, `--ni-eye`) with hover ear-wiggle for nav/Landing/tabs; (2) **Crisp `2.2px` rounded-stroke icons** (`currentColor`, `round` cap/join) for Camera/Editor toolbar & tiny UI chrome. Register every new icon in `src/components/icons/REGISTRY.md` and never reuse an icon across two functions.
+9. **Production UX Craft:** Follow `.agents/skills/production-ui-ux-craft/SKILL.md` for all 7 UI states, custom browser defaults (scrollbar, range slider, autofill, tap highlight, focus-visible), Optimistic UI, and PC/Mobile ergonomics.
+
+## 3. Session Continuity & Scope Guardrails
+10. **Session Handoff:** Before ending any session, update `HANDOFF.md` with completed work, current blockers, and exact next steps. Record any new architecture or UI decisions in `DECISIONS.md`.
+11. **v1 Scope Lock:** Do NOT implement Pro payment gateways, user accounts, or Flutter push notifications in v1 (`is_pro` remains `false` in DB for v2).
+12. **Brand & File Naming:** Brand is **KittyBooth** (cute pastel cat mascot). Exported files MUST follow `KittyBooth_YYYYMMDD_HHmmss.png` for images, and `KittyBooth_YYYYMMDD_HHmmss.mp4` for videos (prefer native `video/mp4` via `MediaRecorder`; cleanly fall back to real `.webm` extension when the browser lacks native MP4 support).

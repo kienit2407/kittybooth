@@ -1,0 +1,99 @@
+import {
+  boolean,
+  index,
+  integer,
+  jsonb,
+  pgTable,
+  serial,
+  text,
+  timestamp,
+} from "drizzle-orm/pg-core";
+import { z } from "zod";
+
+export const frameSlotSchema = z.object({
+  index: z.number().int().min(0),
+  x: z.number().min(0).max(1),
+  y: z.number().min(0).max(1),
+  w: z.number().gt(0).max(1),
+  h: z.number().gt(0).max(1),
+  rotation: z.number().min(-180).max(180).default(0),
+});
+
+export type FrameSlot = z.infer<typeof frameSlotSchema>;
+
+export const categories = pgTable(
+  "categories",
+  {
+    id: serial("id").primaryKey(),
+    name: text("name").notNull(),
+    slug: text("slug").notNull().unique(),
+    sortOrder: integer("sort_order").notNull().default(0),
+    isActive: boolean("is_active").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [index("categories_active_sort_idx").on(table.isActive, table.sortOrder)],
+);
+
+export const frames = pgTable(
+  "frames",
+  {
+    id: serial("id").primaryKey(),
+    categoryId: integer("category_id")
+      .notNull()
+      .references(() => categories.id, { onDelete: "restrict" }),
+    sourceFilename: text("source_filename").notNull().unique(),
+    name: text("name").notNull(),
+    frameShape: text("frame_shape").notNull().default("grid"),
+    layoutType: text("layout_type").notNull().default("standard"),
+    imageUrl: text("image_url").notNull(),
+    thumbnailUrl: text("thumbnail_url").notNull(),
+    canvasWidth: integer("canvas_width").notNull(),
+    canvasHeight: integer("canvas_height").notNull(),
+    slots: jsonb("slots").$type<FrameSlot[]>().notNull().default([]),
+    visibleLocales: jsonb("visible_locales").$type<string[] | null>().default(null),
+    isPro: boolean("is_pro").notNull().default(false),
+    isVerified: boolean("is_verified").notNull().default(false),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    index("frames_category_idx").on(table.categoryId),
+    index("frames_verified_idx").on(table.isVerified),
+    index("frames_shape_layout_idx").on(table.frameShape, table.layoutType),
+  ],
+);
+
+export const stickers = pgTable(
+  "stickers",
+  {
+    id: serial("id").primaryKey(),
+    name: text("name").notNull(),
+    category: text("category").notNull().default("cute"),
+    imageUrl: text("image_url").notNull(),
+    isActive: boolean("is_active").notNull().default(true),
+    sortOrder: integer("sort_order").notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    index("stickers_active_category_idx").on(
+      table.isActive,
+      table.category,
+      table.sortOrder,
+    ),
+  ],
+);
+
+export type CategoryRow = typeof categories.$inferSelect;
+export type NewCategoryRow = typeof categories.$inferInsert;
+export type FrameRow = typeof frames.$inferSelect;
+export type NewFrameRow = typeof frames.$inferInsert;
+export type StickerRow = typeof stickers.$inferSelect;
+export type NewStickerRow = typeof stickers.$inferInsert;

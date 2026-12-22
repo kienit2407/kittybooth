@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <!-- Die-cut circular stamp halo -->
+  <circle cx="80" cy="80" r="66" fill="#fffdfa" stroke="#fffdfa" stroke-width="12"/>
+  <circle cx="80" cy="80" r="64" fill="#fffaf0" stroke="#ee6c7f" stroke-width="4.5"/>
+  <circle cx="80" cy="80" r="55" fill="none" stroke="#ee6c7f" stroke-width="2.5" stroke-dasharray="5 5"/>
+  <!-- Cute mini cat emblem in center -->
+  <path d="M58 76 L55 56 L70 65 C76 63 84 63 90 65 L105 56 L102 76 C106 83 105 95 96 101 C88 106 72 106 64 101 C55 95 54 83 58 76 Z" fill="#ffe5e9" stroke="#352824" stroke-width="3.8" stroke-linejoin="round"/>
+  <circle cx="71" cy="82" r="3" fill="#352824"/>
+  <circle cx="89" cy="82" r="3" fill="#352824"/>
+  <path d="M76 89 C78 92 82 92 84 89" stroke="#352824" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Top & bottom curved typography -->
+  <text x="80" y="45" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="13" font-weight="900" letter-spacing="1.6" fill="#cc4c61">KITTYBOOTH</text>
+  <text x="80" y="123" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="2" fill="#352824">PHOTO STUDIO</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <!-- Die-cut sticker halo -->
+  <g fill="#fffdfa" stroke="#fffdfa" stroke-width="18" stroke-linejoin="round">
+    <ellipse cx="42" cy="64" rx="15" ry="20" transform="rotate(-18 42 64)"/>
+    <ellipse cx="68" cy="44" rx="15" ry="20" transform="rotate(-6 68 44)"/>
+    <ellipse cx="96" cy="44" rx="15" ry="20" transform="rotate(8 96 44)"/>
+    <ellipse cx="120" cy="66" rx="15" ry="20" transform="rotate(20 120 66)"/>
+    <path d="M44 106 C42 84 62 72 80 72 C98 72 118 84 116 106 C114 126 98 134 80 128 C62 134 46 126 44 106 Z"/>
+  </g>
+  <!-- Outer paw silhouette -->
+  <ellipse cx="42" cy="64" rx="15" ry="20" transform="rotate(-18 42 64)" fill="#fff0e6" stroke="#352824" stroke-width="4.5"/>
+  <ellipse cx="68" cy="44" rx="15" ry="20" transform="rotate(-6 68 44)" fill="#fff0e6" stroke="#352824" stroke-width="4.5"/>
+  <ellipse cx="96" cy="44" rx="15" ry="20" transform="rotate(8 96 44)" fill="#fff0e6" stroke="#352824" stroke-width="4.5"/>
+  <ellipse cx="120" cy="66" rx="15" ry="20" transform="rotate(20 120 66)" fill="#fff0e6" stroke="#352824" stroke-width="4.5"/>
+  <path d="M44 106 C42 84 62 72 80 72 C98 72 118 84 116 106 C114 126 98 134 80 128 C62 134 46 126 44 106 Z" fill="#fff0e6" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Cute pink/peach toe beans -->
+  <ellipse cx="42" cy="65" rx="8.5" ry="12" transform="rotate(-18 42 65)" fill="#ff9e7d"/>
+  <ellipse cx="68" cy="45" rx="8.5" ry="12" transform="rotate(-6 68 45)" fill="#ee6c7f" opacity="0.85"/>
+  <ellipse cx="96" cy="45" rx="8.5" ry="12" transform="rotate(8 96 45)" fill="#ee6c7f" opacity="0.85"/>
+  <ellipse cx="120" cy="67" rx="8.5" ry="12" transform="rotate(20 120 67)" fill="#ff9e7d"/>
+  <path d="M55 106 C54 90 66 82 80 82 C94 82 106 90 105 106 C104 118 93 122 80 118 C67 122 56 118 55 106 Z" fill="#ee6c7f"/>
+  <!-- Specular shine -->
+  <ellipse cx="69" cy="95" rx="7" ry="4" transform="rotate(-24 69 95)" fill="#fffdfa" opacity="0.65"/>
+</svg>

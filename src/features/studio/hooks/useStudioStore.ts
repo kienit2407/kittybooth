@@ -1,0 +1,236 @@
+"use client";
+
+import { create } from "zustand";
+import {
+  clampBeautyValue,
+  computeTargetShotCount,
+  DEFAULT_BEAUTY_SETTINGS,
+  DEFAULT_TOOLBAR_SETTINGS,
+  type BeautySettings,
+  type CaptureFlowMode,
+  type CaptureLayoutPresetId,
+  type CaptureToolbarSettings,
+  type RecordedVideoClip,
+  type StudioFrame,
+  type StudioShot,
+} from "../core/studio-types";
+
+function safeRevokeUrl(url: string | undefined | null): void {
+  if (!url) return;
+  try {
+    URL.revokeObjectURL(url);
+  } catch {
+    // Ignore revoke errors
+  }
+}
+
+export interface StudioState {
+  flowMode: CaptureFlowMode;
+  layoutPreset: CaptureLayoutPresetId;
+  shootExtra: boolean;
+  activeFrame: StudioFrame | null;
+  shots: StudioShot[];
+  retakeSlotIndex: number | null;
+  beauty: BeautySettings;
+  toolbar: CaptureToolbarSettings;
+  recordedClip: RecordedVideoClip | null;
+
+  setFlowMode: (mode: CaptureFlowMode) => void;
+  setLayoutPreset: (preset: CaptureLayoutPresetId) => void;
+  setShootExtra: (enabled: boolean) => void;
+  setActiveFrame: (frame: StudioFrame | null, switchFlow?: boolean) => void;
+
+  commitShot: (shot: StudioShot) => void;
+  removeShot: (shotId: string, options?: { deferRevoke?: boolean }) => StudioShot | null;
+  restoreShot: (shot: StudioShot) => void;
+  revokeDetachedShot: (shot: StudioShot) => void;
+  clearShots: () => void;
+  setRetakeSlotIndex: (slotIndex: number | null) => void;
+
+  setBeautyField: (field: keyof BeautySettings, value: number) => void;
+  setBeautyPreset: (preset: BeautySettings) => void;
+  resetBeauty: () => void;
+
+  updateToolbar: (patch: Partial<CaptureToolbarSettings>) => void;
+  cycleTimer: () => void;
+
+  setRecordedClip: (clip: RecordedVideoClip | null) => void;
+  getTargetShotCount: () => number;
+  getFirstEmptySlotIndex: () => number | null;
+  getNextSlotIndex: () => number;
+}
+
+const TIMER_CYCLE = [3, 5, 10, 0] as const;
+
+export const useStudioStore = create<StudioState>((set, get) => ({
+  flowMode: "shoot-first",
+  layoutPreset: "1x4",
+  shootExtra: false,
+  activeFrame: null,
+  shots: [],
+  retakeSlotIndex: null,
+  beauty: { ...DEFAULT_BEAUTY_SETTINGS },
+  toolbar: { ...DEFAULT_TOOLBAR_SETTINGS },
+  recordedClip: null,
+
+  setFlowMode(mode) {
+    set({ flowMode: mode, retakeSlotIndex: null });
+  },
+
+  setLayoutPreset(preset) {
+    set({ layoutPreset: preset, retakeSlotIndex: null });
+  },
+
+  setShootExtra(enabled) {
+    set({ shootExtra: enabled });
+  },
+
+  setActiveFrame(frame, switchFlow = true) {
+    set((state) => ({
+      activeFrame: frame,
+      flowMode: frame && switchFlow ? "frame-first" : state.flowMode,
+      retakeSlotIndex: null,
+    }));
+  },
+
+  commitShot(shot) {
+    set((state) => {
+      const existing = state.shots.find((s) => s.slotIndex === shot.slotIndex);
+      if (existing && existing.objectUrl !== shot.objectUrl) {
+        safeRevokeUrl(existing.objectUrl);
+      }
+
+      const nextShots = existing
+        ? state.shots.map((s) => (s.slotIndex === shot.slotIndex ? shot : s))
+        : [...state.shots, shot].sort((a, b) => a.slotIndex - b.slotIndex);
+
+      return {
+        shots: nextShots,
+        retakeSlotIndex:
+          state.retakeSlotIndex === shot.slotIndex ? null : state.retakeSlotIndex,
+      };
+    });
+  },
+
+  removeShot(shotId, options) {
+    const current = get().shots.find((s) => s.id === shotId) ?? null;
+    if (!current) return null;
+
+    if (!options?.deferRevoke) {
+      safeRevokeUrl(current.objectUrl);
+    }
+
+    set((state) => ({
+      shots: state.shots.filter((s) => s.id !== shotId),
+      retakeSlotIndex:
+        state.retakeSlotIndex === current.slotIndex ? null : state.retakeSlotIndex,
+    }));
+    return current;
+  },
+
+  restoreShot(shot) {
+    set((state) => {
+      if (state.shots.some((s) => s.slotIndex === shot.slotIndex)) {
+        return state;
+      }
+      return {
+        shots: [...state.shots, shot].sort((a, b) => a.slotIndex - b.slotIndex),
+      };
+    });
+  },
+
+  revokeDetachedShot(shot) {
+    const stillPresent = get().shots.some((s) => s.id === shot.id);
+    if (!stillPresent) {
+      safeRevokeUrl(shot.objectUrl);
+    }
+  },
+
+  clearShots() {
+    for (const shot of get().shots) {
+      safeRevokeUrl(shot.objectUrl);
+    }
+    const prevClip = get().recordedClip;
+    if (prevClip) safeRevokeUrl(prevClip.objectUrl);
+    set({ shots: [], retakeSlotIndex: null, recordedClip: null });
+  },
+
+  setRetakeSlotIndex(slotIndex) {
+    set({ retakeSlotIndex: slotIndex });
+  },
+
+  setBeautyField(field, value) {
+    set((state) => ({
+      beauty: {
+        ...state.beauty,
+        [field]: clampBeautyValue(value),
+      },
+    }));
+  },
+
+  setBeautyPreset(preset) {
+    set({
+      beauty: {
+        smooth: clampBeautyValue(preset.smooth),
+        brighten: clampBeautyValue(preset.brighten),
+        rosy: clampBeautyValue(preset.rosy),
+      },
+    });
+  },
+
+  resetBeauty() {
+    set({ beauty: { smooth: 0, brighten: 0, rosy: 0 } });
+  },
+
+  updateToolbar(patch) {
+    set((state) => ({
+      toolbar: { ...state.toolbar, ...patch },
+    }));
+  },
+
+  cycleTimer() {
+    set((state) => {
+      const idx = TIMER_CYCLE.indexOf(state.toolbar.timerSeconds);
+      const next = TIMER_CYCLE[(idx + 1) % TIMER_CYCLE.length] ?? 3;
+      return {
+        toolbar: { ...state.toolbar, timerSeconds: next },
+      };
+    });
+  },
+
+  setRecordedClip(clip) {
+    const prev = get().recordedClip;
+    if (prev && prev.objectUrl !== clip?.objectUrl) {
+      safeRevokeUrl(prev.objectUrl);
+    }
+    set({ recordedClip: clip });
+  },
+
+  getTargetShotCount() {
+    const state = get();
+    return computeTargetShotCount({
+      flowMode: state.flowMode,
+      layoutPreset: state.layoutPreset,
+      shootExtra: state.shootExtra,
+      activeFrame: state.activeFrame,
+    });
+  },
+
+  getFirstEmptySlotIndex() {
+    const state = get();
+    const target = state.getTargetShotCount();
+    const occupied = new Set(state.shots.map((s) => s.slotIndex));
+    for (let i = 0; i < target; i += 1) {
+      if (!occupied.has(i)) return i;
+    }
+    return null;
+  },
+
+  getNextSlotIndex() {
+    const state = get();
+    if (state.retakeSlotIndex !== null) return state.retakeSlotIndex;
+    const empty = state.getFirstEmptySlotIndex();
+    if (empty !== null) return empty;
+    return Math.max(0, state.getTargetShotCount() - 1);
+  },
+}));

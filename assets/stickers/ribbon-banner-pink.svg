@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 110" fill="none">
+  <!-- Die-cut sticker halo -->
+  <path d="M18 76 L34 54 L18 32 L54 32 C76 20 144 20 166 32 L202 32 L186 54 L202 76 L162 76 C142 88 78 88 58 76 Z" fill="#fffdfa" stroke="#fffdfa" stroke-width="16" stroke-linejoin="round"/>
+  <!-- Back ribbon ends -->
+  <path d="M22 78 L38 56 L22 34 L62 34 L62 78 Z" fill="#cc4c61" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M198 78 L182 56 L198 34 L158 34 L158 78 Z" fill="#cc4c61" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Main arched ribbon banner -->
+  <path d="M46 28 C86 16 134 16 174 28 L174 74 C134 62 86 62 46 74 Z" fill="#ffe5e9" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M56 36 C90 26 130 26 164 36" stroke="#ee6c7f" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/>
+  <path d="M56 64 C90 54 130 54 164 64" stroke="#ee6c7f" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/>
+  <!-- Center heart emblem -->
+  <path d="M100 44 C100 38 107 36 110 41 C113 36 120 38 120 44 C120 51 110 58 110 58 C110 58 100 51 100 44 Z" fill="#ee6c7f" stroke="#352824" stroke-width="3.2" stroke-linejoin="round"/>
+  <circle cx="80" cy="48" r="4" fill="#f6c959" stroke="#352824" stroke-width="2.5"/>
+  <circle cx="140" cy="48" r="4" fill="#f6c959" stroke="#352824" stroke-width="2.5"/>
+</svg>

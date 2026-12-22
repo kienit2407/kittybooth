@@ -1,0 +1,175 @@
+"use client";
+
+import type { ReactNode } from "react";
+import { Toaster, toast } from "sonner";
+import { cn } from "@/lib/utils";
+import { DismissToastIcon } from "@/components/icons/DismissToastIcon";
+import { ToastErrorIcon } from "@/components/icons/ToastErrorIcon";
+import { ToastInfoIcon } from "@/components/icons/ToastInfoIcon";
+import { ToastSuccessIcon } from "@/components/icons/ToastSuccessIcon";
+import { ToastWarningIcon } from "@/components/icons/ToastWarningIcon";
+
+export type KittyToastTone = "success" | "error" | "warning" | "info";
+
+export interface KittyToastOptions {
+  id?: string | number;
+  title: string;
+  description?: string;
+  tone?: KittyToastTone;
+  duration?: number;
+  persistent?: boolean;
+  action?: {
+    label: string;
+    onClick: () => void;
+  };
+}
+
+const toneStyles: Record<
+  KittyToastTone,
+  {
+    badgeBg: string;
+    badgeText: string;
+    borderColor: string;
+    edgeVar: string;
+    icon: ReactNode;
+  }
+> = {
+  success: {
+    badgeBg: "bg-[var(--kb-success-soft)]",
+    badgeText: "text-[var(--kb-success)]",
+    borderColor: "border-[var(--kb-success)]/30",
+    edgeVar: "var(--kb-success-edge)",
+    icon: <ToastSuccessIcon />,
+  },
+  error: {
+    badgeBg: "bg-[var(--kb-danger-soft)]",
+    badgeText: "text-[var(--kb-danger)]",
+    borderColor: "border-[var(--kb-danger)]/35",
+    edgeVar: "var(--kb-danger-edge)",
+    icon: <ToastErrorIcon />,
+  },
+  warning: {
+    badgeBg: "bg-[var(--kb-warning-soft)]",
+    badgeText: "text-[var(--kb-warning)]",
+    borderColor: "border-[var(--kb-warning)]/35",
+    edgeVar: "var(--kb-warning-edge)",
+    icon: <ToastWarningIcon />,
+  },
+  info: {
+    badgeBg: "bg-[var(--kb-info-soft)]",
+    badgeText: "text-[var(--kb-info)]",
+    borderColor: "border-[var(--kb-info)]/30",
+    edgeVar: "var(--kb-info-edge)",
+    icon: <ToastInfoIcon />,
+  },
+};
+
+function KittyToastCard({
+  toastId,
+  title,
+  description,
+  tone = "info",
+  action,
+}: KittyToastOptions & { toastId: string | number }) {
+  const style = toneStyles[tone];
+
+  return (
+    <div
+      role="status"
+      aria-live={tone === "error" ? "assertive" : "polite"}
+      style={{ ["--kb-toast-edge" as string]: style.edgeVar }}
+      className={cn(
+        "pointer-events-auto flex w-[min(360px,calc(100vw-24px))] items-start gap-3 rounded-[var(--kb-radius-card)] border-2 bg-[var(--kb-surface-card)] p-3.5 text-[var(--kb-ink-deep)] shadow-[var(--kb-shadow-toast)]",
+        style.borderColor,
+      )}
+    >
+      <div
+        className={cn(
+          "mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--kb-radius-control)]",
+          style.badgeBg,
+          style.badgeText,
+        )}
+      >
+        {style.icon}
+      </div>
+
+      <div className="min-w-0 flex-1">
+        <p className="text-[15px] leading-snug font-extrabold text-[var(--kb-ink-deep)]">
+          {title}
+        </p>
+        {description && (
+          <p className="mt-0.5 text-[13px] leading-snug font-semibold text-[var(--kb-ink-soft)]">
+            {description}
+          </p>
+        )}
+        {action && (
+          <button
+            type="button"
+            onClick={() => {
+              action.onClick();
+              toast.dismiss(toastId);
+            }}
+            className="mt-2 inline-flex min-h-8 cursor-pointer items-center rounded-[var(--kb-radius-sm)] bg-[var(--kb-butter)] px-3 py-1 text-xs font-extrabold text-[var(--kb-ink-deep)] shadow-[0_2px_0_var(--kb-butter-deep)] transition-transform active:translate-y-[1px]"
+          >
+            {action.label}
+          </button>
+        )}
+      </div>
+
+      <button
+        type="button"
+        aria-label="Đóng thông báo"
+        onClick={() => toast.dismiss(toastId)}
+        className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--kb-radius-sm)] text-[var(--kb-ink-soft)] transition-colors hover:bg-[var(--kb-paper-grid)] hover:text-[var(--kb-ink-deep)]"
+      >
+        <DismissToastIcon />
+      </button>
+    </div>
+  );
+}
+
+function showKittyToast(options: KittyToastOptions) {
+  const tone = options.tone ?? "info";
+  const duration = options.persistent
+    ? Infinity
+    : (options.duration ?? (tone === "error" ? 6500 : 3800));
+
+  return toast.custom(
+    (toastId) => <KittyToastCard {...options} tone={tone} toastId={toastId} />,
+    {
+      id: options.id,
+      duration,
+      unstyled: true,
+    },
+  );
+}
+
+export const kittyToast = {
+  show: showKittyToast,
+  success: (options: Omit<KittyToastOptions, "tone">) =>
+    showKittyToast({ ...options, tone: "success" }),
+  error: (options: Omit<KittyToastOptions, "tone">) =>
+    showKittyToast({ ...options, tone: "error" }),
+  warning: (options: Omit<KittyToastOptions, "tone">) =>
+    showKittyToast({ ...options, tone: "warning" }),
+  info: (options: Omit<KittyToastOptions, "tone">) =>
+    showKittyToast({ ...options, tone: "info" }),
+  dismiss: (id?: string | number) => toast.dismiss(id),
+};
+
+export function KittyToaster() {
+  return (
+    <Toaster
+      position="top-center"
+      visibleToasts={3}
+      gap={10}
+      offset={16}
+      toastOptions={{
+        unstyled: true,
+      }}
+      style={{
+        zIndex: "var(--z-toast)",
+      }}
+    />
+  );
+}

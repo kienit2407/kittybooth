@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <!-- Die-cut sticker halo -->
+  <g fill="#fffdfa" stroke="#fffdfa" stroke-width="18" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M52 106 C58 66 80 34 106 24 C104 54 106 80 112 106"/>
+    <path d="M106 24 C126 18 142 30 138 46 C122 50 108 40 106 24 Z"/>
+    <circle cx="48" cy="112" r="28"/>
+    <circle cx="110" cy="114" r="28"/>
+  </g>
+  <!-- Stems -->
+  <path d="M52 94 C58 60 80 32 104 24" stroke="#4e9a7b" stroke-width="6" stroke-linecap="round"/>
+  <path d="M110 96 C106 70 104 46 104 24" stroke="#4e9a7b" stroke-width="6" stroke-linecap="round"/>
+  <path d="M52 94 C58 60 80 32 104 24" stroke="#352824" stroke-width="2.5" stroke-linecap="round" opacity="0.25"/>
+  <!-- Cute leaf -->
+  <path d="M104 26 C126 18 142 30 136 46 C120 50 106 42 104 26 Z" fill="#4e9a7b" stroke="#352824" stroke-width="4.2" stroke-linejoin="round"/>
+  <!-- Left cherry -->
+  <circle cx="48" cy="112" r="28" fill="#ee6c7f" stroke="#352824" stroke-width="4.5"/>
+  <path d="M35 102 C38 94 46 92 50 94" stroke="#fffdfa" stroke-width="5.5" stroke-linecap="round" opacity="0.8"/>
+  <!-- Right cherry -->
+  <circle cx="110" cy="114" r="28" fill="#d9465b" stroke="#352824" stroke-width="4.5"/>
+  <path d="M97 104 C100 96 108 94 112 96" stroke="#fffdfa" stroke-width="5.5" stroke-linecap="round" opacity="0.8"/>
+  <!-- Tiny bow at stem join -->
+  <circle cx="104" cy="26" r="5.5" fill="#f6c959" stroke="#352824" stroke-width="3.2"/>
+</svg>

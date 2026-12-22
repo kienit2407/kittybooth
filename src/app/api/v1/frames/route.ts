@@ -1,0 +1,145 @@
+import { and, desc, eq, ilike, or, sql, type SQL } from "drizzle-orm";
+import { NextResponse, type NextRequest } from "next/server";
+import { z } from "zod";
+import { getDb } from "@/lib/db";
+import { categories, frames } from "@/lib/db/schema";
+
+export const dynamic = "force-dynamic";
+
+const framesQuerySchema = z.object({
+  category: z.string().trim().min(1).max(64).optional(),
+  q: z.string().trim().min(1).max(100).optional(),
+  shape: z.enum(["square", "bigrectangle", "grid", "custom"]).optional(),
+  layout: z.enum(["standard", "custom_5"]).optional(),
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(100).default(24),
+});
+
+function pickParam(searchParams: URLSearchParams, key: string): string | undefined {
+  const val = searchParams.get(key)?.trim();
+  return val ? val : undefined;
+}
+
+export async function GET(request: NextRequest) {
+  const { searchParams } = new URL(request.url);
+  const parsed = framesQuerySchema.safeParse({
+    category: pickParam(searchParams, "category"),
+    q: pickParam(searchParams, "q"),
+    shape: pickParam(searchParams, "shape"),
+    layout: pickParam(searchParams, "layout"),
+    page: pickParam(searchParams, "page"),
+    limit: pickParam(searchParams, "limit"),
+  });
+
+  if (!parsed.success) {
+    return NextResponse.json(
+      {
+        error: "Tham số truy vấn khung ảnh không hợp lệ.",
+        issues: parsed.error.issues.map((issue) => ({
+          path: issue.path.join("."),
+          message: issue.message,
+        })),
+      },
+      { status: 400 },
+    );
+  }
+
+  const { category, q, shape, layout, page, limit } = parsed.data;
+  const conditions: SQL[] = [eq(categories.isActive, true)];
+
+  if (category) {
+    if (/^\d+$/.test(category)) {
+      conditions.push(eq(categories.id, Number(category)));
+    } else {
+      conditions.push(eq(categories.slug, category.toLowerCase()));
+    }
+  }
+
+  if (q) {
+    const pattern = `%${q.replace(/[%_\\]/g, "\\$&")}%`;
+    const searchCond = or(ilike(frames.name, pattern), ilike(categories.name, pattern));
+    if (searchCond) {
+      conditions.push(searchCond);
+    }
+  }
+
+  if (shape) {
+    conditions.push(eq(frames.frameShape, shape));
+  }
+
+  if (layout) {
+    conditions.push(eq(frames.layoutType, layout));
+  }
+
+  try {
+    const db = getDb();
+    const whereClause = and(...conditions);
+    const offset = (page - 1) * limit;
+
+    const [countRows, rows] = await Promise.all([
+      db
+        .select({ total: sql<number>`count(*)::int` })
+        .from(frames)
+        .innerJoin(categories, eq(frames.categoryId, categories.id))
+        .where(whereClause),
+      db
+        .select({
+          id: frames.id,
+          name: frames.name,
+          sourceFilename: frames.sourceFilename,
+          frameShape: frames.frameShape,
+          layoutType: frames.layoutType,
+          imageUrl: frames.imageUrl,
+          thumbnailUrl: frames.thumbnailUrl,
+          canvasWidth: frames.canvasWidth,
+          canvasHeight: frames.canvasHeight,
+          slots: frames.slots,
+          isPro: frames.isPro,
+          isVerified: frames.isVerified,
+          createdAt: frames.createdAt,
+          category: {
+            id: categories.id,
+            name: categories.name,
+            slug: categories.slug,
+          },
+        })
+        .from(frames)
+        .innerJoin(categories, eq(frames.categoryId, categories.id))
+        .where(whereClause)
+        .orderBy(desc(frames.id))
+        .limit(limit)
+        .offset(offset),
+    ]);
+
+    const total = countRows[0]?.total ?? 0;
+    const totalPages = Math.max(1, Math.ceil(total / limit));
+
+    return NextResponse.json(
+      {
+        data: rows.map((row) => ({
+          ...row,
+          slotCount: row.slots.length,
+        })),
+        pagination: {
+          page,
+          limit,
+          total,
+          totalPages,
+          hasMore: page < totalPages,
+        },
+      },
+      {
+        status: 200,
+        headers: {
+          "Cache-Control": "public, s-maxage=30, stale-while-revalidate=120",
+        },
+      },
+    );
+  } catch (err) {
+    console.error("[GET /api/v1/frames]", err);
+    return NextResponse.json(
+      { error: "Không thể tải danh sách khung ảnh." },
+      { status: 500 },
+    );
+  }
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <!-- Die-cut sticker halo -->
+  <g fill="#fffdfa" stroke="#fffdfa" stroke-width="16" stroke-linejoin="round">
+    <path d="M74 18 C78 52 90 64 124 68 C90 72 78 84 74 118 C70 84 58 72 24 68 C58 64 70 52 74 18 Z"/>
+    <path d="M124 96 C126 112 132 118 148 120 C132 122 126 128 124 144 C122 128 116 122 100 120 C116 118 122 112 124 96 Z"/>
+    <path d="M36 108 C38 118 42 122 52 124 C42 126 38 130 36 140 C34 130 30 126 20 124 C30 122 34 118 36 108 Z"/>
+  </g>
+  <!-- Main butter 4-point sparkle -->
+  <path d="M74 18 C78 52 90 64 124 68 C90 72 78 84 74 118 C70 84 58 72 24 68 C58 64 70 52 74 18 Z" fill="#f6c959" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="74" cy="68" r="7" fill="#fffdfa"/>
+  <!-- Medium strawberry sparkle -->
+  <path d="M124 96 C126 112 132 118 148 120 C132 122 126 128 124 144 C122 128 116 122 100 120 C116 118 122 112 124 96 Z" fill="#ee6c7f" stroke="#352824" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Mini lavender sparkle -->
+  <path d="M36 108 C38 118 42 122 52 124 C42 126 38 130 36 140 C34 130 30 126 20 124 C30 122 34 118 36 108 Z" fill="#8c74cf" stroke="#352824" stroke-width="3.8" stroke-linejoin="round"/>
+  <circle cx="122" cy="34" r="5" fill="#ff9e7d" stroke="#352824" stroke-width="3"/>
+</svg>

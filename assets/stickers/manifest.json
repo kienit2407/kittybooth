@@ -1,0 +1,18 @@
+[
+  { "file": "cat-ears-pink.svg", "name": "Tai Mèo Dâu Tây", "category": "kitty", "sort_order": 1 },
+  { "file": "cat-paw-peach.svg", "name": "Dấu Chân Mèo Đào", "category": "kitty", "sort_order": 2 },
+  { "file": "kitty-peek-head.svg", "name": "Bé Mèo Cười Tít", "category": "kitty", "sort_order": 3 },
+  { "file": "cat-fish-biscuit.svg", "name": "Bánh Cá Mèo Cưng", "category": "kitty", "sort_order": 4 },
+  { "file": "strawberry-bow.svg", "name": "Nơ Dâu Chấm Bi", "category": "cute", "sort_order": 5 },
+  { "file": "pastel-heart-duo.svg", "name": "Trái Tim Pastel Đôi", "category": "cute", "sort_order": 6 },
+  { "file": "butter-star-smile.svg", "name": "Ngôi Sao Bơ Cười", "category": "cute", "sort_order": 7 },
+  { "file": "fluffy-cloud-blush.svg", "name": "Đám Mây Má Hồng", "category": "cute", "sort_order": 8 },
+  { "file": "sparkle-trio.svg", "name": "Lấp Lánh Ba Tia", "category": "sparkle", "sort_order": 9 },
+  { "file": "cherry-duo.svg", "name": "Chùm Cherry Ngọt", "category": "sparkle", "sort_order": 10 },
+  { "file": "ribbon-banner-pink.svg", "name": "Ruy-Băng Hồng Dâu", "category": "sparkle", "sort_order": 11 },
+  { "file": "flower-daisy-butter.svg", "name": "Hoa Cúc Kem Bơ", "category": "sparkle", "sort_order": 12 },
+  { "file": "stamp-kittybooth.svg", "name": "Tem Tròn KittyBooth", "category": "stamp", "sort_order": 13 },
+  { "file": "stamp-love-note.svg", "name": "Tem Bưu Thiếp Tim", "category": "stamp", "sort_order": 14 },
+  { "file": "tape-washi-gingham.svg", "name": "Băng Keo Caro Dâu", "category": "stamp", "sort_order": 15 },
+  { "file": "badge-bestie.svg", "name": "Nhãn Dán Bestie", "category": "stamp", "sort_order": 16 }
+]

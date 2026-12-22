@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 130" fill="none">
+  <!-- Die-cut sticker halo -->
+  <path d="M44 106 C26 106 16 92 20 76 C22 65 31 58 42 58 C46 38 64 26 84 30 C98 20 124 24 134 44 C150 46 162 60 160 78 C158 96 144 106 126 106 Z" fill="#fffdfa" stroke="#fffdfa" stroke-width="16" stroke-linejoin="round"/>
+  <!-- Pastel sky cloud -->
+  <path d="M44 106 C26 106 16 92 20 76 C22 65 31 58 42 58 C46 38 64 26 84 30 C98 20 124 24 134 44 C150 46 162 60 160 78 C158 96 144 106 126 106 Z" fill="#e6f0fc" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Fluffy shadow -->
+  <path d="M36 96 C62 102 118 102 144 94" stroke="#5b8fd4" stroke-width="6" stroke-linecap="round" opacity="0.28"/>
+  <!-- Sleepy happy face -->
+  <path d="M64 72 C67 67 73 67 76 72" stroke="#352824" stroke-width="3.8" stroke-linecap="round"/>
+  <path d="M104 72 C107 67 113 67 116 72" stroke="#352824" stroke-width="3.8" stroke-linecap="round"/>
+  <ellipse cx="60" cy="82" rx="8" ry="5" fill="#ee6c7f" opacity="0.45"/>
+  <ellipse cx="120" cy="82" rx="8" ry="5" fill="#ee6c7f" opacity="0.45"/>
+  <path d="M84 78 C87 83 93 83 96 78" stroke="#352824" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 80" fill="none">
+  <!-- Torn washi tape body -->
+  <g transform="rotate(-3 110 40)">
+    <path d="M14 16 L206 16 L200 28 L207 40 L199 52 L206 64 L14 64 L20 52 L13 40 L21 28 Z" fill="#fffaf0" stroke="#352824" stroke-width="3.8" stroke-linejoin="round" opacity="0.96"/>
+    <!-- Gingham pastel stripes -->
+    <rect x="24" y="19" width="172" height="14" fill="#ee6c7f" opacity="0.28"/>
+    <rect x="24" y="47" width="172" height="14" fill="#ee6c7f" opacity="0.28"/>
+    <rect x="42" y="19" width="18" height="42" fill="#ee6c7f" opacity="0.28"/>
+    <rect x="82" y="19" width="18" height="42" fill="#ee6c7f" opacity="0.28"/>
+    <rect x="122" y="19" width="18" height="42" fill="#ee6c7f" opacity="0.28"/>
+    <rect x="162" y="19" width="18" height="42" fill="#ee6c7f" opacity="0.28"/>
+    <!-- Tiny cute hearts along center -->
+    <circle cx="71" cy="40" r="3.5" fill="#ee6c7f"/>
+    <circle cx="111" cy="40" r="3.5" fill="#f6c959"/>
+    <circle cx="151" cy="40" r="3.5" fill="#ee6c7f"/>
+  </g>
+</svg>

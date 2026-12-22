@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 130" fill="none">
+  <!-- Die-cut sticker halo -->
+  <path d="M18 66 C34 32 76 22 114 40 C128 46 138 54 142 58 L162 36 C166 48 166 84 162 96 L142 74 C138 78 128 86 114 92 C76 110 34 100 18 66 Z" fill="#fffdfa" stroke="#fffdfa" stroke-width="16" stroke-linejoin="round"/>
+  <!-- Fish biscuit body -->
+  <path d="M20 66 C36 32 76 22 114 40 C128 46 138 54 142 58 L160 38 C164 50 164 82 160 94 L142 74 C138 78 128 86 114 92 C76 110 36 100 20 66 Z" fill="#f6c959" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Wafer gill line & scales -->
+  <path d="M62 38 C54 54 54 78 62 94" stroke="#d6a330" stroke-width="4" stroke-linecap="round"/>
+  <path d="M78 52 C84 56 84 64 78 68 M96 48 C102 52 102 60 96 64 M96 68 C102 72 102 80 96 84 M114 58 C120 62 120 70 114 74" stroke="#d6a330" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- Cute face -->
+  <circle cx="42" cy="58" r="4.5" fill="#352824"/>
+  <circle cx="40.5" cy="56.5" r="1.6" fill="#fffdfa"/>
+  <ellipse cx="48" cy="70" rx="6" ry="3.8" fill="#ee6c7f" opacity="0.55"/>
+  <path d="M30 72 C34 76 40 76 43 72" stroke="#352824" stroke-width="3" stroke-linecap="round"/>
+  <!-- Mini heart bubble -->
+  <path d="M18 32 C18 27 24 25 27 29 C30 25 36 27 36 32 C36 38 27 44 27 44 C27 44 18 38 18 32 Z" fill="#ee6c7f" stroke="#352824" stroke-width="3" stroke-linejoin="round"/>
+</svg>

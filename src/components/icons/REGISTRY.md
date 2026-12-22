@@ -1,0 +1,76 @@
+# KittyBooth Custom SVG Icon Registry
+
+**Iron Rule:** Every interactive function has its own unique hand-drawn SVG component in `src/components/icons/` (`viewBox="0 0 24 24"`). Never install external icon libraries (`lucide-react`, `heroicons`, `react-icons`) and never reuse one icon across two distinct functions.
+
+## Tier 1 — Duotone Cat-Accented Icons (Nav, Landing, Tabs, Bento Cards)
+Driven by CSS variables (`--ni-main`, `--ni-soft`, `--ni-cut`, `--ni-eye`) with `.ni-icon` hover lift and `.ni-ears` hover ear-wiggle.
+
+| File | Component | Dedicated Function |
+| --- | --- | --- |
+| `StudioCameraNavIcon.tsx` | `StudioCameraNavIcon` | Primary Studio Capture navigation / CTA |
+| `GalleryAlbumNavIcon.tsx` | `GalleryAlbumNavIcon` | "Ảnh đã chụp" local gallery navigation / card |
+| `FrameCatalogNavIcon.tsx` | `FrameCatalogNavIcon` | Frame catalog / Khung ảnh navigation / tab |
+| `AdminShieldNavIcon.tsx` | `AdminShieldNavIcon` | Admin dashboard portal navigation / header badge |
+| `AdminCategoriesTabIcon.tsx` | `AdminCategoriesTabIcon` | Admin Categories management tab |
+| `AdminStickersTabIcon.tsx` | `AdminStickersTabIcon` | Admin Stickers management tab |
+
+## Tier 2 — Crisp `2.2px` Rounded-Stroke Icons (Camera/Editor Toolbar & UI Chrome)
+Driven by `currentColor`, `strokeWidth={2.2}`, `strokeLinecap="round"`, `strokeLinejoin="round"`.
+
+| File | Component | Dedicated Function |
+| --- | --- | --- |
+| `CloseModalIcon.tsx` | `CloseModalIcon` | Close dialog / modal panel button |
+| `DismissToastIcon.tsx` | `DismissToastIcon` | Dismiss toast notification button |
+| `ToastSuccessIcon.tsx` | `ToastSuccessIcon` | Success toast badge |
+| `ToastErrorIcon.tsx` | `ToastErrorIcon` | Error toast badge |
+| `ToastWarningIcon.tsx` | `ToastWarningIcon` | Warning toast badge |
+| `ToastInfoIcon.tsx` | `ToastInfoIcon` | Info toast badge |
+| `RetryActionIcon.tsx` | `RetryActionIcon` | Retry failed load / error boundary recovery |
+| `ReturnHomeIcon.tsx` | `ReturnHomeIcon` | Navigate back to home from 404 / error / login |
+| `OfflineCloudIcon.tsx` | `OfflineCloudIcon` | Offline status banner indicator |
+| `GoogleSignInIcon.tsx` | `GoogleSignInIcon` | Admin Google OAuth login action |
+| `AdminSignOutIcon.tsx` | `AdminSignOutIcon` | Admin logout action |
+| `HealthPulseIcon.tsx` | `HealthPulseIcon` | Live DB & R2 system health indicator |
+| `SearchCatalogIcon.tsx` | `SearchCatalogIcon` | Search input icon in Admin catalog filters |
+| `FilterUnverifiedIcon.tsx` | `FilterUnverifiedIcon` | Quick filter toggle for unverified frames |
+| `VerifiedBadgeIcon.tsx` | `VerifiedBadgeIcon` | Verified frame status badge |
+| `PendingBadgeIcon.tsx` | `PendingBadgeIcon` | Pending / unverified frame status badge |
+| `AddItemIcon.tsx` | `AddItemIcon` | Create new Frame / Category / Sticker primary action |
+| `EditSlotsIcon.tsx` | `EditSlotsIcon` | Open Konva Visual Slot Editor for a frame |
+| `EditRecordIcon.tsx` | `EditRecordIcon` | Edit metadata on Frame / Category / Sticker row |
+| `DeleteRecordIcon.tsx` | `DeleteRecordIcon` | Delete record action opening confirmation dialog |
+| `UploadAssetIcon.tsx` | `UploadAssetIcon` | Dropzone asset upload prompt |
+| `SelectChevronIcon.tsx` | `SelectChevronIcon` | Custom Radix Select dropdown chevron |
+| `SelectCheckIcon.tsx` | `SelectCheckIcon` | Custom Radix Select selected checkmark |
+| `SaveChangesIcon.tsx` | `SaveChangesIcon` | Save draft action in Slot Editor |
+| `ApproveFrameIcon.tsx` | `ApproveFrameIcon` | Save & verify frame (`is_verified = true`) action |
+| `AddSlotIcon.tsx` | `AddSlotIcon` | Add a new photo slot in Konva Slot Editor |
+| `RemoveSlotIcon.tsx` | `RemoveSlotIcon` | Remove selected slot in Konva Slot Editor |
+| `MoveSlotUpIcon.tsx` | `MoveSlotUpIcon` | Move slot index earlier in order |
+| `MoveSlotDownIcon.tsx` | `MoveSlotDownIcon` | Move slot index later in order |
+| `PreviewSampleIcon.tsx` | `PreviewSampleIcon` | Toggle 2-layer 2.5% bleed sample photo preview |
+| `BackToListIcon.tsx` | `BackToListIcon` | Return from Konva Slot Editor to Admin list |
+| `ResetRotationIcon.tsx` | `ResetRotationIcon` | Reset selected slot rotation back to `0°` |
+| `PrevPageIcon.tsx` | `PrevPageIcon` | Table pagination previous page button |
+| `NextPageIcon.tsx` | `NextPageIcon` | Table pagination next page button |
+| `FlipCameraIcon.tsx` | `FlipCameraIcon` | Switch between front and rear camera in Studio Capture |
+| `FillLightIcon.tsx` | `FillLightIcon` | Toggle screen edge fill light in Studio Capture |
+| `LevelerGuideIcon.tsx` | `LevelerGuideIcon` | Toggle horizon leveler guide in Studio Capture |
+| `GridOverlayIcon.tsx` | `GridOverlayIcon` | Toggle 3x3 composition grid in Studio Capture |
+| `TimerCountdownIcon.tsx` | `TimerCountdownIcon` | Cycle countdown shutter timer (3s/5s/10s/off) |
+| `MirrorFlipIcon.tsx` | `MirrorFlipIcon` | Toggle horizontal mirror preview & capture |
+| `BeautySparkleIcon.tsx` | `BeautySparkleIcon` | Open Level-1 WebGL Beauty bottom sheet |
+| `RecordVideoIcon.tsx` | `RecordVideoIcon` | Start/stop behind-the-scenes MediaRecorder video |
+| `PoseGuideIcon.tsx` | `PoseGuideIcon` | Cycle solo/couple/group pose guide silhouettes |
+| `SoundOnIcon.tsx` | `SoundOnIcon` | Sound active indicator & mute toggle |
+| `SoundMutedIcon.tsx` | `SoundMutedIcon` | Sound muted indicator & unmute toggle |
+| `ExpandToolbarIcon.tsx` | `ExpandToolbarIcon` | Expand/collapse right vertical capture toolbar |
+| `UploadSlotPhotoIcon.tsx` | `UploadSlotPhotoIcon` | Mix Mode upload photo from device gallery |
+| `RetakeShotIcon.tsx` | `RetakeShotIcon` | Mark specific captured slot for retake |
+| `DeleteShotIcon.tsx` | `DeleteShotIcon` | Remove a single captured shot from strip |
+| `GhostOverlayIcon.tsx` | `GhostOverlayIcon` | Toggle translucent Idol Ghost Overlay in Flow B |
+| `FramePickerIcon.tsx` | `FramePickerIcon` | Open frame picker bottom sheet in Flow B |
+| `LayoutModeIcon.tsx` | `LayoutModeIcon` | Open Flow A layout & Shoot Extra bottom sheet |
+| `ProceedEditorIcon.tsx` | `ProceedEditorIcon` | Proceed from Capture to Studio Editor |
+| `DownloadClipIcon.tsx` | `DownloadClipIcon` | Download recorded behind-the-scenes video clip |
+| `CameraPermissionIcon.tsx` | `CameraPermissionIcon` | Request camera permission CTA on Pre-prompt |

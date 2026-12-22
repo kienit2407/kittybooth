@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <!-- Die-cut sticker halo -->
+  <path d="M80 16 L97 54 L138 59 C142 60 144 65 141 68 L111 96 L119 136 C120 140 115 144 111 142 L80 122 L49 142 C45 144 40 140 41 136 L49 96 L19 68 C16 65 18 60 22 59 L63 54 Z" fill="#fffdfa" stroke="#fffdfa" stroke-width="16" stroke-linejoin="round"/>
+  <!-- Chubby star body -->
+  <path d="M80 18 L97 54 L138 59 C142 60 144 65 141 68 L111 96 L119 136 C120 140 115 144 111 142 L80 122 L49 142 C45 144 40 140 41 136 L49 96 L19 68 C16 65 18 60 22 59 L63 54 Z" fill="#f6c959" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Soft highlight -->
+  <path d="M80 32 L89 51" stroke="#fffdfa" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+  <!-- Cute smiling face -->
+  <circle cx="66" cy="84" r="4.8" fill="#352824"/>
+  <circle cx="94" cy="84" r="4.8" fill="#352824"/>
+  <circle cx="64.5" cy="82.5" r="1.7" fill="#fffdfa"/>
+  <circle cx="92.5" cy="82.5" r="1.7" fill="#fffdfa"/>
+  <ellipse cx="58" cy="94" rx="6.5" ry="4" fill="#ee6c7f" opacity="0.5"/>
+  <ellipse cx="102" cy="94" rx="6.5" ry="4" fill="#ee6c7f" opacity="0.5"/>
+  <path d="M72 94 C76 100 84 100 88 94" stroke="#352824" stroke-width="3.8" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,127 @@
+import { z } from "zod";
+import { frameSlotSchema } from "@/lib/db/schema";
+import type { StudioCategory, StudioFrame } from "./studio-types";
+
+const studioCategorySchema = z.object({
+  id: z.number().int(),
+  name: z.string(),
+  slug: z.string(),
+  sortOrder: z.number().int(),
+  frameCount: z.number().int(),
+});
+
+const studioFrameSchema = z.object({
+  id: z.number().int(),
+  name: z.string(),
+  sourceFilename: z.string(),
+  frameShape: z.string(),
+  layoutType: z.string(),
+  imageUrl: z.string().url(),
+  thumbnailUrl: z.string().url(),
+  canvasWidth: z.number().int().positive(),
+  canvasHeight: z.number().int().positive(),
+  slots: z.array(frameSlotSchema),
+  slotCount: z.number().int().min(0),
+  isPro: z.boolean(),
+  isVerified: z.boolean(),
+  category: z.object({
+    id: z.number().int(),
+    name: z.string(),
+    slug: z.string(),
+  }),
+});
+
+const categoriesResponseSchema = z.object({
+  data: z.array(studioCategorySchema),
+});
+
+const framesResponseSchema = z.object({
+  data: z.array(studioFrameSchema),
+  pagination: z.object({
+    page: z.number().int(),
+    limit: z.number().int(),
+    total: z.number().int(),
+    totalPages: z.number().int(),
+    hasMore: z.boolean(),
+  }),
+});
+
+const singleFrameResponseSchema = z.object({
+  data: studioFrameSchema,
+});
+
+export interface StudioFramesPage {
+  readonly items: readonly StudioFrame[];
+  readonly total: number;
+  readonly page: number;
+  readonly hasMore: boolean;
+}
+
+export async function fetchStudioCategories(
+  signal?: AbortSignal,
+): Promise<readonly StudioCategory[]> {
+  const res = await fetch("/api/v1/categories", { signal });
+  if (!res.ok) {
+    throw new Error("Không thể tải danh mục khung ảnh.");
+  }
+  const json: unknown = await res.json();
+  const parsed = categoriesResponseSchema.safeParse(json);
+  if (!parsed.success) {
+    throw new Error("Dữ liệu danh mục khung ảnh không hợp lệ.");
+  }
+  return parsed.data.data;
+}
+
+export async function fetchStudioFrames(params: {
+  category?: string;
+  q?: string;
+  page?: number;
+  limit?: number;
+  signal?: AbortSignal;
+}): Promise<StudioFramesPage> {
+  const search = new URLSearchParams();
+  if (params.category && params.category !== "all") {
+    search.set("category", params.category);
+  }
+  if (params.q?.trim()) {
+    search.set("q", params.q.trim());
+  }
+  search.set("page", String(params.page ?? 1));
+  search.set("limit", String(params.limit ?? 24));
+
+  const res = await fetch(`/api/v1/frames?${search.toString()}`, {
+    signal: params.signal,
+  });
+  if (!res.ok) {
+    throw new Error("Không thể tải danh sách khung ảnh.");
+  }
+  const json: unknown = await res.json();
+  const parsed = framesResponseSchema.safeParse(json);
+  if (!parsed.success) {
+    throw new Error("Dữ liệu danh sách khung ảnh không hợp lệ.");
+  }
+
+  return {
+    items: parsed.data.data,
+    total: parsed.data.pagination.total,
+    page: parsed.data.pagination.page,
+    hasMore: parsed.data.pagination.hasMore,
+  };
+}
+
+export async function fetchStudioFrameById(
+  frameId: number,
+  signal?: AbortSignal,
+): Promise<StudioFrame | null> {
+  const res = await fetch(`/api/v1/frames/${frameId}`, { signal });
+  if (res.status === 404) return null;
+  if (!res.ok) {
+    throw new Error("Không thể tải khung ảnh đã chọn.");
+  }
+  const json: unknown = await res.json();
+  const parsed = singleFrameResponseSchema.safeParse(json);
+  if (!parsed.success) {
+    throw new Error("Dữ liệu khung ảnh không hợp lệ.");
+  }
+  return parsed.data.data;
+}

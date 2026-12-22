@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <!-- Die-cut sticker halo -->
+  <g fill="#fffdfa" stroke="#fffdfa" stroke-width="18">
+    <circle cx="80" cy="36" r="24"/>
+    <circle cx="118" cy="58" r="24"/>
+    <circle cx="118" cy="102" r="24"/>
+    <circle cx="80" cy="124" r="24"/>
+    <circle cx="42" cy="102" r="24"/>
+    <circle cx="42" cy="58" r="24"/>
+  </g>
+  <!-- 6 soft cream petals -->
+  <circle cx="80" cy="38" r="22" fill="#fffaf0" stroke="#352824" stroke-width="4.5"/>
+  <circle cx="116" cy="59" r="22" fill="#fffaf0" stroke="#352824" stroke-width="4.5"/>
+  <circle cx="116" cy="101" r="22" fill="#fffaf0" stroke="#352824" stroke-width="4.5"/>
+  <circle cx="80" cy="122" r="22" fill="#fffaf0" stroke="#352824" stroke-width="4.5"/>
+  <circle cx="44" cy="101" r="22" fill="#fffaf0" stroke="#352824" stroke-width="4.5"/>
+  <circle cx="44" cy="59" r="22" fill="#fffaf0" stroke="#352824" stroke-width="4.5"/>
+  <!-- Inner petal softness -->
+  <circle cx="80" cy="80" r="30" fill="#fffaf0"/>
+  <!-- Butter smiling center -->
+  <circle cx="80" cy="80" r="25" fill="#f6c959" stroke="#352824" stroke-width="4.5"/>
+  <circle cx="71" cy="76" r="3.6" fill="#352824"/>
+  <circle cx="89" cy="76" r="3.6" fill="#352824"/>
+  <ellipse cx="66" cy="85" rx="4.5" ry="2.8" fill="#ee6c7f" opacity="0.55"/>
+  <ellipse cx="94" cy="85" rx="4.5" ry="2.8" fill="#ee6c7f" opacity="0.55"/>
+  <path d="M74 86 C77 90 83 90 86 86" stroke="#352824" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

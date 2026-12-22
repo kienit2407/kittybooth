@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" fill="none">
+  <!-- Die-cut sticker halo -->
+  <rect x="16" y="16" width="188" height="64" rx="32" fill="#fffdfa" stroke="#fffdfa" stroke-width="14"/>
+  <!-- 3D bottom lip pill badge -->
+  <rect x="18" y="22" width="184" height="58" rx="29" fill="#d6a330"/>
+  <rect x="18" y="16" width="184" height="58" rx="29" fill="#f6c959" stroke="#352824" stroke-width="4.5"/>
+  <!-- Inner dashed ring -->
+  <rect x="27" y="24" width="166" height="42" rx="21" fill="none" stroke="#fffdfa" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <!-- Mini heart left & star right -->
+  <path d="M40 44 C40 39 46 37 49 41 C52 37 58 39 58 44 C58 50 49 56 49 56 C49 56 40 50 40 44 Z" fill="#ee6c7f" stroke="#352824" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M171 36 L174 43 L181 45 L174 47 L171 54 L168 47 L161 45 L168 43 Z" fill="#fffdfa" stroke="#352824" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Bold rounded text -->
+  <text x="110" y="52" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="22" font-weight="900" letter-spacing="1.5" fill="#352824">BESTIE</text>
+</svg>

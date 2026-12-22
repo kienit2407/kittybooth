@@ -1,0 +1,445 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   KittyBooth Design Tokens — Warm Cream Pastel + Strawberry/Peach & Butter
+   Measured & adapted from DESIGN_REFERENCE.md + production-ui-ux-craft
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* --- Surfaces (Landing warm cream vs Calm Studio) --- */
+  --kb-paper: #fffaf0;
+  --kb-paper-grid: #f5ecdc;
+  --kb-paper-deep: #eadcc5;
+  --kb-surface-card: #fffefa;
+  --kb-surface-studio: #fcfaf5;
+  --kb-surface-studio-panel: #ffffff;
+  --kb-surface-input: #fffcf6;
+  --kb-scrim: rgba(35, 25, 22, 0.42);
+
+  /* --- Ink & Borders --- */
+  --kb-ink: #352824;
+  --kb-ink-deep: #231916;
+  --kb-ink-soft: #7d6c65;
+  --kb-ink-muted: #9e8e86;
+  --kb-ink-line: #e8dccb;
+  --kb-ink-line-strong: #d7c5ae;
+
+  /* --- Brand Accents: Strawberry / Peach / Butter --- */
+  --kb-strawberry: #ee6c7f;
+  --kb-strawberry-deep: #cc4c61;
+  --kb-strawberry-soft: #ffe5e9;
+  --kb-strawberry-fg: #fffdfa;
+
+  --kb-peach: #ff9e7d;
+  --kb-peach-deep: #db7958;
+  --kb-peach-soft: #fff0e6;
+
+  --kb-butter: #f6c959;
+  --kb-butter-deep: #d6a330;
+  --kb-butter-soft: #fff6d6;
+  --kb-butter-fg: #352824;
+
+  /* --- Complementary Pastel Bento Palette --- */
+  --kb-mint: #4e9a7b;
+  --kb-mint-deep: #39785e;
+  --kb-mint-soft: #e3f4ec;
+
+  --kb-sky: #5b8fd4;
+  --kb-sky-deep: #416eae;
+  --kb-sky-soft: #e6f0fc;
+
+  --kb-lavender: #8c74cf;
+  --kb-lavender-deep: #6b54ad;
+  --kb-lavender-soft: #f0ebfc;
+
+  /* --- Semantic States --- */
+  --kb-success: #2f8f5b;
+  --kb-success-soft: #e3f6eb;
+  --kb-success-edge: #226e45;
+
+  --kb-danger: #d9465b;
+  --kb-danger-soft: #fde7ea;
+  --kb-danger-edge: #b23043;
+
+  --kb-warning: #c97e16;
+  --kb-warning-soft: #fef3d9;
+  --kb-warning-edge: #a4630d;
+
+  --kb-info: #3a76b8;
+  --kb-info-soft: #e6f1fc;
+  --kb-info-edge: #2b5a8f;
+
+  --kb-focus-ring: #ee6c7f;
+
+  /* --- Concentric Radii Scale --- */
+  --kb-radius-sm: 8px;
+  --kb-radius-control: 12px;
+  --kb-radius-tile: 16px;
+  --kb-radius-card: 20px;
+  --kb-radius-bento: 28px;
+  --kb-radius-pill: 999px;
+
+  /* --- Selective 3D Bottom-Lip & Soft Shadows --- */
+  --kb-shadow-soft: 0 18px 38px -30px rgba(53, 40, 36, 0.35), 0 1px 0 rgba(53, 40, 36, 0.06);
+  --kb-shadow-btn-primary: 0 4px 0 var(--kb-strawberry-deep), 0 12px 22px -14px rgba(204, 76, 97, 0.55);
+  --kb-shadow-btn-primary-pressed: 0 1px 0 var(--kb-strawberry-deep), 0 4px 10px -8px rgba(204, 76, 97, 0.45);
+  --kb-shadow-btn-butter: 0 4px 0 var(--kb-butter-deep), 0 12px 22px -14px rgba(214, 163, 48, 0.5);
+  --kb-shadow-btn-butter-pressed: 0 1px 0 var(--kb-butter-deep), 0 4px 10px -8px rgba(214, 163, 48, 0.4);
+  --kb-shadow-btn-neutral: 0 3px 0 var(--kb-ink-line-strong), 0 8px 18px -14px rgba(53, 40, 36, 0.25);
+  --kb-shadow-btn-neutral-pressed: 0 1px 0 var(--kb-ink-line-strong);
+  --kb-shadow-bento: 0 6px 0 var(--kb-bento-edge, var(--kb-ink-line-strong)), 0 20px 28px -18px rgba(53, 40, 36, 0.2);
+  --kb-shadow-bento-hover: 0 10px 0 var(--kb-bento-edge, var(--kb-ink-line-strong)), 0 26px 32px -18px rgba(53, 40, 36, 0.26);
+  --kb-shadow-toast: 0 5px 0 var(--kb-toast-edge, var(--kb-ink-line-strong)), 0 18px 30px -16px rgba(53, 40, 36, 0.28);
+
+  /* --- Motion Curves & Durations --- */
+  --kb-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --kb-ease-peek: cubic-bezier(0.3, 1.3, 0.5, 1);
+  --kb-ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --kb-ease-snappy: cubic-bezier(0.32, 0.72, 0, 1);
+  --kb-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --kb-dur-fast: 150ms;
+  --kb-dur-ui: 220ms;
+  --kb-dur-sheet: 300ms;
+  --kb-dur-spring: 450ms;
+
+  /* --- Fixed Z-Index Ladder (Never use ad-hoc z-[9999]) --- */
+  --z-base: 0;
+  --z-sticky: 20;
+  --z-header: 30;
+  --z-dropdown: 40;
+  --z-overlay: 50;
+  --z-modal: 60;
+  --z-popover: 70;
+  --z-toast: 80;
+
+  /* --- Custom Tier-1 Duotone Cat Icon Defaults --- */
+  --ni-main: var(--kb-strawberry);
+  --ni-soft: color-mix(in srgb, var(--ni-main) 45%, transparent);
+  --ni-cut: var(--kb-surface-card);
+  --ni-eye: var(--kb-ink-deep);
+}
+
+@theme inline {
+  --font-sans: var(--font-nunito), var(--font-be-vietnam-pro), system-ui, sans-serif;
+  --font-display: var(--font-nunito), var(--font-be-vietnam-pro), system-ui, sans-serif;
+  --font-body-alt: var(--font-be-vietnam-pro), var(--font-nunito), system-ui, sans-serif;
+
+  --color-kb-paper: var(--kb-paper);
+  --color-kb-paper-grid: var(--kb-paper-grid);
+  --color-kb-paper-deep: var(--kb-paper-deep);
+  --color-kb-card: var(--kb-surface-card);
+  --color-kb-studio: var(--kb-surface-studio);
+  --color-kb-studio-panel: var(--kb-surface-studio-panel);
+  --color-kb-input: var(--kb-surface-input);
+
+  --color-kb-ink: var(--kb-ink);
+  --color-kb-ink-deep: var(--kb-ink-deep);
+  --color-kb-ink-soft: var(--kb-ink-soft);
+  --color-kb-ink-muted: var(--kb-ink-muted);
+  --color-kb-line: var(--kb-ink-line);
+  --color-kb-line-strong: var(--kb-ink-line-strong);
+
+  --color-kb-strawberry: var(--kb-strawberry);
+  --color-kb-strawberry-deep: var(--kb-strawberry-deep);
+  --color-kb-strawberry-soft: var(--kb-strawberry-soft);
+  --color-kb-peach: var(--kb-peach);
+  --color-kb-peach-deep: var(--kb-peach-deep);
+  --color-kb-peach-soft: var(--kb-peach-soft);
+  --color-kb-butter: var(--kb-butter);
+  --color-kb-butter-deep: var(--kb-butter-deep);
+  --color-kb-butter-soft: var(--kb-butter-soft);
+  --color-kb-mint: var(--kb-mint);
+  --color-kb-mint-deep: var(--kb-mint-deep);
+  --color-kb-mint-soft: var(--kb-mint-soft);
+  --color-kb-sky: var(--kb-sky);
+  --color-kb-sky-deep: var(--kb-sky-deep);
+  --color-kb-sky-soft: var(--kb-sky-soft);
+  --color-kb-lavender: var(--kb-lavender);
+  --color-kb-lavender-deep: var(--kb-lavender-deep);
+  --color-kb-lavender-soft: var(--kb-lavender-soft);
+
+  --color-kb-success: var(--kb-success);
+  --color-kb-success-soft: var(--kb-success-soft);
+  --color-kb-danger: var(--kb-danger);
+  --color-kb-danger-soft: var(--kb-danger-soft);
+  --color-kb-warning: var(--kb-warning);
+  --color-kb-warning-soft: var(--kb-warning-soft);
+  --color-kb-info: var(--kb-info);
+  --color-kb-info-soft: var(--kb-info-soft);
+}
+
+/* ==========================================================================
+   Base Document & Custom Browser Defaults (Zero Default Smells)
+   ========================================================================== */
+
+html {
+  background-color: var(--kb-paper);
+  color: var(--kb-ink);
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--kb-paper);
+  color: var(--kb-ink);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  color: var(--kb-ink-deep);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* --- Brand Text Selection & Caret --- */
+::selection {
+  background-color: var(--kb-strawberry-soft);
+  color: var(--kb-ink-deep);
+}
+
+input, textarea {
+  caret-color: var(--kb-strawberry);
+}
+
+/* --- Accessible Keyboard-Only Focus Ring --- */
+:focus-visible {
+  outline: 2.5px solid var(--kb-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--kb-radius-sm);
+}
+
+/* --- Mobile Touch Hygiene --- */
+button,
+a,
+[role="button"],
+[role="tab"],
+summary {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+/* --- Autofill Neutralization --- */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--kb-surface-input) inset;
+  -webkit-text-fill-color: var(--kb-ink-deep);
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* --- Custom Thin Scrollbar --- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--kb-ink-line-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--kb-ink-line-strong);
+  border-radius: var(--kb-radius-pill);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--kb-ink-muted);
+}
+
+/* --- Custom Range Slider Fallback (zero native blue chrome) --- */
+input[type="range"].kb-range {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: var(--kb-radius-pill);
+  background: var(--kb-paper-grid);
+  cursor: pointer;
+}
+
+input[type="range"].kb-range::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--kb-radius-pill);
+  background: var(--kb-strawberry);
+  border: 3px solid var(--kb-surface-card);
+  box-shadow: 0 2px 0 var(--kb-strawberry-deep), 0 4px 10px rgba(53, 40, 36, 0.2);
+  transition: transform var(--kb-dur-fast) var(--kb-ease-spring);
+}
+
+input[type="range"].kb-range:active::-webkit-slider-thumb {
+  transform: scale(1.14);
+}
+
+/* ==========================================================================
+   KittyBooth Signature Interactive Surfaces & Tier-1 Icon Micro-Motion
+   ========================================================================== */
+
+.kb-bento-card {
+  border-radius: var(--kb-radius-bento);
+  box-shadow: var(--kb-shadow-bento);
+  transition:
+    transform var(--kb-dur-ui) var(--kb-ease-standard),
+    box-shadow var(--kb-dur-ui) var(--kb-ease-standard);
+}
+
+.kb-bento-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--kb-shadow-bento-hover);
+}
+
+.kb-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.kb-scroll-contain {
+  overscroll-behavior: contain;
+}
+
+.kb-checkerboard {
+  background-color: var(--kb-surface-card);
+  background-image:
+    linear-gradient(45deg, var(--kb-paper-grid) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--kb-paper-grid) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--kb-paper-grid) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--kb-paper-grid) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+/* --- Custom Tier-1 Duotone Cat Icons (.ni-icon) --- */
+.ni-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  transition: transform var(--kb-dur-ui) var(--kb-ease-standard);
+}
+
+.ni-ears {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.ni-eyes-open {
+  opacity: 1;
+  transition: opacity var(--kb-dur-fast) ease;
+}
+
+.ni-eyes-happy {
+  opacity: 0;
+  transition: opacity var(--kb-dur-fast) ease;
+}
+
+.group:hover .ni-icon,
+.ni-trigger:hover .ni-icon {
+  transform: translateY(-1.5px);
+}
+
+.group:hover .ni-ears,
+.ni-trigger:hover .ni-ears {
+  animation: ni-ear-wiggle 0.55s ease-in-out;
+}
+
+.group:hover .ni-eyes-open,
+.ni-trigger:hover .ni-eyes-open {
+  opacity: 0;
+}
+
+.group:hover .ni-eyes-happy,
+.ni-trigger:hover .ni-eyes-happy {
+  opacity: 1;
+}
+
+/* --- Keyframes --- */
+@keyframes ni-ear-wiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-7deg);
+  }
+  65% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes kb-mascot-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes kb-mascot-blink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes kb-skeleton-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.kb-mascot-bob {
+  animation: kb-mascot-bob 3.2s ease-in-out infinite;
+}
+
+.kb-mascot-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kb-mascot-blink 3.6s ease-in-out infinite;
+}
+
+.kb-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--kb-paper-grid) 25%,
+    var(--kb-surface-card) 50%,
+    var(--kb-paper-grid) 75%
+  );
+  background-size: 200% 100%;
+  animation: kb-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+/* --- Reduced Motion Compliance --- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
