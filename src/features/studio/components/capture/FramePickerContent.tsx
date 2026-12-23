@@ -1,7 +1,7 @@
 "use client";
 
+import { useState } from "react";
 import { SearchCatalogIcon } from "@/components/icons/SearchCatalogIcon";
-import { KittySlider } from "@/components/ui/KittySlider";
 import { KittySwitch } from "@/components/ui/KittySwitch";
 import { cn } from "@/lib/utils";
 import {
@@ -11,6 +11,7 @@ import {
   type StudioCategory,
   type StudioFrame,
 } from "../../core/studio-types";
+import { ContributeFrameDialog } from "../community/ContributeFrameDialog";
 import { FramePickerGrid } from "./FramePickerGrid";
 
 export interface FramePickerContentProps {
@@ -25,8 +26,8 @@ export interface FramePickerContentProps {
   searchQuery: string;
   loading: boolean;
   error: string | null;
-  ghostOverlayEnabled: boolean;
-  ghostOpacity: number;
+  ghostOverlayEnabled?: boolean;
+  ghostOpacity?: number;
   shootExtra: boolean;
   onSelectCategory: (slug: string) => void;
   onSelectLayoutPreset: (preset: FrameLayoutFilterPreset) => void;
@@ -35,8 +36,8 @@ export interface FramePickerContentProps {
   onResetFilters: () => void;
   onRetry: () => void;
   onSelectFrame: (frame: StudioFrame) => void;
-  onToggleGhost: (enabled: boolean) => void;
-  onChangeGhostOpacity: (opacity: number) => void;
+  onToggleGhost?: (enabled: boolean) => void;
+  onChangeGhostOpacity?: (opacity: number) => void;
   onToggleShootExtra: (enabled: boolean) => void;
   gridClassName?: string;
 }
@@ -60,8 +61,6 @@ export function FramePickerContent({
   searchQuery,
   loading,
   error,
-  ghostOverlayEnabled,
-  ghostOpacity,
   shootExtra,
   onSelectCategory,
   onSelectLayoutPreset,
@@ -70,45 +69,16 @@ export function FramePickerContent({
   onResetFilters,
   onRetry,
   onSelectFrame,
-  onToggleGhost,
-  onChangeGhostOpacity,
   onToggleShootExtra,
   gridClassName = "grid-cols-3 gap-2.5",
 }: FramePickerContentProps) {
+  const [contributeOpen, setContributeOpen] = useState(false);
   const baseSlots = activeFrame?.slots.length || activeFrame?.slotCount || 4;
 
   return (
     <div className="space-y-3">
-      {/* Compact Capture Helpers: Ghost Overlay + Shoot Extra */}
-      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-        <div className="space-y-2 rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-3">
-          <div className="flex items-center justify-between gap-2">
-            <div>
-              <p className="text-xs font-black text-[var(--kb-ink-deep)]">
-                Lớp khung mờ (Idol)
-              </p>
-              <p className="text-[11px] font-semibold text-[var(--kb-ink-soft)]">
-                Căn góc mặt chuẩn cùng nhân vật trong khung
-              </p>
-            </div>
-            <KittySwitch
-              checked={ghostOverlayEnabled}
-              onCheckedChange={onToggleGhost}
-              ariaLabel="Bật hoặc tắt lớp khung mờ"
-            />
-          </div>
-          {ghostOverlayEnabled && (
-            <KittySlider
-              label="Độ rõ khung mờ"
-              min={20}
-              max={85}
-              value={Math.round(ghostOpacity * 100)}
-              tone="strawberry"
-              onValueChange={(val) => onChangeGhostOpacity(val / 100)}
-            />
-          )}
-        </div>
-
+      {/* Top Quick Bar: Shoot Extra + Contribute Frame */}
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         <div className="flex items-center justify-between gap-2 rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-butter-soft)]/65 p-3">
           <div>
             <p className="text-xs font-black text-[var(--kb-ink-deep)]">
@@ -123,6 +93,24 @@ export function FramePickerContent({
             onCheckedChange={onToggleShootExtra}
             ariaLabel="Bật hoặc tắt chụp thêm 2 tấm"
           />
+        </div>
+
+        <div className="flex items-center justify-between gap-2 rounded-[var(--kb-radius-tile)] border border-[var(--kb-strawberry)]/35 bg-[var(--kb-strawberry-soft)]/40 p-3">
+          <div className="min-w-0">
+            <p className="text-xs font-black text-[var(--kb-ink-deep)]">
+              Đóng góp khung mới
+            </p>
+            <p className="mt-0.5 truncate text-[11px] font-bold text-[var(--kb-ink-soft)]">
+              Gửi thiết kế .PNG chờ duyệt
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setContributeOpen(true)}
+            className="min-h-9 shrink-0 cursor-pointer rounded-[var(--kb-radius-pill)] bg-[var(--kb-strawberry)] px-3 text-xs font-extrabold text-[var(--kb-strawberry-fg)] shadow-[0_2px_0_var(--kb-strawberry-deep)] transition-transform active:translate-y-[1px]"
+          >
+            Gửi khung
+          </button>
         </div>
       </div>
 
@@ -213,6 +201,10 @@ export function FramePickerContent({
         onRetry={onRetry}
         onSelectFrame={onSelectFrame}
         gridClassName={gridClassName}
+      />
+      <ContributeFrameDialog
+        open={contributeOpen}
+        onOpenChange={setContributeOpen}
       />
     </div>
   );

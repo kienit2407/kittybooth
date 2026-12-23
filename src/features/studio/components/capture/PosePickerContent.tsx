@@ -110,9 +110,6 @@ export function PosePickerContent({
                     {POSE_CATEGORY_LABELS[pose.category]}
                   </span>
                 </div>
-                <p className="mt-1.5 truncate px-0.5 text-xs font-extrabold text-[var(--kb-ink-deep)]">
-                  {pose.title}
-                </p>
               </button>
             );
           })}

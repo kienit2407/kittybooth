@@ -28,6 +28,7 @@ export interface SlotDrawGeometry {
   readonly cx: number;
   readonly cy: number;
   readonly rotationRad: number;
+  readonly photoRotationRad: number;
   readonly clipW: number;
   readonly clipH: number;
   readonly drawX: number;
@@ -62,19 +63,24 @@ export function computeSlotDrawGeometry(params: {
   const cx = (slot.x + slot.w / 2) * canvasWidth;
   const cy = (slot.y + slot.h / 2) * canvasHeight;
   const rotationRad = (slot.rotation * Math.PI) / 180;
+  const photoRotationRad = (transform.rotation * Math.PI) / 180;
 
   const clipW = slot.w * canvasWidth * bleedFactor;
   const clipH = slot.h * canvasHeight * bleedFactor;
 
   const safeImgW = Math.max(1, imageWidth);
   const safeImgH = Math.max(1, imageHeight);
-  const coverScale = Math.max(clipW / safeImgW, clipH / safeImgH) * transform.zoom;
+  const cosA = Math.abs(Math.cos(photoRotationRad));
+  const sinA = Math.abs(Math.sin(photoRotationRad));
+  const neededW = clipW * cosA + clipH * sinA;
+  const neededH = clipW * sinA + clipH * cosA;
+  const coverScale = Math.max(neededW / safeImgW, neededH / safeImgH) * transform.zoom;
 
   const drawW = safeImgW * coverScale;
   const drawH = safeImgH * coverScale;
 
-  const maxOffsetX = Math.max(0, (drawW - clipW) / 2);
-  const maxOffsetY = Math.max(0, (drawH - clipH) / 2);
+  const maxOffsetX = Math.max(0, (drawW - neededW) / 2);
+  const maxOffsetY = Math.max(0, (drawH - neededH) / 2);
 
   const offsetX = transform.panX * maxOffsetX;
   const offsetY = transform.panY * maxOffsetY;
@@ -83,6 +89,7 @@ export function computeSlotDrawGeometry(params: {
     cx,
     cy,
     rotationRad,
+    photoRotationRad,
     clipW,
     clipH,
     drawX: -drawW / 2 + offsetX,
@@ -251,6 +258,9 @@ export function renderCompositeCanvas(
 
     if (loadedShot) {
       ctx.filter = filterCss;
+      if (geom.photoRotationRad !== 0) {
+        ctx.rotate(geom.photoRotationRad);
+      }
       ctx.drawImage(
         loadedShot.source,
         geom.drawX,

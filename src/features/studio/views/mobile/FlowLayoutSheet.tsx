@@ -12,10 +12,10 @@ interface FlowLayoutSheetProps {
   onOpenChange: (open: boolean) => void;
   layoutPreset: CaptureLayoutPresetId;
   shootExtra: boolean;
-  poseGuide: PoseGuideMode;
+  poseGuide?: PoseGuideMode;
   onSelectLayout: (preset: CaptureLayoutPresetId) => void;
   onToggleShootExtra: (enabled: boolean) => void;
-  onSelectPoseGuide: (mode: PoseGuideMode) => void;
+  onSelectPoseGuide?: (mode: PoseGuideMode) => void;
 }
 
 export function FlowLayoutSheet({
@@ -23,10 +23,8 @@ export function FlowLayoutSheet({
   onOpenChange,
   layoutPreset,
   shootExtra,
-  poseGuide,
   onSelectLayout,
   onToggleShootExtra,
-  onSelectPoseGuide,
 }: FlowLayoutSheetProps) {
   return (
     <KittySheet
@@ -38,10 +36,8 @@ export function FlowLayoutSheet({
       <FlowLayoutContent
         layoutPreset={layoutPreset}
         shootExtra={shootExtra}
-        poseGuide={poseGuide}
         onSelectLayout={onSelectLayout}
         onToggleShootExtra={onToggleShootExtra}
-        onSelectPoseGuide={onSelectPoseGuide}
       />
     </KittySheet>
   );

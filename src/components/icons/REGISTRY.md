@@ -110,3 +110,6 @@ Driven by `currentColor`, `strokeWidth={2.2}`, `strokeLinecap="round"`, `strokeL
 | `BoothSettingsIcon.tsx` | `BoothSettingsIcon` | Open photobooth capture settings popover/sheet |
 | `AutoSequenceIcon.tsx` | `AutoSequenceIcon` | Toggle hands-free auto-sequence burst capture on Mobile |
 | `ZoomPoseIcon.tsx` | `ZoomPoseIcon` | Expand PiP pose reference card into zoom lightbox modal |
+| `AdminSubmissionsTabIcon.tsx` | `AdminSubmissionsTabIcon` | Admin "Khung đóng góp" moderation tab (Tier-1 duotone cat-ear inbox) |
+| `ZoomInPoseIcon.tsx` | `ZoomInPoseIcon` | Zoom in (+) control inside interactive Pose lightbox viewer |
+| `ZoomOutPoseIcon.tsx` | `ZoomOutPoseIcon` | Zoom out (-) control inside interactive Pose lightbox viewer |

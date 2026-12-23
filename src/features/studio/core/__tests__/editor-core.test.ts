@@ -75,7 +75,7 @@ test("computeSlotDrawGeometry applies 2.5% bleed, object-fit cover, zoom, and bo
     canvasHeight: 1500,
     imageWidth: 1600,
     imageHeight: 900,
-    transform: { panX: 1, panY: -1, zoom: 2 },
+    transform: { panX: 1, panY: -1, zoom: 2, rotation: 0 },
   });
   assert.ok(Math.abs(zoomedPanned.drawW - base.drawW * 2) < 0.01);
   // At panX = +1, left edge of drawn photo sits flush with left edge of clip (-clipW/2)
@@ -196,11 +196,12 @@ test("editor-types helpers validate Basic category, Date Stamp DD.MM.YYYY, 20 Vi
   assert.equal(defaultStamp.backdrop, "pill");
   assert.equal(defaultStamp.customX, null);
   assert.equal(defaultStamp.customY, null);
-  assert.equal(EDITOR_FONT_OPTIONS.length, 20);
-  assert.deepEqual(clampSlotTransform({ panX: 5, panY: -5, zoom: 10 }), {
+  assert.equal(EDITOR_FONT_OPTIONS.length, 32);
+  assert.deepEqual(clampSlotTransform({ panX: 5, panY: -5, zoom: 10, rotation: 90 }), {
     panX: 1,
     panY: -1,
     zoom: 2.6,
+    rotation: 45,
   });
 });
 
@@ -329,7 +330,7 @@ test("reconcileSlotAssignments preserves existing picks and swapSlotRecords exch
     slotCount: 2,
     shots,
     currentAssignments: { 0: "s3" },
-    currentTransforms: { 0: { panX: 0.2, panY: 0, zoom: 1.5 } },
+    currentTransforms: { 0: { panX: 0.2, panY: 0, zoom: 1.5, rotation: 0 } },
     selectedTarget: { kind: "slot", slotIndex: 3 },
   });
 
@@ -357,4 +358,17 @@ test("reconcileSlotAssignments preserves existing picks and swapSlotRecords exch
   });
   assert.equal(afterDelete.slotAssignments[1], "s2");
   assert.equal(afterDelete.slotTransforms[1], undefined);
+
+  // Moving from 2 shots to a 4-slot frame must leave missing slots empty (never auto-duplicate)
+  const largerFrame = reconcileSlotAssignments({
+    slotCount: 4,
+    shots: shots.slice(0, 2),
+    currentAssignments: { 0: "s1", 1: "s2" },
+    currentTransforms: {},
+    selectedTarget: null,
+  });
+  assert.equal(largerFrame.slotAssignments[0], "s1");
+  assert.equal(largerFrame.slotAssignments[1], "s2");
+  assert.equal(largerFrame.slotAssignments[2], undefined);
+  assert.equal(largerFrame.slotAssignments[3], undefined);
 });

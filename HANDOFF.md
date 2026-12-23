@@ -1,6 +1,21 @@
 # HANDOFF.md — KittyBooth Session Handoff
 
 ## Current Status
+- **Pre-Deploy QA 10-Bug Fix Pass Complete (2026-12-23):**
+  - Fixed all 4 P1 bugs & 6 P2 bugs from `QA_REPORT_FINAL.md` and verified 10/10 PASS on live Chrome (`390×844` & `1440×900`), `npm run typecheck` (0 errors), `npm run lint` (0 warnings/errors), and unit tests (`export-phase6.test.ts` PASS):
+    - **P1-01:** Compacted mobile Landing navbar (`LandingNavbar.tsx`) so logo + `Góp khung` + Gallery (`aria-label`) + `Vào chụp` fit cleanly inside `390px` (`right <= 370px`, `scrollWidth = 390`).
+    - **P1-02:** Added mobile footer bottom clearance (`pb-24 sm:pb-12` in `LandingFaqFooter.tsx`) so `FloatingFeedbackPill` sits `36px` below footer links with zero overlap.
+    - **P1-03:** Added IndexedDB Studio draft autosave/restore (`src/features/studio/core/studio-draft-db.ts`, `src/features/studio/hooks/useStudioDraftPersistence.ts`, wired in `StudioViewportHost.tsx` & `usePrintBake.ts`) + `beforeunload` warning for unprinted batches and one-tap `"Bỏ nháp"` action.
+    - **P1-04:** Separated mobile sticker/text hit-zones (`EditorStageOverlay.tsx`): `52×52px` minimum drag box, moved delete `×` to `-top-5 -left-5` and transform `⤢` to `-right-5 -bottom-5` with outward-only `::after` hit expansion so center drag moves cleanly without accidental resize/rotate.
+    - **P2-01..P2-10:** Synced Landing copy (`240 khung ảnh`, `32 phông chữ`, `48 nhãn dán SVG`), added client PNG magic-bytes + `img.onerror` validation with inline alert in `ContributeFrameDialog.tsx`, added `data-scroll-behavior="smooth"` on `<html>` (`src/app/layout.tsx`), differentiated Story filename (`_story.png` via `toStoryFilename` in `studio-types.ts`/`useExportFlow.ts`), added `x/60` character counters on mobile & desktop text panels, and moved mobile toasts to `bottom-center` (`KittyToast.tsx`) with concise HD/Story titles so Gallery Detail headers/close buttons are never obstructed.
+- **Community Contributions, Local Custom Frames & UX Polish Complete (2026-12-23):**
+  - Added `frame_submissions` table on live Neon PostgreSQL + public `POST /api/v1/frame-submissions` (10MB PNG magic-bytes validated, IP rate-limited, uploaded to R2 `submissions/`) + Admin `GET/PATCH/DELETE /api/v1/admin/submissions` & `/admin?tab=submissions` (**Khung đóng góp** tab with one-click Approve → Slot Editor).
+  - Added **Góp ý kiến** (`mailto:trungkien24072005@gmail.com`) and **Đóng góp khung** modal (`ContributeFrameDialog.tsx`) with nested **Hướng dẫn kích thước** popup (`FrameSizeGuideDialog.tsx`) in Landing footer and Studio Frame Picker.
+  - Added private local **Khung riêng (.PNG)** native `+` grid item (`CustomFrameTileButton.tsx` + `custom-frame-loader.ts` auto-detecting transparent slots on client Canvas 2D), 32 Vietnamese Google Fonts, 48 live R2/Neon stickers, slot rotation (PC slider + Mobile 2-finger pinch/rotate), infinite scroll frame grids, and non-duplicating Editor slot reconciliation with "+ Chụp thêm ảnh".
+- **Desktop Capture Decor & Nyan-Style Overlays Polish Complete (2026-12-23):**
+  - Added NyanEnglish-inspired handcrafted decor for Desktop Studio (`src/features/studio/views/desktop/DesktopBoothDecor.tsx`): pastel fairy-light garland under the header, subtle outer-margin clouds/sparkles/paw prints (auto-hidden when Fill Light is active), Two-Tone Illustrated Photo Strip tray with peeking `KittyMascot` & cat-ear shot progress garland, toolbar pill dock, and cat-ear primary shutter button.
+  - Upgraded overlays to Nyan stationery aesthetic (`KittyDialog.tsx` Two-Tone Sky Illustrated mode for Frame Picker, `DesktopCapturePanels.tsx` Two-Tone Peach Beauty panel, `BoothHeaderPopovers.tsx` compact mini-cat header popovers with circular close buttons).
+  - Verified with `npm run typecheck` (0 errors) and live Chrome `1440×900` visual check across main studio, Frame Picker modal, Beauty side panel, and Settings popover (0 overflow, 0 app console errors).
 - **All 6 Review Rounds PASS 100% — Pre-Deploy Release Complete (2026-12-23):**
   - Round 6 (Poses DB/R2 + `/admin` Tab "Quản lý Pose" + PiP Pose Reference Card & Zoom Lightbox on PC/Mobile) **PASS**.
   - Round 5 (Gallery Header sync, 1×4 card proportions, 2-col GalleryDetailDialog + `/admin` link audit) **PASS (4/4)**.
@@ -15,7 +30,7 @@
 - **Architecture / Spec Docs:** `docs/ARCHITECTURE.md`, `docs/FRAME_ENGINE_SPEC.md`, `docs/ROADMAP.md`
 - **Custom UX Skill:** `.agents/skills/production-ui-ux-craft/`
 - **Live Data, Auth & Storage Verified:**
-  - **Neon PostgreSQL (LIVE):** `7` active `categories`, `249` `frames` (`is_pro = false`, `249/249` normalized `slots`), `16` bespoke SVG `stickers`.
+  - **Neon PostgreSQL (LIVE):** `7` active `categories`, `249` `frames` (`is_pro = false`, `249/249` normalized `slots`), `48` bespoke SVG `stickers` (9 categories), `52` visually-verified VN/KR WebP `poses` (`10` solo, `14` couple, `22` group, `6` idol), plus `frame_submissions` moderation table.
   - **Cloudflare R2 (LIVE):** `514` catalog assets + live `temp/<uuid>.png` QR uploads verified (`200 OK`, `image/png`, `Content-Disposition: inline; filename="KittyBooth_YYYYMMDD_HHmmss.png"`).
   - **Admin Auth (LIVE):** Google OAuth allowlist login verified end-to-end on Chrome (`/admin` & `/api/v1/admin/*`).
   - **Full End-to-End Desktop & Mobile Studio Flow (LIVE):** Redesigned `/` Landing → `/studio?frameId=<id>` (3-column fullwidth Desktop `1440×900` & Mobile `390×844`) → Editor → Print Reveal + HD PNG + Story 9:16 + 24h QR + `/gallery` (IndexedDB).

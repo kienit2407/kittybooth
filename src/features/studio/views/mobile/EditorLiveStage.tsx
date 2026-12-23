@@ -12,12 +12,14 @@ interface EditorLiveStageProps {
   activeFrame: StudioFrame | null;
   assets: EditorAssetsState;
   onQuickOpenSlots: () => void;
+  onShootMore?: () => void;
 }
 
 export function EditorLiveStage({
   activeFrame,
   assets,
   onQuickOpenSlots,
+  onShootMore,
 }: EditorLiveStageProps) {
   const { containerRef, canvasRef, boxSize, highlightedSlotIndex } = useEditorPreview(activeFrame, assets);
   const stageBoxRef = useRef<HTMLDivElement | null>(null);
@@ -30,6 +32,11 @@ export function EditorLiveStage({
     trashRef,
   });
 
+  const slotCount = activeFrame?.slots.length ?? 0;
+  let emptySlotCount = 0;
+  for (let i = 0; i < slotCount; i += 1) {
+    if (!editor.slotAssignments[i]) emptySlotCount += 1;
+  }
   const assignments = Object.values(editor.slotAssignments);
   const hasRepeatedShot = assignments.length > new Set(assignments).size;
 
@@ -91,8 +98,16 @@ export function EditorLiveStage({
         </div>
       </div>
 
-      <div className="kb-editor-hint mt-1 flex min-h-7 shrink-0 items-center justify-center text-center text-xs font-bold text-[var(--kb-ink-soft)]">
-        {highlightedSlotIndex !== null ? (
+      <div className="kb-editor-hint mt-1.5 flex min-h-9 shrink-0 flex-wrap items-center justify-center gap-2 text-center text-xs font-bold text-[var(--kb-ink-soft)]">
+        {emptySlotCount > 0 && onShootMore ? (
+          <button
+            type="button"
+            onClick={onShootMore}
+            className="min-h-10 cursor-pointer rounded-[var(--kb-radius-pill)] border border-[var(--kb-strawberry-deep)] bg-[var(--kb-strawberry)] px-4 text-xs font-extrabold text-[var(--kb-strawberry-fg)] shadow-[0_3px_0_var(--kb-strawberry-deep)] transition-transform hover:-translate-y-0.5 active:translate-y-[1px]"
+          >
+            Chụp thêm {emptySlotCount} tấm nữa để đủ khung
+          </button>
+        ) : highlightedSlotIndex !== null ? (
           <button
             type="button"
             onClick={onQuickOpenSlots}
@@ -106,6 +121,16 @@ export function EditorLiveStage({
               ? "Có ảnh lặp lại. Chọn Ô ảnh để thay."
               : "Chọn ô để đổi ảnh, kéo để căn lại"}
           </span>
+        )}
+
+        {emptySlotCount === 0 && onShootMore && (
+          <button
+            type="button"
+            onClick={onShootMore}
+            className="min-h-9 cursor-pointer rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] px-3.5 text-xs font-extrabold text-[var(--kb-ink-deep)] shadow-[0_2px_0_var(--kb-ink-line-strong)] transition-transform hover:-translate-y-0.5 active:translate-y-[1px]"
+          >
+            + Chụp thêm ảnh
+          </button>
         )}
       </div>
     </main>

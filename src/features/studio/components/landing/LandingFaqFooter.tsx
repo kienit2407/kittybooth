@@ -5,6 +5,8 @@ import { useState } from "react";
 import { ArrowRightPillIcon } from "@/components/icons/ArrowRightPillIcon";
 import { FaqPlusIcon } from "@/components/icons/FaqPlusIcon";
 import { KittyMascot } from "@/components/ui/KittyMascot";
+import { ContributeFrameDialog } from "../community/ContributeFrameDialog";
+import { FloatingFeedbackPill } from "../community/FloatingFeedbackPill";
 import { cn } from "@/lib/utils";
 
 const FAQ_ITEMS = [
@@ -28,6 +30,7 @@ const FAQ_ITEMS = [
 
 export function LandingFaqFooter() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [contributeOpen, setContributeOpen] = useState(false);
 
   return (
     <>
@@ -84,7 +87,7 @@ export function LandingFaqFooter() {
 
       {/* Playful 3-Cat Party + Sky Cloud Horizon Final CTA + Giant Wordmark Footer */}
       <footer
-        className="relative overflow-hidden pt-20 pb-8"
+        className="relative overflow-hidden pt-20 pb-24 sm:pb-12"
         style={{
           background:
             "linear-gradient(180deg, var(--kb-paper) 0%, var(--kb-sky-hero-mid) 45%, var(--kb-sky-hero-top) 100%)",
@@ -146,20 +149,36 @@ export function LandingFaqFooter() {
             <span>
               © {new Date().getFullYear()} KittyBooth — Photobooth pastel chạy trực tiếp trên trình duyệt.
             </span>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               <Link href="/studio" className="hover:text-[var(--kb-strawberry)]">
                 Buồng chụp
               </Link>
               <Link href="/gallery" className="hover:text-[var(--kb-strawberry)]">
                 Ảnh của bạn
               </Link>
-              <a href="#kho-khung" className="hover:text-[var(--kb-strawberry)]">
-                Kho khung
+              <button
+                type="button"
+                onClick={() => setContributeOpen(true)}
+                className="cursor-pointer hover:text-[var(--kb-strawberry)]"
+              >
+                Đóng góp khung
+              </button>
+              <a
+                href="mailto:trungkien24072005@gmail.com?subject=%5BKittyBooth%5D%20G%C3%B3p%20%C3%BD%20ch%E1%BB%A9c%20n%C4%83ng"
+                className="hover:text-[var(--kb-strawberry)]"
+              >
+                Góp ý kiến
               </a>
             </div>
           </div>
         </div>
       </footer>
+
+      <ContributeFrameDialog
+        open={contributeOpen}
+        onOpenChange={setContributeOpen}
+      />
+      <FloatingFeedbackPill />
     </>
   );
 }

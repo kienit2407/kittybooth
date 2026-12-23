@@ -25,7 +25,12 @@ import {
   STORY_HEIGHT,
   STORY_WIDTH,
 } from "../story-renderer";
-import { formatKittyBoothFilename } from "../studio-types";
+import {
+  isDraftExpired,
+  serializeDraftShots,
+  STUDIO_DRAFT_TTL_MS,
+} from "../studio-draft-db";
+import { formatKittyBoothFilename, toStoryFilename } from "../studio-types";
 
 test("computeHdDimensions scales 2x while preserving aspect ratio and capping at 3200px", () => {
   const small = computeHdDimensions(600, 1200, 2, HD_EXPORT_MAX_SIDE);
@@ -181,4 +186,39 @@ test("gallery-db pure helpers sort newest first, classify storage errors, and fo
   assert.equal(formatKittyBoothFilename("png", date), "KittyBooth_20261222_180509.png");
   assert.equal(formatKittyBoothFilename("mp4", date), "KittyBooth_20261222_180509.mp4");
   assert.equal(formatKittyBoothFilename("webm", date), "KittyBooth_20261222_180509.webm");
+
+  assert.equal(
+    toStoryFilename("KittyBooth_20261222_180509.png"),
+    "KittyBooth_20261222_180509_story.png",
+  );
+  assert.equal(
+    toStoryFilename("KittyBooth_20261222_180509_story.png"),
+    "KittyBooth_20261222_180509_story.png",
+  );
+  assert.equal(toStoryFilename("custom"), "custom_story.png");
+});
+
+test("studio-draft-db pure helpers check TTL expiry and strip ephemeral objectUrls", () => {
+  const now = 1_750_000_000_000;
+  assert.equal(isDraftExpired(now - 1000, now), false);
+  assert.equal(isDraftExpired(now - STUDIO_DRAFT_TTL_MS - 1, now), true);
+  assert.equal(isDraftExpired(Number.NaN, now), true);
+
+  const blob = new Blob([new Uint8Array([1, 2, 3])], { type: "image/png" });
+  const serialized = serializeDraftShots([
+    {
+      id: "shot-1",
+      slotIndex: 0,
+      source: "upload",
+      blob,
+      objectUrl: "blob:ephemeral",
+      width: 480,
+      height: 360,
+      mirrored: false,
+      createdAt: now,
+    },
+  ]);
+  assert.equal(serialized.length, 1);
+  assert.equal(serialized[0]?.id, "shot-1");
+  assert.equal("objectUrl" in (serialized[0] as unknown as Record<string, unknown>), false);
 });

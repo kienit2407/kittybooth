@@ -3,16 +3,16 @@
 import { BeautySparkleIcon } from "@/components/icons/BeautySparkleIcon";
 import { CameraShutterIcon } from "@/components/icons/CameraShutterIcon";
 import { DeleteShotIcon } from "@/components/icons/DeleteShotIcon";
-import { FillLightIcon } from "@/components/icons/FillLightIcon";
 import { FlipCameraIcon } from "@/components/icons/FlipCameraIcon";
 import { FramePickerIcon } from "@/components/icons/FramePickerIcon";
-import { GhostOverlayIcon } from "@/components/icons/GhostOverlayIcon";
 import { ProceedEditorIcon } from "@/components/icons/ProceedEditorIcon";
 import { ShutterStopIcon } from "@/components/icons/ShutterStopIcon";
 import { TimerCountdownIcon } from "@/components/icons/TimerCountdownIcon";
 import { UploadSlotPhotoIcon } from "@/components/icons/UploadSlotPhotoIcon";
 import type { Booth } from "../../hooks/useCaptureBooth";
 import {
+  FillLightHeaderPopover,
+  GhostHeaderPopover,
   LayoutHeaderPopover,
   PoseHeaderPopover,
   SettingsHeaderPopover,
@@ -38,7 +38,7 @@ export function CaptureFormats({ booth: b }: Props) {
 }
 
 export function LensTools({ booth: b }: Props) {
-  const { timerSeconds, fillLightEnabled, ghostOverlayEnabled } = b.store.toolbar;
+  const { timerSeconds } = b.store.toolbar;
   return (
     <>
       <button
@@ -61,31 +61,11 @@ export function LensTools({ booth: b }: Props) {
         <span>Làm đẹp</span>
       </button>
 
-      <button
-        type="button"
-        disabled={b.locked}
-        aria-pressed={fillLightEnabled}
-        onClick={() => b.store.updateToolbar({ fillLightEnabled: !fillLightEnabled })}
-      >
-        <FillLightIcon className="size-4" />
-        <span>Đèn sáng</span>
-      </button>
+      <FillLightHeaderPopover booth={b} />
 
       <PoseHeaderPopover booth={b} />
 
-      {b.frameFirst && b.frame && (
-        <button
-          type="button"
-          disabled={b.locked}
-          aria-pressed={ghostOverlayEnabled}
-          onClick={() =>
-            b.store.updateToolbar({ ghostOverlayEnabled: !ghostOverlayEnabled })
-          }
-        >
-          <GhostOverlayIcon className="size-4" />
-          <span>Khung mờ</span>
-        </button>
-      )}
+      {b.frameFirst && b.frame && <GhostHeaderPopover booth={b} />}
 
       {b.camera.canFlipCamera && b.ready && (
         <button
@@ -154,6 +134,10 @@ export function Shutter({ booth: b }: Props) {
       data-ready-edit={b.full && !b.running}
       onClick={b.press}
     >
+      <span aria-hidden="true" className="booth-shutter-ears">
+        <span className="booth-shutter-ear booth-shutter-ear-l" />
+        <span className="booth-shutter-ear booth-shutter-ear-r" />
+      </span>
       {b.running ? (
         <ShutterStopIcon className="size-6" />
       ) : b.full ? (

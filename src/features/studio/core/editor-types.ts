@@ -17,16 +17,21 @@ export interface SlotTransform {
   readonly panY: number;
   /** Zoom multiplier (1.0 .. 2.6) */
   readonly zoom: number;
+  /** Photo rotation in degrees (-45 .. 45) inside the clipped slot */
+  readonly rotation: number;
 }
 
 export const DEFAULT_SLOT_TRANSFORM: SlotTransform = {
   panX: 0,
   panY: 0,
   zoom: 1,
+  rotation: 0,
 };
 
 export const MIN_SLOT_ZOOM = 1;
 export const MAX_SLOT_ZOOM = 2.6;
+export const MIN_SLOT_ROTATION = -45;
+export const MAX_SLOT_ROTATION = 45;
 
 export function clampSlotTransform(
   transform: Partial<SlotTransform>,
@@ -40,7 +45,13 @@ export function clampSlotTransform(
   const panY = Number.isFinite(transform.panY)
     ? Math.max(-1, Math.min(1, transform.panY!))
     : 0;
-  return { panX, panY, zoom };
+  const rotation = Number.isFinite(transform.rotation)
+    ? Math.max(
+        MIN_SLOT_ROTATION,
+        Math.min(MAX_SLOT_ROTATION, Math.round(transform.rotation!)),
+      )
+    : 0;
+  return { panX, panY, zoom, rotation };
 }
 
 export type BasicPatternId = "none" | "dots" | "gingham" | "stripes" | "hearts";
@@ -121,7 +132,19 @@ export type EditorFontId =
   | "bangers"
   | "bungee"
   | "chakra-petch"
-  | "jetbrains-mono";
+  | "jetbrains-mono"
+  | "itim"
+  | "comfortaa"
+  | "lobster"
+  | "great-vibes"
+  | "mitr"
+  | "paytone-one"
+  | "oswald"
+  | "lora"
+  | "merriweather"
+  | "space-grotesk"
+  | "readex-pro"
+  | "bungee-shade";
 
 export interface EditorFontOption {
   readonly id: EditorFontId;
@@ -292,6 +315,102 @@ export const EDITOR_FONT_OPTIONS: readonly EditorFontOption[] = [
     fallbackFamily: "monospace",
     weight: 700,
     sample: "FILM 2026",
+  },
+  {
+    id: "itim",
+    label: "Itim",
+    cssVar: "--font-itim",
+    fallbackFamily: "cursive",
+    weight: 400,
+    sample: "Nét cọ mềm",
+  },
+  {
+    id: "comfortaa",
+    label: "Comfortaa",
+    cssVar: "--font-comfortaa",
+    fallbackFamily: "sans-serif",
+    weight: 700,
+    sample: "Tròn kawaii",
+  },
+  {
+    id: "lobster",
+    label: "Lobster",
+    cssVar: "--font-lobster",
+    fallbackFamily: "cursive",
+    weight: 400,
+    sample: "Cổ điển",
+  },
+  {
+    id: "great-vibes",
+    label: "Great Vibes",
+    cssVar: "--font-great-vibes",
+    fallbackFamily: "cursive",
+    weight: 400,
+    sample: "Chữ ký",
+  },
+  {
+    id: "mitr",
+    label: "Mitr",
+    cssVar: "--font-mitr",
+    fallbackFamily: "sans-serif",
+    weight: 600,
+    sample: "Dịu ngọt",
+  },
+  {
+    id: "paytone-one",
+    label: "Paytone One",
+    cssVar: "--font-paytone-one",
+    fallbackFamily: "sans-serif",
+    weight: 400,
+    sample: "Đậm béo",
+  },
+  {
+    id: "oswald",
+    label: "Oswald",
+    cssVar: "--font-oswald",
+    fallbackFamily: "sans-serif",
+    weight: 700,
+    sample: "BÌA POSTER",
+  },
+  {
+    id: "lora",
+    label: "Lora",
+    cssVar: "--font-lora",
+    fallbackFamily: "serif",
+    weight: 700,
+    sample: "Thơ mộng",
+  },
+  {
+    id: "merriweather",
+    label: "Merriweather",
+    cssVar: "--font-merriweather",
+    fallbackFamily: "serif",
+    weight: 700,
+    sample: "Sách ảnh",
+  },
+  {
+    id: "space-grotesk",
+    label: "Space Grotesk",
+    cssVar: "--font-space-grotesk",
+    fallbackFamily: "sans-serif",
+    weight: 700,
+    sample: "Hiện đại",
+  },
+  {
+    id: "readex-pro",
+    label: "Readex Pro",
+    cssVar: "--font-readex-pro",
+    fallbackFamily: "sans-serif",
+    weight: 700,
+    sample: "Gọn gàng",
+  },
+  {
+    id: "bungee-shade",
+    label: "Bungee Shade",
+    cssVar: "--font-bungee-shade",
+    fallbackFamily: "sans-serif",
+    weight: 400,
+    sample: "3D Y2K",
   },
 ] as const;
 

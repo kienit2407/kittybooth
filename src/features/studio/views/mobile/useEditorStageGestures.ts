@@ -68,7 +68,9 @@ export function useEditorStageGestures(params: {
   const pinchRef = useRef<{
     slotIndex: number;
     startDist: number;
+    startAngle: number;
     startZoom: number;
+    startRotation: number;
   } | null>(null);
   const activePointersRef = useRef<Map<number, { x: number; y: number }>>(
     new Map(),
@@ -160,7 +162,10 @@ export function useEditorStageGestures(params: {
         e.currentTarget.setPointerCapture(e.pointerId);
         activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
         const pts = Array.from(activePointersRef.current.values());
-        const dist = Math.hypot(pts[1]!.x - pts[0]!.x, pts[1]!.y - pts[0]!.y);
+        const dx = pts[1]!.x - pts[0]!.x;
+        const dy = pts[1]!.y - pts[0]!.y;
+        const dist = Math.hypot(dx, dy);
+        const angle = Math.atan2(dy, dx);
         const sel = useEditorStore.getState().selectedTarget;
         const slotIndex = sel?.kind === "slot" ? sel.slotIndex : 0;
         const tr =
@@ -170,7 +175,9 @@ export function useEditorStageGestures(params: {
         pinchRef.current = {
           slotIndex,
           startDist: Math.max(10, dist),
+          startAngle: angle,
           startZoom: tr.zoom,
+          startRotation: tr.rotation,
         };
         return;
       }
@@ -214,9 +221,15 @@ export function useEditorStageGestures(params: {
       }
       if (pinchRef.current && activePointersRef.current.size === 2) {
         const pts = Array.from(activePointersRef.current.values());
-        const dist = Math.hypot(pts[1]!.x - pts[0]!.x, pts[1]!.y - pts[0]!.y);
+        const dx = pts[1]!.x - pts[0]!.x;
+        const dy = pts[1]!.y - pts[0]!.y;
+        const dist = Math.hypot(dx, dy);
+        let deltaDeg = ((Math.atan2(dy, dx) - pinchRef.current.startAngle) * 180) / Math.PI;
+        if (deltaDeg > 180) deltaDeg -= 360;
+        if (deltaDeg < -180) deltaDeg += 360;
         useEditorStore.getState().updateSlotTransform(pinchRef.current.slotIndex, {
           zoom: pinchRef.current.startZoom * (dist / pinchRef.current.startDist),
+          rotation: pinchRef.current.startRotation + deltaDeg,
         });
         return;
       }

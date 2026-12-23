@@ -1,11 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { ResetSlotCropIcon } from "@/components/icons/ResetSlotCropIcon";
-import { SwapSlotsIcon } from "@/components/icons/SwapSlotsIcon";
 import { KittyButton } from "@/components/ui/KittyButton";
 import { KittySlider } from "@/components/ui/KittySlider";
-import { kittyToast } from "@/components/ui/KittyToast";
 import { cn } from "@/lib/utils";
 import {
   DEFAULT_SLOT_TRANSFORM,
@@ -21,7 +18,7 @@ interface DesktopSlotsPanelProps {
   selectedSlotIndex: number;
   onSelectSlot: (idx: number) => void;
   onAssignShot: (slotIndex: number, shotId: string) => void;
-  onSwapSlots: (a: number, b: number) => void;
+  onSwapSlots?: (a: number, b: number) => void;
   onUpdateTransform: (slotIndex: number, patch: Partial<SlotTransform>) => void;
   onResetTransform: (slotIndex: number) => void;
 }
@@ -34,11 +31,9 @@ export function DesktopSlotsPanel({
   selectedSlotIndex,
   onSelectSlot,
   onAssignShot,
-  onSwapSlots,
   onUpdateTransform,
   onResetTransform,
 }: DesktopSlotsPanelProps) {
-  const [swapSourceSlot, setSwapSourceSlot] = useState<number | null>(null);
   const slotCount = activeFrame?.slots.length ?? 0;
 
   if (slotCount === 0) {
@@ -54,64 +49,30 @@ export function DesktopSlotsPanel({
   const shotMap = new Map(shots.map((s) => [s.id, s]));
   const extraCount = Math.max(0, shots.length - slotCount);
 
-  const handleSlotClick = (idx: number) => {
-    if (swapSourceSlot !== null) {
-      if (swapSourceSlot !== idx) {
-        onSwapSlots(swapSourceSlot, idx);
-        kittyToast.success({
-          id: "slot-swapped",
-          title: `Đã hoán đổi Ô ${swapSourceSlot + 1} và Ô ${idx + 1}`,
-        });
-      }
-      setSwapSourceSlot(null);
-      return;
-    }
-    onSelectSlot(idx);
-  };
-
   return (
     <div className="space-y-4">
       <div className="space-y-2">
-        <div className="flex items-center justify-between gap-2">
-          <p className="text-xs font-black text-[var(--kb-ink-deep)]">
-            {swapSourceSlot !== null
-              ? `Chọn ô muốn đổi với Ô ${swapSourceSlot + 1}`
-              : `Các ô trong khung (${slotCount} ô)`}
-          </p>
-          {slotCount >= 2 && (
-            <KittyButton
-              variant={swapSourceSlot !== null ? "butter" : "neutral"}
-              size="sm"
-              leftIcon={<SwapSlotsIcon className="h-3.5 w-3.5" />}
-              onClick={() =>
-                setSwapSourceSlot((prev) => (prev === null ? safeSlot : null))
-              }
-            >
-              {swapSourceSlot !== null ? "Hủy hoán đổi" : "Hoán đổi ô"}
-            </KittyButton>
-          )}
-        </div>
+        <p className="text-xs font-black text-[var(--kb-ink-deep)]">
+          Các ô trong khung ({slotCount} ô)
+        </p>
 
         <div className={cn("grid gap-2", slotCount > 4 ? "grid-cols-3" : "grid-cols-4")}>
           {Array.from({ length: slotCount }, (_, idx) => {
             const sid = slotAssignments[idx];
             const shot = sid ? shotMap.get(sid) : undefined;
             const isSelected = safeSlot === idx;
-            const isSwapOrigin = swapSourceSlot === idx;
 
             return (
               <button
                 key={idx}
                 type="button"
                 aria-pressed={isSelected}
-                onClick={() => handleSlotClick(idx)}
+                onClick={() => onSelectSlot(idx)}
                 className={cn(
                   "relative aspect-[4/5] cursor-pointer overflow-hidden rounded-[var(--kb-radius-control)] border-2 bg-[var(--kb-paper)] transition-all",
-                  isSwapOrigin
-                    ? "border-[var(--kb-butter-deep)] ring-2 ring-[var(--kb-butter)]"
-                    : isSelected
-                      ? "border-[var(--kb-strawberry)] ring-2 ring-[var(--kb-strawberry-soft)]"
-                      : "border-[var(--kb-ink-line)] hover:border-[var(--kb-ink-line-strong)]",
+                  isSelected
+                    ? "border-[var(--kb-strawberry)] ring-2 ring-[var(--kb-strawberry-soft)]"
+                    : "border-[var(--kb-ink-line)] hover:border-[var(--kb-ink-line-strong)]",
                 )}
               >
                 {shot ? (
@@ -187,6 +148,17 @@ export function DesktopSlotsPanel({
           unit="%"
           value={Math.round(currentTransform.zoom * 100)}
           onValueChange={(v) => onUpdateTransform(safeSlot, { zoom: v / 100 })}
+        />
+
+        <KittySlider
+          label={`Xoay Ô ${safeSlot + 1}`}
+          min={-45}
+          max={45}
+          step={1}
+          unit="°"
+          tone="sky"
+          value={Math.round(currentTransform.rotation)}
+          onValueChange={(v) => onUpdateTransform(safeSlot, { rotation: v })}
         />
 
         <div className="flex items-center justify-between gap-2">

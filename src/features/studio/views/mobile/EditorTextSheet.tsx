@@ -97,28 +97,57 @@ export function EditorTextSheet({
           </div>
         ) : (
           <div className="space-y-3.5">
-            <div className="flex items-center gap-2">
-              <input
-                id="kb-editor-text-layer-input"
-                name="editorTextLayer"
-                type="text"
-                maxLength={60}
-                value={activeLayer.text}
-                onChange={(e) =>
-                  onUpdateText(activeLayer.id, { text: e.target.value })
-                }
-                placeholder="Viết lời nhắn"
-                aria-label="Nội dung lớp chữ"
-                className="h-11 min-w-0 flex-1 rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-input)] px-3 text-sm font-bold text-[var(--kb-ink-deep)]"
-              />
-              <button
-                type="button"
-                aria-label="Xóa lớp chữ đang chọn"
-                onClick={() => onDeleteText(activeLayer.id)}
-                className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[var(--kb-radius-control)] border border-[var(--kb-danger)]/40 bg-[var(--kb-danger-soft)] text-[var(--kb-danger)]"
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <input
+                  id="kb-editor-text-layer-input"
+                  name="editorTextLayer"
+                  type="text"
+                  maxLength={60}
+                  value={activeLayer.text}
+                  onChange={(e) =>
+                    onUpdateText(activeLayer.id, { text: e.target.value })
+                  }
+                  placeholder="Viết lời nhắn"
+                  aria-label="Nội dung lớp chữ"
+                  aria-describedby="kb-mobile-text-counter"
+                  className="h-11 min-w-0 flex-1 rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-input)] px-3 text-sm font-bold text-[var(--kb-ink-deep)]"
+                />
+                <button
+                  type="button"
+                  aria-label="Xóa lớp chữ đang chọn"
+                  onClick={() => onDeleteText(activeLayer.id)}
+                  className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[var(--kb-radius-control)] border border-[var(--kb-danger)]/40 bg-[var(--kb-danger-soft)] text-[var(--kb-danger)]"
+                >
+                  <DeleteLayerIcon className="h-4 w-4" />
+                </button>
+              </div>
+              <div
+                id="kb-mobile-text-counter"
+                className="flex items-center justify-between px-0.5 text-[11px] font-bold"
               >
-                <DeleteLayerIcon className="h-4 w-4" />
-              </button>
+                <span
+                  className={
+                    activeLayer.text.length >= 60
+                      ? "text-[var(--kb-strawberry-deep)]"
+                      : "text-[var(--kb-ink-soft)]"
+                  }
+                >
+                  {activeLayer.text.length >= 60
+                    ? "Đã đạt giới hạn 60 ký tự"
+                    : "Tối đa 60 ký tự"}
+                </span>
+                <span
+                  className={cn(
+                    "kb-tabular",
+                    activeLayer.text.length >= 60
+                      ? "font-extrabold text-[var(--kb-strawberry-deep)]"
+                      : "text-[var(--kb-ink-soft)]",
+                  )}
+                >
+                  {activeLayer.text.length}/60
+                </span>
+              </div>
             </div>
 
             <EditorTextStyleControls

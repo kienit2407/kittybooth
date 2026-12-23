@@ -11,9 +11,6 @@ interface BoothSettingsContentProps {
   onClose?: () => void;
 }
 
-const POSE_LABELS = ["Tắt", "1 người", "Cặp đôi", "Nhóm", "Idol"] as const;
-const POSE_VALUES = ["off", "solo", "couple", "group", "idol"] as const;
-
 export function BoothSettingsContent({
   booth,
   onClose,
@@ -84,41 +81,13 @@ export function BoothSettingsContent({
         />
       </label>
 
-      <label>
-        <span>Thước cân bằng</span>
-        <KittySwitch
-          checked={t.levelerEnabled}
-          onCheckedChange={(levelerEnabled) =>
-            store.updateToolbar({ levelerEnabled })
-          }
-        />
-      </label>
-
-      <label>
+      <label className="!border-b-0">
         <span>Âm thanh màn trập</span>
         <KittySwitch
           checked={!t.soundMuted}
           onCheckedChange={(on) => store.updateToolbar({ soundMuted: !on })}
         />
       </label>
-
-      <div className="pt-2.5">
-        <p className="mb-2 text-xs font-extrabold text-[var(--kb-ink-soft)]">
-          Ảnh mẫu gợi ý tạo dáng
-        </p>
-        <div className="grid grid-cols-5 gap-1" role="group" aria-label="Gợi ý dáng">
-          {POSE_VALUES.map((poseGuide, i) => (
-            <button
-              key={poseGuide}
-              type="button"
-              aria-pressed={poseGuide === t.poseGuide}
-              onClick={() => store.updateToolbar({ poseGuide })}
-            >
-              {POSE_LABELS[i]}
-            </button>
-          ))}
-        </div>
-      </div>
     </div>
   );
 }

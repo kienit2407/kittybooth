@@ -13,6 +13,7 @@ import type { RecordedVideoClip, StudioFrame } from "../core/studio-types";
 import type { EditorAssetsState } from "./useEditorAssets";
 import { useEditorStore } from "./useEditorStore";
 import { saveCaptureAndNotify } from "./useLocalGallery";
+import { markStudioDraftPrinted } from "./useStudioDraftPersistence";
 
 interface UsePrintBakeParams {
   open: boolean;
@@ -181,6 +182,7 @@ export function usePrintBake({
           });
           if (!cancelled) {
             setSavedToGallery(true);
+            markStudioDraftPrinted();
           }
         } catch (saveErr) {
           if (!cancelled) {

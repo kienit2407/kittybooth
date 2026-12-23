@@ -17,10 +17,17 @@ export function BoothLens({ booth }: { booth: Booth }) {
         activeSlotIndex={slot}
         ghostOverlayEnabled={t.ghostOverlayEnabled}
         ghostOpacity={t.ghostOpacity}
+        onToggleGhost={(ghostOverlayEnabled) =>
+          store.updateToolbar({ ghostOverlayEnabled })
+        }
+        onChangeGhostOpacity={(ghostOpacity) =>
+          store.updateToolbar({ ghostOpacity })
+        }
         gridEnabled={t.gridEnabled}
         poseGuide={t.poseGuide}
         selectedPoseId={store.selectedPoseId}
         onSelectPoseId={store.setSelectedPoseId}
+        onOpenPosePicker={() => booth.open("pose")}
         onDismissPose={() => store.selectPoseGuide("off")}
         levelerEnabled={t.levelerEnabled}
         levelerReading={leveler.reading}

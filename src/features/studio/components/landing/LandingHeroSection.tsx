@@ -101,7 +101,7 @@ export function LandingHeroSection() {
 
           <p className="mx-auto mt-3.5 max-w-xl text-[15px] leading-relaxed font-semibold text-[var(--kb-ink)] sm:mt-3.5 sm:text-lg">
             Đặt máy xuống, rủ bạn vào khung hình. Kitty đếm ngược, bật flash sáng
-            màn hình và in trọn dải ảnh nét căng kèm hơn 240 khung idol miễn phí.
+            màn hình và in trọn dải ảnh nét căng kèm hơn 240 khung ảnh miễn phí.
           </p>
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3 sm:mt-6 sm:gap-3.5">

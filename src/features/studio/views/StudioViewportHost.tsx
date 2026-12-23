@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useStudioDraftPersistence } from "../hooks/useStudioDraftPersistence";
 import { useUiSfxBridge } from "../hooks/useUiSfx";
 import type { StudioDeepLinkParams } from "../core/studio-deeplink";
 import { DesktopStudioShell } from "./desktop/DesktopStudioShell";
@@ -18,6 +19,7 @@ export function StudioViewportHost({ initialDeepLink }: StudioViewportHostProps)
   );
 
   useUiSfxBridge();
+  useStudioDraftPersistence(initialDeepLink);
 
   useEffect(() => {
     const media = window.matchMedia(`(min-width: ${DESKTOP_MIN_WIDTH}px)`);

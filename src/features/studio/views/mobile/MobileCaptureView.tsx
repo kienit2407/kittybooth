@@ -77,7 +77,17 @@ function MobileCaptureContent({ initialDeepLink }: MobileCaptureViewProps) {
   return (
     <div
       data-fill-light={fillLightActive}
-      style={fillColor ? { backgroundColor: fillColor } : undefined}
+      style={
+        fillColor
+          ? {
+              backgroundColor: fillColor,
+              ["--kb-fill-color" as string]: fillColor,
+              ["--kb-fill-glow" as string]: String(
+                Math.max(0.15, (store.toolbar.fillLightIntensity - 45) / 55),
+              ),
+            }
+          : undefined
+      }
       className={cn(
         "mobile-capture flex h-full w-full flex-col overflow-hidden transition-colors duration-200",
         !fillLightActive && "bg-[var(--kb-surface-studio)]",
@@ -140,16 +150,24 @@ function MobileCaptureContent({ initialDeepLink }: MobileCaptureViewProps) {
             activeSlotIndex={activeSlotIndex}
             ghostOverlayEnabled={store.toolbar.ghostOverlayEnabled}
             ghostOpacity={store.toolbar.ghostOpacity}
+            onToggleGhost={(ghostOverlayEnabled) =>
+              store.updateToolbar({ ghostOverlayEnabled })
+            }
+            onChangeGhostOpacity={(ghostOpacity) =>
+              store.updateToolbar({ ghostOpacity })
+            }
             gridEnabled={store.toolbar.gridEnabled}
             poseGuide={store.toolbar.poseGuide}
             selectedPoseId={store.selectedPoseId}
             onSelectPoseId={store.setSelectedPoseId}
+            onOpenPosePicker={() => setPoseSheetOpen(true)}
             onDismissPose={() => store.selectPoseGuide("off")}
             levelerEnabled={store.toolbar.levelerEnabled}
             levelerReading={leveler.reading}
             onRequestLevelerIOS={() => void leveler.requestIOSPermission()}
             countdown={camera.countdown}
             flashActive={camera.flashActive}
+            fullBleed
             onRequestCamera={() => void camera.startCamera()}
             onTriggerUpload={() => handlers.handleTriggerUpload()}
           />
@@ -169,6 +187,12 @@ function MobileCaptureContent({ initialDeepLink }: MobileCaptureViewProps) {
                 store.updateToolbar({
                   fillLightEnabled: !store.toolbar.fillLightEnabled,
                 })
+              }
+              onChangeFillWarmth={(fillLightWarmth) =>
+                store.updateToolbar({ fillLightWarmth })
+              }
+              onChangeFillIntensity={(fillLightIntensity) =>
+                store.updateToolbar({ fillLightIntensity })
               }
               onToggleLeveler={() =>
                 store.updateToolbar({
@@ -190,6 +214,9 @@ function MobileCaptureContent({ initialDeepLink }: MobileCaptureViewProps) {
                   ghostOverlayEnabled: !store.toolbar.ghostOverlayEnabled,
                 })
               }
+              onChangeGhostOpacity={(ghostOpacity) =>
+                store.updateToolbar({ ghostOpacity })
+              }
             />
           )}
         </div>
@@ -210,6 +237,14 @@ function MobileCaptureContent({ initialDeepLink }: MobileCaptureViewProps) {
         autoSequence={sequence.auto && store.toolbar.timerSeconds > 0}
         sequenceRunning={sequence.running}
         fillLightActive={fillLightActive}
+        ghostOverlayEnabled={store.toolbar.ghostOverlayEnabled}
+        ghostOpacity={store.toolbar.ghostOpacity}
+        onToggleGhost={(ghostOverlayEnabled) =>
+          store.updateToolbar({ ghostOverlayEnabled })
+        }
+        onChangeGhostOpacity={(ghostOpacity) =>
+          store.updateToolbar({ ghostOpacity })
+        }
         recordedClip={store.recordedClip}
         onToggleAutoSequence={handleToggleAuto}
         onShutterPress={() => {
@@ -227,6 +262,7 @@ function MobileCaptureContent({ initialDeepLink }: MobileCaptureViewProps) {
         }}
         onDeleteShot={handlers.handleDeleteShot}
         onTriggerUpload={handlers.handleTriggerUpload}
+        onSwapShotSlots={store.swapShotSlots}
         onOpenModeSheet={() =>
           store.flowMode === "frame-first"
             ? setFrameSheetOpen(true)

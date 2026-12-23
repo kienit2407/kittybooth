@@ -7,33 +7,20 @@ import {
   formatShootExtraSummary,
   getLayoutPreset,
   type CaptureLayoutPresetId,
-  type PoseGuideMode,
 } from "../../core/studio-types";
 
 export interface FlowLayoutContentProps {
   layoutPreset: CaptureLayoutPresetId;
   shootExtra: boolean;
-  poseGuide: PoseGuideMode;
   onSelectLayout: (preset: CaptureLayoutPresetId) => void;
   onToggleShootExtra: (enabled: boolean) => void;
-  onSelectPoseGuide: (mode: PoseGuideMode) => void;
 }
-
-const POSE_OPTIONS: readonly { id: PoseGuideMode; label: string }[] = [
-  { id: "off", label: "Tắt" },
-  { id: "solo", label: "1 người" },
-  { id: "couple", label: "Cặp đôi" },
-  { id: "group", label: "Nhóm" },
-  { id: "idol", label: "Idol" },
-];
 
 export function FlowLayoutContent({
   layoutPreset,
   shootExtra,
-  poseGuide,
   onSelectLayout,
   onToggleShootExtra,
-  onSelectPoseGuide,
 }: FlowLayoutContentProps) {
   const activePreset = getLayoutPreset(layoutPreset);
 
@@ -96,30 +83,6 @@ export function FlowLayoutContent({
           onCheckedChange={onToggleShootExtra}
           ariaLabel="Bật hoặc tắt chụp thêm 2 tấm"
         />
-      </div>
-
-      <div className="space-y-1.5">
-        <p className="text-xs font-extrabold text-[var(--kb-ink-deep)]">
-          Gợi ý tạo dáng
-        </p>
-        <div className="grid grid-cols-5 gap-1.5" role="group" aria-label="Gợi ý tạo dáng">
-          {POSE_OPTIONS.map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              aria-pressed={poseGuide === opt.id}
-              onClick={() => onSelectPoseGuide(opt.id)}
-              className={cn(
-                "min-h-10 cursor-pointer rounded-[var(--kb-radius-control)] border text-xs font-extrabold transition-colors",
-                poseGuide === opt.id
-                  ? "border-[var(--kb-strawberry-deep)] bg-[var(--kb-strawberry)] text-[var(--kb-strawberry-fg)]"
-                  : "border-[var(--kb-ink-line)] bg-[var(--kb-paper)] text-[var(--kb-ink-deep)]",
-              )}
-            >
-              {opt.label}
-            </button>
-          ))}
-        </div>
       </div>
     </div>
   );

@@ -1,8 +1,8 @@
 "use client";
 
-import { LoadMoreFramesIcon } from "@/components/icons/LoadMoreFramesIcon";
 import { RetryActionIcon } from "@/components/icons/RetryActionIcon";
 import { SearchCatalogIcon } from "@/components/icons/SearchCatalogIcon";
+import { InfiniteLoadSentinel } from "@/components/ui/InfiniteLoadSentinel";
 import { KittyButton } from "@/components/ui/KittyButton";
 import { KittyMascot } from "@/components/ui/KittyMascot";
 import { cn } from "@/lib/utils";
@@ -17,6 +17,7 @@ import {
 } from "../../core/studio-types";
 import type { UseStudioCatalogResult } from "../../hooks/useStudioCatalog";
 import { BasicColorPickerSection } from "../mobile/BasicColorPickerSection";
+import { CustomFrameTileButton } from "../../components/capture/CustomFrameTileButton";
 
 export function DesktopFramePanel({
   catalog,
@@ -151,6 +152,7 @@ export function DesktopFramePanel({
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-2">
+          <CustomFrameTileButton onSelectFrame={onSelectFrame} />
           {catalog.frames.map((frame) => {
             const active = activeFrame?.id === frame.id;
             return (
@@ -187,18 +189,13 @@ export function DesktopFramePanel({
         </div>
       )}
 
-      {catalog.hasMore && (
-        <KittyButton
-          variant="neutral"
-          size="sm"
-          className="w-full"
-          loading={catalog.loadingMore}
-          leftIcon={<LoadMoreFramesIcon className="h-4 w-4" />}
-          onClick={catalog.loadMore}
-        >
-          Tải thêm ({catalog.frames.length}/{catalog.totalFrames})
-        </KittyButton>
-      )}
+      <InfiniteLoadSentinel
+        hasMore={catalog.hasMore}
+        loading={catalog.loadingMore}
+        onLoadMore={catalog.loadMore}
+        loadedCount={catalog.frames.length}
+        totalCount={catalog.totalFrames}
+      />
     </div>
   );
 }

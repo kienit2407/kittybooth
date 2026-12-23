@@ -48,6 +48,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="vi"
       data-cursor="kitty"
+      data-scroll-behavior="smooth"
       className={`${baloo2.variable} ${plusJakartaSans.variable}`}
       suppressHydrationWarning
     >

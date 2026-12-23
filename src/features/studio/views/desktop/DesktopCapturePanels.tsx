@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { CloseModalIcon } from "@/components/icons/CloseModalIcon";
 import { KittyDialog } from "@/components/ui/KittyDialog";
+import { KittyMascot } from "@/components/ui/KittyMascot";
 import { BeautyPanelContent } from "../../components/capture/BeautyPanelContent";
 import { FramePickerContent } from "../../components/capture/FramePickerContent";
 import "../../components/capture/booth.css";
@@ -40,12 +41,14 @@ export function DesktopCapturePanels({ booth }: { booth: Booth }) {
         }}
       />
 
-      {/* Centered Wide Desktop Dialog for Frame Picker (4-5 columns, zero mobile drag handle) */}
+      {/* Nyan-inspired Two-Tone Illustrated Desktop Dialog for Frame Picker */}
       <KittyDialog
         open={frameOpen}
         onOpenChange={(next) => open(next ? "frame" : null)}
-        title="Chọn khung ảnh"
+        title="Chọn khung ảnh."
         description="Lọc theo khổ ảnh hoặc danh mục, bấm vào khung để dùng ngay."
+        headerTheme="sky"
+        mascotExpression="peek"
         className="w-[min(960px,calc(100vw-48px))] max-w-4xl"
       >
         <FramePickerContent
@@ -84,7 +87,7 @@ export function DesktopCapturePanels({ booth }: { booth: Booth }) {
         />
       </KittyDialog>
 
-      {/* Non-Modal Floating Side Panel for Beauty & Fill Light (Zero scrim/blur over mirror) */}
+      {/* Non-Modal Nyan-Style Two-Tone Floating Side Panel for Beauty & Fill Light */}
       <AnimatePresence>
         {beautyOpen && (
           <motion.aside
@@ -93,30 +96,37 @@ export function DesktopCapturePanels({ booth }: { booth: Booth }) {
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, x: 16, scale: 0.98 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed top-[74px] right-5 z-[var(--z-popover)] flex max-h-[calc(100dvh-92px)] w-[352px] flex-col overflow-hidden rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] shadow-[var(--kb-shadow-bento)]"
+            className="fixed top-[76px] right-5 z-[var(--z-popover)] flex max-h-[calc(100dvh-96px)] w-[356px] flex-col overflow-hidden rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] shadow-[0_22px_44px_-22px_rgba(47,38,35,0.34),0_2px_0_rgba(47,38,35,0.06)]"
           >
-            <div className="flex shrink-0 items-start justify-between gap-3 border-b border-[var(--kb-ink-line)] px-4 py-3">
-              <div className="min-w-0">
-                <h2 className="text-base font-black text-[var(--kb-ink-deep)]">
-                  Làm đẹp & Đèn sáng
-                </h2>
-                <p className="mt-0.5 text-xs font-semibold text-[var(--kb-ink-soft)]">
-                  {camera.engineMode === "webgl"
-                    ? "Hiệu ứng WebGL hiển thị trực tiếp trên gương."
-                    : "Thiết bị đang dùng chế độ chỉnh sáng cơ bản."}
-                </p>
+            <div className="relative shrink-0 overflow-hidden bg-gradient-to-br from-[var(--kb-peach-soft)] via-[var(--kb-butter-soft)] to-[var(--kb-strawberry-soft)] px-4 pt-3.5 pb-6">
+              <div className="relative z-[1] flex items-start justify-between gap-2">
+                <div className="min-w-0 pr-12">
+                  <h2 className="font-[family-name:var(--font-display)] text-base font-extrabold text-[var(--kb-ink-deep)]">
+                    Làm đẹp & Đèn sáng.
+                  </h2>
+                  <p className="mt-0.5 text-[11.5px] font-bold text-[var(--kb-ink)]/75">
+                    {camera.engineMode === "webgl"
+                      ? "Hiệu ứng WebGL hiển thị trực tiếp trên gương."
+                      : "Thiết bị đang dùng chế độ chỉnh sáng cơ bản."}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Đóng bảng làm đẹp"
+                  onClick={() => open(null)}
+                  className="relative z-[2] flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)]/80 bg-[var(--kb-surface-card)]/90 text-[var(--kb-ink-soft)] transition-all hover:bg-[var(--kb-surface-card)] hover:text-[var(--kb-ink-deep)] active:scale-95"
+                >
+                  <CloseModalIcon className="size-3.5" />
+                </button>
               </div>
-              <button
-                type="button"
-                aria-label="Đóng bảng làm đẹp"
-                onClick={() => open(null)}
-                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] text-[var(--kb-ink-soft)] shadow-[0_2px_0_var(--kb-ink-line-strong)] transition-all hover:bg-[var(--kb-paper-grid)] hover:text-[var(--kb-ink-deep)] active:translate-y-[1px]"
-              >
-                <CloseModalIcon className="h-4 w-4" />
-              </button>
+              <KittyMascot
+                expression="peek"
+                size={58}
+                className="kb-cat-peek pointer-events-none absolute right-11 bottom-0 z-[1]"
+              />
             </div>
 
-            <div className="kb-scroll-contain min-h-0 flex-1 overflow-y-auto p-4">
+            <div className="kb-scroll-contain relative z-[2] -mt-3 min-h-0 flex-1 overflow-y-auto rounded-t-[18px] bg-[var(--kb-surface-card)] p-4">
               <BeautyPanelContent
                 beauty={store.beauty}
                 fillLightEnabled={store.toolbar.fillLightEnabled}

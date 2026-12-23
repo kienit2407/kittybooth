@@ -114,6 +114,34 @@ export const poses = pgTable(
   ],
 );
 
+export const frameSubmissions = pgTable(
+  "frame_submissions",
+  {
+    id: serial("id").primaryKey(),
+    title: text("title").notNull(),
+    layoutPreset: text("layout_preset").notNull().default("1x4"),
+    categorySuggestion: text("category_suggestion").notNull().default(""),
+    creatorName: text("creator_name").notNull().default(""),
+    creatorContact: text("creator_contact").notNull().default(""),
+    note: text("note").notNull().default(""),
+    imageUrl: text("image_url").notNull(),
+    r2Key: text("r2_key").notNull(),
+    canvasWidth: integer("canvas_width").notNull().default(600),
+    canvasHeight: integer("canvas_height").notNull().default(1800),
+    status: text("status").notNull().default("pending"),
+    approvedFrameId: integer("approved_frame_id"),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    index("frame_submissions_status_created_idx").on(
+      table.status,
+      table.createdAt,
+    ),
+  ],
+);
+
 export type CategoryRow = typeof categories.$inferSelect;
 export type NewCategoryRow = typeof categories.$inferInsert;
 export type FrameRow = typeof frames.$inferSelect;
@@ -122,3 +150,5 @@ export type StickerRow = typeof stickers.$inferSelect;
 export type NewStickerRow = typeof stickers.$inferInsert;
 export type PoseRow = typeof poses.$inferSelect;
 export type NewPoseRow = typeof poses.$inferInsert;
+export type FrameSubmissionRow = typeof frameSubmissions.$inferSelect;
+export type NewFrameSubmissionRow = typeof frameSubmissions.$inferInsert;

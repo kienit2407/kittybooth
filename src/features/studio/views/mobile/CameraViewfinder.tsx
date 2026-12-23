@@ -1,6 +1,5 @@
 "use client";
 
-import { cn } from "@/lib/utils";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type {
   CameraStatus,
@@ -23,16 +22,20 @@ interface CameraViewfinderProps {
   activeSlotIndex: number;
   ghostOverlayEnabled: boolean;
   ghostOpacity: number;
+  onToggleGhost?: (enabled: boolean) => void;
+  onChangeGhostOpacity?: (opacity: number) => void;
   gridEnabled: boolean;
   poseGuide: PoseGuideMode;
   selectedPoseId: string | null;
   onSelectPoseId: (id: string) => void;
+  onOpenPosePicker?: () => void;
   onDismissPose: () => void;
-  levelerEnabled: boolean;
-  levelerReading: LevelerReading;
-  onRequestLevelerIOS: () => void;
+  levelerEnabled?: boolean;
+  levelerReading?: LevelerReading;
+  onRequestLevelerIOS?: () => void;
   countdown: number | null;
   flashActive: boolean;
+  fullBleed?: boolean;
   onRequestCamera: () => void;
   onTriggerUpload: () => void;
 }
@@ -50,12 +53,11 @@ export function CameraViewfinder({
   poseGuide,
   selectedPoseId,
   onSelectPoseId,
+  onOpenPosePicker,
   onDismissPose,
-  levelerEnabled,
-  levelerReading,
-  onRequestLevelerIOS,
   countdown,
   flashActive,
+  fullBleed = false,
   onRequestCamera,
   onTriggerUpload,
 }: CameraViewfinderProps) {
@@ -79,22 +81,41 @@ export function CameraViewfinder({
         className="pointer-events-none absolute h-px w-px opacity-0"
       />
 
-      <div className="booth-crop" style={{
-        width: "min(100cqw, " + ratio * 100 + "cqh)",
-        aspectRatio: ratio,
-        visibility: ready ? "visible" : "hidden",
-      }}>
-        <canvas ref={canvasRef} className="size-full object-cover"
-          style={{transform:"scale(" + SLOT_BLEED_FACTOR + ")"}}/>
+      <div
+        className={fullBleed ? "relative size-full overflow-hidden" : "booth-crop"}
+        style={
+          fullBleed
+            ? { visibility: ready ? "visible" : "hidden" }
+            : {
+                width: "min(100cqw, " + ratio * 100 + "cqh)",
+                aspectRatio: ratio,
+                visibility: ready ? "visible" : "hidden",
+              }
+        }
+      >
+        <canvas
+          ref={canvasRef}
+          className="size-full object-cover"
+          style={fullBleed ? undefined : { transform: "scale(" + SLOT_BLEED_FACTOR + ")" }}
+        />
         {showGhost && slot && ready && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img aria-hidden alt="" src={activeFrame.imageUrl}
+          <img
+            aria-hidden
+            alt=""
+            src={activeFrame.imageUrl}
             className="pointer-events-none absolute max-w-none"
             style={{
-              width: 100 / slot.w + "%", height: 100 / slot.h + "%",
-              left: -100 * slot.x / slot.w + "%", top: -100 * slot.y / slot.h + "%",
+              width: 100 / slot.w + "%",
+              height: 100 / slot.h + "%",
+              left: (-100 * slot.x) / slot.w + "%",
+              top: (-100 * slot.y) / slot.h + "%",
               opacity: ghostOpacity,
-              transformOrigin: (slot.x + slot.w / 2)*100 + "% " + (slot.y + slot.h / 2)*100 + "%",
+              transformOrigin:
+                (slot.x + slot.w / 2) * 100 +
+                "% " +
+                (slot.y + slot.h / 2) * 100 +
+                "%",
               transform: "rotate(" + -slot.rotation + "deg)",
             }}
           />
@@ -110,6 +131,7 @@ export function CameraViewfinder({
             mode={poseGuide}
             selectedPoseId={selectedPoseId}
             onSelectPoseId={onSelectPoseId}
+            onOpenPosePicker={onOpenPosePicker}
             onDismiss={onDismissPose}
           />
         )}
@@ -123,53 +145,6 @@ export function CameraViewfinder({
             onRequestCamera={onRequestCamera}
             onTriggerUpload={onTriggerUpload}
           />
-        </div>
-      )}
-
-      {/* Leveler Guide + iOS Permission Prompt */}
-      {levelerEnabled && status.kind === "ready" && (
-        <div className="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 flex-col items-center justify-center">
-          {levelerReading.kind === "needs-ios-permission" ? (
-            <button
-              type="button"
-              onClick={onRequestLevelerIOS}
-              className="pointer-events-auto cursor-pointer rounded-[var(--kb-radius-pill)] bg-[var(--kb-butter)] px-3.5 py-2 text-xs font-extrabold text-[var(--kb-ink-deep)] shadow-[0_3px_0_var(--kb-butter-deep)]"
-            >
-              Cho phép cảm biến nghiêng (iOS)
-            </button>
-          ) : levelerReading.kind === "active" ? (
-            <div className="flex flex-col items-center gap-1">
-              <div
-                style={{ transform: `rotate(${-levelerReading.tiltDeg}deg)` }}
-                className={cn(
-                  "h-0.5 w-36 rounded-full transition-colors duration-150",
-                  levelerReading.isLevel
-                    ? "bg-[var(--kb-mint)] shadow-[0_0_8px_var(--kb-mint)]"
-                    : "bg-[var(--kb-butter)]",
-                )}
-              />
-              <span
-                className={cn(
-                  "kb-tabular rounded-[var(--kb-radius-pill)] px-2 py-0.5 text-[10px] font-black",
-                  levelerReading.isLevel
-                    ? "bg-[var(--kb-mint)] text-[var(--kb-surface-card)]"
-                    : "bg-[var(--kb-ink-deep)]/65 text-[var(--kb-surface-card)]",
-                )}
-              >
-                {levelerReading.isLevel
-                  ? "Cân bằng 0°"
-                  : `${levelerReading.tiltDeg > 0 ? "+" : ""}${levelerReading.tiltDeg.toFixed(1)}°`}
-              </span>
-            </div>
-          ) : levelerReading.kind === "denied" ? (
-            <span className="rounded-[var(--kb-radius-pill)] bg-[var(--kb-ink-deep)]/75 px-3 py-1 text-[11px] font-extrabold text-[var(--kb-surface-card)]">
-              Đã tắt quyền cảm biến nghiêng
-            </span>
-          ) : levelerReading.kind === "unsupported" ? (
-            <span className="rounded-[var(--kb-radius-pill)] bg-[var(--kb-ink-deep)]/75 px-3 py-1 text-[11px] font-extrabold text-[var(--kb-surface-card)]">
-              Thiết bị không có cảm biến nghiêng
-            </span>
-          ) : null}
         </div>
       )}
 

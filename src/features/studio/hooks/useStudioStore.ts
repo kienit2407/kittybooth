@@ -36,6 +36,7 @@ export interface StudioState {
   flowMode: CaptureFlowMode;
   layoutPreset: CaptureLayoutPresetId;
   shootExtra: boolean;
+  extraShotBonus: number;
   activeFrame: StudioFrame | null;
   shots: StudioShot[];
   retakeSlotIndex: number | null;
@@ -50,9 +51,11 @@ export interface StudioState {
   setFlowMode: (mode: CaptureFlowMode) => void;
   setLayoutPreset: (preset: CaptureLayoutPresetId) => void;
   setShootExtra: (enabled: boolean) => void;
+  prepareShootMore: (neededTotal?: number) => void;
   setActiveFrame: (frame: StudioFrame | null, switchFlow?: boolean) => void;
 
   commitShot: (shot: StudioShot) => void;
+  swapShotSlots: (slotA: number, slotB: number) => void;
   removeShot: (shotId: string, options?: { deferRevoke?: boolean }) => StudioShot | null;
   restoreShot: (shot: StudioShot) => void;
   revokeDetachedShot: (shot: StudioShot) => void;
@@ -83,6 +86,7 @@ export const useStudioStore = create<StudioState>((set, get) => ({
   flowMode: "shoot-first",
   layoutPreset: "1x4",
   shootExtra: false,
+  extraShotBonus: 0,
   activeFrame: null,
   shots: [],
   retakeSlotIndex: null,
@@ -123,11 +127,35 @@ export const useStudioStore = create<StudioState>((set, get) => ({
   },
 
   setLayoutPreset(preset) {
-    set({ layoutPreset: preset, retakeSlotIndex: null });
+    set({ layoutPreset: preset, extraShotBonus: 0, retakeSlotIndex: null });
   },
 
   setShootExtra(enabled) {
-    set({ shootExtra: enabled, retakeSlotIndex: null });
+    set({ shootExtra: enabled, extraShotBonus: 0, retakeSlotIndex: null });
+  },
+
+  prepareShootMore(neededTotal) {
+    set((state) => {
+      const nextFlowMode = state.activeFrame ? "frame-first" : state.flowMode;
+      const baseTarget = computeTargetShotCount({
+        flowMode: nextFlowMode,
+        layoutPreset: state.layoutPreset,
+        shootExtra: state.shootExtra,
+        activeFrame: state.activeFrame,
+      });
+      const currentTarget = baseTarget + state.extraShotBonus;
+      const desiredTotal = Math.min(
+        12,
+        Math.max(neededTotal ?? 0, state.shots.length + 1, currentTarget),
+      );
+      const nextBonus = Math.max(0, desiredTotal - baseTarget);
+      return {
+        flowMode: nextFlowMode,
+        extraShotBonus: nextBonus,
+        retakeSlotIndex: null,
+        studioStep: "capture",
+      };
+    });
   },
 
   setActiveFrame(frame, switchFlow = true) {
@@ -154,6 +182,20 @@ export const useStudioStore = create<StudioState>((set, get) => ({
         retakeSlotIndex:
           state.retakeSlotIndex === shot.slotIndex ? null : state.retakeSlotIndex,
       };
+    });
+  },
+
+  swapShotSlots(slotA, slotB) {
+    if (slotA === slotB) return;
+    set((state) => {
+      const nextShots = state.shots
+        .map((shot) => {
+          if (shot.slotIndex === slotA) return { ...shot, slotIndex: slotB };
+          if (shot.slotIndex === slotB) return { ...shot, slotIndex: slotA };
+          return shot;
+        })
+        .sort((a, b) => a.slotIndex - b.slotIndex);
+      return { shots: nextShots };
     });
   },
 
@@ -267,12 +309,14 @@ export const useStudioStore = create<StudioState>((set, get) => ({
 
   getTargetShotCount() {
     const state = get();
-    return computeTargetShotCount({
-      flowMode: state.flowMode,
-      layoutPreset: state.layoutPreset,
-      shootExtra: state.shootExtra,
-      activeFrame: state.activeFrame,
-    });
+    return (
+      computeTargetShotCount({
+        flowMode: state.flowMode,
+        layoutPreset: state.layoutPreset,
+        shootExtra: state.shootExtra,
+        activeFrame: state.activeFrame,
+      }) + state.extraShotBonus
+    );
   },
 
   getFirstEmptySlotIndex() {

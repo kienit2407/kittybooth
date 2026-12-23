@@ -2,15 +2,59 @@
 
 import * as Popover from "@radix-ui/react-popover";
 import { BoothSettingsIcon } from "@/components/icons/BoothSettingsIcon";
+import { CloseModalIcon } from "@/components/icons/CloseModalIcon";
+import { FillLightIcon } from "@/components/icons/FillLightIcon";
+import { GhostOverlayIcon } from "@/components/icons/GhostOverlayIcon";
 import { LayoutModeIcon } from "@/components/icons/LayoutModeIcon";
 import { PoseGuideIcon } from "@/components/icons/PoseGuideIcon";
+import { KittyMascot } from "@/components/ui/KittyMascot";
+import { KittySlider } from "@/components/ui/KittySlider";
+import { KittySwitch } from "@/components/ui/KittySwitch";
+import { cn } from "@/lib/utils";
+import { FILL_LIGHT_PRESETS } from "../../core/studio-types";
 import type { Booth } from "../../hooks/useCaptureBooth";
 import { BoothSettingsContent } from "./BoothSettingsContent";
 import { FlowLayoutContent } from "./FlowLayoutContent";
 import { PosePickerContent } from "./PosePickerContent";
 
 const POPOVER_CARD_CLASS =
-  "kb-scroll-contain z-[var(--z-popover)] max-h-[min(76dvh,560px)] w-[356px] animate-[kb-modal-card-in_180ms_var(--kb-ease-snappy)] overflow-y-auto rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-4 shadow-[var(--kb-shadow-bento)] outline-none";
+  "kb-scroll-contain z-[var(--z-popover)] max-h-[min(78dvh,580px)] w-[364px] animate-[kb-modal-card-in_180ms_var(--kb-ease-snappy)] overflow-y-auto rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-4 shadow-[0_20px_40px_-22px_rgba(47,38,35,0.34),0_2px_0_rgba(47,38,35,0.06)] outline-none";
+
+function PopoverHeader({
+  title,
+  subtitle,
+  onClose,
+}: {
+  title: string;
+  subtitle: string;
+  onClose: () => void;
+}) {
+  return (
+    <div className="mb-3 flex items-start justify-between gap-2.5 border-b border-[var(--kb-ink-line)]/70 pb-2.5">
+      <div className="flex min-w-0 items-center gap-2">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[var(--kb-butter-soft)]">
+          <KittyMascot expression="peek" size={26} animate={false} />
+        </span>
+        <div className="min-w-0">
+          <p className="font-[family-name:var(--font-display)] text-sm font-extrabold text-[var(--kb-ink-deep)]">
+            {title}
+          </p>
+          <p className="text-[11.5px] leading-snug font-semibold text-[var(--kb-ink-soft)]">
+            {subtitle}
+          </p>
+        </div>
+      </div>
+      <button
+        type="button"
+        aria-label={`Đóng ${title}`}
+        onClick={onClose}
+        className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] text-[var(--kb-ink-soft)] transition-colors hover:bg-[var(--kb-paper-grid)] hover:text-[var(--kb-ink-deep)]"
+      >
+        <CloseModalIcon className="size-3.5" />
+      </button>
+    </div>
+  );
+}
 
 export function LayoutHeaderPopover({ booth: b }: { booth: Booth }) {
   return (
@@ -36,29 +80,24 @@ export function LayoutHeaderPopover({ booth: b }: { booth: Booth }) {
         <Popover.Content
           side="bottom"
           align="start"
-          sideOffset={10}
+          sideOffset={12}
           collisionPadding={16}
           className={POPOVER_CARD_CLASS}
         >
-          <div className="mb-3">
-            <p className="text-sm font-black text-[var(--kb-ink-deep)]">
-              Bố cục & Chụp thêm
-            </p>
-            <p className="text-xs font-semibold text-[var(--kb-ink-soft)]">
-              Chọn khổ ảnh chụp trước, có thể đổi khung ở bước chỉnh sửa.
-            </p>
-          </div>
+          <PopoverHeader
+            title="Bố cục & Chụp thêm."
+            subtitle="Chọn khổ ảnh chụp trước, có thể đổi khung ở bước chỉnh sửa."
+            onClose={() => b.open(null)}
+          />
           <FlowLayoutContent
             layoutPreset={b.store.layoutPreset}
             shootExtra={b.store.shootExtra}
-            poseGuide={b.store.toolbar.poseGuide}
             onSelectLayout={(preset) => {
               b.store.setFlowMode("shoot-first");
               b.files.syncFrameQueryParam(null);
               b.store.setLayoutPreset(preset);
             }}
             onToggleShootExtra={(enabled) => b.store.setShootExtra(enabled)}
-            onSelectPoseGuide={(poseGuide) => b.store.updateToolbar({ poseGuide })}
           />
         </Popover.Content>
       </Popover.Portal>
@@ -87,18 +126,15 @@ export function PoseHeaderPopover({ booth: b }: { booth: Booth }) {
         <Popover.Content
           side="bottom"
           align="center"
-          sideOffset={10}
+          sideOffset={12}
           collisionPadding={16}
-          className="kb-scroll-contain z-[var(--z-popover)] max-h-[min(76dvh,560px)] w-[430px] animate-[kb-modal-card-in_180ms_var(--kb-ease-snappy)] overflow-y-auto rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-4 shadow-[var(--kb-shadow-bento)] outline-none"
+          className="kb-scroll-contain z-[var(--z-popover)] max-h-[min(78dvh,580px)] w-[436px] animate-[kb-modal-card-in_180ms_var(--kb-ease-snappy)] overflow-y-auto rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-4 shadow-[0_20px_40px_-22px_rgba(47,38,35,0.34),0_2px_0_rgba(47,38,35,0.06)] outline-none"
         >
-          <div className="mb-3">
-            <p className="text-sm font-black text-[var(--kb-ink-deep)]">
-              Gợi ý tạo dáng
-            </p>
-            <p className="text-xs font-semibold text-[var(--kb-ink-soft)]">
-              Chọn ảnh mẫu thật để hiện gọn ở góc camera, bấm vào thẻ để phóng to.
-            </p>
-          </div>
+          <PopoverHeader
+            title="Gợi ý tạo dáng."
+            subtitle="Chọn ảnh mẫu thật để hiện gọn ở góc camera, bấm thẻ để phóng to."
+            onClose={() => b.open(null)}
+          />
           <PosePickerContent
             poseGuide={b.store.toolbar.poseGuide}
             selectedPoseId={b.store.selectedPoseId}
@@ -112,6 +148,193 @@ export function PoseHeaderPopover({ booth: b }: { booth: Booth }) {
               b.open(null);
             }}
           />
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
+  );
+}
+
+export function FillLightHeaderPopover({ booth: b }: { booth: Booth }) {
+  const { fillLightEnabled, fillLightWarmth, fillLightIntensity } = b.store.toolbar;
+  return (
+    <Popover.Root
+      open={b.panel === "light"}
+      onOpenChange={(next) => b.open(next ? "light" : null)}
+    >
+      <Popover.Trigger asChild>
+        <button
+          type="button"
+          disabled={b.locked}
+          aria-pressed={fillLightEnabled || b.panel === "light"}
+        >
+          <FillLightIcon className="size-4" />
+          <span>Đèn sáng</span>
+        </button>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content
+          side="bottom"
+          align="center"
+          sideOffset={12}
+          collisionPadding={16}
+          className="z-[var(--z-popover)] w-[320px] animate-[kb-modal-card-in_180ms_var(--kb-ease-snappy)] rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-4 shadow-[0_20px_40px_-22px_rgba(47,38,35,0.34),0_2px_0_rgba(47,38,35,0.06)] outline-none"
+        >
+          <PopoverHeader
+            title="Đèn trợ sáng màn hình."
+            subtitle="Hắt ánh sáng dịu quanh gương giúp da sáng đều hơn."
+            onClose={() => b.open(null)}
+          />
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-3 rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] px-3 py-2.5">
+              <span className="text-xs font-extrabold text-[var(--kb-ink-deep)]">
+                Bật đèn trợ sáng
+              </span>
+              <KittySwitch
+                checked={fillLightEnabled}
+                onCheckedChange={(enabled) =>
+                  b.store.updateToolbar({ fillLightEnabled: enabled })
+                }
+                ariaLabel="Bật hoặc tắt đèn trợ sáng màn hình"
+              />
+            </div>
+
+            {fillLightEnabled && (
+              <>
+                <div className="space-y-2 rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-3">
+                  <div className="flex items-center justify-between text-xs font-extrabold text-[var(--kb-ink-deep)]">
+                    <span>Ấm</span>
+                    <span className="text-[11px] font-bold text-[var(--kb-ink-soft)]">
+                      Nhiệt độ màu
+                    </span>
+                    <span>Lạnh</span>
+                  </div>
+                  <div className="py-2">
+                    <input
+                      type="range"
+                      aria-label="Chỉnh nhiệt độ ánh sáng từ ấm sang lạnh"
+                      min={0}
+                      max={100}
+                      step={2}
+                      value={fillLightWarmth}
+                      onChange={(e) =>
+                        b.store.updateToolbar({
+                          fillLightWarmth: Number(e.currentTarget.value),
+                        })
+                      }
+                      className="kb-range block h-4 rounded-full border border-[var(--kb-ink-line-strong)]/60"
+                      style={{
+                        background:
+                          "linear-gradient(90deg, #ffbe6b 0%, #ffffff 50%, #b8dbff 100%)",
+                      }}
+                    />
+                  </div>
+                  <div className="grid grid-cols-3 gap-1.5 pt-0.5">
+                    {FILL_LIGHT_PRESETS.map((preset) => {
+                      const active = Math.abs(fillLightWarmth - preset.warmth) <= 12;
+                      return (
+                        <button
+                          key={preset.id}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() =>
+                            b.store.updateToolbar({ fillLightWarmth: preset.warmth })
+                          }
+                          className={cn(
+                            "min-h-8 cursor-pointer rounded-[var(--kb-radius-pill)] border px-2 text-[11px] font-extrabold transition-colors",
+                            active
+                              ? "border-[var(--kb-strawberry)] bg-[var(--kb-strawberry-soft)]/70 text-[var(--kb-strawberry-deep)]"
+                              : "border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] text-[var(--kb-ink-deep)]",
+                          )}
+                        >
+                          {preset.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-3">
+                  <KittySlider
+                    label="Độ sáng đèn"
+                    min={50}
+                    max={100}
+                    step={5}
+                    value={fillLightIntensity}
+                    tone="butter"
+                    onValueChange={(val) =>
+                      b.store.updateToolbar({ fillLightIntensity: val })
+                    }
+                  />
+                </div>
+              </>
+            )}
+          </div>
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
+  );
+}
+
+export function GhostHeaderPopover({ booth: b }: { booth: Booth }) {
+  const { ghostOverlayEnabled, ghostOpacity } = b.store.toolbar;
+  return (
+    <Popover.Root
+      open={b.panel === "ghost"}
+      onOpenChange={(next) => b.open(next ? "ghost" : null)}
+    >
+      <Popover.Trigger asChild>
+        <button
+          type="button"
+          disabled={b.locked}
+          aria-pressed={ghostOverlayEnabled || b.panel === "ghost"}
+        >
+          <GhostOverlayIcon className="size-4" />
+          <span>Khung mờ</span>
+        </button>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content
+          side="bottom"
+          align="center"
+          sideOffset={12}
+          collisionPadding={16}
+          className="z-[var(--z-popover)] w-[312px] animate-[kb-modal-card-in_180ms_var(--kb-ease-snappy)] rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-4 shadow-[0_20px_40px_-22px_rgba(47,38,35,0.34),0_2px_0_rgba(47,38,35,0.06)] outline-none"
+        >
+          <PopoverHeader
+            title="Lớp khung mờ (Idol)."
+            subtitle="Căn góc mặt khớp với nhân vật trong khung."
+            onClose={() => b.open(null)}
+          />
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-3 rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] px-3 py-2.5">
+              <span className="text-xs font-extrabold text-[var(--kb-ink-deep)]">
+                Hiển thị khung mờ
+              </span>
+              <KittySwitch
+                checked={ghostOverlayEnabled}
+                onCheckedChange={(enabled) =>
+                  b.store.updateToolbar({ ghostOverlayEnabled: enabled })
+                }
+                ariaLabel="Bật hoặc tắt lớp khung mờ"
+              />
+            </div>
+
+            {ghostOverlayEnabled && (
+              <div className="rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-3">
+                <KittySlider
+                  label="Độ rõ khung mờ"
+                  min={20}
+                  max={90}
+                  step={5}
+                  value={Math.round(ghostOpacity * 100)}
+                  tone="strawberry"
+                  onValueChange={(val) =>
+                    b.store.updateToolbar({ ghostOpacity: val / 100 })
+                  }
+                />
+              </div>
+            )}
+          </div>
         </Popover.Content>
       </Popover.Portal>
     </Popover.Root>
@@ -138,18 +361,15 @@ export function SettingsHeaderPopover({ booth: b }: { booth: Booth }) {
         <Popover.Content
           side="bottom"
           align="end"
-          sideOffset={10}
+          sideOffset={12}
           collisionPadding={16}
           className={POPOVER_CARD_CLASS}
         >
-          <div className="mb-2.5">
-            <p className="text-sm font-black text-[var(--kb-ink-deep)]">
-              Cài đặt buồng chụp
-            </p>
-            <p className="text-xs font-semibold text-[var(--kb-ink-soft)]">
-              Tùy chỉnh tự động chụp, quay BTS và thước căn khung.
-            </p>
-          </div>
+          <PopoverHeader
+            title="Cài đặt buồng chụp."
+            subtitle="Tùy chỉnh tự động chụp, quay BTS và lưới căn khung."
+            onClose={() => b.open(null)}
+          />
           <BoothSettingsContent booth={b} onClose={() => b.open(null)} />
         </Popover.Content>
       </Popover.Portal>

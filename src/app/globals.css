@@ -449,22 +449,30 @@ input[type="range"].kb-range:active::-webkit-slider-thumb {
 }
 
 .group:hover .ni-icon,
-.ni-trigger:hover .ni-icon {
+.ni-trigger:hover .ni-icon,
+button:hover .ni-icon,
+a:hover .ni-icon {
   transform: translateY(-1.5px);
 }
 
 .group:hover .ni-ears,
-.ni-trigger:hover .ni-ears {
+.ni-trigger:hover .ni-ears,
+button:hover .ni-ears,
+a:hover .ni-ears {
   animation: ni-ear-wiggle 0.55s ease-in-out;
 }
 
 .group:hover .ni-eyes-open,
-.ni-trigger:hover .ni-eyes-open {
+.ni-trigger:hover .ni-eyes-open,
+button:hover .ni-eyes-open,
+a:hover .ni-eyes-open {
   opacity: 0;
 }
 
 .group:hover .ni-eyes-happy,
-.ni-trigger:hover .ni-eyes-happy {
+.ni-trigger:hover .ni-eyes-happy,
+button:hover .ni-eyes-happy,
+a:hover .ni-eyes-happy {
   opacity: 1;
 }
 
@@ -578,6 +586,81 @@ input[type="range"].kb-range:active::-webkit-slider-thumb {
 .kb-cloud-band-front {
   will-change: transform;
   animation: kb-cloud-band-drift 36s linear infinite;
+}
+
+.kb-cloud-band-sky {
+  will-change: transform;
+  animation: kb-cloud-band-drift 64s linear infinite;
+}
+
+@keyframes kb-cat-peek-up {
+  0% { transform: translateY(58%); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes kb-cat-peek-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  30% { transform: translateY(-5px) rotate(-3.5deg); }
+  65% { transform: translateY(-2px) rotate(2.8deg); }
+}
+
+@keyframes kb-sparkle-twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.65) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.06) rotate(20deg); }
+}
+
+@keyframes kb-bulb-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.34; }
+}
+
+@keyframes kb-flag-sway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes kb-cloud-bob {
+  0%, 100% { transform: translate(-6px, 0); }
+  50% { transform: translate(6px, -3px); }
+}
+
+@keyframes kb-card-enter {
+  0% { opacity: 0; transform: translateY(14px) scale(0.975); }
+  100% { opacity: 1; transform: none; }
+}
+
+.kb-cat-peek {
+  transform-origin: 50% 100%;
+  animation:
+    kb-cat-peek-up 0.65s var(--kb-ease-smooth) 0.16s 1 both,
+    kb-cat-peek-bob 3.6s ease-in-out 0.95s infinite;
+}
+
+.kb-sparkle-twinkle {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: kb-sparkle-twinkle var(--sparkle-dur, 2.4s) ease-in-out var(--sparkle-delay, 0s) infinite;
+}
+
+.kb-bulb-even {
+  animation: kb-bulb-twinkle 2.4s ease-in-out 0s infinite;
+}
+
+.kb-bulb-odd {
+  animation: kb-bulb-twinkle 2.4s ease-in-out -1.2s infinite;
+}
+
+.kb-flag-sway {
+  transform-origin: 50% 0%;
+  animation: kb-flag-sway 2.8s ease-in-out var(--flag-delay, 0s) infinite;
+}
+
+.kb-cloud-bob {
+  animation: kb-cloud-bob var(--bob-dur, 5.2s) ease-in-out var(--bob-delay, 0s) infinite;
+}
+
+.kb-card-enter {
+  animation: kb-card-enter 0.46s var(--kb-ease-smooth) var(--enter-delay, 0ms) both;
 }
 
 .kb-petal-drift {

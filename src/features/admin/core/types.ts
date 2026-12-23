@@ -3,7 +3,12 @@ import type { FrameSlot } from "@/lib/db/schema";
 
 export type FrameShape = "square" | "bigrectangle" | "grid" | "custom";
 export type FrameLayoutType = "standard" | "custom_5";
-export type AdminTabKey = "frames" | "categories" | "stickers" | "poses";
+export type AdminTabKey =
+  | "frames"
+  | "categories"
+  | "stickers"
+  | "poses"
+  | "submissions";
 
 export interface AdminUserSummary {
   email: string;

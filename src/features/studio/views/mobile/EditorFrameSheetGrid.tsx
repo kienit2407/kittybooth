@@ -1,12 +1,13 @@
 "use client";
 
-import { LoadMoreFramesIcon } from "@/components/icons/LoadMoreFramesIcon";
 import { RetryActionIcon } from "@/components/icons/RetryActionIcon";
+import { InfiniteLoadSentinel } from "@/components/ui/InfiniteLoadSentinel";
 import { KittyButton } from "@/components/ui/KittyButton";
 import { KittyMascot } from "@/components/ui/KittyMascot";
 import { cn } from "@/lib/utils";
 import { stripFrameCategoryPrefix, type StudioFrame } from "../../core/studio-types";
 import type { UseStudioCatalogResult } from "../../hooks/useStudioCatalog";
+import { CustomFrameTileButton } from "../../components/capture/CustomFrameTileButton";
 
 interface EditorFrameSheetGridProps {
   catalog: UseStudioCatalogResult;
@@ -77,6 +78,7 @@ export function EditorFrameSheetGrid({
   return (
     <div className="space-y-3">
       <div className="grid grid-cols-3 gap-2.5">
+        <CustomFrameTileButton onSelectFrame={onSelectFrame} />
         {catalog.frames.map((frame) => {
           const selected = activeFrame?.id === frame.id;
           return (
@@ -114,19 +116,13 @@ export function EditorFrameSheetGrid({
         })}
       </div>
 
-      {catalog.hasMore && (
-        <div className="flex justify-center pt-1">
-          <KittyButton
-            variant="neutral"
-            size="sm"
-            loading={catalog.loadingMore}
-            leftIcon={<LoadMoreFramesIcon className="h-4 w-4" />}
-            onClick={catalog.loadMore}
-          >
-            Tải thêm khung ({catalog.frames.length}/{catalog.totalFrames})
-          </KittyButton>
-        </div>
-      )}
+      <InfiniteLoadSentinel
+        hasMore={catalog.hasMore}
+        loading={catalog.loadingMore}
+        onLoadMore={catalog.loadMore}
+        loadedCount={catalog.frames.length}
+        totalCount={catalog.totalFrames}
+      />
     </div>
   );
 }

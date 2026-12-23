@@ -67,7 +67,7 @@ export function EditorTextStyleControls({
           <span className="text-xs font-black text-[var(--kb-ink-deep)]">
             Màu chữ
           </span>
-          <div className="flex snap-x items-center gap-1 overflow-x-auto pb-1">
+          <div className="flex flex-wrap items-center gap-2 p-1">
             {TEXT_COLORS.map((hex) => (
               <button
                 key={hex}
@@ -75,10 +75,10 @@ export function EditorTextStyleControls({
                 aria-label={`Chọn màu chữ ${hex}`}
                 onClick={() => onUpdate({ color: hex })}
                 className={cn(
-                  "size-11 shrink-0 snap-start cursor-pointer rounded-full border-2",
+                  "size-9 shrink-0 cursor-pointer rounded-full border-2 transition-transform",
                   layer.color === hex
-                    ? "scale-110 border-[var(--kb-strawberry)] ring-2 ring-[var(--kb-strawberry-soft)]"
-                    : "border-[var(--kb-ink-line-strong)]",
+                    ? "scale-105 border-[var(--kb-strawberry)] ring-2 ring-[var(--kb-strawberry-soft)] ring-offset-1 ring-offset-[var(--kb-paper)]"
+                    : "border-[var(--kb-ink-line-strong)] hover:scale-105",
                 )}
                 style={{ backgroundColor: hex }}
               />

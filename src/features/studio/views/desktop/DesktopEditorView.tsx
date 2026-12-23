@@ -130,6 +130,10 @@ export function DesktopEditorView({
             activeFrame={studio.activeFrame}
             assets={assets}
             onQuickOpenSlots={() => setActiveTab("slots")}
+            onShootMore={() => {
+              setExportOpen(false);
+              studio.prepareShootMore(slotCount);
+            }}
           />
           <p className="shrink-0 text-center text-xs text-[var(--kb-ink-soft)]">
             {activeFilterLabel}

@@ -72,6 +72,11 @@ function MobileEditorContent({ initialDeepLink }: MobileEditorViewProps) {
         activeFrame={studio.activeFrame}
         assets={assets}
         onQuickOpenSlots={() => setActiveTab("slots")}
+        onShootMore={() => {
+          setActiveTab(null);
+          setExportOpen(false);
+          studio.prepareShootMore(slotCount);
+        }}
       />
 
       <EditorToolDock

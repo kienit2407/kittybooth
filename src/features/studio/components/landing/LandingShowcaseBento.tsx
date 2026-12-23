@@ -117,7 +117,7 @@ export function LandingShowcaseBento() {
         >
           <div>
             <h3 className="font-[family-name:var(--font-display)] text-2xl font-extrabold text-[var(--kb-ink-deep)]">
-              8 phông chữ tiếng Việt & Nhãn dán mèo
+              32 phông chữ tiếng Việt & Nhãn dán mèo
             </h3>
             <p className="mt-1.5 text-sm font-semibold text-[var(--kb-ink-soft)]">
               Viết lời nhắn kỷ niệm, kéo xoay nhãn dán trực tiếp lên dải ảnh và đóng dấu ngày chụp tự động.
@@ -138,7 +138,7 @@ export function LandingShowcaseBento() {
                   Màu giấy kem
                 </span>
                 <span className="rounded-lg bg-[var(--kb-mint-soft)] px-2.5 py-1">
-                  16 nhãn dán SVG
+                  48 nhãn dán SVG
                 </span>
               </div>
             </div>

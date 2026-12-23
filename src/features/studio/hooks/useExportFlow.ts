@@ -9,6 +9,7 @@ import {
   STORY_PASTEL_PRESETS,
   type StoryBackgroundMode,
 } from "../core/story-renderer";
+import { toStoryFilename } from "../core/studio-types";
 import { shareOrDownloadFile } from "../core/web-share";
 
 export type QrTransferState =
@@ -112,23 +113,32 @@ export function useExportFlow({
   const downloadHd = useCallback(() => {
     if (!sourceBlob) return;
     triggerBlobDownload(sourceBlob, filename);
-    kittyToast.success({ id: "export-hd-saved", title: `Đã tải ảnh HD (${filename})` });
+    kittyToast.success({
+      id: "export-hd-saved",
+      title: "Đã tải ảnh HD",
+      description: filename,
+    });
   }, [filename, sourceBlob]);
 
   const downloadStory = useCallback(async () => {
     if (!storyBlob) return;
-    triggerBlobDownload(storyBlob, filename);
+    const storyFilename = toStoryFilename(filename);
+    triggerBlobDownload(storyBlob, storyFilename);
     kittyToast.success({
       id: "export-story-saved",
-      title: "Đã tải Story 9:16 (1080×1920)",
-      description: filename,
+      title: "Đã tải Story 9:16",
+      description: storyFilename,
     });
   }, [filename, storyBlob]);
 
   const downloadVideo = useCallback(() => {
     if (!videoBlob || !videoFilename) return;
     triggerBlobDownload(videoBlob, videoFilename);
-    kittyToast.success({ id: "export-video-saved", title: `Đã tải video (${videoFilename})` });
+    kittyToast.success({
+      id: "export-video-saved",
+      title: "Đã tải video",
+      description: videoFilename,
+    });
   }, [videoBlob, videoFilename]);
 
   const shareFile = useCallback(
@@ -137,11 +147,14 @@ export function useExportFlow({
       const targetBlob = kind === "story" ? storyBlob : sourceBlob;
       if (!targetBlob) return;
 
+      const targetFilename =
+        kind === "story" ? toStoryFilename(filename) : filename;
+
       setSharing(true);
       try {
         const res = await shareOrDownloadFile({
           blob: targetBlob,
-          filename,
+          filename: targetFilename,
           title: "Ảnh KittyBooth siêu xinh",
           text: "Vừa chụp photobooth bằng KittyBooth!",
         });

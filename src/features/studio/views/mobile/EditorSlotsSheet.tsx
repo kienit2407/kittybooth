@@ -1,12 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { ResetSlotCropIcon } from "@/components/icons/ResetSlotCropIcon";
-import { SwapSlotsIcon } from "@/components/icons/SwapSlotsIcon";
 import { KittyButton } from "@/components/ui/KittyButton";
 import { KittySheet } from "@/components/ui/KittySheet";
-import { KittySlider } from "@/components/ui/KittySlider";
-import { kittyToast } from "@/components/ui/KittyToast";
 import { cn } from "@/lib/utils";
 import {
   DEFAULT_SLOT_TRANSFORM,
@@ -24,8 +20,8 @@ interface EditorSlotsSheetProps {
   selectedSlotIndex: number;
   onSelectSlot: (slotIndex: number) => void;
   onAssignShot: (slotIndex: number, shotId: string) => void;
-  onSwapSlots: (slotA: number, slotB: number) => void;
-  onUpdateTransform: (slotIndex: number, patch: Partial<SlotTransform>) => void;
+  onSwapSlots?: (slotA: number, slotB: number) => void;
+  onUpdateTransform?: (slotIndex: number, patch: Partial<SlotTransform>) => void;
   onResetTransform: (slotIndex: number) => void;
 }
 
@@ -39,12 +35,8 @@ export function EditorSlotsSheet({
   selectedSlotIndex,
   onSelectSlot,
   onAssignShot,
-  onSwapSlots,
-  onUpdateTransform,
   onResetTransform,
 }: EditorSlotsSheetProps) {
-  const [swapSourceSlot, setSwapSourceSlot] = useState<number | null>(null);
-
   const slotCount = activeFrame?.slots.length ?? 0;
   const safeSlot = Math.max(0, Math.min(selectedSlotIndex, Math.max(0, slotCount - 1)));
   const currentTransform = slotTransforms[safeSlot] ?? DEFAULT_SLOT_TRANSFORM;
@@ -52,75 +44,38 @@ export function EditorSlotsSheet({
   const shotMap = new Map(shots.map((s) => [s.id, s]));
   const extraCount = Math.max(0, shots.length - slotCount);
 
-  const handleSlotTap = (idx: number) => {
-    if (swapSourceSlot !== null) {
-      if (swapSourceSlot !== idx) {
-        onSwapSlots(swapSourceSlot, idx);
-        kittyToast.success({
-          id: "slot-swapped",
-          title: `Đã hoán đổi Ô ${swapSourceSlot + 1} và Ô ${idx + 1}`,
-        });
-      }
-      setSwapSourceSlot(null);
-      return;
-    }
-    onSelectSlot(idx);
-  };
-
   return (
     <KittySheet
       className="kb-editor-drawer"
       transparentOverlay
       open={open}
-      onOpenChange={(next) => {
-        if (!next) setSwapSourceSlot(null);
-        onOpenChange(next);
-      }}
+      onOpenChange={onOpenChange}
       title="Ô ảnh"
-      description="Chọn ô để thay ảnh chụp hoặc đổi chỗ."
+      description="Chọn ô rồi chạm ảnh bên dưới để thay."
     >
       <div className="space-y-4">
-        {/* Frame Slots Selector + Swap Mode */}
+        {/* Frame Slots Selector */}
         <div className="space-y-2">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-black text-[var(--kb-ink-deep)]">
-              {swapSourceSlot !== null
-                ? `Chạm ô muốn đổi với ô ${swapSourceSlot + 1}`
-                : `Các ô trong khung (${slotCount} ô)`}
-            </span>
-            {slotCount >= 2 && (
-              <KittyButton
-                variant={swapSourceSlot !== null ? "butter" : "neutral"}
-                size="sm"
-                leftIcon={<SwapSlotsIcon className="h-3.5 w-3.5" />}
-                onClick={() =>
-                  setSwapSourceSlot((prev) => (prev === null ? safeSlot : null))
-                }
-              >
-                {swapSourceSlot !== null ? "Hủy hoán đổi" : "Hoán đổi ô"}
-              </KittyButton>
-            )}
-          </div>
+          <span className="text-xs font-black text-[var(--kb-ink-deep)]">
+            Các ô trong khung ({slotCount} ô)
+          </span>
 
           <div className="flex items-center gap-2 overflow-x-auto pb-1">
             {Array.from({ length: slotCount }, (_, idx) => {
               const sid = slotAssignments[idx];
               const shot = sid ? shotMap.get(sid) : undefined;
               const isSelected = safeSlot === idx;
-              const isSwapOrigin = swapSourceSlot === idx;
 
               return (
                 <button
                   key={idx}
                   type="button"
-                  onClick={() => handleSlotTap(idx)}
+                  onClick={() => onSelectSlot(idx)}
                   className={cn(
                     "relative h-16 w-16 shrink-0 cursor-pointer overflow-hidden rounded-[var(--kb-radius-control)] border-2 bg-[var(--kb-paper)] transition-colors",
-                    isSwapOrigin
-                      ? "border-[var(--kb-butter-deep)] ring-2 ring-[var(--kb-butter)]"
-                      : isSelected
-                        ? "border-[var(--kb-strawberry)] ring-2 ring-[var(--kb-strawberry-soft)]"
-                        : "border-[var(--kb-ink-line)]",
+                    isSelected
+                      ? "border-[var(--kb-strawberry)] ring-2 ring-[var(--kb-strawberry-soft)]"
+                      : "border-[var(--kb-ink-line)]",
                   )}
                 >
                   {shot ? (
@@ -186,33 +141,28 @@ export function EditorSlotsSheet({
           </div>
         </div>
 
-        {/* Zoom & Pan Reset Controls for Selected Slot */}
-        <div className="space-y-3 rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-3">
-          <KittySlider
-            label={`Phóng to ô ${safeSlot + 1}`}
-            min={100}
-            max={260}
-            step={5}
-            value={Math.round(currentTransform.zoom * 100)}
-            tone="strawberry"
-            onValueChange={(val) =>
-              onUpdateTransform(safeSlot, { zoom: val / 100 })
-            }
-          />
-
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-[11px] font-bold text-[var(--kb-ink-soft)]">
-              Kéo ảnh trên khung để căn lại.
+        {/* Direct Touch Gesture Hint & Reset for Selected Slot on Mobile */}
+        <div className="flex items-center justify-between gap-3 rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-3">
+          <div className="min-w-0">
+            <p className="kb-tabular text-xs font-black text-[var(--kb-ink-deep)]">
+              Ô {safeSlot + 1} · Phóng to {Math.round(currentTransform.zoom * 100)}% · Xoay{" "}
+              {currentTransform.rotation > 0
+                ? `+${Math.round(currentTransform.rotation)}°`
+                : `${Math.round(currentTransform.rotation)}°`}
             </p>
-            <KittyButton
-              variant="ghost"
-              size="sm"
-              leftIcon={<ResetSlotCropIcon className="h-3.5 w-3.5" />}
-              onClick={() => onResetTransform(safeSlot)}
-            >
-              Đặt lại
-            </KittyButton>
+            <p className="mt-0.5 text-[11px] font-bold text-[var(--kb-ink-soft)]">
+              Dùng 1 ngón kéo căn góc, 2 ngón chụm phóng to & xoay trực tiếp trên ảnh.
+            </p>
           </div>
+          <KittyButton
+            variant="neutral"
+            size="sm"
+            className="shrink-0"
+            leftIcon={<ResetSlotCropIcon className="h-3.5 w-3.5" />}
+            onClick={() => onResetTransform(safeSlot)}
+          >
+            Đặt lại
+          </KittyButton>
         </div>
       </div>
     </KittySheet>

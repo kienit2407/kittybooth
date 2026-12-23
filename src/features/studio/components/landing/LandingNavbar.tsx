@@ -6,6 +6,7 @@ import { GalleryAlbumNavIcon } from "@/components/icons/GalleryAlbumNavIcon";
 import { StudioCameraNavIcon } from "@/components/icons/StudioCameraNavIcon";
 import { KittyMascot } from "@/components/ui/KittyMascot";
 import { cn } from "@/lib/utils";
+import { ContributeFrameDialog } from "../community/ContributeFrameDialog";
 
 interface LandingNavbarProps {
   galleryCount: number;
@@ -13,6 +14,7 @@ interface LandingNavbarProps {
 
 export function LandingNavbar({ galleryCount }: LandingNavbarProps) {
   const [scrolled, setScrolled] = useState(false);
+  const [contributeOpen, setContributeOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 28);
@@ -24,14 +26,14 @@ export function LandingNavbar({ galleryCount }: LandingNavbarProps) {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-[var(--z-header)] px-4 transition-all duration-300 sm:px-6",
-        scrolled ? "pt-3" : "pt-4",
+        "fixed inset-x-0 top-0 z-[var(--z-header)] px-2.5 transition-all duration-300 sm:px-6",
+        scrolled ? "pt-2.5 sm:pt-3" : "pt-3 sm:pt-4",
       )}
     >
       <nav
         aria-label="Điều hướng chính"
         className={cn(
-          "mx-auto flex h-15 max-w-6xl items-center justify-between gap-3 px-4 transition-all duration-300",
+          "mx-auto flex h-14 max-w-6xl items-center justify-between gap-1.5 px-2.5 transition-all duration-300 sm:h-15 sm:gap-3 sm:px-4",
           scrolled
             ? "max-w-4xl rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)]/92 shadow-[var(--kb-shadow-soft)] backdrop-blur-md"
             : "rounded-[var(--kb-radius-pill)] bg-transparent",
@@ -39,15 +41,19 @@ export function LandingNavbar({ galleryCount }: LandingNavbarProps) {
       >
         <Link
           href="/"
-          className="group flex min-h-11 items-center gap-2 font-[family-name:var(--font-display)] text-2xl font-extrabold tracking-tight text-[var(--kb-ink-deep)]"
+          className="group flex min-h-10 shrink-0 items-center gap-1.5 font-[family-name:var(--font-display)] text-[17px] font-extrabold tracking-tight text-[var(--kb-ink-deep)] sm:min-h-11 sm:gap-2 sm:text-2xl"
         >
-          <KittyMascot expression="peek" size={38} className="translate-y-0.5" />
+          <KittyMascot
+            expression="peek"
+            size={28}
+            className="translate-y-0.5 sm:h-[38px] sm:w-[38px]"
+          />
           <span>
             kitty<span className="text-[var(--kb-strawberry)]">booth</span>
           </span>
         </Link>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
           <a
             href="#kho-khung"
             className="hidden min-h-11 items-center rounded-[var(--kb-radius-pill)] px-3.5 text-sm font-bold text-[var(--kb-ink)] transition-colors hover:bg-[var(--kb-surface-card)]/80 hover:text-[var(--kb-ink-deep)] md:inline-flex"
@@ -55,14 +61,24 @@ export function LandingNavbar({ galleryCount }: LandingNavbarProps) {
             Kho khung
           </a>
 
+          <button
+            type="button"
+            onClick={() => setContributeOpen(true)}
+            className="inline-flex min-h-10 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-[var(--kb-radius-pill)] border border-[var(--kb-strawberry)]/35 bg-[var(--kb-strawberry-soft)]/90 px-2 text-[11px] font-extrabold text-[var(--kb-strawberry-deep)] transition-colors hover:bg-[var(--kb-strawberry)] hover:text-[var(--kb-strawberry-fg)] sm:min-h-11 sm:px-3.5 sm:text-sm"
+          >
+            <span className="sm:hidden">Góp khung</span>
+            <span className="hidden sm:inline">Đóng góp khung</span>
+          </button>
+
           <Link
             href="/gallery"
-            className="group inline-flex min-h-11 items-center gap-2 rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] px-3.5 text-xs font-extrabold text-[var(--kb-ink-deep)] shadow-[var(--kb-shadow-btn-neutral)] transition-transform active:translate-y-[2px] sm:text-sm"
+            aria-label="Ảnh của bạn"
+            className="group inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] px-2.5 text-xs font-extrabold text-[var(--kb-ink-deep)] shadow-[var(--kb-shadow-btn-neutral)] transition-transform active:translate-y-[2px] sm:min-h-11 sm:gap-2 sm:px-3.5 sm:text-sm"
           >
-            <GalleryAlbumNavIcon className="size-5" />
+            <GalleryAlbumNavIcon className="size-[18px] sm:size-5" />
             <span className="hidden sm:inline">Ảnh của bạn</span>
             {galleryCount > 0 && (
-              <span className="kb-tabular inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--kb-butter)] px-1.5 text-[11px] font-extrabold text-[var(--kb-butter-fg)]">
+              <span className="kb-tabular inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[var(--kb-butter)] px-1 text-[10px] font-extrabold text-[var(--kb-butter-fg)] sm:h-5 sm:min-w-5 sm:px-1.5 sm:text-[11px]">
                 {galleryCount}
               </span>
             )}
@@ -70,10 +86,10 @@ export function LandingNavbar({ galleryCount }: LandingNavbarProps) {
 
           <Link
             href="/studio"
-            className="group inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[var(--kb-radius-pill)] bg-[var(--kb-strawberry)] px-3.5 text-xs font-extrabold text-[var(--kb-strawberry-fg)] shadow-[var(--kb-shadow-btn-primary)] transition-transform hover:-translate-y-0.5 active:translate-y-[2px] sm:gap-2 sm:px-5 sm:text-sm"
+            className="group inline-flex min-h-10 shrink-0 items-center gap-1 whitespace-nowrap rounded-[var(--kb-radius-pill)] bg-[var(--kb-strawberry)] px-2.5 text-[11px] font-extrabold text-[var(--kb-strawberry-fg)] shadow-[var(--kb-shadow-btn-primary)] transition-transform hover:-translate-y-0.5 active:translate-y-[2px] sm:min-h-11 sm:gap-2 sm:px-5 sm:text-sm"
           >
             <StudioCameraNavIcon
-              className="size-5"
+              className="size-4 sm:size-5"
               style={{
                 ["--ni-main" as string]: "var(--kb-surface-card)",
                 ["--ni-cut" as string]: "var(--kb-strawberry)",
@@ -83,6 +99,11 @@ export function LandingNavbar({ galleryCount }: LandingNavbarProps) {
           </Link>
         </div>
       </nav>
+
+      <ContributeFrameDialog
+        open={contributeOpen}
+        onOpenChange={setContributeOpen}
+      />
     </header>
   );
 }

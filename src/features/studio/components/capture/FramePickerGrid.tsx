@@ -1,7 +1,7 @@
 "use client";
 
-import { LoadMoreFramesIcon } from "@/components/icons/LoadMoreFramesIcon";
 import { RetryActionIcon } from "@/components/icons/RetryActionIcon";
+import { InfiniteLoadSentinel } from "@/components/ui/InfiniteLoadSentinel";
 import { KittyButton } from "@/components/ui/KittyButton";
 import { KittyMascot } from "@/components/ui/KittyMascot";
 import { cn } from "@/lib/utils";
@@ -9,6 +9,7 @@ import {
   stripFrameCategoryPrefix,
   type StudioFrame,
 } from "../../core/studio-types";
+import { CustomFrameTileButton } from "./CustomFrameTileButton";
 
 interface FramePickerGridProps {
   frames: readonly StudioFrame[];
@@ -98,6 +99,7 @@ export function FramePickerGrid({
   return (
     <div className="space-y-3">
       <div className={cn("grid", gridClassName)}>
+        <CustomFrameTileButton onSelectFrame={onSelectFrame} />
         {frames.map((frame) => {
           const selected = activeFrame?.id === frame.id;
           return (
@@ -134,19 +136,13 @@ export function FramePickerGrid({
         })}
       </div>
 
-      {hasMore && (
-        <div className="flex justify-center pt-1">
-          <KittyButton
-            variant="neutral"
-            size="sm"
-            loading={loadingMore}
-            leftIcon={<LoadMoreFramesIcon className="h-4 w-4" />}
-            onClick={onLoadMore}
-          >
-            Tải thêm khung ({frames.length}/{totalFrames})
-          </KittyButton>
-        </div>
-      )}
+      <InfiniteLoadSentinel
+        hasMore={hasMore}
+        loading={loadingMore}
+        onLoadMore={onLoadMore}
+        loadedCount={frames.length}
+        totalCount={totalFrames}
+      />
     </div>
   );
 }

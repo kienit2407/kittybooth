@@ -51,7 +51,15 @@ export function useShotFiles() {
 
   const handleTriggerUpload = useCallback((slotIndex?: number) => {
     uploadTargetSlotRef.current = typeof slotIndex === "number" ? slotIndex : null;
-    fileInputRef.current?.click();
+    const input = fileInputRef.current;
+    if (!input) return;
+    const state = useStudioStore.getState();
+    const target = state.getTargetShotCount();
+    const filled = state.shots.filter((s) => s.slotIndex < target).length;
+    const remaining = Math.max(0, target - filled);
+    // Allow multi-select only when uploading into general pool with >1 empty slots remaining
+    input.multiple = typeof slotIndex !== "number" && state.retakeSlotIndex === null && remaining > 1;
+    input.click();
   }, []);
 
   const handleFilesSelected = useCallback(async (files: readonly File[] | null) => {

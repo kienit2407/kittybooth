@@ -117,7 +117,7 @@ export function DesktopDateStampPanel({
 
           <div className="space-y-1.5">
             <p className="text-xs font-black text-[var(--kb-ink-deep)]">Màu chữ ngày</p>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 p-1">
               {STAMP_COLORS.map(({ value: hex, label }) => (
                 <button
                   key={hex}
@@ -125,10 +125,10 @@ export function DesktopDateStampPanel({
                   aria-label={`Màu mực ${label}`}
                   onClick={() => onUpdateDateStamp({ color: hex })}
                   className={cn(
-                    "h-11 w-11 cursor-pointer rounded-full border-2",
+                    "size-9 cursor-pointer rounded-full border-2 transition-transform",
                     dateStamp.color === hex
-                      ? "scale-110 border-[var(--kb-strawberry)] ring-2 ring-[var(--kb-strawberry-soft)]"
-                      : "border-[var(--kb-ink-line-strong)]",
+                      ? "scale-105 border-[var(--kb-strawberry)] ring-2 ring-[var(--kb-strawberry-soft)] ring-offset-1 ring-offset-[var(--kb-paper)]"
+                      : "border-[var(--kb-ink-line-strong)] hover:scale-105",
                   )}
                   style={{ backgroundColor: hex }}
                 />

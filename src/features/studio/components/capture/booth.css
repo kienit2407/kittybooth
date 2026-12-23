@@ -12,10 +12,10 @@
   justify-content: center;
   overflow: hidden;
   border-radius: var(--kb-radius-bento);
-  border: 2px solid var(--kb-ink-line-strong);
-  background: var(--kb-paper);
+  border: 1px solid var(--kb-ink-line);
+  background: var(--kb-surface-card);
   padding: 10px;
-  box-shadow: var(--kb-shadow-bento);
+  box-shadow: var(--kb-shadow-soft);
   transition: background-color 220ms ease, padding 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
 }
 
@@ -46,14 +46,41 @@
   transition: max-width 220ms ease, max-height 220ms ease, box-shadow 220ms ease;
 }
 
+.mobile-capture[data-fill-light="true"] {
+  box-shadow:
+    inset 0 0 56px 18px rgba(255, 255, 255, calc(0.95 * var(--kb-fill-glow, 1))),
+    inset 0 0 110px 36px rgba(255, 255, 255, calc(0.55 * var(--kb-fill-glow, 1)));
+}
+
+/* Soft radiant Edge-Light gradient bleeding inward across the 4 edges of the viewfinder (UI-only, never baked into photo) */
+[data-fill-light="true"] .booth-window::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  border-radius: inherit;
+  opacity: var(--kb-fill-glow, 1);
+  background: radial-gradient(
+    ellipse 74% 72% at 50% 50%,
+    transparent 56%,
+    color-mix(in srgb, var(--kb-fill-color, #ffffff) 72%, transparent) 84%,
+    var(--kb-fill-color, #ffffff) 100%
+  );
+  box-shadow:
+    inset 0 0 34px 14px var(--kb-fill-color, #ffffff),
+    inset 0 0 72px 24px color-mix(in srgb, var(--kb-fill-color, #ffffff) 78%, transparent);
+  transition: opacity 200ms ease, background 200ms ease, box-shadow 200ms ease;
+}
+
 .mobile-capture[data-fill-light="true"] .booth-window,
 .mobile-capture[data-fill-light="true"] .booth-window[data-ready="true"] {
   background: transparent;
 }
 
 .mobile-capture[data-fill-light="true"] .booth-crop {
-  max-width: 84%;
-  max-height: 84%;
+  max-width: 95%;
+  max-height: 95%;
   border-color: rgba(255, 255, 255, 0.9);
   box-shadow:
     0 0 0 3px rgba(255, 255, 255, 0.9),
@@ -125,11 +152,12 @@
   filter: brightness(1.02);
 }
 
-/* --- Primary Tactile 3D Shutter Button --- */
+/* --- Primary Tactile 3D Shutter Button with Nyan-Style Cat Ears --- */
 .booth-shutter {
+  position: relative;
   display: inline-flex;
-  min-height: 56px;
-  min-width: 176px;
+  min-height: 54px;
+  min-width: 178px;
   align-items: center;
   justify-content: center;
   gap: 10px;
@@ -146,6 +174,55 @@
     transform var(--kb-dur-fast) var(--kb-ease-spring),
     box-shadow var(--kb-dur-fast) ease,
     background-color var(--kb-dur-fast) ease;
+}
+
+.booth-shutter-ears {
+  pointer-events: none;
+  position: absolute;
+  top: -8px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.booth-shutter-ear {
+  display: block;
+  width: 14px;
+  height: 11px;
+  border-radius: 6px 6px 2px 2px;
+  background: var(--kb-strawberry);
+  border: 2px solid var(--kb-strawberry-deep);
+  border-bottom: none;
+  transition: background-color var(--kb-dur-fast) ease, border-color var(--kb-dur-fast) ease;
+}
+
+.booth-shutter-ear-l {
+  transform-origin: 50% 100%;
+  transform: rotate(-16deg);
+}
+
+.booth-shutter-ear-r {
+  transform-origin: 50% 100%;
+  transform: rotate(16deg);
+}
+
+.booth-shutter:hover:not(:disabled) .booth-shutter-ear-l {
+  animation: ni-ear-wiggle 0.55s ease-in-out;
+}
+
+.booth-shutter:hover:not(:disabled) .booth-shutter-ear-r {
+  animation: ni-ear-wiggle 0.55s ease-in-out 0.08s;
+}
+
+.booth-shutter[data-stop="true"] .booth-shutter-ear {
+  background: var(--kb-ink-deep);
+  border-color: var(--kb-ink-deep);
+}
+
+.booth-shutter[data-ready-edit="true"] .booth-shutter-ear {
+  background: var(--kb-butter);
+  border-color: var(--kb-butter-deep);
 }
 
 .booth-shutter:hover:not(:disabled) {

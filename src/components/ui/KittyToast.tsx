@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Toaster, toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { DismissToastIcon } from "@/components/icons/DismissToastIcon";
@@ -79,13 +79,13 @@ function KittyToastCard({
       aria-live={tone === "error" ? "assertive" : "polite"}
       style={{ ["--kb-toast-edge" as string]: style.edgeVar }}
       className={cn(
-        "pointer-events-auto flex w-[min(360px,calc(100vw-24px))] animate-[kb-toast-slide-bottom-in_240ms_var(--kb-ease-spring)] items-start gap-3 rounded-[var(--kb-radius-card)] border-2 bg-[var(--kb-surface-card)] p-3.5 text-[var(--kb-ink-deep)] shadow-[var(--kb-shadow-toast)]",
+        "pointer-events-auto flex w-[min(360px,calc(100vw-24px))] animate-[kb-toast-slide-bottom-in_240ms_var(--kb-ease-spring)] items-start gap-2.5 rounded-[var(--kb-radius-card)] border-2 bg-[var(--kb-surface-card)] p-3 text-[var(--kb-ink-deep)] shadow-[var(--kb-shadow-toast)] sm:gap-3 sm:p-3.5",
         style.borderColor,
       )}
     >
       <div
         className={cn(
-          "mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--kb-radius-control)]",
+          "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--kb-radius-control)] sm:h-9 sm:w-9",
           style.badgeBg,
           style.badgeText,
         )}
@@ -94,11 +94,11 @@ function KittyToastCard({
       </div>
 
       <div className="min-w-0 flex-1">
-        <p className="text-[15px] leading-snug font-extrabold text-[var(--kb-ink-deep)]">
+        <p className="text-[14px] leading-snug font-extrabold text-[var(--kb-ink-deep)] sm:text-[15px]">
           {title}
         </p>
         {description && (
-          <p className="mt-0.5 text-[13px] leading-snug font-semibold text-[var(--kb-ink-soft)]">
+          <p className="mt-0.5 truncate text-[12px] leading-snug font-semibold text-[var(--kb-ink-soft)] sm:whitespace-normal sm:text-[13px]">
             {description}
           </p>
         )}
@@ -158,13 +158,23 @@ export const kittyToast = {
 };
 
 export function KittyToaster() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 639px)");
+    const update = () => setIsMobile(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
   return (
     <Toaster
-      position="top-center"
-      visibleToasts={3}
-      gap={10}
+      position={isMobile ? "bottom-center" : "top-center"}
+      visibleToasts={isMobile ? 2 : 3}
+      gap={8}
       offset={16}
-      mobileOffset={{ top: 72, left: 12, right: 12 }}
+      mobileOffset={{ bottom: 16, left: 12, right: 12 }}
       toastOptions={{
         unstyled: true,
       }}

@@ -35,13 +35,10 @@ export function reconcileSlotAssignments(params: {
 
   for (let i = 0; i < slotCount; i += 1) {
     if (nextAssignments[i]) continue;
-    const candidate =
-      unusedShots[unusedCursor] ?? shots[i % Math.max(1, shots.length)];
+    const candidate = unusedShots[unusedCursor];
     if (candidate) {
       nextAssignments[i] = candidate.id;
-      if (unusedShots[unusedCursor]?.id === candidate.id) {
-        unusedCursor += 1;
-      }
+      unusedCursor += 1;
     }
   }
 

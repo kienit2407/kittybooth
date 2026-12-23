@@ -13,9 +13,9 @@ export interface FillLightPreset {
 }
 
 export const FILL_LIGHT_PRESETS: readonly FillLightPreset[] = [
-  { id: "white", label: "Trắng sáng", warmth: 0, hex: "#FFFFFF" },
-  { id: "warm", label: "Kem ấm", warmth: 50, hex: "#FFF5DC" },
-  { id: "peach", label: "Hồng đào", warmth: 100, hex: "#FFE4EC" },
+  { id: "warm", label: "Ánh ấm", warmth: 0, hex: "#FFD699" },
+  { id: "white", label: "Trắng sáng", warmth: 50, hex: "#FFFFFF" },
+  { id: "peach", label: "Ánh lạnh", warmth: 100, hex: "#D4E8FF" },
 ] as const;
 
 export interface CaptureLayoutPreset {
@@ -246,6 +246,15 @@ export function formatKittyBoothFilename(
   return `KittyBooth_${yyyy}${mm}${dd}_${hh}${mi}${ss}.${extension}`;
 }
 
+export function toStoryFilename(filename: string): string {
+  const trimmed = filename.trim() || "KittyBooth.png";
+  if (/_story\.png$/i.test(trimmed)) return trimmed;
+  if (/\.png$/i.test(trimmed)) {
+    return trimmed.replace(/\.png$/i, "_story.png");
+  }
+  return `${trimmed}_story.png`;
+}
+
 export function computeFillLightColor(warmth: number, intensity = 100): string {
   const w = Math.max(0, Math.min(100, warmth));
   const clampedIntensity = Math.max(50, Math.min(100, intensity));
@@ -256,22 +265,22 @@ export function computeFillLightColor(warmth: number, intensity = 100): string {
 
   if (w <= 50) {
     const t = w / 50;
-    // #FFFFFF (255,255,255) -> #FFF5DC (255,245,220)
+    // Warm glow (#FFD9A0) -> Pure bright white (#FFFFFF)
     r = 255;
-    g = 255 + t * (245 - 255);
-    b = 255 + t * (220 - 255);
+    g = 217 + t * (255 - 217);
+    b = 160 + t * (255 - 160);
   } else {
     const t = (w - 50) / 50;
-    // #FFF5DC (255,245,220) -> #FFE4EC (255,228,236)
-    r = 255;
-    g = 245 + t * (228 - 245);
-    b = 220 + t * (236 - 220);
+    // Pure bright white (#FFFFFF) -> Crisp cool daylight (#D6E8FF)
+    r = 255 + t * (214 - 255);
+    g = 255 + t * (232 - 255);
+    b = 255;
   }
 
-  // Intensity 50%..100% blends softly with warm base #e8e0d5 (0..0.35)
-  const dimFactor = ((100 - clampedIntensity) / 50) * 0.35;
-  const fr = Math.round(r * (1 - dimFactor) + 232 * dimFactor);
-  const fg = Math.round(g * (1 - dimFactor) + 224 * dimFactor);
-  const fb = Math.round(b * (1 - dimFactor) + 213 * dimFactor);
+  // Scale brightness noticeably from 50% (dim ambient) to 100% (maximum radiant lamp)
+  const brightness = 0.42 + ((clampedIntensity - 50) / 50) * 0.58;
+  const fr = Math.round(r * brightness);
+  const fg = Math.round(g * brightness);
+  const fb = Math.round(b * brightness);
   return `rgb(${fr}, ${fg}, ${fb})`;
 }

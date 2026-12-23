@@ -121,6 +121,8 @@ export function EditorStageOverlay({
               left: `${layer.x * 100}%`,
               top: `${layer.y * 100}%`,
               width: `${boxPct}%`,
+              minWidth: "52px",
+              minHeight: "52px",
               aspectRatio: "1 / 1",
               transform: `translate(-50%, -50%) rotate(${layer.rotation}deg)`,
               zIndex: 10 + layer.zIndex,
@@ -142,7 +144,7 @@ export function EditorStageOverlay({
                     e.stopPropagation();
                     onDeleteLayer("sticker", layer.id);
                   }}
-                  className="absolute -top-4 -right-4 flex size-7 after:absolute after:-inset-2 cursor-pointer items-center justify-center rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-danger)] text-[var(--kb-strawberry-fg)] shadow-sm"
+                  className="absolute -top-5 -left-5 flex size-7 cursor-pointer items-center justify-center rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-danger)] text-[var(--kb-strawberry-fg)] shadow-sm after:absolute after:-top-2 after:right-0 after:bottom-0 after:-left-2"
                 >
                   <DeleteLayerIcon className="h-3.5 w-3.5" />
                 </button>
@@ -153,7 +155,7 @@ export function EditorStageOverlay({
                   onPointerMove={onPointerMove}
                   onPointerUp={onPointerEnd}
                   onPointerCancel={onPointerEnd}
-                  className="absolute -right-4 -bottom-4 flex size-7 after:absolute after:-inset-2 cursor-nwse-resize items-center justify-center rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-strawberry)] text-[var(--kb-strawberry-fg)] shadow-sm"
+                  className="absolute -right-5 -bottom-5 flex size-7 cursor-nwse-resize items-center justify-center rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-strawberry)] text-[var(--kb-strawberry-fg)] shadow-sm after:absolute after:top-0 after:-right-2 after:-bottom-2 after:left-0"
                 >
                   <LayerScaleRotateIcon className="h-3.5 w-3.5" />
                 </button>
@@ -207,7 +209,7 @@ export function EditorStageOverlay({
                     e.stopPropagation();
                     onDeleteLayer("text", layer.id);
                   }}
-                  className="absolute -top-4 -right-4 flex size-7 after:absolute after:-inset-2 cursor-pointer items-center justify-center rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-danger)] text-[var(--kb-strawberry-fg)] shadow-sm"
+                  className="absolute -top-5 -left-5 flex size-7 cursor-pointer items-center justify-center rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-danger)] text-[var(--kb-strawberry-fg)] shadow-sm after:absolute after:-top-2 after:right-0 after:bottom-0 after:-left-2"
                 >
                   <DeleteLayerIcon className="h-3.5 w-3.5" />
                 </button>
@@ -218,7 +220,7 @@ export function EditorStageOverlay({
                   onPointerMove={onPointerMove}
                   onPointerUp={onPointerEnd}
                   onPointerCancel={onPointerEnd}
-                  className="absolute -right-4 -bottom-4 flex size-7 after:absolute after:-inset-2 cursor-nwse-resize items-center justify-center rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-strawberry)] text-[var(--kb-strawberry-fg)] shadow-sm"
+                  className="absolute -right-5 -bottom-5 flex size-7 cursor-nwse-resize items-center justify-center rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-strawberry)] text-[var(--kb-strawberry-fg)] shadow-sm after:absolute after:top-0 after:-right-2 after:-bottom-2 after:left-0"
                 >
                   <LayerScaleRotateIcon className="h-3.5 w-3.5" />
                 </button>
