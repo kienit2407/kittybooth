@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { AnimatePresence, motion } from "motion/react";
 import { CloseModalIcon } from "@/components/icons/CloseModalIcon";
+import { DriftingCloudLayer } from "@/components/ui/DriftingCloudLayer";
 import { KittyMascot, type MascotExpression } from "@/components/ui/KittyMascot";
 import { cn } from "@/lib/utils";
 
@@ -74,7 +75,7 @@ export function KittyDialog({
                   ease: [0.32, 0.72, 0, 1],
                 }}
                 className={cn(
-                  "fixed top-1/2 left-1/2 flex max-h-[86dvh] w-[min(448px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 animate-[kb-modal-card-in_220ms_var(--kb-ease-snappy)] flex-col overflow-hidden rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] shadow-[0_24px_48px_-24px_rgba(47,38,35,0.38),0_2px_0_rgba(47,38,35,0.06)] outline-none",
+                  "fixed top-1/2 left-1/2 flex max-h-[86dvh] w-[min(448px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 animate-[kb-modal-card-in_220ms_var(--kb-ease-snappy)] flex-col overflow-hidden rounded-[var(--kb-radius-bento)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] shadow-[0_26px_52px_-20px_rgba(47,38,35,0.38),0_5px_0_var(--kb-ink-line)] outline-none",
                   contentZ,
                   className,
                 )}
@@ -86,48 +87,14 @@ export function KittyDialog({
                       BANNER_GRADIENT[headerTheme],
                     )}
                   >
-                    {/* Smoothly drifting storybook clouds (seamless 200% band loop) */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 overflow-hidden"
-                    >
-                      <div className="kb-cloud-band-sky flex h-full w-[200%] items-center">
-                        {[0, 1].map((copy) => (
-                          <div key={copy} className="relative h-full w-1/2 shrink-0">
-                            <svg
-                              className="absolute top-2 left-[6%] h-9 w-22 opacity-80"
-                              viewBox="0 0 110 48"
-                              fill="none"
-                            >
-                              <path
-                                d="M16 40h72a12 12 0 0 0 2.5-23.7A18 18 0 0 0 54 10a14 14 0 0 0-27 8A11 11 0 0 0 16 40Z"
-                                fill="var(--kb-surface-card)"
-                              />
-                            </svg>
-                            <svg
-                              className="absolute top-5 left-[42%] h-7 w-18 opacity-65"
-                              viewBox="0 0 100 44"
-                              fill="none"
-                            >
-                              <path
-                                d="M14 36h64a10 10 0 0 0 2-19.8A15 15 0 0 0 48 11a12 12 0 0 0-23 7A9 9 0 0 0 14 36Z"
-                                fill="var(--kb-surface-card)"
-                              />
-                            </svg>
-                            <svg
-                              className="absolute bottom-3 left-[74%] h-8 w-20 opacity-75"
-                              viewBox="0 0 100 44"
-                              fill="none"
-                            >
-                              <path
-                                d="M14 36h64a10 10 0 0 0 2-19.8A15 15 0 0 0 48 11a12 12 0 0 0-23 7A9 9 0 0 0 14 36Z"
-                                fill="var(--kb-surface-card)"
-                              />
-                            </svg>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
+                    {/* Smoothly drifting soft-blurred Nyan clouds + twinkling sparkles */}
+                    <DriftingCloudLayer
+                      variant="banner"
+                      speed={26}
+                      delay={-4}
+                      opacityClassName="opacity-75"
+                      sparkles
+                    />
 
                     <div className="relative z-[1] flex items-start justify-between gap-4">
                       <div className="min-w-0 pr-16">
@@ -145,7 +112,7 @@ export function KittyDialog({
                         <button
                           type="button"
                           aria-label="Đóng hộp thoại"
-                          className="relative z-[2] flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)]/80 bg-[var(--kb-surface-card)]/90 text-[var(--kb-ink-soft)] transition-all hover:bg-[var(--kb-surface-card)] hover:text-[var(--kb-ink-deep)] active:scale-95"
+                          className="relative z-[2] flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[var(--kb-radius-pill)] border-[1.5px] border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)]/95 text-[var(--kb-ink-soft)] shadow-[0_2px_0_var(--kb-ink-line-strong)] transition-all hover:bg-[var(--kb-surface-card)] hover:text-[var(--kb-ink-deep)] active:translate-y-[1px]"
                         >
                           <CloseModalIcon className="size-4" />
                         </button>

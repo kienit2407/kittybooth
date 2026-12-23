@@ -64,6 +64,7 @@ export class UiSfxEngine {
   private ctx: AudioContext | null = null;
   private muted = false;
   private lastPop = 0;
+  private interruptedRetries = 0;
 
   constructor(private readonly factory: AudioCtxFactory = defaultFactory) {}
 
@@ -75,6 +76,27 @@ export class UiSfxEngine {
     return this.muted;
   }
 
+  /** Recover AudioContext after returning from background / iOS Safari interruption. */
+  recover(): void {
+    if (this.muted || !this.ctx) return;
+    if (this.ctx.state === "closed") {
+      this.ctx = null;
+      this.interruptedRetries = 0;
+      return;
+    }
+    if (this.ctx.state !== "running") {
+      const target = this.ctx;
+      void target
+        .resume()
+        .then(() => {
+          if (target.state === "running") {
+            this.interruptedRetries = 0;
+          }
+        })
+        .catch(() => {});
+    }
+  }
+
   playEvent(event: UiSfxEvent): void {
     this.play(sfxKindForEvent(event));
   }
@@ -84,15 +106,33 @@ export class UiSfxEngine {
     try {
       const ctx = this.ensure();
       if (!ctx || ctx.state === "closed") return;
-      if (kind === "pop") {
-        const t = Date.now();
-        if (t - this.lastPop < 45) return;
-        this.lastPop = t;
-        this.pop(ctx);
-      } else if (kind === "meowSoft") {
-        this.meow(ctx, ctx.currentTime, 1, 0.1);
+
+      const trigger = (activeCtx: AudioContext) => {
+        if (kind === "pop") {
+          const t = Date.now();
+          if (t - this.lastPop < 45) return;
+          this.lastPop = t;
+          this.pop(activeCtx);
+        } else if (kind === "meowSoft") {
+          this.meow(activeCtx, activeCtx.currentTime, 1, 0.1);
+        } else {
+          this.printSuccess(activeCtx);
+        }
+      };
+
+      if (ctx.state === "running") {
+        this.interruptedRetries = 0;
+        trigger(ctx);
       } else {
-        this.printSuccess(ctx);
+        void ctx
+          .resume()
+          .then(() => {
+            if (isSfxAudible(this.muted) && ctx.state === "running") {
+              this.interruptedRetries = 0;
+              trigger(ctx);
+            }
+          })
+          .catch(() => {});
       }
     } catch {
       /* audio must never break UI */
@@ -102,11 +142,39 @@ export class UiSfxEngine {
   dispose(): void {
     if (this.ctx) void this.ctx.close().catch(() => {});
     this.ctx = null;
+    this.interruptedRetries = 0;
   }
 
   private ensure(): AudioContext | null {
+    if (this.ctx && this.ctx.state === "closed") {
+      this.ctx = null;
+      this.interruptedRetries = 0;
+    }
+
+    // iOS Safari can leave AudioContext stuck in "interrupted" after switching apps
+    const isInterrupted =
+      this.ctx !== null && (this.ctx.state as string) === "interrupted";
+    if (isInterrupted && this.interruptedRetries >= 1) {
+      const stale = this.ctx;
+      this.ctx = null;
+      this.interruptedRetries = 0;
+      void stale?.close().catch(() => {});
+    }
+
     if (!this.ctx) this.ctx = this.factory();
-    if (this.ctx && this.ctx.state === "suspended") void this.ctx.resume().catch(() => {});
+
+    if (this.ctx && this.ctx.state !== "running") {
+      if ((this.ctx.state as string) === "interrupted") {
+        this.interruptedRetries += 1;
+      }
+      const target = this.ctx;
+      void target
+        .resume()
+        .then(() => {
+          if (target.state === "running") this.interruptedRetries = 0;
+        })
+        .catch(() => {});
+    }
     return this.ctx;
   }
 

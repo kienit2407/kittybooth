@@ -98,6 +98,8 @@ export function DesktopExportDialog({
       <KittyDialog
         open={open}
         onOpenChange={handleOpenChange}
+        headerTheme="butter"
+        mascotExpression="print"
         title={bake.bakeError ? "Không thể in ảnh" : bake.rendered ? "Ảnh của bạn" : "Đang in ảnh"}
         description={
           bake.rendered

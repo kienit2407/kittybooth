@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { kittyToast } from "@/components/ui/KittyToast";
 import {
+  canPrintEditorSession,
   createThumbnailBlob,
   releaseCanvasMemory,
   renderHdExportCanvas,
@@ -14,6 +15,7 @@ import type { EditorAssetsState } from "./useEditorAssets";
 import { useEditorStore } from "./useEditorStore";
 import { saveCaptureAndNotify } from "./useLocalGallery";
 import { markStudioDraftPrinted } from "./useStudioDraftPersistence";
+import { useStudioStore } from "./useStudioStore";
 
 interface UsePrintBakeParams {
   open: boolean;
@@ -98,6 +100,22 @@ export function usePrintBake({
     if (assets.frameCorsError || !assets.frameImage) {
       setRendering(false);
       setBakeError("Ảnh khung chưa sẵn sàng hoặc bị chặn tải. Vui lòng thử tải lại.");
+      return;
+    }
+
+    const currentShots = useStudioStore.getState().shots;
+    if (
+      !canPrintEditorSession({
+        activeFrame: latestInputsRef.current.activeFrame,
+        frameImage: assets.frameImage,
+        frameLoading: assets.frameLoading,
+        frameCorsError: assets.frameCorsError,
+        shots: currentShots,
+        slotAssignments: latestInputsRef.current.editor.slotAssignments,
+      })
+    ) {
+      setRendering(false);
+      setBakeError("Cần có khung ảnh hợp lệ và ít nhất 1 ảnh chụp trước khi in.");
       return;
     }
 

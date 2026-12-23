@@ -77,9 +77,35 @@ export function useCameraCapture(
     });
 
   useEffect(() => {
-    audioRef.current = new CaptureAudioEngine();
+    const engine = new CaptureAudioEngine();
+    audioRef.current = engine;
+
+    const onRecover = () => {
+      if (document.visibilityState !== "hidden") {
+        engine.recover();
+      }
+    };
+    const onGestureRecover = () => engine.recover();
+
+    document.addEventListener("visibilitychange", onRecover);
+    window.addEventListener("pageshow", onRecover);
+    window.addEventListener("focus", onRecover);
+    window.addEventListener("pointerdown", onGestureRecover, {
+      capture: true,
+      passive: true,
+    });
+    window.addEventListener("touchstart", onGestureRecover, {
+      capture: true,
+      passive: true,
+    });
+
     return () => {
-      audioRef.current?.dispose();
+      document.removeEventListener("visibilitychange", onRecover);
+      window.removeEventListener("pageshow", onRecover);
+      window.removeEventListener("focus", onRecover);
+      window.removeEventListener("pointerdown", onGestureRecover, true);
+      window.removeEventListener("touchstart", onGestureRecover, true);
+      engine.dispose();
       audioRef.current = null;
     };
   }, []);

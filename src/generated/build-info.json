@@ -1,0 +1,135 @@
+{
+  "buildId": "0.2.0-c3ba8ef",
+  "version": "0.2.0",
+  "commitSha": "c3ba8ef83f92e8c433ccda33fceec19c2fcba0ce",
+  "shortSha": "c3ba8ef",
+  "branch": "main",
+  "commitCount": 9,
+  "builtAt": "2026-12-23T08:06:12.300Z",
+  "repoUrl": "https://github.com/kienit2407/kittybooth",
+  "releases": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-23",
+      "title": "Mây trôi mượt, mèo nhõng nhẽo & Tự động cập nhật",
+      "highlights": [
+        "Thêm cuộn mượt Lenis và dấu chân mèo pastel tự chạy theo nhịp cuộn trang.",
+        "Nâng cấp mây mờ trôi sinh động, sao lấp lánh và bé mèo tương tác biết nhõng nhẽo khi rê chuột hoặc chạm.",
+        "Thêm hệ thống tự động báo bản cập nhật mới kèm thông tin Git và lịch sử thay đổi.",
+        "Sửa lỗi tải khung ảnh trên điện thoại, nâng cấp bottom sheet 2 nấc kéo mở rộng và khôi phục âm thanh sau khi đổi tab iOS Safari.",
+        "Nâng cấp kéo đổi vị trí ảnh trên điện thoại, menu 3 chấm gọn mắt và biểu tượng vẽ tay lớn hơn khi rê chuột."
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-12-23",
+      "title": "Ra mắt KittyBooth",
+      "highlights": [
+        "Đóng gói 33 phông chữ tiếng Việt chạy cục bộ không phụ thuộc mạng ngoài.",
+        "Mở tính năng đóng góp khung cộng đồng, tải khung PNG riêng tư và gợi ý tạo dáng ảnh thật.",
+        "Hoàn thiện buồng chụp máy tính & điện thoại, bộ lọc Hàn Quốc WebGL, xuất ảnh HD 2×, Story 9:16 và mã QR 24 giờ."
+      ]
+    }
+  ],
+  "commits": [
+    {
+      "sha": "c3ba8ef83f92e8c433ccda33fceec19c2fcba0ce",
+      "shortSha": "c3ba8ef",
+      "date": "2026-12-23T12:36:45+07:00",
+      "author": "Trung Kien",
+      "subject": "refactor(fonts): bundle all 33 Vietnamese fonts locally via next/font/local",
+      "body": "",
+      "category": "ui",
+      "scope": "fonts",
+      "summary": "bundle all 33 Vietnamese fonts locally via next/font/local"
+    },
+    {
+      "sha": "89db1d088f2029f95f353191c75d7e0a019449f0",
+      "shortSha": "89db1d0",
+      "date": "2026-12-23T12:26:10+07:00",
+      "author": "Trung Kien",
+      "subject": "feat(studio): add community contributions, custom frames, desktop decor, and pre-deploy QA fixes",
+      "body": "",
+      "category": "feat",
+      "scope": "studio",
+      "summary": "add community contributions, custom frames, desktop decor, and pre-deploy QA fixes"
+    },
+    {
+      "sha": "0939fbc3d85dbe46876220d4cc5de42661ddaf17",
+      "shortSha": "0939fbc",
+      "date": "2026-12-23T09:51:34+07:00",
+      "author": "Trung Kien",
+      "subject": "feat(studio): complete rounds 1-6 polish, cat SFX, gallery sync, and poses DB/R2 + PiP",
+      "body": "",
+      "category": "feat",
+      "scope": "studio",
+      "summary": "complete rounds 1-6 polish, cat SFX, gallery sync, and poses DB/R2 + PiP"
+    },
+    {
+      "sha": "0dea8ecafc08b146c88f7b207bef84999cdfed2d",
+      "shortSha": "0dea8ec",
+      "date": "2026-12-23T06:57:34+07:00",
+      "author": "Trung Kien",
+      "subject": "feat(design): add drifting sky clouds, refined cat-face/paw cursors, and 20-page DESIGN_REFERENCE",
+      "body": "",
+      "category": "feat",
+      "scope": "design",
+      "summary": "add drifting sky clouds, refined cat-face/paw cursors, and 20-page DESIGN_REFERENCE"
+    },
+    {
+      "sha": "297ce281303d43ef285e39451056f93f7216cc89",
+      "shortSha": "297ce28",
+      "date": "2026-12-23T06:36:57+07:00",
+      "author": "Trung Kien",
+      "subject": "feat(ui): overhaul KittyBooth visual design, mochi mascot, cat-paw cursors, and exclusive duotone icons",
+      "body": "",
+      "category": "feat",
+      "scope": "ui",
+      "summary": "overhaul KittyBooth visual design, mochi mascot, cat-paw cursors, and exclusive duotone icons"
+    },
+    {
+      "sha": "adbffdfa5c462f4d1852cf756091259a72c884e3",
+      "shortSha": "adbffdf",
+      "date": "2026-12-22T19:04:50+07:00",
+      "author": "Trung Kien",
+      "subject": "feat(studio): redesign NyanEnglish-inspired Landing and build fullwidth 3-column Desktop Studio",
+      "body": "",
+      "category": "feat",
+      "scope": "studio",
+      "summary": "redesign NyanEnglish-inspired Landing and build fullwidth 3-column Desktop Studio"
+    },
+    {
+      "sha": "f9c60c11bdf97e164ee6c4843f1b564533e5d82a",
+      "shortSha": "f9c60c1",
+      "date": "2026-12-22T18:34:21+07:00",
+      "author": "Trung Kien",
+      "subject": "feat(studio): complete Phase 6 Print Reveal, HD/Story export, 24h QR, IndexedDB gallery, and 3D Bento Landing",
+      "body": "",
+      "category": "feat",
+      "scope": "studio",
+      "summary": "complete Phase 6 Print Reveal, HD/Story export, 24h QR, IndexedDB gallery, and 3D Bento Landing"
+    },
+    {
+      "sha": "f5d53939f36efc7fc2853567832a0efa51482bc6",
+      "shortSha": "f5d5393",
+      "date": "2026-12-22T17:48:58+07:00",
+      "author": "Trung Kien",
+      "subject": "feat(studio): implement Phase 5 Mobile Studio Editor and 3-pass canvas engine",
+      "body": "",
+      "category": "feat",
+      "scope": "studio",
+      "summary": "implement Phase 5 Mobile Studio Editor and 3-pass canvas engine"
+    },
+    {
+      "sha": "1631e8bb8d6b58c15c62331a2d7d11ca9fcf0fa1",
+      "shortSha": "1631e8b",
+      "date": "2026-12-22T17:10:47+07:00",
+      "author": "Trung Kien",
+      "subject": "feat: complete Phases 1-4 (foundation, catalog pipeline, admin slot editor, capture engine & mobile studio UI)",
+      "body": "",
+      "category": "feat",
+      "scope": null,
+      "summary": "complete Phases 1-4 (foundation, catalog pipeline, admin slot editor, capture engine & mobile studio UI)"
+    }
+  ]
+}

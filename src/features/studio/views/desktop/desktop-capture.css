@@ -26,19 +26,24 @@
   display: flex;
   align-items: center;
   border-radius: var(--kb-radius-pill);
-  border: 1px solid var(--kb-ink-line);
+  border: 1.5px solid var(--kb-ink-line);
   background: var(--kb-paper);
-  padding: 4px 6px;
+  padding: 4px 7px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 .desk-toolbar-dock .booth-tools {
-  gap: 6px;
+  gap: 7px;
 }
 
 .desk-toolbar-dock .booth-tools button {
-  min-height: 38px;
-  padding: 0 12px;
-  box-shadow: 0 2px 0 var(--kb-ink-line-strong);
+  min-height: 42px;
+  padding: 0 14px;
+  box-shadow: 0 3px 0 var(--kb-ink-line-strong);
+}
+
+.desk-toolbar-dock .booth-tools button[aria-pressed="true"] {
+  box-shadow: 0 3px 0 var(--kb-butter-deep);
 }
 
 .desk-stage {

@@ -2,25 +2,65 @@ import type { MascotExpression } from "./KittyMascot";
 
 interface FaceProps {
   expression: MascotExpression;
+  purring?: boolean;
   animate: boolean;
 }
 
 /**
  * High-mounted, wide-set kawaii face for the KittyBooth mochi cat.
- * Drawn in warm espresso ink (never harsh black) with specular eye glints
- * and natural 6s blink cross-fade.
+ * Drawn in warm espresso ink (never harsh black) with specular eye glints,
+ * natural 6s blink cross-fade, and melting "nhõng nhẽo" purring mode on hover/pet.
  */
-export function KittyMascotFace({ expression, animate }: FaceProps) {
-  const blink = animate && (expression === "happy" || expression === "idle" || expression === "camera" || expression === "peek" || expression === "print");
+export function KittyMascotFace({ expression, purring = false, animate }: FaceProps) {
+  const blink =
+    !purring &&
+    animate &&
+    (expression === "happy" ||
+      expression === "idle" ||
+      expression === "camera" ||
+      expression === "peek" ||
+      expression === "print");
 
   return (
     <g>
-      {/* Soft oval strawberry-rose cheek blush */}
-      <ellipse cx="86" cy="128" rx="18" ry="9.5" fill="var(--kb-mascot-blush)" opacity="0.62" />
-      <ellipse cx="234" cy="128" rx="18" ry="9.5" fill="var(--kb-mascot-blush)" opacity="0.62" />
+      {/* Soft oval strawberry-rose cheek blush (glows rosier with anime lines when purring) */}
+      <ellipse
+        cx="84"
+        cy="128"
+        rx={purring ? 24 : 18}
+        ry={purring ? 13 : 9.5}
+        fill="var(--kb-mascot-blush)"
+        opacity={purring ? 0.92 : 0.62}
+      />
+      <ellipse
+        cx="236"
+        cy="128"
+        rx={purring ? 24 : 18}
+        ry={purring ? 13 : 9.5}
+        fill="var(--kb-mascot-blush)"
+        opacity={purring ? 0.92 : 0.62}
+      />
+
+      {purring && (
+        <g
+          stroke="var(--kb-strawberry)"
+          strokeWidth="3.2"
+          strokeLinecap="round"
+          opacity="0.72"
+        >
+          <path d="M74 132L80 123M84 133L90 124M94 132L100 123" />
+          <path d="M222 132L228 123M232 133L238 124M242 132L248 123" />
+        </g>
+      )}
 
       {/* Eyes */}
-      {expression === "happy" || expression === "countdown" ? (
+      {purring ? (
+        /* Melting "nhõng nhẽo" curved happy squinting eyes ^ ^ with tiny cheek shimmer */
+        <g stroke="var(--kb-mascot-ink)" strokeWidth="7" strokeLinecap="round" fill="none">
+          <path d="M100 105Q118 82 136 105" />
+          <path d="M184 105Q202 82 220 105" />
+        </g>
+      ) : expression === "happy" || expression === "countdown" ? (
         <g stroke="var(--kb-mascot-ink)" strokeWidth="6.5" strokeLinecap="round" fill="none">
           <path d="M104 102Q118 86 132 102" />
           <path d="M188 102Q202 86 216 102" />
@@ -63,7 +103,25 @@ export function KittyMascotFace({ expression, animate }: FaceProps) {
       />
 
       {/* Mouth */}
-      {expression === "oops" || expression === "offline" ? (
+      {purring ? (
+        /* Delighted open purring cat smile with cute pink blush tongue */
+        <g>
+          <path
+            d="M148 124C149 139 171 139 172 124Z"
+            fill="var(--kb-strawberry)"
+            opacity="0.88"
+          />
+          <ellipse cx="160" cy="133.5" rx="6" ry="3.4" fill="var(--kb-strawberry-soft)" opacity="0.9" />
+          <path
+            d="M142 121Q151 131 160 122Q169 131 178 121"
+            stroke="var(--kb-mascot-ink)"
+            strokeWidth="5.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+          />
+        </g>
+      ) : expression === "oops" || expression === "offline" ? (
         <ellipse cx="160" cy="129" rx="7" ry="8.5" fill="var(--kb-strawberry)" opacity="0.88" />
       ) : expression === "countdown" || expression === "print" ? (
         <path

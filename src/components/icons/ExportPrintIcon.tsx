@@ -1,6 +1,9 @@
 import type { SVGProps } from "react";
 import { cn } from "@/lib/utils";
 
+/**
+ * Bespoke KittyBooth cat-ear instant photo printer icon dispensing a tiny heart photo strip.
+ */
 export function ExportPrintIcon({
   className,
   ...props
@@ -10,29 +13,39 @@ export function ExportPrintIcon({
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"
-      className={cn("h-5 w-5 shrink-0", className)}
+      className={cn("ni-icon h-5 w-5 shrink-0", className)}
       {...props}
     >
-      <path
-        d="M7 8V4.5C7 3.95 7.45 3.5 8 3.5H16C16.55 3.5 17 3.95 17 4.5V8"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
+      {/* Mini cat ears on top of printer */}
+      <g className="ni-ears" style={{ transformOrigin: "12px 6px" }}>
+        <path
+          d="M6.4 7.5L5.8 3.8C5.7 3 6.6 2.5 7.2 3L10 5.4Z"
+          fill="currentColor"
+        />
+        <path
+          d="M17.6 7.5L18.2 3.8C18.3 3 17.4 2.5 16.8 3L14 5.4Z"
+          fill="currentColor"
+        />
+      </g>
+      {/* Plump rounded printer body */}
+      <rect x="3" y="6.2" width="18" height="9.8" rx="3.4" fill="currentColor" />
+      {/* Status indicator dot */}
+      <circle cx="17.2" cy="9.4" r="1.2" fill="var(--kb-butter)" />
+      {/* Photo strip emerging from bottom slot */}
       <rect
-        x="3.5"
-        y="8"
-        width="17"
-        height="8.5"
-        rx="2.6"
+        x="7"
+        y="13"
+        width="10"
+        height="8.2"
+        rx="2"
+        fill="var(--kb-surface-card)"
         stroke="currentColor"
-        strokeWidth="2.2"
+        strokeWidth="1.6"
       />
+      {/* Tiny sparkle/heart on emerging photo */}
       <path
-        d="M7.5 14.2H16.5V19.5C16.5 20.05 16.05 20.5 15.5 20.5H8.5C7.95 20.5 7.5 20.05 7.5 19.5V14.2Z"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinejoin="round"
+        d="M12 15.2L12.7 16.6L14.2 17.1L12.7 17.7L12 19.1L11.3 17.7L9.8 17.1L11.3 16.6Z"
+        fill="var(--kb-strawberry)"
       />
     </svg>
   );

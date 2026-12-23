@@ -4,6 +4,7 @@ interface DriftingCloudSpec {
   readonly top: string;
   readonly width: number;
   readonly opacity: number;
+  readonly blurClass: string;
   readonly dur: string;
   readonly delay: string;
   readonly mobileVisible: boolean;
@@ -15,42 +16,89 @@ interface FlankCloudSpec {
   readonly offset: string;
   readonly width: number;
   readonly opacity: number;
+  readonly blurClass: string;
+  readonly bobDur: string;
+  readonly bobDelay: string;
 }
 
-const CLOUD_PATH =
-  "M16 48H104C112.5 48 118 42.6 118 35.5C118 29.2 113.4 24.2 107.2 23.4C106.4 13.8 98.4 6.5 88.6 6.5C82.4 6.5 76.9 9.5 73.5 14.2C70 8.2 63.6 4 56.2 4C44.8 4 35.6 13.1 35.5 24.4C33.8 23.8 32 23.5 30 23.5C21.2 23.5 14 30.3 14 38.8C14 43.8 14.8 48 16 48Z";
+/**
+ * Soft plush multi-puff cloud SVG (overlapping round puffs with vertical sunlit-to-mist gradient)
+ * inspired by NyanEnglish's dreamy blurred sky clouds — zero stiff flat cut-out edges.
+ */
+function SoftFluffyCloud({
+  width,
+  className,
+  style,
+}: {
+  width: number;
+  className?: string;
+  style?: CSSProperties;
+}) {
+  const height = Math.round((width * 88) / 180);
+  return (
+    <svg
+      viewBox="0 0 180 88"
+      width={width}
+      height={height}
+      style={style}
+      className={className}
+      fill="none"
+    >
+      <defs>
+        <linearGradient id="kb-soft-cloud-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.98" />
+          <stop offset="68%" stopColor="#ffffff" stopOpacity="0.82" />
+          <stop offset="100%" stopColor="#dff4ff" stopOpacity="0.18" />
+        </linearGradient>
+      </defs>
+      {/* Back dreamy puff halo */}
+      <ellipse cx="90" cy="54" rx="72" ry="22" fill="#ffffff" opacity="0.52" />
+      {/* Fluffy overlapping circular cloud puffs */}
+      <circle cx="48" cy="52" r="24" fill="url(#kb-soft-cloud-grad)" />
+      <circle cx="78" cy="38" r="30" fill="url(#kb-soft-cloud-grad)" />
+      <circle cx="112" cy="42" r="26" fill="url(#kb-soft-cloud-grad)" />
+      <circle cx="136" cy="54" r="20" fill="url(#kb-soft-cloud-grad)" />
+      <ellipse cx="92" cy="58" rx="64" ry="18" fill="url(#kb-soft-cloud-grad)" />
+    </svg>
+  );
+}
 
 /**
- * Clouds kept strictly below the Hero headline & subtitle band (top >= 58%)
- * so no drifting cloud ever crosses behind "cùng Kitty." on Desktop or Mobile.
+ * Dreamy layered drifting clouds kept below the headline band so title contrast stays crisp.
  */
 const LOWER_SKY_CLOUDS: readonly DriftingCloudSpec[] = [
-  { top: "59%", width: 122, opacity: 0.56, dur: "48s", delay: "-10s", mobileVisible: true },
-  { top: "66%", width: 96, opacity: 0.48, dur: "40s", delay: "-26s", mobileVisible: true },
-  { top: "73%", width: 142, opacity: 0.52, dur: "54s", delay: "-41s", mobileVisible: false },
-  { top: "80%", width: 108, opacity: 0.44, dur: "44s", delay: "-18s", mobileVisible: true },
+  { top: "54%", width: 170, opacity: 0.62, blurClass: "blur-[3.5px]", dur: "52s", delay: "-10s", mobileVisible: true },
+  { top: "63%", width: 136, opacity: 0.52, blurClass: "blur-[5px]", dur: "42s", delay: "-26s", mobileVisible: true },
+  { top: "71%", width: 204, opacity: 0.58, blurClass: "blur-[2.5px]", dur: "58s", delay: "-41s", mobileVisible: false },
+  { top: "78%", width: 154, opacity: 0.48, blurClass: "blur-[4px]", dur: "46s", delay: "-18s", mobileVisible: true },
 ];
 
 /**
- * Outer-flank accent clouds on Desktop only (pinned far left/right outside the
- * centered headline column) so the sky stays atmospheric with crisp title contrast.
+ * Outer-flank dreamy blurred clouds on Desktop (layered near & far blur depths).
  */
 const DESKTOP_FLANK_CLOUDS: readonly FlankCloudSpec[] = [
-  { top: "9%", side: "left", offset: "4%", width: 108, opacity: 0.52 },
-  { top: "13%", side: "right", offset: "5%", width: 126, opacity: 0.54 },
-  { top: "38%", side: "left", offset: "3%", width: 92, opacity: 0.44 },
-  { top: "40%", side: "right", offset: "4%", width: 104, opacity: 0.46 },
+  { top: "7%", side: "left", offset: "2%", width: 176, opacity: 0.64, blurClass: "blur-[3px]", bobDur: "6.4s", bobDelay: "0s" },
+  { top: "11%", side: "right", offset: "3%", width: 196, opacity: 0.66, blurClass: "blur-[2.5px]", bobDur: "7.8s", bobDelay: "-2.1s" },
+  { top: "33%", side: "left", offset: "5%", width: 144, opacity: 0.5, blurClass: "blur-[5px]", bobDur: "5.8s", bobDelay: "-3.4s" },
+  { top: "37%", side: "right", offset: "4%", width: 158, opacity: 0.54, blurClass: "blur-[4px]", bobDur: "7.1s", bobDelay: "-1.2s" },
 ];
 
+const SKY_SPARKLES = [
+  { top: "16%", left: "14%", size: 18, dur: "2.4s", delay: "0s", mobile: true },
+  { top: "22%", left: "84%", size: 20, dur: "2.9s", delay: "-1.1s", mobile: true },
+  { top: "44%", left: "11%", size: 15, dur: "3.2s", delay: "-0.7s", mobile: false },
+  { top: "46%", left: "87%", size: 16, dur: "2.6s", delay: "-1.8s", mobile: false },
+] as const;
+
 const PETALS = [
-  { left: "8%", dur: "14s", delay: "-2s", color: "var(--kb-peach)", mobile: true },
-  { left: "19%", dur: "16s", delay: "-9s", color: "var(--kb-butter)", mobile: false },
-  { left: "81%", dur: "15s", delay: "-5s", color: "var(--kb-peach)", mobile: false },
-  { left: "91%", dur: "13.5s", delay: "-11s", color: "var(--kb-butter)", mobile: true },
+  { left: "9%", dur: "14s", delay: "-2s", color: "var(--kb-peach)", mobile: true },
+  { left: "21%", dur: "16s", delay: "-9s", color: "var(--kb-butter)", mobile: false },
+  { left: "79%", dur: "15s", delay: "-5s", color: "var(--kb-peach)", mobile: false },
+  { left: "90%", dur: "13.5s", delay: "-11s", color: "var(--kb-butter)", mobile: true },
 ] as const;
 
 /**
- * Pure-CSS GPU-accelerated drifting flat-bottom cartoon clouds + gentle falling petals.
+ * Pure-CSS GPU-accelerated dreamy soft-blurred Nyan-style clouds + gentle twinkling stars & petals.
  * Automatically stops under `prefers-reduced-motion: reduce`.
  */
 export function HeroSkyAtmosphere() {
@@ -59,29 +107,64 @@ export function HeroSkyAtmosphere() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
+      {/* Subtle sunlit soft sky bloom behind hero */}
+      <div
+        className="absolute -top-20 left-1/2 h-80 w-[min(780px,95vw)] -translate-x-1/2 rounded-full opacity-45 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(circle, #ffffff 0%, rgba(255,254,250,0.2) 60%, transparent 100%)",
+        }}
+      />
+
       {DESKTOP_FLANK_CLOUDS.map((cloud, idx) => (
-        <svg
+        <SoftFluffyCloud
           key={`flank-${idx}`}
-          viewBox="0 0 120 52"
           width={cloud.width}
-          height={Math.round((cloud.width * 52) / 120)}
-          style={{
-            top: cloud.top,
-            [cloud.side]: cloud.offset,
-            opacity: cloud.opacity,
-          }}
-          className="kb-mascot-bob absolute hidden md:block"
+          style={
+            {
+              top: cloud.top,
+              [cloud.side]: cloud.offset,
+              opacity: cloud.opacity,
+              "--bob-dur": cloud.bobDur,
+              "--bob-delay": cloud.bobDelay,
+            } as CSSProperties
+          }
+          className={`kb-cloud-bob absolute hidden md:block ${cloud.blurClass}`}
+        />
+      ))}
+
+      {SKY_SPARKLES.map((star, idx) => (
+        <svg
+          key={`star-${idx}`}
+          width={star.size}
+          height={star.size}
+          viewBox="0 0 24 24"
+          fill="none"
+          style={
+            {
+              top: star.top,
+              left: star.left,
+              "--sparkle-dur": star.dur,
+              "--sparkle-delay": star.delay,
+            } as CSSProperties
+          }
+          className={
+            star.mobile
+              ? "kb-sparkle-twinkle absolute opacity-85"
+              : "kb-sparkle-twinkle absolute hidden opacity-85 md:block"
+          }
         >
-          <path d={CLOUD_PATH} fill="var(--kb-surface-card)" />
+          <path
+            d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z"
+            fill="#ffffff"
+          />
         </svg>
       ))}
 
       {LOWER_SKY_CLOUDS.map((cloud, idx) => (
-        <svg
+        <SoftFluffyCloud
           key={`drift-${idx}`}
-          viewBox="0 0 120 52"
           width={cloud.width}
-          height={Math.round((cloud.width * 52) / 120)}
           style={
             {
               top: cloud.top,
@@ -92,12 +175,10 @@ export function HeroSkyAtmosphere() {
           }
           className={
             cloud.mobileVisible
-              ? "kb-cloud-glide absolute left-0"
-              : "kb-cloud-glide absolute left-0 hidden md:block"
+              ? `kb-cloud-glide absolute left-0 ${cloud.blurClass}`
+              : `kb-cloud-glide absolute left-0 hidden md:block ${cloud.blurClass}`
           }
-        >
-          <path d={CLOUD_PATH} fill="var(--kb-surface-card)" />
-        </svg>
+        />
       ))}
 
       {PETALS.map((petal, idx) => (

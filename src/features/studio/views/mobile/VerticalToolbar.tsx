@@ -76,10 +76,10 @@ function ToolButton({
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "relative flex shrink-0 cursor-pointer items-center justify-center transition-all active:scale-92 disabled:cursor-not-allowed disabled:opacity-45",
+        "kb-hover-icon-btn relative flex shrink-0 cursor-pointer items-center justify-center transition-all active:scale-92 disabled:cursor-not-allowed disabled:opacity-45",
         showLabel
           ? "min-h-11 w-full flex-col gap-0.5 rounded-[var(--kb-radius-control)] border px-2 py-1.5 text-center"
-          : "size-10 rounded-full border p-1 shadow-xs backdrop-blur-md",
+          : "size-11 rounded-full border p-1 shadow-xs backdrop-blur-md",
         danger
           ? "border-[var(--kb-danger-edge)] bg-[var(--kb-danger)] text-[var(--kb-strawberry-fg)] shadow-[0_2px_0_var(--kb-danger-edge)]"
           : active

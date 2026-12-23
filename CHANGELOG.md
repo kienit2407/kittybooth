@@ -1,0 +1,15 @@
+# Nhật ký cập nhật KittyBooth
+
+Mỗi khi phát hành bản mới cho người dùng, thêm một mục `## vX.Y.Z (YYYY-MM-DD)` ở đầu file này với các gạch đầu dòng tiếng Việt ngắn gọn.
+
+## v0.2.0 (2026-12-23) — Mây trôi mượt, mèo nhõng nhẽo & Tự động cập nhật
+- Thêm cuộn mượt Lenis và dấu chân mèo pastel tự chạy theo nhịp cuộn trang.
+- Nâng cấp mây mờ trôi sinh động, sao lấp lánh và bé mèo tương tác biết nhõng nhẽo khi rê chuột hoặc chạm.
+- Thêm hệ thống tự động báo bản cập nhật mới kèm thông tin Git và lịch sử thay đổi.
+- Sửa lỗi tải khung ảnh trên điện thoại, nâng cấp bottom sheet 2 nấc kéo mở rộng và khôi phục âm thanh sau khi đổi tab iOS Safari.
+- Nâng cấp kéo đổi vị trí ảnh trên điện thoại, menu 3 chấm gọn mắt và biểu tượng vẽ tay lớn hơn khi rê chuột.
+
+## v0.1.0 (2026-12-23) — Ra mắt KittyBooth
+- Đóng gói 33 phông chữ tiếng Việt chạy cục bộ không phụ thuộc mạng ngoài.
+- Mở tính năng đóng góp khung cộng đồng, tải khung PNG riêng tư và gợi ý tạo dáng ảnh thật.
+- Hoàn thiện buồng chụp máy tính & điện thoại, bộ lọc Hàn Quốc WebGL, xuất ảnh HD 2×, Story 9:16 và mã QR 24 giờ.

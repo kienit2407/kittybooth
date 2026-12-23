@@ -21,7 +21,10 @@ import type {
 } from "../core/studio-types";
 import { useStudioStore } from "./useStudioStore";
 
-const PAGE_SIZE = 36;
+// Page 1 fetches 23 frames so `+1 CustomFrameTileButton = 24` (full rows on 2, 3, and 4-col grids).
+// Subsequent pages fetch 24 frames (divisible by 2, 3, and 4) using exact offset so no rows are ever orphaned or skipped.
+const FIRST_PAGE_SIZE = 23;
+const NEXT_PAGE_SIZE = 24;
 
 export interface UseStudioCatalogResult {
   categories: readonly StudioCategory[];
@@ -175,7 +178,8 @@ export function useStudioCatalog(
       preset: selectedLayoutPreset,
       q: debouncedQuery,
       page: 1,
-      limit: PAGE_SIZE,
+      limit: FIRST_PAGE_SIZE,
+      offset: 0,
       signal: controller.signal,
     })
       .then((result) => {
@@ -232,7 +236,8 @@ export function useStudioCatalog(
       preset: selectedLayoutPreset,
       q: debouncedQuery,
       page: page + 1,
-      limit: PAGE_SIZE,
+      limit: NEXT_PAGE_SIZE,
+      offset: frames.length,
       signal: controller.signal,
     })
       .then((result) => {
@@ -261,6 +266,7 @@ export function useStudioCatalog(
       });
   }, [
     debouncedQuery,
+    frames.length,
     hasMore,
     loading,
     loadingMore,

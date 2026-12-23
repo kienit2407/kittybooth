@@ -90,6 +90,8 @@ export function GalleryDetailDialog({
         onOpenChange={(open) => {
           if (!open) onClose();
         }}
+        headerTheme="peach"
+        mascotExpression="print"
         title={record?.frameName ?? "Chi tiết ảnh đã chụp"}
         description={record ? "Ảnh in lưu cục bộ trên trình duyệt này" : undefined}
         className="w-[min(520px,calc(100vw-24px))] max-h-[90dvh] lg:w-[min(860px,calc(100vw-48px))]"

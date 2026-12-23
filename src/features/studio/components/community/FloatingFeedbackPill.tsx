@@ -61,28 +61,39 @@ export function FloatingFeedbackPill() {
           align="end"
           sideOffset={10}
           collisionPadding={12}
-          className="z-[var(--z-popover)] w-[280px] animate-[kb-modal-card-in_160ms_var(--kb-ease-snappy)] rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-3.5 shadow-[0_20px_40px_-22px_rgba(47,38,35,0.34),0_2px_0_rgba(47,38,35,0.06)] outline-none"
+          className="z-[var(--z-popover)] w-[292px] animate-[kb-modal-card-in_160ms_var(--kb-ease-snappy)] overflow-hidden rounded-[var(--kb-radius-bento)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-0 shadow-[0_22px_44px_-20px_rgba(47,38,35,0.36),0_5px_0_var(--kb-ink-line)] outline-none"
         >
-          <div className="mb-2.5 flex items-start justify-between gap-2 border-b border-[var(--kb-ink-line)]/70 pb-2">
-            <div>
-              <p className="font-[family-name:var(--font-display)] text-sm font-extrabold text-[var(--kb-ink-deep)]">
-                Góp ý cho KittyBooth.
-              </p>
-              <p className="text-[11px] font-semibold text-[var(--kb-ink-soft)]">
-                Mọi góp ý đều được đọc trực tiếp qua email.
-              </p>
+          <div
+            className="flex items-start justify-between gap-2 border-b border-[var(--kb-ink-line)]/70 px-3.5 py-3"
+            style={{
+              background:
+                "linear-gradient(135deg, var(--kb-butter-soft) 0%, var(--kb-peach-soft) 65%, var(--kb-strawberry-soft) 100%)",
+            }}
+          >
+            <div className="flex items-center gap-2">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-surface-card)]/90">
+                <KittyMascot expression="happy" size={24} animate={false} />
+              </span>
+              <div>
+                <p className="font-[family-name:var(--font-display)] text-sm font-extrabold text-[var(--kb-ink-deep)]">
+                  Góp ý cho KittyBooth.
+                </p>
+                <p className="text-[11px] font-bold text-[var(--kb-ink)]">
+                  Mọi góp ý đều được đọc trực tiếp qua email.
+                </p>
+              </div>
             </div>
             <button
               type="button"
               aria-label="Đóng hộp góp ý"
               onClick={() => setOpen(false)}
-              className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] text-[var(--kb-ink-soft)] hover:text-[var(--kb-ink-deep)]"
+              className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)]/90 text-[var(--kb-ink-soft)] shadow-[0_2px_0_var(--kb-ink-line-strong)] hover:text-[var(--kb-ink-deep)]"
             >
               <CloseModalIcon className="size-3.5" />
             </button>
           </div>
 
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 p-3.5">
             <a
               href={GMAIL_COMPOSE_URL}
               target="_blank"

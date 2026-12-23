@@ -9,7 +9,9 @@ import {
   TEMP_EXPORT_MAX_BYTES,
   validateTempPngBuffer,
 } from "@/lib/exports/temp-export-guard";
+import { validateProxyAssetUrl } from "@/lib/r2/proxy-guard";
 import {
+  canPrintEditorSession,
   computeHdDimensions,
   HD_EXPORT_MAX_SIDE,
   isPngMagicBytes,
@@ -221,4 +223,111 @@ test("studio-draft-db pure helpers check TTL expiry and strip ephemeral objectUr
   assert.equal(serialized.length, 1);
   assert.equal(serialized[0]?.id, "shot-1");
   assert.equal("objectUrl" in (serialized[0] as unknown as Record<string, unknown>), false);
+});
+
+test("validateProxyAssetUrl allows only KittyBooth R2 catalog prefixes and blocks SSRF", () => {
+  const origin = "https://pub-example.r2.dev";
+  assert.equal(
+    validateProxyAssetUrl(`${origin}/frames/raw/abc.png`, origin).ok,
+    true,
+  );
+  assert.equal(
+    validateProxyAssetUrl(`${origin}/stickers/cat.svg`, origin).ok,
+    true,
+  );
+  assert.equal(
+    validateProxyAssetUrl(`${origin}/poses/solo-1.webp`, origin).ok,
+    true,
+  );
+  assert.equal(
+    validateProxyAssetUrl(`${origin}/temp/secret.png`, origin).ok,
+    false,
+  );
+  assert.equal(
+    validateProxyAssetUrl("https://evil.example/frames/raw/abc.png", origin).ok,
+    false,
+  );
+  assert.equal(
+    validateProxyAssetUrl(`${origin}/frames/../temp/secret.png`, origin).ok,
+    false,
+  );
+  assert.equal(validateProxyAssetUrl(null, origin).ok, false);
+});
+
+test("canPrintEditorSession strictly requires both a loaded frame and at least one assigned shot", () => {
+  const fakeFrame = { id: 1 } as never;
+  const fakeImg = {} as HTMLImageElement;
+  const shots = [{ id: "shot-1" }];
+  const assignments = { 0: "shot-1" };
+
+  assert.equal(
+    canPrintEditorSession({
+      activeFrame: fakeFrame,
+      frameImage: fakeImg,
+      frameLoading: false,
+      frameCorsError: false,
+      shots,
+      slotAssignments: assignments,
+    }),
+    true,
+  );
+  // No frame
+  assert.equal(
+    canPrintEditorSession({
+      activeFrame: null,
+      frameImage: fakeImg,
+      frameLoading: false,
+      frameCorsError: false,
+      shots,
+      slotAssignments: assignments,
+    }),
+    false,
+  );
+  // Frame error or loading
+  assert.equal(
+    canPrintEditorSession({
+      activeFrame: fakeFrame,
+      frameImage: fakeImg,
+      frameLoading: true,
+      frameCorsError: false,
+      shots,
+      slotAssignments: assignments,
+    }),
+    false,
+  );
+  assert.equal(
+    canPrintEditorSession({
+      activeFrame: fakeFrame,
+      frameImage: fakeImg,
+      frameLoading: false,
+      frameCorsError: true,
+      shots,
+      slotAssignments: assignments,
+    }),
+    false,
+  );
+  // No shots
+  assert.equal(
+    canPrintEditorSession({
+      activeFrame: fakeFrame,
+      frameImage: fakeImg,
+      frameLoading: false,
+      frameCorsError: false,
+      shots: [],
+      slotAssignments: {},
+    }),
+    false,
+  );
+  // Shots exist, none assigned
+  assert.equal(
+    canPrintEditorSession({
+      activeFrame: fakeFrame,
+      frameImage: fakeImg,
+      frameLoading: false,
+      frameCorsError: false,
+      shots,
+      slotAssignments: { 0: "deleted-shot" },
+    }),
+    false,
+  );
 });

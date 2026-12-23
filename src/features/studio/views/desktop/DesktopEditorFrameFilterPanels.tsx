@@ -127,7 +127,7 @@ export function DesktopFramePanel({
           </KittyButton>
         </div>
       ) : catalog.loading && catalog.frames.length === 0 ? (
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-2.5 xl:grid-cols-3">
           {Array.from({ length: 6 }).map((_, idx) => (
             <div
               key={idx}
@@ -151,7 +151,7 @@ export function DesktopFramePanel({
           </KittyButton>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-2.5 xl:grid-cols-3">
           <CustomFrameTileButton onSelectFrame={onSelectFrame} />
           {catalog.frames.map((frame) => {
             const active = activeFrame?.id === frame.id;

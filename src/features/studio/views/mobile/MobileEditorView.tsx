@@ -3,6 +3,7 @@
 import "./editor.css";
 import { useEffect, useState } from "react";
 import { boothPrint } from "../../core/booth-layout";
+import { canPrintEditorSession } from "../../core/export-engine";
 import type { EditorToolTab } from "../../core/editor-types";
 import type { StudioDeepLinkParams } from "../../core/studio-deeplink";
 import { useEditorAssets } from "../../hooks/useEditorAssets";
@@ -60,6 +61,15 @@ function MobileEditorContent({ initialDeepLink }: MobileEditorViewProps) {
     studio.setStudioStep("capture");
   };
 
+  const canPrint = canPrintEditorSession({
+    activeFrame: studio.activeFrame,
+    frameImage: assets.frameImage,
+    frameLoading: assets.frameLoading,
+    frameCorsError: assets.frameCorsError,
+    shots: studio.shots,
+    slotAssignments: editor.slotAssignments,
+  });
+
   return (
     <div data-tool-open={activeTab ?? undefined} className="kb-mobile-edit flex h-full w-full flex-col overflow-hidden bg-[var(--kb-surface-studio)]">
       <EditorTopBar
@@ -80,8 +90,10 @@ function MobileEditorContent({ initialDeepLink }: MobileEditorViewProps) {
       />
 
       <EditorToolDock
-        canPrint={Boolean(assets.frameImage && !assets.frameLoading)}
-        onOpenExport={() => setExportOpen(true)}
+        canPrint={canPrint}
+        onOpenExport={() => {
+          if (canPrint) setExportOpen(true);
+        }}
         activeTab={activeTab}
         onSelectTab={(tab) => {
           if (tab !== "slots" && editor.selectedTarget?.kind === "slot") {

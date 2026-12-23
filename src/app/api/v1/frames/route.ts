@@ -14,6 +14,7 @@ const framesQuerySchema = z.object({
   preset: z.enum(["1x4", "2x2", "2x3"]).optional(),
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(100).default(24),
+  offset: z.coerce.number().int().min(0).optional(),
 });
 
 function pickParam(searchParams: URLSearchParams, key: string): string | undefined {
@@ -31,6 +32,7 @@ export async function GET(request: NextRequest) {
     preset: pickParam(searchParams, "preset"),
     page: pickParam(searchParams, "page"),
     limit: pickParam(searchParams, "limit"),
+    offset: pickParam(searchParams, "offset"),
   });
 
   if (!parsed.success) {
@@ -46,7 +48,7 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  const { category, q, shape, layout, preset, page, limit } = parsed.data;
+  const { category, q, shape, layout, preset, page, limit, offset: explicitOffset } = parsed.data;
   const conditions: SQL[] = [eq(categories.isActive, true)];
 
   if (category) {
@@ -88,7 +90,7 @@ export async function GET(request: NextRequest) {
   try {
     const db = getDb();
     const whereClause = and(...conditions);
-    const offset = (page - 1) * limit;
+    const offset = explicitOffset ?? (page - 1) * limit;
 
     const [countRows, rows] = await Promise.all([
       db
@@ -127,6 +129,7 @@ export async function GET(request: NextRequest) {
 
     const total = countRows[0]?.total ?? 0;
     const totalPages = Math.max(1, Math.ceil(total / limit));
+    const hasMore = offset + rows.length < total;
 
     return NextResponse.json(
       {
@@ -139,7 +142,7 @@ export async function GET(request: NextRequest) {
           limit,
           total,
           totalPages,
-          hasMore: page < totalPages,
+          hasMore,
         },
       },
       {

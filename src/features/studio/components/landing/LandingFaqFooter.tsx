@@ -1,10 +1,13 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRightPillIcon } from "@/components/icons/ArrowRightPillIcon";
 import { FaqPlusIcon } from "@/components/icons/FaqPlusIcon";
-import { KittyMascot } from "@/components/ui/KittyMascot";
+import { DriftingCloudLayer } from "@/components/ui/DriftingCloudLayer";
+import { InteractiveKittyMascot } from "@/components/ui/InteractiveKittyMascot";
+import { VersionFooterBadge } from "@/features/updates/components/VersionFooterBadge";
 import { ContributeFrameDialog } from "../community/ContributeFrameDialog";
 import { FloatingFeedbackPill } from "../community/FloatingFeedbackPill";
 import { cn } from "@/lib/utils";
@@ -93,15 +96,62 @@ export function LandingFaqFooter() {
             "linear-gradient(180deg, var(--kb-paper) 0%, var(--kb-sky-hero-mid) 45%, var(--kb-sky-hero-top) 100%)",
         }}
       >
-        <div className="mx-auto flex max-w-4xl flex-col items-center px-5 text-center sm:px-6">
-          {/* 3-Cat Bobbing Party with Speech Bubble */}
+        <DriftingCloudLayer
+          variant="sky"
+          speed={46}
+          delay={-12}
+          opacityClassName="opacity-70"
+          blurClassName="blur-[4px]"
+          sparkles
+        />
+        <DriftingCloudLayer
+          variant="sky"
+          speed={64}
+          delay={-30}
+          reverse
+          opacityClassName="opacity-40"
+          blurClassName="blur-[6px]"
+        />
+
+        <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-5 text-center sm:px-6">
+          {/* 3-Cat Bobbing Party — hover/pet any cat for nhõng nhẽo purr + Nyan speech bubble */}
           <div className="relative flex items-end justify-center gap-2 sm:gap-5">
-            <span className="absolute -top-9 right-0 rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] px-4 py-1.5 font-[family-name:var(--font-display)] text-xs font-extrabold text-[var(--kb-ink-deep)] shadow-[var(--kb-shadow-stamp)] sm:-right-8 sm:text-sm">
-              Tạo dáng đi nào!
-            </span>
-            <KittyMascot expression="happy" size={102} className="sm:h-[124px] sm:w-[124px]" />
-            <KittyMascot expression="idol" size={126} className="sm:h-[154px] sm:w-[154px]" />
-            <KittyMascot expression="print" size={102} className="sm:h-[124px] sm:w-[124px]" />
+            <div
+              style={{ "--float-dur": "4.2s", "--float-delay": "0s" } as CSSProperties}
+              className="kb-float-gentle"
+            >
+              <InteractiveKittyMascot
+                expression="happy"
+                size={102}
+                className="sm:h-[124px] sm:w-[124px]"
+                thoughts={["Vui quáaa~ ♡", "Chụp với tui điii~", "Cười lên nàooo!"]}
+                bubbleOffsetClassName="-top-11"
+              />
+            </div>
+            <div
+              style={{ "--float-dur": "4.6s", "--float-delay": "-1.3s" } as CSSProperties}
+              className="kb-float-gentle"
+            >
+              <InteractiveKittyMascot
+                expression="idol"
+                size={126}
+                className="sm:h-[154px] sm:w-[154px]"
+                thoughts={["Chụp photobooth đuyy~~~", "Tạo dáng idol nè~", "Sướng quá đi mất~"]}
+                bubbleOffsetClassName="-top-12"
+              />
+            </div>
+            <div
+              style={{ "--float-dur": "4.4s", "--float-delay": "-2.5s" } as CSSProperties}
+              className="kb-float-gentle"
+            >
+              <InteractiveKittyMascot
+                expression="print"
+                size={102}
+                className="sm:h-[124px] sm:w-[124px]"
+                thoughts={["In ảnh nét căng luôn~", "Xoa đầu nữa đi màa~", "Xinh xỉu á trời ♡"]}
+                bubbleOffsetClassName="-top-11"
+              />
+            </div>
           </div>
 
           <h2 className="mt-5 font-[family-name:var(--font-display)] text-3xl font-extrabold text-[var(--kb-ink-deep)] sm:text-5xl">
@@ -122,7 +172,7 @@ export function LandingFaqFooter() {
         </div>
 
         {/* Giant Two-Tone Wordmark with Glowing Golden 4-Point Star replacing the dot on 'i' */}
-        <div className="mx-auto mt-14 max-w-6xl px-4 text-center select-none">
+        <div className="relative z-10 mx-auto mt-14 max-w-6xl px-4 text-center select-none">
           <p
             aria-label="KittyBooth"
             className="inline-flex items-baseline justify-center font-[family-name:var(--font-display)] text-[clamp(3.2rem,14.5vw,10.5rem)] leading-[0.86] font-extrabold tracking-tight"
@@ -133,7 +183,7 @@ export function LandingFaqFooter() {
               <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
-                className="absolute -top-[0.06em] left-1/2 h-[0.28em] w-[0.28em] -translate-x-1/2"
+                className="kb-sparkle-twinkle absolute -top-[0.06em] left-1/2 h-[0.28em] w-[0.28em] -translate-x-1/2"
               >
                 <path
                   d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z"
@@ -146,9 +196,12 @@ export function LandingFaqFooter() {
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--kb-ink-deep)]/12 pt-5 text-xs font-bold text-[var(--kb-ink)]">
-            <span>
-              © {new Date().getFullYear()} KittyBooth — Photobooth pastel chạy trực tiếp trên trình duyệt.
-            </span>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span>
+                © {new Date().getFullYear()} KittyBooth — Photobooth pastel chạy trực tiếp trên trình duyệt.
+              </span>
+              <VersionFooterBadge />
+            </div>
             <div className="flex flex-wrap items-center gap-4">
               <Link href="/studio" className="hover:text-[var(--kb-strawberry)]">
                 Buồng chụp

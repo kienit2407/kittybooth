@@ -77,21 +77,26 @@ export function StudioBackdropAccents() {
       aria-hidden="true"
       className="desk-backdrop-accents pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
     >
-      {/* Top-left bobbing soft cloud + twinkling 4-point sparkle */}
+      {/* Top-left bobbing soft-blurred Nyan cloud + twinkling 4-point sparkle */}
       <svg
-        className="kb-cloud-bob absolute top-24 left-4 h-24 w-36 opacity-60"
+        className="kb-cloud-bob absolute top-24 left-4 h-24 w-40 opacity-70 blur-[2.5px]"
         style={{ "--bob-dur": "5.4s", "--bob-delay": "0s" } as CSSProperties}
-        viewBox="0 0 160 100"
+        viewBox="0 0 180 88"
+        fill="none"
+      >
+        <circle cx="50" cy="54" r="24" fill="#ffffff" />
+        <circle cx="84" cy="38" r="30" fill="#ffffff" />
+        <circle cx="118" cy="46" r="24" fill="#ffffff" />
+        <ellipse cx="90" cy="60" rx="60" ry="16" fill="#ffffff" />
+      </svg>
+      <svg
+        className="kb-sparkle-twinkle absolute top-24 left-36 h-6 w-6 opacity-80"
+        style={{ "--sparkle-dur": "2.4s", "--sparkle-delay": "0s" } as CSSProperties}
+        viewBox="0 0 24 24"
         fill="none"
       >
         <path
-          d="M28 74h98a20 20 0 0 0 4-39.6A28 28 0 0 0 78 24a24 24 0 0 0-43.5 14A18 18 0 0 0 28 74Z"
-          fill="var(--kb-surface-card)"
-        />
-        <path
-          className="kb-sparkle-twinkle"
-          style={{ "--sparkle-dur": "2.4s", "--sparkle-delay": "0s" } as CSSProperties}
-          d="M138 14l2.5 6.5L147 23l-6.5 2.5L138 32l-2.5-6.5L129 23l6.5-2.5L138 14Z"
+          d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z"
           fill="var(--kb-butter)"
         />
       </svg>
@@ -119,21 +124,26 @@ export function StudioBackdropAccents() {
         <circle cx="98" cy="70" r="2.5" fill="var(--kb-butter)" opacity="0.8" />
       </svg>
 
-      {/* Top-right bobbing cloud & twinkling sparkle */}
+      {/* Top-right bobbing soft-blurred Nyan cloud & twinkling sparkle */}
       <svg
-        className="kb-cloud-bob absolute top-28 right-5 h-24 w-32 opacity-60"
+        className="kb-cloud-bob absolute top-28 right-5 h-24 w-36 opacity-70 blur-[2.5px]"
         style={{ "--bob-dur": "6.6s", "--bob-delay": "1.2s" } as CSSProperties}
-        viewBox="0 0 140 100"
+        viewBox="0 0 180 88"
+        fill="none"
+      >
+        <circle cx="52" cy="54" r="22" fill="#ffffff" />
+        <circle cx="88" cy="38" r="28" fill="#ffffff" />
+        <circle cx="122" cy="48" r="22" fill="#ffffff" />
+        <ellipse cx="90" cy="60" rx="58" ry="15" fill="#ffffff" />
+      </svg>
+      <svg
+        className="kb-sparkle-twinkle absolute top-28 right-36 h-5 w-5 opacity-80"
+        style={{ "--sparkle-dur": "2.2s", "--sparkle-delay": "0.6s" } as CSSProperties}
+        viewBox="0 0 24 24"
         fill="none"
       >
         <path
-          d="M24 72h82a17 17 0 0 0 3.5-33.6A24 24 0 0 0 65 28a20 20 0 0 0-36.5 11.5A16 16 0 0 0 24 72Z"
-          fill="var(--kb-surface-card)"
-        />
-        <path
-          className="kb-sparkle-twinkle"
-          style={{ "--sparkle-dur": "2.2s", "--sparkle-delay": "0.6s" } as CSSProperties}
-          d="M22 14l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2 2-5.5Z"
+          d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z"
           fill="var(--kb-strawberry)"
         />
       </svg>

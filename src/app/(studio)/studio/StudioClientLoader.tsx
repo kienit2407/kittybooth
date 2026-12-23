@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { KittyMascot } from "@/components/ui/KittyMascot";
+import { KittyLoader } from "@/components/ui/KittyLoader";
 import type { StudioDeepLinkParams } from "@/features/studio/core/studio-deeplink";
 
 const StudioViewportHost = dynamic(
@@ -13,10 +13,12 @@ const StudioViewportHost = dynamic(
     ssr: false,
     loading: () => (
       <div className="flex h-dvh w-full flex-col items-center justify-center bg-[var(--kb-surface-studio)] px-6 text-center">
-        <KittyMascot expression="camera" size={96} />
-        <p className="mt-3 text-sm font-black text-[var(--kb-ink-deep)]">
-          Đang chuẩn bị buồng chụp KittyBooth...
-        </p>
+        <KittyLoader
+          variant="card"
+          expression="camera"
+          label="Đang chuẩn bị buồng chụp"
+          description="Kitty đang bật đèn và xếp khung ảnh cho bạn..."
+        />
       </div>
     ),
   },

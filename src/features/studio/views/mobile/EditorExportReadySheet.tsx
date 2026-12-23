@@ -87,6 +87,7 @@ export function EditorExportReadySheet({
     <>
       <KittySheet
         className="max-h-[94dvh]"
+        expandable={false}
         open={open}
         onOpenChange={handleOpenChange}
         title={bake.bakeError ? "Không thể in ảnh" : bake.rendered ? "Ảnh của bạn" : "Đang in ảnh"}

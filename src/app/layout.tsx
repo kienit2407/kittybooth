@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { KittyToaster } from "@/components/ui/KittyToast";
 import { OfflineBanner } from "@/components/ui/OfflineBanner";
+import { AppUpdateHost } from "@/features/updates/components/AppUpdateHost";
 import "./globals.css";
 
 const baloo2 = localFont({
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="min-h-dvh bg-[var(--kb-paper)] text-[var(--kb-ink)] antialiased">
         <OfflineBanner />
         {children}
+        <AppUpdateHost />
         <KittyToaster />
       </body>
     </html>

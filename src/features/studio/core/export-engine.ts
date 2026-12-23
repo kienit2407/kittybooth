@@ -1,5 +1,5 @@
 import { renderCompositeCanvas, type RenderCompositeParams } from "./canvas-renderer";
-import { formatKittyBoothFilename } from "./studio-types";
+import { formatKittyBoothFilename, type StudioFrame, type StudioShot } from "./studio-types";
 
 export const HD_EXPORT_SCALE = 2;
 export const HD_EXPORT_MAX_SIDE = 3200;
@@ -19,6 +19,31 @@ export interface RenderedExportAsset {
   readonly height: number;
   readonly filename: string;
   readonly canvas: HTMLCanvasElement;
+}
+
+/**
+ * Strictly verifies that both a valid loaded frame AND at least one captured/uploaded
+ * photo assigned to a slot exist before allowing print/export.
+ */
+export function canPrintEditorSession(params: {
+  activeFrame: StudioFrame | null;
+  frameImage: HTMLImageElement | null;
+  frameLoading: boolean;
+  frameCorsError: boolean;
+  shots: readonly Pick<StudioShot, "id">[];
+  slotAssignments: Readonly<Record<number, string>>;
+}): boolean {
+  if (
+    !params.activeFrame ||
+    !params.frameImage ||
+    params.frameLoading ||
+    params.frameCorsError
+  ) {
+    return false;
+  }
+  if (params.shots.length === 0) return false;
+  const shotIds = new Set(params.shots.map((s) => s.id));
+  return Object.values(params.slotAssignments).some((id) => shotIds.has(id));
 }
 
 /**

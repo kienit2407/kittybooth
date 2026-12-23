@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { GalleryAlbumNavIcon } from "@/components/icons/GalleryAlbumNavIcon";
+import { DriftingCloudLayer } from "@/components/ui/DriftingCloudLayer";
 import { KittyMascot } from "@/components/ui/KittyMascot";
 import {
   CaptureFormats,
@@ -143,37 +144,13 @@ export function DesktopCaptureView({
           aria-label="Dải ảnh đang chụp"
         >
           <div className="desk-tray-banner">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 overflow-hidden"
-            >
-              <div className="kb-cloud-band-sky flex h-full w-[200%] items-start">
-                {[0, 1].map((copy) => (
-                  <div key={copy} className="relative h-full w-1/2 shrink-0">
-                    <svg
-                      className="absolute -top-1 left-[8%] h-9 w-18 opacity-75"
-                      viewBox="0 0 90 46"
-                      fill="none"
-                    >
-                      <path
-                        d="M14 38h58a11 11 0 0 0 2-21.8A16 16 0 0 0 44 10a13 13 0 0 0-24 7.5A10 10 0 0 0 14 38Z"
-                        fill="var(--kb-surface-card)"
-                      />
-                    </svg>
-                    <svg
-                      className="absolute top-3 left-[58%] h-7 w-14 opacity-60"
-                      viewBox="0 0 90 46"
-                      fill="none"
-                    >
-                      <path
-                        d="M14 38h58a11 11 0 0 0 2-21.8A16 16 0 0 0 44 10a13 13 0 0 0-24 7.5A10 10 0 0 0 14 38Z"
-                        fill="var(--kb-surface-card)"
-                      />
-                    </svg>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <DriftingCloudLayer
+              variant="banner"
+              speed={26}
+              delay={-5}
+              opacityClassName="opacity-75"
+              sparkles
+            />
 
             <div className="relative z-[1] flex items-end justify-between gap-2 px-4 pt-3 pb-2.5">
               <div className="min-w-0">

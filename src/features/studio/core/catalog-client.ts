@@ -101,6 +101,7 @@ export async function fetchStudioFrames(params: {
   q?: string;
   page?: number;
   limit?: number;
+  offset?: number;
   signal?: AbortSignal;
 }): Promise<StudioFramesPage> {
   const search = new URLSearchParams();
@@ -115,6 +116,9 @@ export async function fetchStudioFrames(params: {
   }
   search.set("page", String(params.page ?? 1));
   search.set("limit", String(params.limit ?? 24));
+  if (typeof params.offset === "number") {
+    search.set("offset", String(Math.max(0, Math.floor(params.offset))));
+  }
 
   const res = await fetch(`/api/v1/frames?${search.toString()}`, {
     signal: params.signal,

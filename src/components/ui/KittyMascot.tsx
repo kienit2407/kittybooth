@@ -16,6 +16,8 @@ export type MascotExpression =
 
 interface KittyMascotProps {
   expression?: MascotExpression;
+  /** Switches Kitty's face & cheeks into melting, clingy "nhõng nhẽo" purring mode while keeping her current prop. */
+  purring?: boolean;
   size?: number;
   animate?: boolean;
   className?: string;
@@ -29,6 +31,7 @@ interface KittyMascotProps {
  */
 export function KittyMascot({
   expression = "happy",
+  purring = false,
   size = 112,
   animate = true,
   className,
@@ -105,7 +108,27 @@ export function KittyMascot({
       </g>
 
       {/* Face (Eyes, Heart Nose, Mouth, Cheek Blush) */}
-      <KittyMascotFace expression={expression} animate={animate} />
+      <KittyMascotFace expression={expression} purring={purring} animate={animate} />
+
+      {/* Extra floating pastel hearts when Kitty is being petted / purring nhõng nhẽo */}
+      {purring && (
+        <g aria-hidden="true">
+          <path
+            d="M34 52C34 45 43 45 43 52C43 45 52 45 52 52C52 60 43 66 43 66C43 66 34 60 34 52Z"
+            fill="var(--kb-strawberry)"
+            opacity="0.92"
+          />
+          <path
+            d="M276 34C276 28 284 28 284 34C284 28 292 28 292 34C292 41 284 46 284 46C284 46 276 41 276 34Z"
+            fill="var(--kb-strawberry)"
+            opacity="0.86"
+          />
+          <path
+            d="M294 74L297 82L305 85L297 88L294 96L291 88L283 85L291 82Z"
+            fill="var(--kb-butter)"
+          />
+        </g>
+      )}
 
       {/* Expression-specific Photobooth Props */}
       {expression === "camera" && (

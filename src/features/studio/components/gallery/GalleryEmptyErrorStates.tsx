@@ -1,8 +1,10 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { RetryActionIcon } from "@/components/icons/RetryActionIcon";
 import { StudioCameraNavIcon } from "@/components/icons/StudioCameraNavIcon";
+import { DriftingCloudLayer } from "@/components/ui/DriftingCloudLayer";
 import { KittyButton } from "@/components/ui/KittyButton";
 import { KittyMascot } from "@/components/ui/KittyMascot";
 
@@ -65,27 +67,60 @@ export function GalleryErrorState({
 
 export function GalleryEmptyState() {
   return (
-    <section className="mx-auto mt-10 flex max-w-xl flex-col items-center rounded-[var(--kb-radius-bento)] border-2 border-dashed border-[var(--kb-ink-line-strong)] bg-[var(--kb-surface-card)] px-6 py-12 text-center shadow-[var(--kb-shadow-soft)]">
-      <div className="relative flex h-44 w-44 items-end justify-center" aria-hidden="true">
-        <div className="absolute top-1 left-0 grid -rotate-12 gap-1 rounded-xl border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-2 pb-3.5 shadow-[var(--kb-shadow-btn-neutral)]">
-          <span className="size-10 rounded-md bg-[var(--kb-strawberry-soft)]" />
-          <span className="size-10 rounded-md bg-[var(--kb-butter-soft)]" />
-          <span className="size-10 rounded-md bg-[var(--kb-mint-soft)]" />
-        </div>
-        <KittyMascot expression="camera" className="relative ml-8" size={142} />
+    <section
+      style={{ ["--kb-bento-edge" as string]: "var(--kb-ink-line-strong)" }}
+      className="kb-bento-card relative mx-auto mt-8 flex max-w-2xl flex-col items-center overflow-hidden border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] px-6 py-12 text-center"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-32 overflow-hidden opacity-85"
+        style={{
+          background:
+            "linear-gradient(180deg, var(--kb-sky-hero-low) 0%, transparent 100%)",
+        }}
+      >
+        <DriftingCloudLayer
+          variant="banner"
+          speed={30}
+          delay={-8}
+          opacityClassName="opacity-70"
+          sparkles
+        />
       </div>
-      <h2 className="mt-5 font-[family-name:var(--font-display)] text-2xl font-extrabold text-[var(--kb-ink-deep)]">
-        Chưa có bộ ảnh nào
+      <div className="relative z-10 flex h-44 w-52 items-end justify-center" aria-hidden="true">
+        <div
+          style={{ "--float-dur": "4.8s", "--float-delay": "0s" } as CSSProperties}
+          className="kb-float-gentle absolute top-2 left-1"
+        >
+          <div className="grid -rotate-12 gap-1 rounded-xl border-2 border-[var(--kb-surface-card)] bg-[var(--kb-butter-soft)] p-2 pb-3.5 shadow-[var(--kb-shadow-sticker)]">
+            <span className="size-10 rounded-md bg-[var(--kb-strawberry-soft)]" />
+            <span className="size-10 rounded-md bg-[var(--kb-peach-soft)]" />
+            <span className="size-10 rounded-md bg-[var(--kb-mint-soft)]" />
+          </div>
+        </div>
+        <div
+          style={{ "--float-dur": "5.4s", "--float-delay": "-1.8s" } as CSSProperties}
+          className="kb-float-gentle absolute top-6 right-1"
+        >
+          <div className="grid rotate-10 gap-1 rounded-xl border-2 border-[var(--kb-surface-card)] bg-[var(--kb-lavender-soft)] p-1.5 pb-3 shadow-[var(--kb-shadow-sticker)]">
+            <span className="size-8 rounded-md bg-[var(--kb-surface-card)]" />
+            <span className="size-8 rounded-md bg-[var(--kb-butter-soft)]" />
+          </div>
+        </div>
+        <KittyMascot expression="camera" className="relative z-10" size={146} />
+      </div>
+      <h2 className="mt-5 font-[family-name:var(--font-display)] text-2xl font-extrabold text-[var(--kb-ink-deep)] sm:text-3xl">
+        Chưa có bộ ảnh nào.
       </h2>
-      <p className="mt-1.5 max-w-xs text-sm font-semibold text-[var(--kb-ink-soft)]">
+      <p className="mt-1.5 max-w-sm text-sm font-semibold text-[var(--kb-ink-soft)]">
         Vào buồng chụp, chọn khung yêu thích và bấm In ảnh để lưu giữ kỷ niệm ngay tại đây.
       </p>
       <Link
         href="/studio"
-        className="group mt-6 inline-flex min-h-12 items-center gap-2 rounded-[var(--kb-radius-pill)] bg-[var(--kb-strawberry)] px-6 font-[family-name:var(--font-display)] text-base font-extrabold text-[var(--kb-strawberry-fg)] shadow-[var(--kb-shadow-btn-primary)] transition-transform hover:-translate-y-0.5 active:translate-y-[2px]"
+        className="kb-hover-icon-btn group mt-6 inline-flex min-h-13 items-center gap-2.5 rounded-[var(--kb-radius-pill)] bg-[var(--kb-strawberry)] px-7 font-[family-name:var(--font-display)] text-base font-extrabold text-[var(--kb-strawberry-fg)] shadow-[var(--kb-shadow-btn-primary)] transition-transform hover:-translate-y-0.5 active:translate-y-[2px]"
       >
         <StudioCameraNavIcon
-          className="h-5 w-5"
+          className="size-[22px]"
           style={{
             ["--ni-main" as string]: "var(--kb-surface-card)",
             ["--ni-cut" as string]: "var(--kb-strawberry)",

@@ -1,9 +1,12 @@
 {
   "name": "kittybooth",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
+    "build-info": "node scripts/generate-build-info.mjs",
+    "predev": "node scripts/generate-build-info.mjs",
     "dev": "next dev --turbopack",
+    "prebuild": "node scripts/generate-build-info.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -27,6 +30,7 @@
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.41.0",
     "konva": "^10.14.0",
+    "lenis": "^1.3.32",
     "motion": "^12.6.0",
     "next": "^15.3.0",
     "qrcode": "^1.5.4",

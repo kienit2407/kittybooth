@@ -39,5 +39,6 @@ next-env.d.ts
 __pycache__/
 *.pyc
 
-# Local design reference dumps (NEVER commit)
+# Local design reference & promo media (NEVER commit)
 nyan_dump/
+/video-promo/

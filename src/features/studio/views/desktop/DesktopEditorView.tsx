@@ -8,7 +8,10 @@ import { EditorFrameTabIcon } from "@/components/icons/EditorFrameTabIcon";
 import { EditorSlotsTabIcon } from "@/components/icons/EditorSlotsTabIcon";
 import { EditorStickerTabIcon } from "@/components/icons/EditorStickerTabIcon";
 import { EditorTextTabIcon } from "@/components/icons/EditorTextTabIcon";
+import { DriftingCloudLayer } from "@/components/ui/DriftingCloudLayer";
+import { KittyMascot } from "@/components/ui/KittyMascot";
 import { COLOR_FILTER_PRESETS } from "../../core/color-filters";
+import { canPrintEditorSession } from "../../core/export-engine";
 import type { EditorToolTab } from "../../core/editor-types";
 import type { StudioDeepLinkParams } from "../../core/studio-deeplink";
 import type { StudioFrame } from "../../core/studio-types";
@@ -18,6 +21,7 @@ import { useStickerCatalog } from "../../hooks/useStickerCatalog";
 import { useStudioCatalog } from "../../hooks/useStudioCatalog";
 import { useStudioStore } from "../../hooks/useStudioStore";
 import { EditorLiveStage } from "../mobile/EditorLiveStage";
+import { FairyLightGarland, StudioBackdropAccents } from "./DesktopBoothDecor";
 import { DesktopEditorTools } from "./DesktopEditorTools";
 import { DesktopEditorTopBar } from "./DesktopEditorTopBar";
 import { DesktopExportDialog } from "./DesktopExportDialog";
@@ -25,15 +29,16 @@ import { DesktopExportDialog } from "./DesktopExportDialog";
 const TABS: ReadonlyArray<{
   id: EditorToolTab;
   label: string;
+  hint: string;
   colorVar: string;
   Icon: typeof EditorFrameTabIcon;
 }> = [
-  { id: "frame", label: "Khung", colorVar: "var(--kb-strawberry)", Icon: EditorFrameTabIcon },
-  { id: "slots", label: "Ô ảnh", colorVar: "var(--kb-peach-deep)", Icon: EditorSlotsTabIcon },
-  { id: "filter", label: "Bộ lọc", colorVar: "var(--kb-mint)", Icon: EditorFilterTabIcon },
-  { id: "text", label: "Chữ", colorVar: "var(--kb-sky)", Icon: EditorTextTabIcon },
-  { id: "sticker", label: "Nhãn", colorVar: "var(--kb-lavender)", Icon: EditorStickerTabIcon },
-  { id: "date", label: "Ngày", colorVar: "var(--kb-butter-deep)", Icon: EditorDateTabIcon },
+  { id: "frame", label: "Khung", hint: "Đổi khung hoặc màu viền Basic", colorVar: "var(--kb-strawberry)", Icon: EditorFrameTabIcon },
+  { id: "slots", label: "Ô ảnh", hint: "Thay ảnh, phóng to & xoay từng ô", colorVar: "var(--kb-peach-deep)", Icon: EditorSlotsTabIcon },
+  { id: "filter", label: "Bộ lọc", hint: "14 màu film Hàn Quốc & độ phủ", colorVar: "var(--kb-mint)", Icon: EditorFilterTabIcon },
+  { id: "text", label: "Chữ", hint: "32 phông chữ tiếng Việt xinh xắn", colorVar: "var(--kb-sky)", Icon: EditorTextTabIcon },
+  { id: "sticker", label: "Nhãn", hint: "48 nhãn dán mèo kéo thả tự do", colorVar: "var(--kb-lavender)", Icon: EditorStickerTabIcon },
+  { id: "date", label: "Ngày", hint: "Đóng dấu ngày chụp kỷ niệm", colorVar: "var(--kb-butter-deep)", Icon: EditorDateTabIcon },
 ];
 
 export function DesktopEditorView({
@@ -113,19 +118,32 @@ export function DesktopEditorView({
   const activeFilterLabel =
     COLOR_FILTER_PRESETS.find((f) => f.id === editor.activeFilterId)?.label ??
     "Nguyên bản";
+  const currentTabMeta = TABS.find((t) => t.id === activeTab) ?? TABS[0]!;
+  const canPrint = canPrintEditorSession({
+    activeFrame: studio.activeFrame,
+    frameImage: assets.frameImage,
+    frameLoading: assets.frameLoading,
+    frameCorsError: assets.frameCorsError,
+    shots: studio.shots,
+    slotAssignments: editor.slotAssignments,
+  });
 
   return (
-    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[var(--kb-surface-studio)]">
+    <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-[var(--kb-surface-studio)]">
+      <StudioBackdropAccents />
       <DesktopEditorTopBar
         activeFrame={studio.activeFrame}
         shotCount={studio.shots.length}
-        canPrint={Boolean(assets.frameImage && !assets.frameLoading)}
+        canPrint={canPrint}
         onBackToCapture={handleBackToCapture}
-        onOpenExport={() => setExportOpen(true)}
+        onOpenExport={() => {
+          if (canPrint) setExportOpen(true);
+        }}
       />
 
-      <div className="flex min-h-0 flex-1 overflow-hidden">
-        <div className="flex min-w-0 flex-1 flex-col py-3">
+      <div className="relative z-10 flex min-h-0 flex-1 overflow-hidden">
+        <div className="relative flex min-w-0 flex-1 flex-col pb-3">
+          <FairyLightGarland />
           <EditorLiveStage
             activeFrame={studio.activeFrame}
             assets={assets}
@@ -135,12 +153,14 @@ export function DesktopEditorView({
               studio.prepareShootMore(slotCount);
             }}
           />
-          <p className="shrink-0 text-center text-xs text-[var(--kb-ink-soft)]">
-            {activeFilterLabel}
-            {editor.textLayers.length > 0 && ` · ${editor.textLayers.length} chữ`}
-            {editor.stickerLayers.length > 0 && ` · ${editor.stickerLayers.length} nhãn`}
-            {editor.dateStamp.enabled && ` · ${editor.dateStamp.dateText}`}
-          </p>
+          <div className="flex shrink-0 justify-center px-4">
+            <p className="inline-flex items-center gap-1.5 rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)]/90 px-3.5 py-1 text-xs font-extrabold text-[var(--kb-ink-soft)] shadow-[0_2px_0_var(--kb-ink-line)]">
+              <span>{activeFilterLabel}</span>
+              {editor.textLayers.length > 0 && ` · ${editor.textLayers.length} chữ`}
+              {editor.stickerLayers.length > 0 && ` · ${editor.stickerLayers.length} nhãn`}
+              {editor.dateStamp.enabled && ` · ${editor.dateStamp.dateText}`}
+            </p>
+          </div>
         </div>
         <Tabs.Root
           value={activeTab}
@@ -151,11 +171,11 @@ export function DesktopEditorView({
             }
             setActiveTab(tab as EditorToolTab);
           }}
-          className="flex w-[clamp(432px,37vw,540px)] shrink-0 border-l border-[var(--kb-ink-line)] bg-[var(--kb-surface-studio-panel)]"
+          className="z-10 flex w-[clamp(528px,44vw,680px)] shrink-0 border-l-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-studio-panel)] shadow-[-12px_0_32px_-24px_rgba(47,38,35,0.22)]"
         >
           <Tabs.List
             aria-label="Công cụ chỉnh ảnh"
-            className="kb-scroll-contain flex w-[88px] shrink-0 flex-col gap-2 overflow-y-auto border-r border-[var(--kb-ink-line)] px-2 py-4"
+            className="kb-scroll-contain flex w-[96px] shrink-0 flex-col gap-2.5 overflow-y-auto border-r border-[var(--kb-ink-line)] bg-[var(--kb-paper)] px-2.5 py-4"
           >
             {TABS.map(({ id, label, colorVar, Icon }) => {
               const isActive = activeTab === id;
@@ -165,24 +185,52 @@ export function DesktopEditorView({
                   value={id}
                   style={{
                     ["--ni-main" as string]: isActive ? "var(--kb-ink-deep)" : colorVar,
-                    ["--ni-cut" as string]: isActive ? "var(--kb-butter)" : "var(--kb-surface-studio-panel)",
+                    ["--ni-cut" as string]: isActive ? "var(--kb-butter)" : "var(--kb-surface-card)",
                   }}
-                  className="group flex min-h-16 shrink-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-[var(--kb-radius-control)] text-[13px] font-extrabold transition-all hover:bg-[var(--kb-paper-grid)] active:translate-y-[2px] data-[state=active]:bg-[var(--kb-butter)] data-[state=active]:text-[var(--kb-butter-fg)] data-[state=active]:shadow-[0_3px_0_var(--kb-butter-deep)]"
+                  className="kb-hover-icon-btn group flex min-h-[68px] shrink-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-[var(--kb-radius-tile)] border-[1.5px] border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] text-[13px] font-extrabold text-[var(--kb-ink-deep)] shadow-[0_3px_0_var(--kb-ink-line-strong)] transition-all hover:-translate-y-0.5 hover:bg-[var(--kb-paper-grid)] active:translate-y-[2px] data-[state=active]:border-[var(--kb-butter-deep)] data-[state=active]:bg-[var(--kb-butter)] data-[state=active]:text-[var(--kb-butter-fg)] data-[state=active]:shadow-[0_3px_0_var(--kb-butter-deep)]"
                 >
-                  <Icon className="size-6" />
-                  {label}
+                  <Icon className="size-7" />
+                  <span>{label}</span>
                 </Tabs.Trigger>
               );
             })}
           </Tabs.List>
-          <Tabs.Content key={activeTab} value={activeTab} className="kb-scroll-contain min-w-0 flex-1 overflow-y-auto p-5">
-            <DesktopEditorTools
-              tab={activeTab}
-              catalog={catalog}
-              stickerCatalog={stickerCatalog}
-              onSelectFrame={handleSelectFrame}
-            />
-          </Tabs.Content>
+          <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-[var(--kb-surface-card)]">
+            <div
+              className="relative flex shrink-0 items-center gap-2.5 overflow-hidden border-b border-[var(--kb-ink-line)] px-5 py-3"
+              style={{
+                background:
+                  "linear-gradient(135deg, var(--kb-butter-soft) 0%, var(--kb-peach-soft) 65%, var(--kb-strawberry-soft) 100%)",
+              }}
+            >
+              <DriftingCloudLayer
+                variant="banner"
+                speed={28}
+                delay={-7}
+                opacityClassName="opacity-60"
+              />
+              <span className="relative z-10 flex size-9 shrink-0 items-center justify-center rounded-full border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)]/90">
+                <KittyMascot expression="happy" size={28} animate />
+              </span>
+              <div className="relative z-10 min-w-0">
+                <p className="font-[family-name:var(--font-display)] text-sm leading-tight font-extrabold text-[var(--kb-ink-deep)]">
+                  {currentTabMeta.label}.
+                </p>
+                <p className="truncate text-[11.5px] font-bold text-[var(--kb-ink)]">
+                  {currentTabMeta.hint}
+                </p>
+              </div>
+            </div>
+
+            <Tabs.Content key={activeTab} value={activeTab} className="kb-scroll-contain min-w-0 flex-1 overflow-y-auto p-5">
+              <DesktopEditorTools
+                tab={activeTab}
+                catalog={catalog}
+                stickerCatalog={stickerCatalog}
+                onSelectFrame={handleSelectFrame}
+              />
+            </Tabs.Content>
+          </div>
         </Tabs.Root>
       </div>
 

@@ -4,6 +4,7 @@ import { DownloadClipIcon } from "@/components/icons/DownloadClipIcon";
 import { RecordVideoIcon } from "@/components/icons/RecordVideoIcon";
 import { KittyButton } from "@/components/ui/KittyButton";
 import { KittySwitch } from "@/components/ui/KittySwitch";
+import { VersionFooterBadge } from "@/features/updates/components/VersionFooterBadge";
 import type { Booth } from "../../hooks/useCaptureBooth";
 
 interface BoothSettingsContentProps {
@@ -81,13 +82,22 @@ export function BoothSettingsContent({
         />
       </label>
 
-      <label className="!border-b-0">
+      <label>
         <span>Âm thanh màn trập</span>
         <KittySwitch
           checked={!t.soundMuted}
           onCheckedChange={(on) => store.updateToolbar({ soundMuted: !on })}
         />
       </label>
+
+      <div className="flex items-center justify-between gap-2 pt-2.5">
+        <span className="text-xs font-extrabold text-[var(--kb-ink-soft)]">
+          Phiên bản & Git
+        </span>
+        <VersionFooterBadge
+          onClickOverride={onClose}
+        />
+      </div>
     </div>
   );
 }

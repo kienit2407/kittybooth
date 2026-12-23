@@ -5,6 +5,7 @@ import { CopyLinkIcon } from "@/components/icons/CopyLinkIcon";
 import { RetryActionIcon } from "@/components/icons/RetryActionIcon";
 import { KittyButton } from "@/components/ui/KittyButton";
 import { KittyDialog } from "@/components/ui/KittyDialog";
+import { KittyLoader } from "@/components/ui/KittyLoader";
 import { KittyMascot } from "@/components/ui/KittyMascot";
 import type { QrTransferState } from "../../hooks/useExportFlow";
 
@@ -49,18 +50,19 @@ export function QrTransferDialog({
       open={open}
       onOpenChange={onOpenChange}
       nested
+      headerTheme="sky"
+      mascotExpression="happy"
       title="Quét mã QR để tải ảnh"
       description="Dùng máy ảnh điện thoại để mở liên kết tải ảnh."
     >
       {qrState.kind === "uploading" || qrState.kind === "idle" ? (
         <div className="flex flex-col items-center py-4 text-center">
-          <div className="kb-skeleton h-52 w-52 rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)]" />
-          <p className="mt-3 text-sm font-extrabold text-[var(--kb-ink-deep)]">
-            Đang tạo mã QR tải ảnh...
-          </p>
-          <p className="mt-1 text-xs font-semibold text-[var(--kb-ink-soft)]">
-            Liên kết tải ảnh có hiệu lực trong 24 giờ.
-          </p>
+          <KittyLoader
+            variant="card"
+            expression="happy"
+            label="Đang tạo mã QR"
+            description="Liên kết tải ảnh có hiệu lực trong 24 giờ."
+          />
         </div>
       ) : qrState.kind === "error" ? (
         <div className="flex flex-col items-center rounded-[var(--kb-radius-tile)] border border-[var(--kb-danger)]/30 bg-[var(--kb-danger-soft)]/60 p-4 text-center">

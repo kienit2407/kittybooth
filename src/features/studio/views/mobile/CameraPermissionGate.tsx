@@ -4,6 +4,7 @@ import { CameraPermissionIcon } from "@/components/icons/CameraPermissionIcon";
 import { RetryActionIcon } from "@/components/icons/RetryActionIcon";
 import { UploadSlotPhotoIcon } from "@/components/icons/UploadSlotPhotoIcon";
 import { KittyButton } from "@/components/ui/KittyButton";
+import { KittyLoader } from "@/components/ui/KittyLoader";
 import { KittyMascot } from "@/components/ui/KittyMascot";
 import type { CameraStatus } from "../../core/studio-types";
 
@@ -21,13 +22,12 @@ export function CameraPermissionGate({
   if (status.kind === "requesting") {
     return (
       <div className="flex h-full w-full flex-col items-center justify-center bg-[var(--kb-paper)] px-5 text-center">
-        <KittyMascot expression="camera" size={112} />
-        <p className="mt-3 font-[family-name:var(--font-display)] text-xl font-extrabold text-[var(--kb-ink-deep)]">
-          Đang mở ống kính KittyBooth...
-        </p>
-        <p className="mt-1 text-xs font-semibold text-[var(--kb-ink-soft)] sm:text-sm">
-          Nhấn &ldquo;Cho phép&rdquo; trên hộp thoại của trình duyệt nhé.
-        </p>
+        <KittyLoader
+          variant="card"
+          expression="camera"
+          label="Đang mở ống kính"
+          description="Nhấn “Cho phép” trên hộp thoại của trình duyệt nhé."
+        />
       </div>
     );
   }

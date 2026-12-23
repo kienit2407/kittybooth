@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { KittyLoader } from "@/components/ui/KittyLoader";
 import { useEditorPreview } from "../../hooks/useEditorPreview";
 import type { StudioFrame } from "../../core/studio-types";
 import type { EditorAssetsState } from "../../hooks/useEditorAssets";
@@ -71,14 +72,6 @@ export function EditorLiveStage({
             className="block h-full w-full"
           />
 
-          {assets.frameLoading && (
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[var(--kb-surface-card)]/45 backdrop-blur-[1px]">
-              <span className="rounded-[var(--kb-radius-pill)] bg-[var(--kb-surface-card)] px-3 py-1 text-xs font-black text-[var(--kb-ink-deep)] shadow-sm">
-                Đang nạp khung...
-              </span>
-            </div>
-          )}
-
           <EditorStageOverlay
             textLayers={editor.textLayers}
             stickerLayers={editor.stickerLayers}
@@ -96,6 +89,16 @@ export function EditorLiveStage({
             onPointerEnd={gestures.onPointerEnd}
           />
         </div>
+
+        {assets.frameLoading && (
+          <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center px-4">
+            <KittyLoader
+              variant="pill"
+              expression="happy"
+              label="Đang nạp khung"
+            />
+          </div>
+        )}
       </div>
 
       <div className="kb-editor-hint mt-1.5 flex min-h-9 shrink-0 flex-wrap items-center justify-center gap-2 text-center text-xs font-bold text-[var(--kb-ink-soft)]">

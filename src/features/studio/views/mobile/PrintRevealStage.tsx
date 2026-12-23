@@ -6,6 +6,7 @@ import { PrintCelebration } from "../../components/export/PrintCelebration";
 import { uiSfx } from "../../core/ui-sfx";
 import { RetryActionIcon } from "@/components/icons/RetryActionIcon";
 import { KittyButton } from "@/components/ui/KittyButton";
+import { KittyLoader } from "@/components/ui/KittyLoader";
 import { KittyMascot } from "@/components/ui/KittyMascot";
 
 interface PrintRevealStageProps {
@@ -71,7 +72,13 @@ export function PrintRevealStage({
       </div>
       <div className="relative -mt-4 flex h-[var(--kb-print-height,clamp(148px,29dvh,312px))] w-[84%] max-w-[280px] justify-center overflow-hidden pb-4">
         {rendering || !previewUrl ? (
-          <div className="kb-skeleton h-full w-1/2" />
+          <div className="flex h-full w-full items-center justify-center">
+            <KittyLoader
+              variant="pill"
+              expression="print"
+              label="Đang in ảnh HD"
+            />
+          </div>
         ) : (
           <motion.div
             key={previewUrl}

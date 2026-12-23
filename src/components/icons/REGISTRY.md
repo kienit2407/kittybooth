@@ -17,6 +17,7 @@ Driven by CSS variables (`--ni-main`, `--ni-soft`, `--ni-cut`, `--ni-eye`) with 
 | `LandingStepShootIcon.tsx` | `LandingStepShootIcon` | Landing 3-step guide: Step 1 Capture / Mix Mode |
 | `LandingStepDecorIcon.tsx` | `LandingStepDecorIcon` | Landing 3-step guide: Step 2 Frame, filter, text & stickers |
 | `LandingStepPrintIcon.tsx` | `LandingStepPrintIcon` | Landing 3-step guide: Step 3 Print Reveal, HD, Story & QR |
+| `AppUpdateIcon.tsx` | `AppUpdateIcon` | Auto-update status pill, check button & changelog trigger |
 
 ## Tier 2 — Crisp `2.2px` Rounded-Stroke Icons (Camera/Editor Toolbar & UI Chrome)
 Driven by `currentColor`, `strokeWidth={2.2}`, `strokeLinecap="round"`, `strokeLinejoin="round"`.
@@ -113,3 +114,5 @@ Driven by `currentColor`, `strokeWidth={2.2}`, `strokeLinecap="round"`, `strokeL
 | `AdminSubmissionsTabIcon.tsx` | `AdminSubmissionsTabIcon` | Admin "Khung đóng góp" moderation tab (Tier-1 duotone cat-ear inbox) |
 | `ZoomInPoseIcon.tsx` | `ZoomInPoseIcon` | Zoom in (+) control inside interactive Pose lightbox viewer |
 | `ZoomOutPoseIcon.tsx` | `ZoomOutPoseIcon` | Zoom out (-) control inside interactive Pose lightbox viewer |
+| `MoreSlotActionsIcon.tsx` | `MoreSlotActionsIcon` | Three-dot action menu trigger on mobile shot slot cards |
+| `GitBranchBadgeIcon.tsx` | `GitBranchBadgeIcon` | Git branch & commit hash badge in auto-update changelog |

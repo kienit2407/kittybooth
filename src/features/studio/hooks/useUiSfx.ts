@@ -33,9 +33,35 @@ export function useUiSfxBridge(): void {
     };
     document.addEventListener("click", onClick, true);
 
+    const onRecover = () => {
+      if (document.visibilityState !== "hidden") {
+        uiSfx.recover();
+      }
+    };
+    const onPointerRecover = () => uiSfx.recover();
+
+    document.addEventListener("visibilitychange", onRecover);
+    window.addEventListener("pageshow", onRecover);
+    window.addEventListener("focus", onRecover);
+    window.addEventListener("pointerdown", onPointerRecover, {
+      capture: true,
+      passive: true,
+    });
+    window.addEventListener("touchstart", onPointerRecover, {
+      capture: true,
+      passive: true,
+    });
+
     // Meow only when the user already interacted (autoplay-safe, no console warnings).
     if (navigator.userActivation?.hasBeenActive) uiSfx.playEvent("enterBooth");
 
-    return () => document.removeEventListener("click", onClick, true);
+    return () => {
+      document.removeEventListener("click", onClick, true);
+      document.removeEventListener("visibilitychange", onRecover);
+      window.removeEventListener("pageshow", onRecover);
+      window.removeEventListener("focus", onRecover);
+      window.removeEventListener("pointerdown", onPointerRecover, true);
+      window.removeEventListener("touchstart", onPointerRecover, true);
+    };
   }, []);
 }

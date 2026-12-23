@@ -101,25 +101,38 @@
   min-height: 44px;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  padding: 0 14px;
+  gap: 8px;
+  padding: 0 15px;
   border-radius: var(--kb-radius-pill);
-  border: 1px solid var(--kb-ink-line);
+  border: 1.5px solid var(--kb-ink-line);
   background: var(--kb-surface-card);
   color: var(--kb-ink-deep);
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 800;
   box-shadow: 0 3px 0 var(--kb-ink-line-strong);
   transition:
-    transform var(--kb-dur-fast) var(--kb-ease-standard),
+    transform var(--kb-dur-fast) var(--kb-ease-spring),
     background-color var(--kb-dur-fast) ease,
-    border-color var(--kb-dur-fast) ease;
+    border-color var(--kb-dur-fast) ease,
+    box-shadow var(--kb-dur-fast) ease;
+}
+
+.booth-tools button > svg,
+.booth-tools a > svg {
+  transition: transform 220ms var(--kb-ease-spring);
+  transform-origin: center;
 }
 
 .booth-tools button:hover:not(:disabled),
 .booth-tools a:hover {
   background: var(--kb-paper-grid);
-  transform: translateY(-1px);
+  transform: translateY(-1.5px);
+  box-shadow: 0 4.5px 0 var(--kb-ink-line-strong);
+}
+
+.booth-tools button:hover:not(:disabled) > svg,
+.booth-tools a:hover > svg {
+  animation: kb-icon-playful-hover 0.56s var(--kb-ease-spring) forwards;
 }
 
 .booth-tools button:active:not(:disabled),
@@ -133,6 +146,12 @@
   background: var(--kb-butter);
   color: var(--kb-butter-fg);
   box-shadow: 0 3px 0 var(--kb-butter-deep);
+}
+
+.booth-tools button[aria-pressed="true"]:hover:not(:disabled) {
+  background: var(--kb-butter);
+  filter: brightness(1.02);
+  box-shadow: 0 4.5px 0 var(--kb-butter-deep);
 }
 
 .booth-tools button:disabled {

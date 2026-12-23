@@ -24,6 +24,28 @@ function loadHtmlImage(
   });
 }
 
+function isRemoteHttpUrl(src: string): boolean {
+  return /^https?:\/\//i.test(src);
+}
+
+/**
+ * Loads an image safely for Canvas 2D export without tainting.
+ * Tries direct CORS load first; if blocked by R2 CORS mismatch (e.g. www vs apex,
+ * preview domain) or iOS Safari CORS cache poisoning, falls back transparently
+ * to the same-origin `/api/v1/assets/proxy` endpoint.
+ */
+async function loadCanvasSafeImage(src: string): Promise<HTMLImageElement> {
+  if (!isRemoteHttpUrl(src)) {
+    return loadHtmlImage(src, false);
+  }
+  try {
+    return await loadHtmlImage(src, true);
+  } catch {
+    const proxyUrl = `/api/v1/assets/proxy?url=${encodeURIComponent(src)}`;
+    return loadHtmlImage(proxyUrl, false);
+  }
+}
+
 export interface EditorAssetsState {
   readonly frameImage: HTMLImageElement | null;
   readonly frameLoading: boolean;
@@ -83,7 +105,7 @@ export function useEditorAssets(params: {
     setFrameLoading(true);
     setFrameCorsError(false);
 
-    loadHtmlImage(activeFrame.imageUrl, true)
+    loadCanvasSafeImage(activeFrame.imageUrl)
       .then((img) => {
         if (cancelled) return;
         setFrameImage(img);
@@ -161,7 +183,7 @@ export function useEditorAssets(params: {
 
     Promise.all(
       pending.map((url) =>
-        loadHtmlImage(url, true)
+        loadCanvasSafeImage(url)
           .then((img) => {
             if (!cancelled) stickerCacheRef.current.set(url, img);
           })

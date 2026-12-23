@@ -30,7 +30,7 @@ export function CaptureFormats({ booth: b }: Props) {
         disabled={b.locked}
         aria-pressed={b.frameFirst || b.panel === "frame"}
       >
-        <FramePickerIcon className="size-4" />
+        <FramePickerIcon className="size-[22px] shrink-0" />
         <span>Chọn khung</span>
       </button>
     </>
@@ -47,7 +47,7 @@ export function LensTools({ booth: b }: Props) {
         onClick={b.store.cycleTimer}
         aria-label={`Hẹn giờ ${timerSeconds} giây`}
       >
-        <TimerCountdownIcon className="size-4" />
+        <TimerCountdownIcon className="size-[22px] shrink-0" />
         <span className="kb-tabular">{timerSeconds ? `${timerSeconds}s` : "Tắt"}</span>
       </button>
 
@@ -57,7 +57,7 @@ export function LensTools({ booth: b }: Props) {
         aria-pressed={b.panel === "beauty"}
         onClick={() => b.open(b.panel === "beauty" ? null : "beauty")}
       >
-        <BeautySparkleIcon className="size-4" />
+        <BeautySparkleIcon className="size-[22px] shrink-0" />
         <span>Làm đẹp</span>
       </button>
 
@@ -73,7 +73,7 @@ export function LensTools({ booth: b }: Props) {
           disabled={b.locked || b.camera.isRecording}
           onClick={() => void b.camera.flipCamera()}
         >
-          <FlipCameraIcon className="size-4" />
+          <FlipCameraIcon className="size-[22px] shrink-0" />
           <span>Đổi cam</span>
         </button>
       )}
@@ -90,7 +90,7 @@ export function FileAction({ booth: b }: Props) {
       disabled={b.locked || b.full}
       onClick={() => b.files.handleTriggerUpload()}
     >
-      <UploadSlotPhotoIcon className="size-4" />
+      <UploadSlotPhotoIcon className="size-5 shrink-0" />
       <span>{b.retake ? "Thay ảnh" : "Tải ảnh"}</span>
     </button>
   );
@@ -105,7 +105,7 @@ export function EditAction({ booth: b }: Props) {
         disabled={b.locked}
         onClick={() => void b.edit()}
       >
-        <ProceedEditorIcon className="size-4" />
+        <ProceedEditorIcon className="size-5 shrink-0" />
         <span>Trang trí & In ảnh</span>
       </button>
     );
@@ -117,7 +117,7 @@ export function EditAction({ booth: b }: Props) {
       disabled={b.locked || !b.store.shots.length}
       onClick={() => void b.edit()}
     >
-      <ProceedEditorIcon className="size-4" />
+      <ProceedEditorIcon className="size-5 shrink-0" />
       <span>Chỉnh ảnh</span>
     </button>
   );

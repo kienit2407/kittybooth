@@ -1,8 +1,13 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRightPillIcon } from "@/components/icons/ArrowRightPillIcon";
-import { KittyMascot } from "@/components/ui/KittyMascot";
+import { EditorStickerTabIcon } from "@/components/icons/EditorStickerTabIcon";
+import { EditorTextTabIcon } from "@/components/icons/EditorTextTabIcon";
+import { PoseGuideIcon } from "@/components/icons/PoseGuideIcon";
+import { DriftingCloudLayer } from "@/components/ui/DriftingCloudLayer";
+import { InteractiveKittyMascot } from "@/components/ui/InteractiveKittyMascot";
 
 export interface LandingLiveStats {
   readonly frameCount: number;
@@ -30,7 +35,6 @@ function useCountUp(target: number, active: boolean, durationMs = 1350): number 
     const tick = (now: number) => {
       const elapsed = now - start;
       const progress = Math.min(1, elapsed / durationMs);
-      // Smooth easeOutExpo curve
       const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
       setValue(Math.round(target * eased));
       if (progress < 1) {
@@ -80,73 +84,133 @@ export function LandingStatsBanner({ stats }: { stats: LandingLiveStats }) {
       aria-label="Thống kê kho tài nguyên KittyBooth"
       className="mx-auto max-w-6xl px-5 pt-10 pb-4 sm:px-6 sm:pt-14"
     >
-      <div className="relative overflow-hidden rounded-[var(--kb-radius-bento)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-6 shadow-[var(--kb-shadow-soft)] sm:p-8">
-        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.2fr_1fr]">
-          {/* Primary Hero Frame Counter */}
-          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5">
-            <div className="flex shrink-0 items-center justify-center rounded-[var(--kb-radius-card)] bg-[var(--kb-strawberry-soft)]/70 px-5 py-4">
-              <span className="kb-tabular font-[family-name:var(--font-display)] text-5xl leading-none font-extrabold tracking-tight text-[var(--kb-strawberry)] sm:text-7xl">
-                {animatedFrames}
-                <span className="text-[var(--kb-butter-deep)]">+</span>
-              </span>
-            </div>
+      <div
+        style={{
+          ["--kb-bento-edge" as string]: "var(--kb-butter-deep)",
+          background:
+            "linear-gradient(132deg, var(--kb-butter) 0%, var(--kb-butter-soft) 56%, var(--kb-peach-soft) 100%)",
+        }}
+        className="kb-bento-card kb-bento-glaze relative overflow-hidden p-6 sm:p-8 lg:p-9"
+      >
+        {/* Layered drifting soft-blurred Nyan clouds & twinkling sparkles inside the spotlight card */}
+        <DriftingCloudLayer
+          variant="card"
+          speed={28}
+          delay={-4}
+          opacityClassName="opacity-65"
+          blurClassName="blur-[3px]"
+          sparkles
+        />
+        <DriftingCloudLayer
+          variant="card"
+          speed={44}
+          delay={-19}
+          reverse
+          opacityClassName="opacity-35"
+          blurClassName="blur-[5px]"
+        />
 
-            <div className="min-w-0">
-              <span className="inline-flex items-center gap-1.5 rounded-[var(--kb-radius-pill)] bg-[var(--kb-butter-soft)] px-2.5 py-0.5 text-[11px] font-black text-[var(--kb-ink-deep)]">
-                Cập nhật liên tục
-              </span>
-              <h2 className="mt-1.5 font-[family-name:var(--font-display)] text-2xl leading-tight font-extrabold text-[var(--kb-ink-deep)] sm:text-3xl">
-                Khung ảnh sẵn sàng chụp.
-              </h2>
-              <p className="mt-1 text-xs font-semibold text-[var(--kb-ink-soft)] sm:text-sm">
-                Từ dải 1×4 Hàn Quốc, lưới 2×2, 2×3 đến khung Idol & khung cộng đồng đóng góp.
-              </p>
+        <div className="relative z-10 grid grid-cols-1 items-center gap-7 lg:grid-cols-[1.15fr_1fr]">
+          {/* Left Nyan Editorial Spotlight */}
+          <div className="max-w-lg text-left">
+            <span className="inline-flex items-center rounded-[var(--kb-radius-pill)] bg-[var(--kb-ink-deep)]/12 px-3 py-1 text-xs font-extrabold text-[var(--kb-ink-deep)]">
+              Kho khung KittyBooth
+            </span>
+
+            <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl leading-[1.08] font-extrabold tracking-tight text-[var(--kb-ink-deep)] sm:text-[42px]">
+              <span className="kb-tabular text-[var(--kb-strawberry-deep)]">
+                {animatedFrames}+
+              </span>{" "}
+              khung ảnh sẵn sàng chụp.
+            </h2>
+
+            <p className="mt-2.5 text-sm leading-relaxed font-semibold text-[var(--kb-ink)] sm:text-[15px]">
+              Dải 1×4 Hàn Quốc, lưới 2×2, 2×3, khung chụp cùng Idol và các mẫu do cộng đồng đóng góp.
+            </p>
+
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               <a
                 href="#kho-khung"
-                className="group mt-3 inline-flex items-center gap-1.5 text-xs font-extrabold text-[var(--kb-strawberry-deep)] hover:text-[var(--kb-strawberry)]"
+                className="kb-hover-icon-btn group inline-flex min-h-12 items-center gap-2.5 rounded-[var(--kb-radius-pill)] bg-[var(--kb-ink-deep)] pr-2.5 pl-5 font-[family-name:var(--font-display)] text-sm font-extrabold text-[var(--kb-surface-card)] shadow-[var(--kb-shadow-stamp)] transition-transform hover:-translate-y-0.5 active:translate-y-[2px] sm:text-base"
               >
-                <span>Khám phá kho khung ngay</span>
-                <ArrowRightPillIcon className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                <span>Xem kho khung</span>
+                <span className="flex size-7 items-center justify-center rounded-full bg-[var(--kb-strawberry)] text-[var(--kb-surface-card)] transition-transform group-hover:translate-x-0.5">
+                  <ArrowRightPillIcon className="size-3.5" />
+                </span>
               </a>
             </div>
           </div>
 
-          {/* Supporting Live Metrics */}
-          <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
-            <div className="rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-3.5 text-center">
-              <p className="kb-tabular font-[family-name:var(--font-display)] text-2xl leading-none font-extrabold text-[var(--kb-peach-deep)] sm:text-3xl">
-                {animatedPoses}+
-              </p>
-              <p className="mt-1 text-[11px] font-extrabold text-[var(--kb-ink-soft)]">
-                Mẫu tạo dáng
-              </p>
+          {/* Right Tilted Nyan Stationery Mini-Cards + Peeking Interactive Kitty */}
+          <div className="relative flex flex-col items-center lg:items-end">
+            <div className="grid w-full grid-cols-3 gap-2.5 sm:gap-3.5">
+              <div
+                style={{ "--float-dur": "4.6s", "--float-delay": "0s" } as CSSProperties}
+                className="kb-float-gentle"
+              >
+                <div className="kb-hover-icon-btn group -rotate-2 rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-surface-card)] bg-[var(--kb-surface-card)]/96 p-3.5 text-center shadow-[var(--kb-shadow-sticker)] transition-transform duration-200 hover:rotate-0 hover:-translate-y-1 sm:p-4">
+                  <div className="mx-auto flex size-10 items-center justify-center rounded-2xl bg-[var(--kb-peach-soft)]">
+                    <PoseGuideIcon className="size-6" />
+                  </div>
+                  <p className="kb-tabular mt-2.5 font-[family-name:var(--font-display)] text-2xl leading-none font-extrabold text-[var(--kb-ink-deep)] sm:text-3xl">
+                    {animatedPoses}+
+                  </p>
+                  <p className="mt-1 text-[11px] font-extrabold text-[var(--kb-ink-soft)] sm:text-xs">
+                    Mẫu tạo dáng
+                  </p>
+                </div>
+              </div>
+
+              <div
+                style={{ "--float-dur": "5.2s", "--float-delay": "-1.4s" } as CSSProperties}
+                className="kb-float-gentle translate-y-1.5"
+              >
+                <div className="kb-hover-icon-btn group rotate-1 rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-surface-card)] bg-[var(--kb-surface-card)]/96 p-3.5 text-center shadow-[var(--kb-shadow-sticker)] transition-transform duration-200 hover:rotate-0 hover:-translate-y-1 sm:p-4">
+                  <div className="mx-auto flex size-10 items-center justify-center rounded-2xl bg-[var(--kb-lavender-soft)]">
+                    <EditorStickerTabIcon className="size-6" />
+                  </div>
+                  <p className="kb-tabular mt-2.5 font-[family-name:var(--font-display)] text-2xl leading-none font-extrabold text-[var(--kb-ink-deep)] sm:text-3xl">
+                    {animatedStickers}
+                  </p>
+                  <p className="mt-1 text-[11px] font-extrabold text-[var(--kb-ink-soft)] sm:text-xs">
+                    Nhãn vẽ tay
+                  </p>
+                </div>
+              </div>
+
+              <div
+                style={{ "--float-dur": "4.9s", "--float-delay": "-2.6s" } as CSSProperties}
+                className="kb-float-gentle"
+              >
+                <div className="kb-hover-icon-btn group -rotate-1 rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-surface-card)] bg-[var(--kb-surface-card)]/96 p-3.5 text-center shadow-[var(--kb-shadow-sticker)] transition-transform duration-200 hover:rotate-0 hover:-translate-y-1 sm:p-4">
+                  <div className="mx-auto flex size-10 items-center justify-center rounded-2xl bg-[var(--kb-mint-soft)]">
+                    <EditorTextTabIcon className="size-6" />
+                  </div>
+                  <p className="kb-tabular mt-2.5 font-[family-name:var(--font-display)] text-2xl leading-none font-extrabold text-[var(--kb-ink-deep)] sm:text-3xl">
+                    {animatedFonts}
+                  </p>
+                  <p className="mt-1 text-[11px] font-extrabold text-[var(--kb-ink-soft)] sm:text-xs">
+                    Font tiếng Việt
+                  </p>
+                </div>
+              </div>
             </div>
 
-            <div className="rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-3.5 text-center">
-              <p className="kb-tabular font-[family-name:var(--font-display)] text-2xl leading-none font-extrabold text-[var(--kb-lavender)] sm:text-3xl">
-                {animatedStickers}
-              </p>
-              <p className="mt-1 text-[11px] font-extrabold text-[var(--kb-ink-soft)]">
-                Nhãn vẽ tay
-              </p>
-            </div>
-
-            <div className="rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-3.5 text-center">
-              <p className="kb-tabular font-[family-name:var(--font-display)] text-2xl leading-none font-extrabold text-[var(--kb-mint)] sm:text-3xl">
-                {animatedFonts}
-              </p>
-              <p className="mt-1 text-[11px] font-extrabold text-[var(--kb-ink-soft)]">
-                Font tiếng Việt
-              </p>
+            <div className="mt-3 hidden lg:block">
+              <InteractiveKittyMascot
+                expression="happy"
+                size={68}
+                wrapperClassName="-mb-12 mr-2"
+                bubbleOffsetClassName="-top-11"
+                thoughts={[
+                  "Hơn 240 khung lận á~",
+                  "Chụp thử liền đuyy~",
+                  "Xoa đầu tui nữa đi ♡",
+                ]}
+              />
             </div>
           </div>
         </div>
-
-        <KittyMascot
-          expression="peek"
-          size={58}
-          className="pointer-events-none absolute right-5 -bottom-4 hidden opacity-90 lg:block"
-        />
       </div>
     </section>
   );

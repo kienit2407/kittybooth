@@ -72,6 +72,7 @@ function KittyToastCard({
   action,
 }: KittyToastOptions & { toastId: string | number }) {
   const style = toneStyles[tone];
+  const isSingleLine = !description && !action;
 
   return (
     <div
@@ -79,13 +80,15 @@ function KittyToastCard({
       aria-live={tone === "error" ? "assertive" : "polite"}
       style={{ ["--kb-toast-edge" as string]: style.edgeVar }}
       className={cn(
-        "pointer-events-auto flex w-[min(360px,calc(100vw-24px))] animate-[kb-toast-slide-bottom-in_240ms_var(--kb-ease-spring)] items-start gap-2.5 rounded-[var(--kb-radius-card)] border-2 bg-[var(--kb-surface-card)] p-3 text-[var(--kb-ink-deep)] shadow-[var(--kb-shadow-toast)] sm:gap-3 sm:p-3.5",
+        "pointer-events-auto flex w-[min(360px,calc(100vw-24px))] animate-[kb-toast-slide-bottom-in_240ms_var(--kb-ease-spring)] gap-2.5 rounded-[var(--kb-radius-card)] border-2 bg-[var(--kb-surface-card)] p-3 text-[var(--kb-ink-deep)] shadow-[var(--kb-shadow-toast)] sm:gap-3 sm:p-3.5",
+        isSingleLine ? "items-center" : "items-start",
         style.borderColor,
       )}
     >
       <div
         className={cn(
-          "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--kb-radius-control)] sm:h-9 sm:w-9",
+          "flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--kb-radius-control)]",
+          !isSingleLine && "mt-0.5",
           style.badgeBg,
           style.badgeText,
         )}
@@ -120,7 +123,9 @@ function KittyToastCard({
         type="button"
         aria-label="Đóng thông báo"
         onClick={() => toast.dismiss(toastId)}
-        className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--kb-radius-sm)] text-[var(--kb-ink-soft)] transition-colors hover:bg-[var(--kb-paper-grid)] hover:text-[var(--kb-ink-deep)]"
+        className={cn(
+          "flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center self-center rounded-full text-[var(--kb-ink-soft)] transition-colors hover:bg-[var(--kb-paper-grid)] hover:text-[var(--kb-ink-deep)]",
+        )}
       >
         <DismissToastIcon />
       </button>
