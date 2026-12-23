@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { KittyLoader } from "@/components/ui/KittyLoader";
 import { useStudioDraftPersistence } from "../hooks/useStudioDraftPersistence";
 import { useUiSfxBridge } from "../hooks/useUiSfx";
 import type { StudioDeepLinkParams } from "../core/studio-deeplink";
@@ -19,7 +20,7 @@ export function StudioViewportHost({ initialDeepLink }: StudioViewportHostProps)
   );
 
   useUiSfxBridge();
-  useStudioDraftPersistence(initialDeepLink);
+  const draftReady = useStudioDraftPersistence(initialDeepLink);
 
   useEffect(() => {
     const media = window.matchMedia(`(min-width: ${DESKTOP_MIN_WIDTH}px)`);
@@ -28,6 +29,18 @@ export function StudioViewportHost({ initialDeepLink }: StudioViewportHostProps)
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
   }, []);
+
+  if (!draftReady) {
+    return (
+      <div className="flex h-dvh w-full items-center justify-center bg-[var(--kb-paper)]">
+        <KittyLoader
+          variant="card"
+          expression="camera"
+          label="Đang mở buồng chụp"
+        />
+      </div>
+    );
+  }
 
   if (isDesktop) {
     return <DesktopStudioShell initialDeepLink={initialDeepLink} />;

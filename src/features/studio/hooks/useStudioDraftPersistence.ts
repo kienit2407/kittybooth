@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { kittyToast } from "@/components/ui/KittyToast";
 import {
   clearStudioDraft,
@@ -87,74 +87,81 @@ function buildDraftRecord(): StudioDraftRecord {
  */
 export function useStudioDraftPersistence(
   initialDeepLink?: StudioDeepLinkParams | null,
-): void {
+): boolean {
   const hydratedRef = useRef(false);
   const saveTimerRef = useRef<number | null>(null);
   const writeChainRef = useRef<Promise<void>>(Promise.resolve());
   const hasExplicitDeepLink = hasStudioDeepLink(initialDeepLink ?? null);
+  const [draftReady, setDraftReady] = useState(
+    () => useStudioStore.getState().shots.length > 0,
+  );
 
   // 1. Hydrate existing draft on mount (only when in-memory store has no shots yet)
   useEffect(() => {
     let cancelled = false;
 
     const restore = async () => {
-      if (useStudioStore.getState().shots.length > 0) {
-        hydratedRef.current = true;
-        return;
-      }
+      try {
+        if (useStudioStore.getState().shots.length > 0) {
+          return;
+        }
 
-      const draft = await loadStudioDraft();
-      if (cancelled) return;
+        const draft = await loadStudioDraft();
+        if (cancelled) return;
 
-      if (draft && useStudioStore.getState().shots.length === 0) {
-        const restoredShots = hydrateDraftShots(draft.shots);
-        if (restoredShots.length > 0) {
-          useStudioStore.setState((curr) => ({
-            shots: restoredShots,
-            ...(hasExplicitDeepLink
-              ? {}
-              : {
-                  studioStep: draft.studioStep,
-                  flowMode: draft.flowMode,
-                  layoutPreset: draft.layoutPreset,
-                  shootExtra: draft.shootExtra,
-                  extraShotBonus: draft.extraShotBonus,
-                  activeFrame: curr.activeFrame ?? draft.activeFrame,
-                }),
-          }));
+        if (draft && useStudioStore.getState().shots.length === 0) {
+          const restoredShots = hydrateDraftShots(draft.shots);
+          if (restoredShots.length > 0) {
+            useStudioStore.setState((curr) => ({
+              shots: restoredShots,
+              ...(hasExplicitDeepLink
+                ? {}
+                : {
+                    studioStep: draft.studioStep,
+                    flowMode: draft.flowMode,
+                    layoutPreset: draft.layoutPreset,
+                    shootExtra: draft.shootExtra,
+                    extraShotBonus: draft.extraShotBonus,
+                    activeFrame: curr.activeFrame ?? draft.activeFrame,
+                  }),
+            }));
 
-          useEditorStore.setState((curr) => ({
-            slotAssignments: draft.editor.slotAssignments ?? curr.slotAssignments,
-            slotTransforms: draft.editor.slotTransforms ?? curr.slotTransforms,
-            basicBg: draft.editor.basicBg ?? curr.basicBg,
-            activeFilterId: draft.editor.activeFilterId ?? curr.activeFilterId,
-            filterIntensity: draft.editor.filterIntensity ?? curr.filterIntensity,
-            textLayers: [...(draft.editor.textLayers ?? [])],
-            stickerLayers: [...(draft.editor.stickerLayers ?? [])],
-            dateStamp: draft.editor.dateStamp ?? curr.dateStamp,
-            nextZIndex: Math.max(1, draft.editor.nextZIndex ?? curr.nextZIndex),
-          }));
+            useEditorStore.setState((curr) => ({
+              slotAssignments: draft.editor.slotAssignments ?? curr.slotAssignments,
+              slotTransforms: draft.editor.slotTransforms ?? curr.slotTransforms,
+              basicBg: draft.editor.basicBg ?? curr.basicBg,
+              activeFilterId: draft.editor.activeFilterId ?? curr.activeFilterId,
+              filterIntensity: draft.editor.filterIntensity ?? curr.filterIntensity,
+              textLayers: [...(draft.editor.textLayers ?? [])],
+              stickerLayers: [...(draft.editor.stickerLayers ?? [])],
+              dateStamp: draft.editor.dateStamp ?? curr.dateStamp,
+              nextZIndex: Math.max(1, draft.editor.nextZIndex ?? curr.nextZIndex),
+            }));
 
-          kittyToast.info({
-            id: "studio-draft-restored",
-            title: `Đã khôi phục ${restoredShots.length} ảnh chưa in`,
-            description: "Bản nháp của bạn được giữ lại sau khi tải lại trang.",
-            duration: 5000,
-            action: {
-              label: "Bỏ nháp",
-              onClick: () => {
-                useStudioStore.getState().clearShots();
-                useStudioStore.getState().setStudioStep("capture");
-                useEditorStore.getState().resetEditor();
-                printedDraftToken = null;
-                void clearStudioDraft();
+            kittyToast.info({
+              id: "studio-draft-restored",
+              title: `Đã khôi phục ${restoredShots.length} ảnh chưa in`,
+              description: "Bản nháp của bạn được giữ lại sau khi tải lại trang.",
+              duration: 5000,
+              action: {
+                label: "Bỏ nháp",
+                onClick: () => {
+                  useStudioStore.getState().clearShots();
+                  useStudioStore.getState().setStudioStep("capture");
+                  useEditorStore.getState().resetEditor();
+                  printedDraftToken = null;
+                  void clearStudioDraft();
+                },
               },
-            },
-          });
+            });
+          }
+        }
+      } finally {
+        if (!cancelled) {
+          hydratedRef.current = true;
+          setDraftReady(true);
         }
       }
-
-      hydratedRef.current = true;
     };
 
     void restore();
@@ -271,4 +278,6 @@ export function useStudioDraftPersistence(
       window.removeEventListener("pagehide", onPageHide);
     };
   }, []);
+
+  return draftReady;
 }

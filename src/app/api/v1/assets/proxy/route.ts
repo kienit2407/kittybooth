@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { validateProxyAssetUrl } from "@/lib/r2/proxy-guard";
 
-export const runtime = "edge";
+export const dynamic = "force-dynamic";
+export const preferredRegion = ["sin1", "hkg1"];
 
 const ALLOWED_IMAGE_MIME_RE = /^image\/(png|webp|jpeg|svg\+xml)(\s*;.*)?$/i;
 const MAX_PROXY_BYTES = 20 * 1024 * 1024;

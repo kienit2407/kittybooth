@@ -68,9 +68,9 @@ export function DesktopCaptureView({
         <header className="desk-header">
           <Link
             href="/"
-            className="group flex min-h-11 items-center gap-2 font-[family-name:var(--font-display)] text-2xl font-extrabold text-[var(--kb-ink-deep)]"
+            className="group flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap font-[family-name:var(--font-display)] text-xl font-extrabold text-[var(--kb-ink-deep)] xl:text-2xl"
           >
-            <KittyMascot expression="peek" size={40} className="translate-y-0.5" />
+            <KittyMascot expression="peek" size={38} className="translate-y-0.5 xl:size-10" />
             <span>
               kitty<span className="text-[var(--kb-strawberry)]">booth</span>
             </span>
@@ -79,16 +79,16 @@ export function DesktopCaptureView({
           <div className="desk-toolbar-dock">
             <div className="booth-tools">
               <CaptureFormats booth={b} />
-              <span className="mx-0.5 h-5 border-l border-[var(--kb-ink-line-strong)]/60" />
+              <span className="mx-0.5 h-5 shrink-0 border-l border-[var(--kb-ink-line-strong)]/60" />
               <LensTools booth={b} />
             </div>
           </div>
 
           <Link
             href="/gallery"
-            className="group inline-flex min-h-11 items-center gap-2 rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] px-4 text-sm font-extrabold text-[var(--kb-ink-deep)] shadow-[var(--kb-shadow-btn-neutral)] transition-transform hover:-translate-y-0.5 active:translate-y-[2px]"
+            className="kb-hover-icon-btn group inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] px-3.5 text-xs font-extrabold text-[var(--kb-ink-deep)] shadow-[var(--kb-shadow-btn-neutral)] transition-transform hover:-translate-y-0.5 active:translate-y-[2px] xl:gap-2 xl:px-4 xl:text-sm"
           >
-            <GalleryAlbumNavIcon className="size-5" />
+            <GalleryAlbumNavIcon className="size-5 shrink-0" />
             <span>Ảnh của bạn</span>
           </Link>
         </header>
