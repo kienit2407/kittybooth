@@ -39,6 +39,13 @@ type ActiveDrag =
       readonly startRotation: number;
     }
   | {
+      readonly kind: "date-move";
+      readonly startClientX: number;
+      readonly startClientY: number;
+      readonly startX: number;
+      readonly startY: number;
+    }
+  | {
       readonly kind: "slot-pan";
       readonly slotIndex: number;
       readonly startClientX: number;
@@ -115,6 +122,30 @@ export function useEditorStageGestures(params: {
         startAngle: Math.atan2(dy, dx),
         startScale: layer.scale,
         startRotation: layer.rotation,
+      };
+    },
+    [stageRectRef],
+  );
+
+  const startDateStampDrag = useCallback(
+    (e: React.PointerEvent) => {
+      e.stopPropagation();
+      const stageRect = stageRectRef.current?.getBoundingClientRect();
+      if (!stageRect) return;
+      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+      const stamp = useEditorStore.getState().dateStamp;
+      const elRect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+      const fallbackX = (elRect.left + elRect.width / 2 - stageRect.left) / stageRect.width;
+      const fallbackY = (elRect.top + elRect.height / 2 - stageRect.top) / stageRect.height;
+      const startX = typeof stamp.customX === "number" ? stamp.customX : fallbackX;
+      const startY = typeof stamp.customY === "number" ? stamp.customY : fallbackY;
+      useEditorStore.getState().setSelectedTarget({ kind: "date" });
+      dragRef.current = {
+        kind: "date-move",
+        startClientX: e.clientX,
+        startClientY: e.clientY,
+        startX,
+        startY,
       };
     },
     [stageRectRef],
@@ -231,6 +262,18 @@ export function useEditorStageGestures(params: {
         } else {
           store.updateStickerLayer(drag.id, { scale: nextScale, rotation: nextRotation });
         }
+      } else if (drag.kind === "date-move") {
+        const snapped = computeSnapPosition({
+          x: drag.startX + (e.clientX - drag.startClientX) / rect.width,
+          y: drag.startY + (e.clientY - drag.startClientY) / rect.height,
+        });
+        const clampedX = Math.max(0.08, Math.min(0.92, snapped.x));
+        const clampedY = Math.max(0.03, Math.min(0.97, snapped.y));
+        setSnapGuides(snapped.guides);
+        useEditorStore.getState().updateDateStamp({
+          customX: clampedX,
+          customY: clampedY,
+        });
       } else if (drag.kind === "slot-pan" && activeFrame) {
         const slot = activeFrame.slots[drag.slotIndex];
         if (!slot) return;
@@ -286,6 +329,7 @@ export function useEditorStageGestures(params: {
     overTrash,
     startLayerDrag,
     startLayerTransform,
+    startDateStampDrag,
     deleteLayerWithUndo: deleteEditorLayerWithUndo,
     onStagePointerDown,
     onPointerMove,

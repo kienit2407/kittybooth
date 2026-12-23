@@ -1,8 +1,9 @@
+import type { PoseCategory } from "@/features/studio/core/pose-catalog";
 import type { FrameSlot } from "@/lib/db/schema";
 
 export type FrameShape = "square" | "bigrectangle" | "grid" | "custom";
 export type FrameLayoutType = "standard" | "custom_5";
-export type AdminTabKey = "frames" | "categories" | "stickers";
+export type AdminTabKey = "frames" | "categories" | "stickers" | "poses";
 
 export interface AdminUserSummary {
   email: string;
@@ -80,6 +81,21 @@ export interface AdminStickerItem {
 export interface AdminStickersResponse {
   data: AdminStickerItem[];
   categories: string[];
+}
+
+export interface AdminPoseItem {
+  id: number;
+  title: string;
+  category: PoseCategory;
+  imageUrl: string;
+  r2Key: string;
+  isActive: boolean;
+  sortOrder: number;
+  createdAt: string;
+}
+
+export interface AdminPosesResponse {
+  data: AdminPoseItem[];
 }
 
 export interface PresignUploadResponse {

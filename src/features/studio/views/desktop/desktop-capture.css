@@ -5,6 +5,7 @@
   flex-direction: column;
   overflow: hidden;
   background: var(--kb-surface-studio);
+  transition: background-color 220ms ease;
 }
 
 .desk-header {
@@ -16,16 +17,20 @@
   gap: 16px;
   border-bottom: 1px solid var(--kb-ink-line);
   background: var(--kb-surface-card);
-  padding: 8px 20px;
+  padding: 8px 24px;
+  transition: background-color 220ms ease, border-color 220ms ease;
 }
 
 .desk-stage {
   display: grid;
   min-height: 0;
   flex: 1;
-  grid-template-columns: minmax(0, 1fr) 348px;
-  gap: 18px;
-  padding: 16px 20px;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 20px;
+  padding: 14px 24px 18px;
 }
 
 .desk-mirror {
@@ -38,15 +43,22 @@
 
 .desk-shutter-row {
   display: grid;
+  min-height: 78px;
   flex-shrink: 0;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 12px;
   border-radius: var(--kb-radius-card);
-  border: 1px solid var(--kb-ink-line);
+  border: 2px solid var(--kb-ink-line);
   background: var(--kb-surface-card);
-  padding: 10px 16px;
-  box-shadow: var(--kb-shadow-soft);
+  padding: 10px 18px;
+  box-shadow: var(--kb-shadow-stamp);
+  transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.desk-shutter-row-idle {
+  grid-template-columns: 1fr;
+  justify-items: center;
 }
 
 .desk-tray {
@@ -56,10 +68,11 @@
   justify-content: space-between;
   gap: 12px;
   border-radius: var(--kb-radius-bento);
-  border: 1px solid var(--kb-ink-line);
+  border: 2px solid var(--kb-ink-line);
   background: var(--kb-surface-card);
   padding: 16px;
-  box-shadow: var(--kb-shadow-soft);
+  box-shadow: var(--kb-shadow-bento);
+  transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
 }
 
 .desk-film-area {
@@ -78,8 +91,9 @@
   position: relative;
   overflow: hidden;
   border-radius: var(--kb-radius-tile);
-  background: var(--kb-paper);
-  box-shadow: var(--kb-print-shadow);
+  border: 2px solid var(--kb-ink-line);
+  background: var(--kb-surface-card);
+  box-shadow: var(--kb-shadow-sticker);
 }
 
 .desk-extra {
@@ -91,4 +105,38 @@
   height: 50px;
   width: 50px;
   font-size: 13px;
+}
+
+/* Full-Viewport Screen Fill Light Mode (PC Ring-Light Surround) */
+.desk-capture[data-fill-light="true"] .desk-header {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+
+.desk-capture[data-fill-light="true"] .desk-tray,
+.desk-capture[data-fill-light="true"] .desk-shutter-row {
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(8px);
+  border-color: rgba(55, 42, 38, 0.1);
+  box-shadow: none;
+}
+
+.desk-capture[data-fill-light="true"] .booth-lens {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  padding: clamp(18px, 3.6vh, 40px);
+}
+
+.desk-capture[data-fill-light="true"] .booth-window,
+.desk-capture[data-fill-light="true"] .booth-window[data-ready="true"] {
+  background: transparent;
+}
+
+.desk-capture[data-fill-light="true"] .booth-crop {
+  max-width: 82%;
+  max-height: 82%;
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.9),
+    0 18px 38px -20px rgba(47, 38, 35, 0.24);
 }

@@ -54,7 +54,7 @@ export function FoundationTiles() {
             Admin Google OAuth
           </p>
           <p className="text-xs font-bold text-[var(--kb-ink-soft)]">
-            Whitelist email + HTTP-only cookie bảo vệ /admin
+            Whitelist email + HTTP-only cookie bảo vệ hệ thống
           </p>
         </div>
       </div>

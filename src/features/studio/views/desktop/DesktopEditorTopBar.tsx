@@ -27,9 +27,9 @@ export function DesktopEditorTopBar({
   return (
     <header className="z-[var(--z-header)] flex shrink-0 items-center gap-6 border-b border-[var(--kb-ink-line)] bg-[var(--kb-surface-studio-panel)] px-6 py-3">
       <KittyButton
-        variant="ghost"
+        variant="neutral"
         onClick={onBackToCapture}
-        className="px-2"
+        className="rounded-[var(--kb-radius-pill)] px-4"
         leftIcon={<EditorBackCaptureIcon />}
       >
         Buồng chụp

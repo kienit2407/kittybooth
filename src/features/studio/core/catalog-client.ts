@@ -1,7 +1,11 @@
 import { z } from "zod";
 import { frameSlotSchema } from "@/lib/db/schema";
 import type { StickerCatalogItem } from "./editor-types";
-import type { StudioCategory, StudioFrame } from "./studio-types";
+import type {
+  FrameLayoutFilterPreset,
+  StudioCategory,
+  StudioFrame,
+} from "./studio-types";
 
 const studioCategorySchema = z.object({
   id: z.number().int(),
@@ -93,6 +97,7 @@ export async function fetchStudioCategories(
 
 export async function fetchStudioFrames(params: {
   category?: string;
+  preset?: FrameLayoutFilterPreset;
   q?: string;
   page?: number;
   limit?: number;
@@ -101,6 +106,9 @@ export async function fetchStudioFrames(params: {
   const search = new URLSearchParams();
   if (params.category && params.category !== "all") {
     search.set("category", params.category);
+  }
+  if (params.preset && params.preset !== "all") {
+    search.set("preset", params.preset);
   }
   if (params.q?.trim()) {
     search.set("q", params.q.trim());

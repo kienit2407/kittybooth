@@ -1,15 +1,16 @@
 "use client";
 
-
 import { useCallback, useEffect, useRef, useState } from "react";
-
-import { kittyToast } from "@/components/ui/KittyToast";
 import { cn } from "@/lib/utils";
 import {
   fetchStudioCategories,
   fetchStudioFrames,
 } from "../../core/catalog-client";
-import type { StudioCategory, StudioFrame } from "../../core/studio-types";
+import {
+  stripFrameCategoryPrefix,
+  type StudioCategory,
+  type StudioFrame,
+} from "../../core/studio-types";
 import { LandingFrameCardGrid } from "./LandingFrameCardGrid";
 
 interface LandingFeaturedFramesProps {
@@ -18,7 +19,54 @@ interface LandingFeaturedFramesProps {
   onTotalFramesResolved?: (total: number) => void;
 }
 
-const INITIAL_LIMIT = 12;
+const FEATURED_COUNT = 6;
+
+/**
+ * Picks up to `count` visually diverse frames: prefers distinct categories and
+ * unique frame names first, then fills remaining slots without duplicates.
+ */
+function selectFeaturedFrames(
+  items: readonly StudioFrame[],
+  count: number,
+  diversifyCategories: boolean,
+): StudioFrame[] {
+  const picked: StudioFrame[] = [];
+  const usedIds = new Set<number>();
+  const usedNames = new Set<string>();
+  const usedCategories = new Set<string>();
+
+  if (diversifyCategories) {
+    for (const frame of items) {
+      if (picked.length >= count) break;
+      const nameKey = frame.name.trim().toLowerCase();
+      if (usedCategories.has(frame.category.slug) || usedNames.has(nameKey)) {
+        continue;
+      }
+      picked.push(frame);
+      usedIds.add(frame.id);
+      usedNames.add(nameKey);
+      usedCategories.add(frame.category.slug);
+    }
+  }
+
+  for (const frame of items) {
+    if (picked.length >= count) break;
+    const nameKey = frame.name.trim().toLowerCase();
+    if (usedIds.has(frame.id) || usedNames.has(nameKey)) continue;
+    picked.push(frame);
+    usedIds.add(frame.id);
+    usedNames.add(nameKey);
+  }
+
+  for (const frame of items) {
+    if (picked.length >= count) break;
+    if (usedIds.has(frame.id)) continue;
+    picked.push(frame);
+    usedIds.add(frame.id);
+  }
+
+  return picked;
+}
 
 export function LandingFeaturedFrames({
   selectedSlug,
@@ -28,10 +76,8 @@ export function LandingFeaturedFrames({
   const [categories, setCategories] = useState<readonly StudioCategory[]>([]);
   const [frames, setFrames] = useState<readonly StudioFrame[]>([]);
   const [total, setTotal] = useState(0);
-  const [page, setPage] = useState(1);
-  const [hasMore, setHasMore] = useState(false);
+  const [overallTotal, setOverallTotal] = useState(0);
   const [loading, setLoading] = useState(true);
-  const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const abortRef = useRef<AbortController | null>(null);
@@ -46,68 +92,57 @@ export function LandingFeaturedFrames({
       const list = await fetchStudioCategories(controller.signal);
       if (controller.signal.aborted) return;
       setCategories(list);
-      if (!reportedTotalRef.current) {
-        const sum = list.reduce((acc, item) => acc + item.frameCount, 0);
-        if (sum > 0) {
+      const sum = list.reduce((acc, item) => acc + item.frameCount, 0);
+      if (sum > 0) {
+        setOverallTotal(sum);
+        if (!reportedTotalRef.current) {
           reportedTotalRef.current = true;
           onTotalFramesResolved?.(sum);
         }
       }
     } catch {
-      // Categories chips recover cleanly when frames retry
+      // Category chips recover cleanly when frames retry
     }
   }, [onTotalFramesResolved]);
 
   const loadFrames = useCallback(
-    async (slug: string, nextPage: number, append: boolean) => {
+    async (slug: string) => {
       abortRef.current?.abort();
       const controller = new AbortController();
       abortRef.current = controller;
 
-      if (append) {
-        setLoadingMore(true);
-      } else {
-        setLoading(true);
-        setError(null);
-      }
+      setLoading(true);
+      setError(null);
 
       try {
         const res = await fetchStudioFrames({
           category: slug === "all" ? undefined : slug,
-          page: nextPage,
-          limit: INITIAL_LIMIT,
+          page: 1,
+          limit: slug === "all" ? 36 : 12,
           signal: controller.signal,
         });
         if (controller.signal.aborted) return;
 
-        setFrames((prev) => (append ? [...prev, ...res.items] : res.items));
+        setFrames(selectFeaturedFrames(res.items, FEATURED_COUNT, slug === "all"));
         setTotal(res.total);
-        setPage(res.page);
-        setHasMore(res.hasMore);
 
-        if (slug === "all" && !reportedTotalRef.current) {
-          reportedTotalRef.current = true;
-          onTotalFramesResolved?.(res.total);
+        if (slug === "all") {
+          setOverallTotal(res.total);
+          if (!reportedTotalRef.current) {
+            reportedTotalRef.current = true;
+            onTotalFramesResolved?.(res.total);
+          }
         }
       } catch (err) {
         if (controller.signal.aborted) return;
-        const msg =
+        setError(
           err instanceof Error
             ? err.message
-            : "Không thể tải danh sách khung nổi bật.";
-        if (append) {
-          kittyToast.error({
-            id: "landing-load-more-err",
-            title: "Không tải thêm được khung ảnh",
-            description: msg,
-          });
-        } else {
-          setError(msg);
-        }
+            : "Không thể tải danh sách khung nổi bật.",
+        );
       } finally {
         if (!controller.signal.aborted) {
           setLoading(false);
-          setLoadingMore(false);
         }
       }
     },
@@ -122,7 +157,7 @@ export function LandingFeaturedFrames({
   }, [loadCategories]);
 
   useEffect(() => {
-    void loadFrames(selectedSlug, 1, false);
+    void loadFrames(selectedSlug);
     return () => {
       abortRef.current?.abort();
     };
@@ -130,7 +165,7 @@ export function LandingFeaturedFrames({
 
   const handleRetry = () => {
     void loadCategories();
-    void loadFrames(selectedSlug, 1, false);
+    void loadFrames(selectedSlug);
   };
 
   return (
@@ -188,7 +223,7 @@ export function LandingFeaturedFrames({
                   : "border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] text-[var(--kb-ink)] hover:bg-[var(--kb-paper-grid)]",
               )}
             >
-              <span>{cat.name.replace(/^Frame /, "")}</span>
+              <span>{stripFrameCategoryPrefix(cat.name)}</span>
               <span
                 className={cn(
                   "kb-tabular rounded-full px-1.5 py-0.5 text-[10px] font-extrabold",
@@ -206,14 +241,11 @@ export function LandingFeaturedFrames({
 
       <LandingFrameCardGrid
         frames={frames}
-        total={total}
-        hasMore={hasMore}
+        overallTotal={overallTotal || total}
         loading={loading}
-        loadingMore={loadingMore}
         error={error}
         onRetry={handleRetry}
         onResetCategory={() => onSelectSlug("all")}
-        onLoadMore={() => void loadFrames(selectedSlug, page + 1, true)}
       />
     </section>
   );

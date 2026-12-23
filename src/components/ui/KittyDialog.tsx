@@ -42,7 +42,7 @@ export function KittyDialog({
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.18, ease: "easeOut" }}
                 className={cn(
-                  "fixed inset-0 h-dvh w-screen bg-[var(--kb-scrim)] backdrop-blur-[2px]",
+                  "fixed inset-0 h-dvh w-screen animate-[kb-modal-overlay-in_180ms_ease-out] bg-[var(--kb-scrim)] backdrop-blur-[2px]",
                   overlayZ,
                 )}
               />
@@ -58,7 +58,7 @@ export function KittyDialog({
                   ease: [0.32, 0.72, 0, 1],
                 }}
                 className={cn(
-                  "kb-scroll-contain fixed top-1/2 left-1/2 max-h-[85dvh] w-[min(448px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-5 shadow-[0_6px_0_var(--kb-ink-line-strong),0_24px_40px_-20px_rgba(35,25,22,0.35)]",
+                  "kb-scroll-contain fixed top-1/2 left-1/2 max-h-[85dvh] w-[min(448px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 animate-[kb-modal-card-in_220ms_var(--kb-ease-snappy)] overflow-y-auto rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-5 shadow-[var(--kb-shadow-bento)]",
                   contentZ,
                   className,
                 )}
@@ -79,7 +79,7 @@ export function KittyDialog({
                     <button
                       type="button"
                       aria-label="Đóng hộp thoại"
-                      className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] text-[var(--kb-ink-soft)] transition-colors hover:bg-[var(--kb-paper-grid)] hover:text-[var(--kb-ink-deep)]"
+                      className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] text-[var(--kb-ink-soft)] shadow-[0_2px_0_var(--kb-ink-line-strong)] transition-all hover:bg-[var(--kb-paper-grid)] hover:text-[var(--kb-ink-deep)] active:translate-y-[1px]"
                     >
                       <CloseModalIcon />
                     </button>

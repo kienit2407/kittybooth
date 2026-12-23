@@ -1,6 +1,9 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { PrintCelebration } from "../../components/export/PrintCelebration";
+import { uiSfx } from "../../core/ui-sfx";
 import { RetryActionIcon } from "@/components/icons/RetryActionIcon";
 import { KittyButton } from "@/components/ui/KittyButton";
 import { KittyMascot } from "@/components/ui/KittyMascot";
@@ -26,6 +29,19 @@ export function PrintRevealStage({
 }: PrintRevealStageProps) {
   const prefersReducedMotion = useReducedMotion();
   const skipMotion = Boolean(prefersReducedMotion || revealed);
+  const [celebrate, setCelebrate] = useState(false);
+  const wasRevealed = useRef(revealed);
+
+  useEffect(() => {
+    if (revealed && !wasRevealed.current) {
+      uiSfx.playEvent("printDone");
+      setCelebrate(true);
+      const t = window.setTimeout(() => setCelebrate(false), 2000);
+      wasRevealed.current = true;
+      return () => window.clearTimeout(t);
+    }
+    wasRevealed.current = revealed;
+  }, [revealed]);
 
   if (errorMessage) {
     return (
@@ -43,6 +59,7 @@ export function PrintRevealStage({
 
   return (
     <div className="relative flex flex-col items-center rounded-[var(--kb-radius-card)] bg-[var(--kb-paper-grid)] px-5 pt-3">
+      <PrintCelebration active={celebrate} />
       <div className="flex w-full max-w-xs flex-col items-center">
         <KittyMascot expression={revealed ? "print" : "peek"} size={74} className="-mb-4" />
         <div
@@ -70,7 +87,7 @@ export function PrintRevealStage({
             <img
               src={previewUrl}
               alt="Ảnh vừa in"
-              className="max-h-full max-w-full bg-[var(--kb-surface-card)] object-contain shadow-[0_4px_10px_var(--kb-ink-line-strong)]"
+              className="max-h-full max-w-full rounded-[6px] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] object-contain shadow-[var(--kb-shadow-sticker)]"
             />
           </motion.div>
         )}

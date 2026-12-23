@@ -1,4 +1,8 @@
-import { HeadBucketCommand, PutObjectCommand } from "@aws-sdk/client-s3";
+import {
+  DeleteObjectCommand,
+  HeadBucketCommand,
+  PutObjectCommand,
+} from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { getR2Config } from "@/lib/env";
 import { getR2Client } from "./client";
@@ -69,6 +73,41 @@ export async function createR2PresignedUploadUrl(
     publicUrl: getR2PublicUrl(normalizedKey),
     expiresInSeconds,
   };
+}
+
+export async function uploadBufferToR2(input: {
+  key: string;
+  body: Buffer;
+  contentType: string;
+  cacheControl?: string;
+}): Promise<{ key: string; publicUrl: string }> {
+  const { bucketName } = getR2Config();
+  const normalizedKey = normalizeR2Key(input.key);
+  await getR2Client().send(
+    new PutObjectCommand({
+      Bucket: bucketName,
+      Key: normalizedKey,
+      Body: input.body,
+      ContentType: input.contentType,
+      CacheControl: input.cacheControl ?? "public, max-age=31536000, immutable",
+    }),
+  );
+  return {
+    key: normalizedKey,
+    publicUrl: getR2PublicUrl(normalizedKey),
+  };
+}
+
+export async function deleteR2Object(key: string): Promise<void> {
+  const { bucketName } = getR2Config();
+  const normalizedKey = normalizeR2Key(key);
+  if (!normalizedKey) return;
+  await getR2Client().send(
+    new DeleteObjectCommand({
+      Bucket: bucketName,
+      Key: normalizedKey,
+    }),
+  );
 }
 
 export async function checkR2Health(): Promise<

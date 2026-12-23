@@ -69,6 +69,7 @@ export function useCameraCapture(
   const { countdown, flashActive, isCapturing, triggerCapture, cancelCountdown } =
     useCountdownTrigger({
       isCameraReady: isReady,
+      videoRef,
       rendererRef,
       canvasRef,
       audioRef,
@@ -153,6 +154,11 @@ export function useCameraCapture(
         }
 
         streamRef.current = result.stream;
+        try {
+          window.sessionStorage.setItem("kb_camera_granted", "1");
+        } catch {
+          // Ignore private-mode storage errors
+        }
         const video = videoRef.current;
         if (video) {
           video.srcObject = result.stream;
@@ -221,7 +227,37 @@ export function useCameraCapture(
 
   useEffect(() => {
     isMountedRef.current = true;
+
+    // Auto-start camera immediately if permission was already granted once
+    let cancelled = false;
+    void (async () => {
+      if (document.hidden) return;
+      let alreadyGranted = false;
+      try {
+        if (navigator.permissions?.query) {
+          const perm = await navigator.permissions.query({
+            name: "camera" as PermissionName,
+          });
+          alreadyGranted = perm.state === "granted";
+        }
+      } catch {
+        // Safari/Firefox may not support querying "camera" permission
+      }
+      if (!alreadyGranted) {
+        try {
+          alreadyGranted =
+            window.sessionStorage.getItem("kb_camera_granted") === "1";
+        } catch {
+          alreadyGranted = false;
+        }
+      }
+      if (!cancelled && alreadyGranted && isMountedRef.current) {
+        void startCamera();
+      }
+    })();
+
     return () => {
+      cancelled = true;
       isMountedRef.current = false;
       startSeqRef.current += 1;
       cancelCountdown();
@@ -231,7 +267,7 @@ export function useCameraCapture(
       stopMediaStream(streamRef.current);
       streamRef.current = null;
     };
-  }, [cancelCountdown, stopRenderLoop]);
+  }, [cancelCountdown, startCamera, stopRenderLoop]);
 
   return {
     videoRef,

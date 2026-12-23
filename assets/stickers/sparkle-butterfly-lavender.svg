@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <!-- Die-cut sticker halo -->
+  <g fill="#fffdfa" stroke="#fffdfa" stroke-width="16" stroke-linejoin="round">
+    <path d="M78 72 C52 24 14 34 22 68 C26 84 44 92 66 86 C42 98 34 128 58 134 C72 138 78 118 78 100 Z"/>
+    <path d="M82 72 C108 24 146 34 138 68 C134 84 116 92 94 86 C118 98 126 128 102 134 C88 138 82 118 82 100 Z"/>
+  </g>
+  <!-- Left wings -->
+  <path d="M78 74 C52 26 14 34 22 68 C26 86 48 92 74 84 Z" fill="#b79ced" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M76 86 C46 92 34 126 58 134 C74 138 80 116 78 96 Z" fill="#efe8fd" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Right wings -->
+  <path d="M82 74 C108 26 146 34 138 68 C134 86 112 92 86 84 Z" fill="#b79ced" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M84 86 C114 92 126 126 102 134 C86 138 80 116 82 96 Z" fill="#efe8fd" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Wing accents -->
+  <circle cx="46" cy="60" r="8" fill="#fffaf0" opacity="0.8"/>
+  <circle cx="114" cy="60" r="8" fill="#fffaf0" opacity="0.8"/>
+  <circle cx="58" cy="112" r="5" fill="#f6c959"/>
+  <circle cx="102" cy="112" r="5" fill="#f6c959"/>
+  <!-- Body & antennae -->
+  <path d="M76 54 C70 38 64 32 58 34 M84 54 C90 38 96 32 102 34" stroke="#352824" stroke-width="3.6" stroke-linecap="round"/>
+  <rect x="74" y="54" width="12" height="58" rx="6" fill="#352824"/>
+</svg>

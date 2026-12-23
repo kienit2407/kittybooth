@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" fill="none">
+  <!-- Die-cut sticker halo -->
+  <rect x="20" y="24" width="140" height="94" rx="16" fill="#fffdfa" stroke="#fffdfa" stroke-width="16" stroke-linejoin="round"/>
+  <!-- Envelope body -->
+  <rect x="20" y="24" width="140" height="94" rx="14" fill="#fffaf0" stroke="#352824" stroke-width="4.5"/>
+  <!-- Bottom fold lines -->
+  <path d="M24 112 L72 72 M156 112 L108 72" stroke="#352824" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Top flap -->
+  <path d="M22 30 L90 80 L158 30" fill="#ffe5e9" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Heart wax seal -->
+  <path d="M90 96 C90 96 68 82 68 70 C68 63 74 59 80 59 C85 59 88 62 90 66 C92 62 95 59 100 59 C106 59 112 63 112 70 C112 82 90 96 90 96 Z" fill="#ee6c7f" stroke="#352824" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="79" cy="68" r="2.8" fill="#fffdfa" opacity="0.85"/>
+</svg>

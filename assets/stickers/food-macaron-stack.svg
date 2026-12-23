@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <!-- Die-cut sticker halo -->
+  <g fill="#fffdfa" stroke="#fffdfa" stroke-width="16" stroke-linejoin="round">
+    <rect x="38" y="28" width="84" height="36" rx="18"/>
+    <rect x="34" y="66" width="92" height="36" rx="18"/>
+    <rect x="36" y="104" width="88" height="36" rx="18"/>
+  </g>
+  <!-- Bottom mint macaron -->
+  <rect x="36" y="104" width="88" height="34" rx="17" fill="#8fd6b4" stroke="#352824" stroke-width="4.2"/>
+  <rect x="38" y="117" width="84" height="8" rx="4" fill="#fffaf0" stroke="#352824" stroke-width="3"/>
+  <!-- Middle butter macaron -->
+  <rect x="32" y="66" width="96" height="34" rx="17" fill="#f6c959" stroke="#352824" stroke-width="4.2"/>
+  <rect x="34" y="79" width="92" height="8" rx="4" fill="#fffaf0" stroke="#352824" stroke-width="3"/>
+  <!-- Top strawberry macaron -->
+  <rect x="38" y="28" width="84" height="34" rx="17" fill="#ff9eb0" stroke="#352824" stroke-width="4.2"/>
+  <rect x="40" y="41" width="80" height="8" rx="4" fill="#fffaf0" stroke="#352824" stroke-width="3"/>
+  <!-- Gloss highlights -->
+  <path d="M52 36 H70 M48 74 H66 M50 112 H68" stroke="#fffdfa" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
+</svg>

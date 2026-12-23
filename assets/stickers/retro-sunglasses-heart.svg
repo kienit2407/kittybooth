@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" fill="none">
+  <!-- Die-cut sticker halo -->
+  <g fill="#fffdfa" stroke="#fffdfa" stroke-width="16" stroke-linejoin="round">
+    <path d="M52 98 C52 98 18 76 18 52 C18 36 30 28 40 28 C46 28 50 32 52 38 C54 32 58 28 64 28 C74 28 84 36 84 52 C84 76 52 98 52 98 Z"/>
+    <path d="M128 98 C128 98 96 76 96 52 C96 36 106 28 116 28 C122 28 126 32 128 38 C130 32 134 28 140 28 C150 28 162 36 162 52 C162 76 128 98 128 98 Z"/>
+    <path d="M80 48 H100"/>
+  </g>
+  <!-- Bridge -->
+  <path d="M78 48 C84 42 96 42 102 48" stroke="#352824" stroke-width="9" stroke-linecap="round"/>
+  <path d="M78 48 C84 42 96 42 102 48" stroke="#fffaf0" stroke-width="4" stroke-linecap="round"/>
+  <!-- Left heart frame -->
+  <path d="M52 98 C52 98 18 76 18 52 C18 36 30 28 40 28 C46 28 50 32 52 38 C54 32 58 28 64 28 C74 28 84 36 84 52 C84 76 52 98 52 98 Z" fill="#fffaf0" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M52 86 C52 86 28 69 28 53 C28 43 35 38 42 38 C46 38 50 41 52 46 C54 41 58 38 62 38 C69 38 74 43 74 53 C74 69 52 86 52 86 Z" fill="#ee6c7f" stroke="#352824" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- Right heart frame -->
+  <path d="M128 98 C128 98 96 76 96 52 C96 36 106 28 116 28 C122 28 126 32 128 38 C130 32 134 28 140 28 C150 28 162 36 162 52 C162 76 128 98 128 98 Z" fill="#fffaf0" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M128 86 C128 86 106 69 106 53 C106 43 111 38 118 38 C122 38 126 41 128 46 C130 41 134 38 138 38 C145 38 152 43 152 53 C152 69 128 86 128 86 Z" fill="#ee6c7f" stroke="#352824" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- Lens shine -->
+  <path d="M36 52 L44 44 M114 52 L122 44" stroke="#fffdfa" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+</svg>

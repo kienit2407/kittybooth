@@ -10,7 +10,7 @@ export function GalleryLoadingSkeleton() {
   return (
     <section
       aria-label="Đang tải ảnh đã chụp"
-      className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(min(100%,clamp(126px,35vw,224px)),1fr))] gap-4"
+      className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4"
     >
       {Array.from({ length: 4 }).map((_, idx) => (
         <div

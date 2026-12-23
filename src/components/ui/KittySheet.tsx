@@ -13,6 +13,8 @@ interface KittySheetProps {
   headerRight?: ReactNode;
   children: ReactNode;
   className?: string;
+  transparentOverlay?: boolean;
+  overlayClassName?: string;
 }
 
 export function KittySheet({
@@ -23,14 +25,24 @@ export function KittySheet({
   headerRight,
   children,
   className,
+  transparentOverlay = false,
+  overlayClassName,
 }: KittySheetProps) {
   return (
     <Drawer.Root open={open} onOpenChange={onOpenChange}>
       <Drawer.Portal>
-        <Drawer.Overlay className="fixed inset-0 z-[var(--z-overlay)] bg-[var(--kb-scrim)] backdrop-blur-[2px]" />
+        <Drawer.Overlay
+          className={cn(
+            "fixed inset-0 z-[var(--z-overlay)]",
+            transparentOverlay
+              ? "bg-transparent"
+              : "animate-[kb-modal-overlay-in_180ms_ease-out] bg-[var(--kb-scrim)] backdrop-blur-[2px]",
+            overlayClassName,
+          )}
+        />
         <Drawer.Content
           className={cn(
-            "kb-scroll-contain fixed inset-x-0 bottom-0 z-[var(--z-modal)] mx-auto flex max-h-[84dvh] w-full max-w-[520px] flex-col rounded-t-[var(--kb-radius-bento)] border-t-2 border-x-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] shadow-[0_-10px_32px_-12px_rgba(35,25,22,0.3)] outline-none",
+            "kb-scroll-contain fixed inset-x-0 bottom-0 z-[var(--z-modal)] mx-auto flex max-h-[84dvh] w-full max-w-[520px] animate-[kb-slide-over-in-y_280ms_var(--kb-ease-smooth)] flex-col rounded-t-[var(--kb-radius-bento)] border-t-2 border-x-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] shadow-[var(--kb-shadow-sheet)] outline-none",
             className,
           )}
         >
@@ -59,7 +71,7 @@ export function KittySheet({
                 <button
                   type="button"
                   aria-label="Đóng bảng chọn"
-                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] text-[var(--kb-ink-soft)] transition-colors hover:bg-[var(--kb-paper-grid)] hover:text-[var(--kb-ink-deep)]"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] text-[var(--kb-ink-soft)] shadow-[0_2px_0_var(--kb-ink-line-strong)] transition-all hover:bg-[var(--kb-paper-grid)] hover:text-[var(--kb-ink-deep)] active:translate-y-[1px]"
                 >
                   <CloseModalIcon className="h-4 w-4" />
                 </button>

@@ -8,6 +8,8 @@ import {
   computeFillLightColor,
   computeTargetShotCount,
   formatKittyBoothFilename,
+  formatShootExtraSummary,
+  stripFrameCategoryPrefix,
   type StudioFrame,
 } from "../studio-types";
 import { validateUploadPhotoFile } from "../upload-photo";
@@ -72,6 +74,19 @@ test("computeTargetShotCount handles Flow A presets, Shoot Extra, and Flow B fra
     }),
     5,
   );
+  assert.equal(
+    computeTargetShotCount({
+      flowMode: "frame-first",
+      layoutPreset: "1x4",
+      shootExtra: true,
+      activeFrame: MOCK_FRAME,
+    }),
+    7,
+  );
+  assert.equal(formatShootExtraSummary(4), "Chụp 6 tấm → chọn 4 tấm đẹp nhất");
+  assert.equal(formatShootExtraSummary(6), "Chụp 8 tấm → chọn 6 tấm đẹp nhất");
+  assert.equal(stripFrameCategoryPrefix("Frame Chụp Cùng Idol"), "Chụp Cùng Idol");
+  assert.equal(stripFrameCategoryPrefix("Basic"), "Basic");
 });
 
 test("formatKittyBoothFilename follows KittyBooth_YYYYMMDD_HHmmss.ext standard", () => {
@@ -104,9 +119,11 @@ test("clampBeautyValue and normalizeBeautyUniforms clamp boundaries cleanly", ()
   assert.deepEqual(uniforms, { smooth: 0.5, brighten: 1, rosy: 0 });
 });
 
-test("computeFillLightColor shifts from cool tint at 0 to warm peach at 100", () => {
-  assert.equal(computeFillLightColor(0), "rgb(218, 238, 255)");
-  assert.equal(computeFillLightColor(100), "rgb(255, 216, 178)");
+test("computeFillLightColor interpolates White, Warm Cream, Peach and intensity", () => {
+  assert.equal(computeFillLightColor(0, 100), "rgb(255, 255, 255)");
+  assert.equal(computeFillLightColor(50, 100), "rgb(255, 245, 220)");
+  assert.equal(computeFillLightColor(100, 100), "rgb(255, 228, 236)");
+  assert.notEqual(computeFillLightColor(50, 50), computeFillLightColor(50, 100));
 });
 
 test("mapCameraError classifies permission, missing device, busy device, and unsupported errors", () => {

@@ -1,19 +1,23 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useUiSfxBridge } from "../hooks/useUiSfx";
+import type { StudioDeepLinkParams } from "../core/studio-deeplink";
 import { DesktopStudioShell } from "./desktop/DesktopStudioShell";
 import { MobileStudioShell } from "./mobile/MobileStudioShell";
 
 interface StudioViewportHostProps {
-  initialFrameId?: number | null;
+  initialDeepLink?: StudioDeepLinkParams | null;
 }
 
 const DESKTOP_MIN_WIDTH = 1024;
 
-export function StudioViewportHost({ initialFrameId }: StudioViewportHostProps) {
+export function StudioViewportHost({ initialDeepLink }: StudioViewportHostProps) {
   const [isDesktop, setIsDesktop] = useState<boolean>(() =>
     typeof window !== "undefined" ? window.innerWidth >= DESKTOP_MIN_WIDTH : false,
   );
+
+  useUiSfxBridge();
 
   useEffect(() => {
     const media = window.matchMedia(`(min-width: ${DESKTOP_MIN_WIDTH}px)`);
@@ -24,12 +28,12 @@ export function StudioViewportHost({ initialFrameId }: StudioViewportHostProps) 
   }, []);
 
   if (isDesktop) {
-    return <DesktopStudioShell initialFrameId={initialFrameId} />;
+    return <DesktopStudioShell initialDeepLink={initialDeepLink} />;
   }
 
   return (
     <div className="h-dvh w-full overflow-hidden">
-      <MobileStudioShell initialFrameId={initialFrameId} />
+      <MobileStudioShell initialDeepLink={initialDeepLink} />
     </div>
   );
 }

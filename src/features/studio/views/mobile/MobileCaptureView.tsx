@@ -3,11 +3,13 @@
 import "../../components/capture/booth.css";
 import { useCallback, useRef, useState } from "react";
 import { kittyToast } from "@/components/ui/KittyToast";
+import { cn } from "@/lib/utils";
+import type { StudioDeepLinkParams } from "../../core/studio-deeplink";
 import {
   computeFillLightColor,
-  type PoseGuideMode,
   type StudioShot,
 } from "../../core/studio-types";
+import { useBoothSequence } from "../../hooks/useBoothSequence";
 import { useCameraCapture } from "../../hooks/useCameraCapture";
 import { useLeveler } from "../../hooks/useLeveler";
 import { useStudioCatalog } from "../../hooks/useStudioCatalog";
@@ -21,20 +23,19 @@ import { useMobileCaptureHandlers } from "./useMobileCaptureHandlers";
 import { VerticalToolbar } from "./VerticalToolbar";
 
 interface MobileCaptureViewProps {
-  initialFrameId?: number | null;
+  initialDeepLink?: StudioDeepLinkParams | null;
 }
 
-const POSE_CYCLE: readonly PoseGuideMode[] = ["off", "solo", "couple", "group"];
-
-function MobileCaptureContent({ initialFrameId }: MobileCaptureViewProps) {
+function MobileCaptureContent({ initialDeepLink }: MobileCaptureViewProps) {
   const [toolbarExpanded, setToolbarExpanded] = useState(false);
   const [beautySheetOpen, setBeautySheetOpen] = useState(false);
   const [layoutSheetOpen, setLayoutSheetOpen] = useState(false);
   const [frameSheetOpen, setFrameSheetOpen] = useState(false);
+  const [poseSheetOpen, setPoseSheetOpen] = useState(false);
   const proceedingToEditorRef = useRef(false);
 
   const store = useStudioStore();
-  const catalog = useStudioCatalog(initialFrameId);
+  const catalog = useStudioCatalog(initialDeepLink);
 
   const handleShotCaptured = useCallback((shot: StudioShot) => {
     useStudioStore.getState().commitShot(shot);
@@ -48,6 +49,7 @@ function MobileCaptureContent({ initialFrameId }: MobileCaptureViewProps) {
   );
 
   const camera = useCameraCapture(handleShotCaptured, handleRecordingNotice);
+  const sequence = useBoothSequence(camera);
   const leveler = useLeveler(store.toolbar.levelerEnabled);
   const handlers = useMobileCaptureHandlers(camera);
 
@@ -56,12 +58,31 @@ function MobileCaptureContent({ initialFrameId }: MobileCaptureViewProps) {
   const hasBeautyActive =
     store.beauty.smooth > 0 || store.beauty.brighten > 0 || store.beauty.rosy > 0;
 
-  const fillColor = store.toolbar.fillLightEnabled
-    ? computeFillLightColor(store.toolbar.fillLightWarmth)
+  const fillLightActive = store.toolbar.fillLightEnabled;
+  const fillColor = fillLightActive
+    ? computeFillLightColor(
+        store.toolbar.fillLightWarmth,
+        store.toolbar.fillLightIntensity,
+      )
     : undefined;
 
+  const handleToggleAuto = () => {
+    const next = !sequence.auto;
+    if (next && !store.toolbar.timerSeconds) {
+      store.updateToolbar({ timerSeconds: 3 });
+    }
+    sequence.setAuto(next);
+  };
+
   return (
-    <div className="flex h-full w-full flex-col overflow-hidden bg-[var(--kb-surface-studio)]">
+    <div
+      data-fill-light={fillLightActive}
+      style={fillColor ? { backgroundColor: fillColor } : undefined}
+      className={cn(
+        "mobile-capture flex h-full w-full flex-col overflow-hidden transition-colors duration-200",
+        !fillLightActive && "bg-[var(--kb-surface-studio)]",
+      )}
+    >
       <input
         id="kb-mix-mode-upload"
         name="mixModeUpload"
@@ -81,6 +102,7 @@ function MobileCaptureContent({ initialFrameId }: MobileCaptureViewProps) {
 
       <CaptureTopBar
         flowMode={store.flowMode}
+        fillLightActive={fillLightActive}
         onChangeFlow={(mode) => {
           store.setFlowMode(mode);
           if (mode === "frame-first" && !store.activeFrame) {
@@ -95,21 +117,19 @@ function MobileCaptureContent({ initialFrameId }: MobileCaptureViewProps) {
         }
       />
 
-      <main className="relative min-h-0 flex-1 px-3 pb-2.5">
+      <main
+        className={cn(
+          "relative min-h-0 flex-1 transition-all duration-200",
+          fillLightActive ? "px-5 py-3" : "px-3 pb-2",
+        )}
+      >
         <div
-          style={
-            fillColor
-              ? {
-                  backgroundColor: fillColor,
-                  boxShadow: `0 0 26px ${fillColor}, inset 0 0 18px ${fillColor}`,
-                }
-              : undefined
-          }
-          className={
-            store.toolbar.fillLightEnabled
-              ? "relative h-full w-full rounded-[var(--kb-radius-bento)] p-3 transition-all duration-200"
-              : "relative h-full w-full rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-1 transition-all duration-200"
-          }
+          className={cn(
+            "mobile-mirror relative h-full w-full transition-all duration-200",
+            fillLightActive
+              ? "rounded-[var(--kb-radius-bento)] bg-transparent p-2"
+              : "rounded-[var(--kb-radius-bento)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-studio)] p-1.5 shadow-[var(--kb-shadow-soft)]",
+          )}
         >
           <CameraViewfinder
             videoRef={camera.videoRef}
@@ -122,6 +142,9 @@ function MobileCaptureContent({ initialFrameId }: MobileCaptureViewProps) {
             ghostOpacity={store.toolbar.ghostOpacity}
             gridEnabled={store.toolbar.gridEnabled}
             poseGuide={store.toolbar.poseGuide}
+            selectedPoseId={store.selectedPoseId}
+            onSelectPoseId={store.setSelectedPoseId}
+            onDismissPose={() => store.selectPoseGuide("off")}
             levelerEnabled={store.toolbar.levelerEnabled}
             levelerReading={leveler.reading}
             onRequestLevelerIOS={() => void leveler.requestIOSPermission()}
@@ -134,7 +157,7 @@ function MobileCaptureContent({ initialFrameId }: MobileCaptureViewProps) {
           {camera.status.kind === "ready" && (
             <VerticalToolbar
               expanded={toolbarExpanded}
-              onToggleExpand={() => setToolbarExpanded((v) => !v)}
+              onExpandedChange={setToolbarExpanded}
               flowMode={store.flowMode}
               toolbar={store.toolbar}
               hasBeautyActive={hasBeautyActive}
@@ -160,20 +183,12 @@ function MobileCaptureContent({ initialFrameId }: MobileCaptureViewProps) {
                 store.updateToolbar({ mirror: !store.toolbar.mirror })
               }
               onOpenBeauty={() => setBeautySheetOpen(true)}
+              onOpenPosePicker={() => setPoseSheetOpen(true)}
               onToggleRecord={() => void camera.toggleRecording()}
-              onCyclePoseGuide={() => {
-                const idx = POSE_CYCLE.indexOf(store.toolbar.poseGuide);
-                store.updateToolbar({
-                  poseGuide: POSE_CYCLE[(idx + 1) % POSE_CYCLE.length],
-                });
-              }}
               onToggleGhost={() =>
                 store.updateToolbar({
                   ghostOverlayEnabled: !store.toolbar.ghostOverlayEnabled,
                 })
-              }
-              onToggleSound={() =>
-                store.updateToolbar({ soundMuted: !store.toolbar.soundMuted })
               }
             />
           )}
@@ -192,9 +207,16 @@ function MobileCaptureContent({ initialFrameId }: MobileCaptureViewProps) {
         cameraReady={camera.status.kind === "ready"}
         isCapturing={camera.isCapturing}
         countdown={camera.countdown}
+        autoSequence={sequence.auto && store.toolbar.timerSeconds > 0}
+        sequenceRunning={sequence.running}
+        fillLightActive={fillLightActive}
         recordedClip={store.recordedClip}
-        onShutterPress={() => handlers.handleShutterPress(activeSlotIndex)}
-        onCancelCountdown={camera.cancelCountdown}
+        onToggleAutoSequence={handleToggleAuto}
+        onShutterPress={() => {
+          if (sequence.running) sequence.cancel();
+          else sequence.start();
+        }}
+        onCancelSequence={sequence.cancel}
         onSelectRetakeSlot={(idx) => {
           store.setRetakeSlotIndex(idx);
           kittyToast.info({
@@ -213,6 +235,7 @@ function MobileCaptureContent({ initialFrameId }: MobileCaptureViewProps) {
         onProceedEditor={() => {
           if (proceedingToEditorRef.current) return;
           proceedingToEditorRef.current = true;
+          sequence.cancel();
           camera.cancelCountdown();
           void (async () => {
             try {
@@ -235,6 +258,8 @@ function MobileCaptureContent({ initialFrameId }: MobileCaptureViewProps) {
         onLayoutOpenChange={setLayoutSheetOpen}
         frameOpen={frameSheetOpen}
         onFrameOpenChange={setFrameSheetOpen}
+        poseOpen={poseSheetOpen}
+        onPoseOpenChange={setPoseSheetOpen}
         engineMode={camera.engineMode}
         catalog={catalog}
         onSelectFrame={handlers.handleSelectFrame}

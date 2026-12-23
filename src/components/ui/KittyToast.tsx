@@ -79,7 +79,7 @@ function KittyToastCard({
       aria-live={tone === "error" ? "assertive" : "polite"}
       style={{ ["--kb-toast-edge" as string]: style.edgeVar }}
       className={cn(
-        "pointer-events-auto flex w-[min(360px,calc(100vw-24px))] items-start gap-3 rounded-[var(--kb-radius-card)] border-2 bg-[var(--kb-surface-card)] p-3.5 text-[var(--kb-ink-deep)] shadow-[var(--kb-shadow-toast)]",
+        "pointer-events-auto flex w-[min(360px,calc(100vw-24px))] animate-[kb-toast-slide-bottom-in_240ms_var(--kb-ease-spring)] items-start gap-3 rounded-[var(--kb-radius-card)] border-2 bg-[var(--kb-surface-card)] p-3.5 text-[var(--kb-ink-deep)] shadow-[var(--kb-shadow-toast)]",
         style.borderColor,
       )}
     >
@@ -164,6 +164,7 @@ export function KittyToaster() {
       visibleToasts={3}
       gap={10}
       offset={16}
+      mobileOffset={{ top: 72, left: 12, right: 12 }}
       toastOptions={{
         unstyled: true,
       }}

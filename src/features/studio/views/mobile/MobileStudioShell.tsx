@@ -1,19 +1,20 @@
 "use client";
 
+import type { StudioDeepLinkParams } from "../../core/studio-deeplink";
 import { useStudioStore } from "../../hooks/useStudioStore";
 import { MobileCaptureView } from "./MobileCaptureView";
 import { MobileEditorView } from "./MobileEditorView";
 
 interface MobileStudioShellProps {
-  initialFrameId?: number | null;
+  initialDeepLink?: StudioDeepLinkParams | null;
 }
 
-export function MobileStudioShell({ initialFrameId }: MobileStudioShellProps) {
+export function MobileStudioShell({ initialDeepLink }: MobileStudioShellProps) {
   const studioStep = useStudioStore((s) => s.studioStep);
 
   if (studioStep === "editor") {
-    return <MobileEditorView initialFrameId={initialFrameId} />;
+    return <MobileEditorView initialDeepLink={initialDeepLink} />;
   }
 
-  return <MobileCaptureView initialFrameId={initialFrameId} />;
+  return <MobileCaptureView initialDeepLink={initialDeepLink} />;
 }

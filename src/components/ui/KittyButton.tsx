@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type ButtonVariant = "primary" | "butter" | "neutral" | "ghost" | "danger";
+type ButtonVariant = "primary" | "butter" | "neutral" | "ghost" | "danger" | "dangerOutline";
 type ButtonSize = "sm" | "md" | "lg";
 
 interface KittyButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -23,6 +23,8 @@ const variantClasses: Record<ButtonVariant, string> = {
     "bg-transparent text-[var(--kb-ink)] hover:bg-[var(--kb-paper-grid)]/70 active:scale-[0.98]",
   danger:
     "bg-[var(--kb-danger)] text-[var(--kb-strawberry-fg)] shadow-[0_4px_0_var(--kb-danger-edge)] hover:brightness-[1.04] active:translate-y-[3px] active:shadow-[0_1px_0_var(--kb-danger-edge)]",
+  dangerOutline:
+    "bg-[var(--kb-danger-soft)] text-[var(--kb-danger-edge)] border-2 border-[var(--kb-danger-line)] shadow-[var(--kb-shadow-btn-danger-outline)] hover:border-[var(--kb-danger)]/65 hover:-translate-y-px active:translate-y-[3px] active:shadow-[var(--kb-shadow-btn-danger-outline-pressed)]",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {

@@ -1,39 +1,34 @@
 "use client";
 
 import { BeautySparkleIcon } from "@/components/icons/BeautySparkleIcon";
-import { BoothSettingsIcon } from "@/components/icons/BoothSettingsIcon";
 import { CameraShutterIcon } from "@/components/icons/CameraShutterIcon";
 import { DeleteShotIcon } from "@/components/icons/DeleteShotIcon";
 import { FillLightIcon } from "@/components/icons/FillLightIcon";
 import { FlipCameraIcon } from "@/components/icons/FlipCameraIcon";
 import { FramePickerIcon } from "@/components/icons/FramePickerIcon";
 import { GhostOverlayIcon } from "@/components/icons/GhostOverlayIcon";
-import { LayoutModeIcon } from "@/components/icons/LayoutModeIcon";
 import { ProceedEditorIcon } from "@/components/icons/ProceedEditorIcon";
 import { ShutterStopIcon } from "@/components/icons/ShutterStopIcon";
 import { TimerCountdownIcon } from "@/components/icons/TimerCountdownIcon";
 import { UploadSlotPhotoIcon } from "@/components/icons/UploadSlotPhotoIcon";
 import type { Booth } from "../../hooks/useCaptureBooth";
+import {
+  LayoutHeaderPopover,
+  PoseHeaderPopover,
+  SettingsHeaderPopover,
+} from "./BoothHeaderPopovers";
 
 type Props = { booth: Booth };
 
 export function CaptureFormats({ booth: b }: Props) {
   return (
     <>
+      <LayoutHeaderPopover booth={b} />
       <button
         type="button"
-        onClick={() => b.open("layout")}
+        onClick={() => b.open(b.panel === "frame" ? null : "frame")}
         disabled={b.locked}
-        aria-pressed={!b.frameFirst}
-      >
-        <LayoutModeIcon className="size-4" />
-        <span>{b.frameFirst ? "Khổ ảnh" : b.store.layoutPreset.replace("x", "×")}</span>
-      </button>
-      <button
-        type="button"
-        onClick={() => b.open("frame")}
-        disabled={b.locked}
-        aria-pressed={b.frameFirst}
+        aria-pressed={b.frameFirst || b.panel === "frame"}
       >
         <FramePickerIcon className="size-4" />
         <span>Chọn khung</span>
@@ -59,7 +54,8 @@ export function LensTools({ booth: b }: Props) {
       <button
         type="button"
         disabled={b.locked}
-        onClick={() => b.open("beauty")}
+        aria-pressed={b.panel === "beauty"}
+        onClick={() => b.open(b.panel === "beauty" ? null : "beauty")}
       >
         <BeautySparkleIcon className="size-4" />
         <span>Làm đẹp</span>
@@ -74,6 +70,8 @@ export function LensTools({ booth: b }: Props) {
         <FillLightIcon className="size-4" />
         <span>Đèn sáng</span>
       </button>
+
+      <PoseHeaderPopover booth={b} />
 
       {b.frameFirst && b.frame && (
         <button
@@ -100,14 +98,7 @@ export function LensTools({ booth: b }: Props) {
         </button>
       )}
 
-      <button
-        type="button"
-        disabled={b.locked}
-        onClick={() => b.open("tools")}
-      >
-        <BoothSettingsIcon className="size-4" />
-        <span>Cài đặt</span>
-      </button>
+      <SettingsHeaderPopover booth={b} />
     </>
   );
 }

@@ -50,6 +50,7 @@ export function EditorSlotsSheet({
   const currentTransform = slotTransforms[safeSlot] ?? DEFAULT_SLOT_TRANSFORM;
   const assignedShotId = slotAssignments[safeSlot];
   const shotMap = new Map(shots.map((s) => [s.id, s]));
+  const extraCount = Math.max(0, shots.length - slotCount);
 
   const handleSlotTap = (idx: number) => {
     if (swapSourceSlot !== null) {
@@ -57,7 +58,7 @@ export function EditorSlotsSheet({
         onSwapSlots(swapSourceSlot, idx);
         kittyToast.success({
           id: "slot-swapped",
-          title: `Đã hoán đổi ô ${swapSourceSlot + 1} và ô ${idx + 1}`,
+          title: `Đã hoán đổi Ô ${swapSourceSlot + 1} và Ô ${idx + 1}`,
         });
       }
       setSwapSourceSlot(null);
@@ -69,13 +70,14 @@ export function EditorSlotsSheet({
   return (
     <KittySheet
       className="kb-editor-drawer"
+      transparentOverlay
       open={open}
       onOpenChange={(next) => {
         if (!next) setSwapSourceSlot(null);
         onOpenChange(next);
       }}
-      title="Căn ảnh"
-      description="Chọn ô để thay ảnh hoặc đổi chỗ."
+      title="Ô ảnh"
+      description="Chọn ô để thay ảnh chụp hoặc đổi chỗ."
     >
       <div className="space-y-4">
         {/* Frame Slots Selector + Swap Mode */}
@@ -134,7 +136,7 @@ export function EditorSlotsSheet({
                     </span>
                   )}
                   <span className="kb-tabular absolute bottom-0.5 left-0.5 rounded bg-[var(--kb-ink-deep)]/75 px-1.5 py-0.5 text-[9.5px] font-black text-[var(--kb-surface-card)]">
-                    ô {idx + 1}
+                    Ô {idx + 1}
                   </span>
                 </button>
               );
@@ -142,11 +144,18 @@ export function EditorSlotsSheet({
           </div>
         </div>
 
-        {/* Captured Shots Picker (Shoot Extra 6-8 selection) */}
+        {/* Captured Shots Picker (including extra shots 6-8) */}
         <div className="space-y-2 rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-3">
-          <p className="text-xs font-black text-[var(--kb-ink-deep)]">
-            Chọn ảnh cho ô {safeSlot + 1}
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-1.5">
+            <p className="text-xs font-black text-[var(--kb-ink-deep)]">
+              Đang có {shots.length} ảnh chụp — chạm ảnh để thay vào Ô {safeSlot + 1}
+            </p>
+            {extraCount > 0 && (
+              <span className="kb-tabular rounded-[var(--kb-radius-pill)] bg-[var(--kb-butter)] px-2 py-0.5 text-[10px] font-black text-[var(--kb-ink-deep)]">
+                Dư {extraCount} tấm
+              </span>
+            )}
+          </div>
           <div className="grid grid-cols-4 gap-2">
             {shots.map((shot, idx) => {
               const isAssignedHere = assignedShotId === shot.id;

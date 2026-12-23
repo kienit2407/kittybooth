@@ -307,9 +307,7 @@ export function renderCompositeCanvas(
     ctx.restore();
   }
 
-  // Pass 3: Layer 3 — Date Stamp + Vietnamese Aa Text + Stickers in z-order
-  drawDateStampLayer(ctx, width, height, dateStamp);
-
+  // Pass 3: Layer 3 — Vietnamese Aa Text + Stickers in z-order, then Date Stamp on topmost layer
   const orderedDecorations: Array<
     | { readonly kind: "text"; readonly zIndex: number; readonly layer: TextLayer }
     | { readonly kind: "sticker"; readonly zIndex: number; readonly layer: StickerLayer }
@@ -339,4 +337,6 @@ export function renderCompositeCanvas(
       );
     }
   }
+
+  drawDateStampLayer(ctx, width, height, dateStamp);
 }

@@ -12,10 +12,11 @@
   justify-content: center;
   overflow: hidden;
   border-radius: var(--kb-radius-bento);
-  border: 2px solid var(--kb-ink-line);
-  background: var(--kb-surface-card);
-  box-shadow: var(--kb-shadow-soft);
-  transition: background-color 220ms ease, padding 220ms ease;
+  border: 2px solid var(--kb-ink-line-strong);
+  background: var(--kb-paper);
+  padding: 10px;
+  box-shadow: var(--kb-shadow-bento);
+  transition: background-color 220ms ease, padding 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
 }
 
 .booth-window {
@@ -26,20 +27,37 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border-radius: calc(var(--kb-radius-bento) - 4px);
+  border-radius: calc(var(--kb-radius-bento) - 8px);
   background: var(--kb-paper);
   container-type: size;
+  transition: background-color 220ms ease;
 }
 
 .booth-window[data-ready="true"] {
-  background: var(--kb-film);
+  background: var(--kb-surface-studio);
 }
 
 .booth-crop {
   position: relative;
   overflow: hidden;
   border-radius: var(--kb-radius-tile);
-  box-shadow: 0 12px 30px -16px rgba(47, 38, 35, 0.45);
+  border: 2px solid var(--kb-ink-line);
+  box-shadow: var(--kb-shadow-sticker);
+  transition: max-width 220ms ease, max-height 220ms ease, box-shadow 220ms ease;
+}
+
+.mobile-capture[data-fill-light="true"] .booth-window,
+.mobile-capture[data-fill-light="true"] .booth-window[data-ready="true"] {
+  background: transparent;
+}
+
+.mobile-capture[data-fill-light="true"] .booth-crop {
+  max-width: 84%;
+  max-height: 84%;
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.9),
+    0 14px 30px -16px rgba(47, 38, 35, 0.22);
 }
 
 /* --- Tactile Pill Toolbar --- */

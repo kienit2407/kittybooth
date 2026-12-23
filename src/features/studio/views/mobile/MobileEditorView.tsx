@@ -2,7 +2,9 @@
 
 import "./editor.css";
 import { useEffect, useState } from "react";
+import { boothPrint } from "../../core/booth-layout";
 import type { EditorToolTab } from "../../core/editor-types";
+import type { StudioDeepLinkParams } from "../../core/studio-deeplink";
 import { useEditorAssets } from "../../hooks/useEditorAssets";
 import { useEditorStore } from "../../hooks/useEditorStore";
 import { useStickerCatalog } from "../../hooks/useStickerCatalog";
@@ -15,16 +17,16 @@ import { EditorTopBar } from "./EditorTopBar";
 import { StudioErrorBoundary } from "./StudioErrorBoundary";
 
 interface MobileEditorViewProps {
-  initialFrameId?: number | null;
+  initialDeepLink?: StudioDeepLinkParams | null;
 }
 
-function MobileEditorContent({ initialFrameId }: MobileEditorViewProps) {
+function MobileEditorContent({ initialDeepLink }: MobileEditorViewProps) {
   const [activeTab, setActiveTab] = useState<EditorToolTab | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
 
   const studio = useStudioStore();
   const editor = useEditorStore();
-  const catalog = useStudioCatalog(initialFrameId);
+  const catalog = useStudioCatalog(initialDeepLink);
   const stickerCatalog = useStickerCatalog();
 
   const assets = useEditorAssets({
@@ -36,6 +38,14 @@ function MobileEditorContent({ initialFrameId }: MobileEditorViewProps) {
 
   const slotCount = studio.activeFrame?.slots.length ?? 0;
   const syncSlotsWithShots = editor.syncSlotsWithShots;
+  const setActiveFrame = studio.setActiveFrame;
+
+  // Ensure Mobile Editor always has a printable paper frame when entering from shoot-first flow
+  useEffect(() => {
+    if (!studio.activeFrame) {
+      setActiveFrame(boothPrint(studio.layoutPreset), false);
+    }
+  }, [setActiveFrame, studio.activeFrame, studio.layoutPreset]);
 
   // Keep slot assignments synchronized when frame changes or new shots arrive
   useEffect(() => {

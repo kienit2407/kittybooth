@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { CopyLinkIcon } from "@/components/icons/CopyLinkIcon";
 import { RetryActionIcon } from "@/components/icons/RetryActionIcon";
 import { KittyButton } from "@/components/ui/KittyButton";
@@ -12,7 +13,7 @@ interface QrTransferDialogProps {
   onOpenChange: (open: boolean) => void;
   qrState: QrTransferState;
   onRetry: () => void;
-  onCopyLink: () => void;
+  onCopyLink: () => Promise<boolean> | void;
 }
 
 export function QrTransferDialog({
@@ -22,6 +23,27 @@ export function QrTransferDialog({
   onRetry,
   onCopyLink,
 }: QrTransferDialogProps) {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!open) setCopied(false);
+  }, [open]);
+  useEffect(
+    () => () => {
+      if (timer.current) window.clearTimeout(timer.current);
+    },
+    [],
+  );
+
+  const handleCopy = async () => {
+    const result = await onCopyLink();
+    if (result === false) return;
+    setCopied(true);
+    if (timer.current) window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCopied(false), 2000);
+  };
+
   return (
     <KittyDialog
       open={open}
@@ -74,18 +96,29 @@ export function QrTransferDialog({
             Hiệu lực trong {qrState.data.expiresInHours} giờ
           </span>
 
-          <p className="mt-2 w-full truncate rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] px-3 py-2 text-xs font-bold text-[var(--kb-ink-soft)]">
+          <button
+            type="button"
+            title="Chạm để sao chép"
+            aria-label="Chạm vào liên kết để sao chép"
+            onClick={() => void handleCopy()}
+            className="mt-2 w-full cursor-pointer truncate rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] px-3 py-2 text-xs font-bold text-[var(--kb-ink-soft)] transition-colors hover:border-[var(--kb-ink-line-strong)] hover:bg-[var(--kb-butter-soft)] active:scale-[0.99]"
+          >
             {qrState.data.url}
+          </button>
+          <p className="mt-1 text-[11px] font-semibold text-[var(--kb-ink-muted)]">
+            Chạm vào liên kết để sao chép
           </p>
 
           <div className="mt-3 grid w-full grid-cols-2 gap-2">
             <KittyButton
               variant="butter"
               size="sm"
-              leftIcon={<CopyLinkIcon className="h-4 w-4" />}
-              onClick={onCopyLink}
+              data-copied={copied || undefined}
+              className={copied ? "!bg-[var(--kb-mint-soft)] !text-[var(--kb-mint-deep)]" : undefined}
+              leftIcon={copied ? undefined : <CopyLinkIcon className="h-4 w-4" />}
+              onClick={() => void handleCopy()}
             >
-              Sao chép
+              <span aria-live="polite">{copied ? "Đã sao chép ✓" : "Sao chép"}</span>
             </KittyButton>
             <a
               href={qrState.data.url}

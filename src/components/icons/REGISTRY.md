@@ -13,6 +13,7 @@ Driven by CSS variables (`--ni-main`, `--ni-soft`, `--ni-cut`, `--ni-eye`) with 
 | `AdminShieldNavIcon.tsx` | `AdminShieldNavIcon` | Admin dashboard portal navigation / header badge |
 | `AdminCategoriesTabIcon.tsx` | `AdminCategoriesTabIcon` | Admin Categories management tab |
 | `AdminStickersTabIcon.tsx` | `AdminStickersTabIcon` | Admin Stickers management tab |
+| `AdminPosesTabIcon.tsx` | `AdminPosesTabIcon` | Admin Poses management tab |
 | `LandingStepShootIcon.tsx` | `LandingStepShootIcon` | Landing 3-step guide: Step 1 Capture / Mix Mode |
 | `LandingStepDecorIcon.tsx` | `LandingStepDecorIcon` | Landing 3-step guide: Step 2 Frame, filter, text & stickers |
 | `LandingStepPrintIcon.tsx` | `LandingStepPrintIcon` | Landing 3-step guide: Step 3 Print Reveal, HD, Story & QR |
@@ -107,3 +108,5 @@ Driven by `currentColor`, `strokeWidth={2.2}`, `strokeLinecap="round"`, `strokeL
 | `CameraShutterIcon.tsx` | `CameraShutterIcon` | Primary shutter capture icon in Studio Capture |
 | `ShutterStopIcon.tsx` | `ShutterStopIcon` | Stop active auto-sequence capture button icon |
 | `BoothSettingsIcon.tsx` | `BoothSettingsIcon` | Open photobooth capture settings popover/sheet |
+| `AutoSequenceIcon.tsx` | `AutoSequenceIcon` | Toggle hands-free auto-sequence burst capture on Mobile |
+| `ZoomPoseIcon.tsx` | `ZoomPoseIcon` | Expand PiP pose reference card into zoom lightbox modal |

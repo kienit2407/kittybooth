@@ -21,10 +21,15 @@ export function EditorTextStyleControls({
   return (
     <div className="space-y-3.5">
       <div className="space-y-1.5">
-        <p className="text-xs font-black text-[var(--kb-ink-deep)]">
-          Kiểu chữ
-        </p>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="flex items-center justify-between">
+          <p className="text-xs font-black text-[var(--kb-ink-deep)]">
+            Kiểu chữ
+          </p>
+          <span className="text-[11px] font-bold text-[var(--kb-ink-soft)]">
+            {EDITOR_FONT_OPTIONS.length} font tiếng Việt
+          </span>
+        </div>
+        <div className="grid max-h-56 grid-cols-2 gap-2 overflow-y-auto pr-1">
           {EDITOR_FONT_OPTIONS.map((font) => {
             const selected = layer.fontId === font.id;
             return (

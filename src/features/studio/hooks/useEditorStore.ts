@@ -143,7 +143,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
       filterIntensity:
         filterId === "original"
           ? 0
-          : state.filterIntensity === 0
+          : state.activeFilterId === "original" || state.filterIntensity === 0
             ? 85
             : state.filterIntensity,
     }));
@@ -254,7 +254,19 @@ export const useEditorStore = create<EditorState>((set, get) => ({
   },
 
   updateDateStamp(patch) {
-    set((state) => ({ dateStamp: { ...state.dateStamp, ...patch } }));
+    set((state) => {
+      const resetCustomPos =
+        patch.corner !== undefined &&
+        patch.customX === undefined &&
+        patch.customY === undefined;
+      return {
+        dateStamp: {
+          ...state.dateStamp,
+          ...patch,
+          ...(resetCustomPos ? { customX: null, customY: null } : {}),
+        },
+      };
+    });
   },
 
   setSelectedTarget(target) {

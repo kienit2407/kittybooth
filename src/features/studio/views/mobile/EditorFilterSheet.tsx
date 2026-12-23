@@ -28,25 +28,33 @@ export function EditorFilterSheet({
   onSelectFilter,
   onChangeIntensity,
 }: EditorFilterSheetProps) {
+  const isOriginal = activeFilterId === "original";
+
   return (
     <KittySheet
       className="kb-editor-drawer kb-filter-drawer"
+      transparentOverlay
       open={open}
       onOpenChange={onOpenChange}
       title="Bộ lọc"
-      description="Chọn màu rồi chỉnh cường độ."
+      description="Chọn tông màu rồi kéo chỉnh cường độ."
     >
-      <div className="space-y-4">
+      <div className="space-y-3.5">
         <div className="rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-3">
-          <KittySlider
-            label="Cường độ bộ lọc"
-            min={0}
-            max={100}
-            value={activeFilterId === "original" ? 0 : filterIntensity}
-            disabled={activeFilterId === "original"}
-            tone="peach"
-            onValueChange={onChangeIntensity}
-          />
+          {isOriginal ? (
+            <p className="text-xs font-bold text-[var(--kb-ink-soft)]">
+              Đang dùng ảnh gốc. Chọn một bộ lọc bên dưới để chỉnh cường độ màu.
+            </p>
+          ) : (
+            <KittySlider
+              label="Cường độ bộ lọc"
+              min={0}
+              max={100}
+              value={filterIntensity}
+              tone="peach"
+              onValueChange={onChangeIntensity}
+            />
+          )}
         </div>
 
         <div className="flex snap-x snap-mandatory gap-2 overflow-x-auto pb-2">

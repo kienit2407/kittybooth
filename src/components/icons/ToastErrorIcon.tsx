@@ -1,29 +1,27 @@
 import type { SVGProps } from "react";
 import { cn } from "@/lib/utils";
 
+/** Exclusive KittyBooth Cat-Face Error Toast Icon. */
 export function ToastErrorIcon({ className, ...props }: SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"
-      className={cn("h-5 w-5 shrink-0", className)}
+      className={cn("h-6 w-6 shrink-0", className)}
       {...props}
     >
       <path
-        d="M8.2 3.5H15.8L20.5 8.2V15.8L15.8 20.5H8.2L3.5 15.8V8.2L8.2 3.5Z"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        d="M5.2 9.4L4.6 4.8C4.5 4.1 5.3 3.7 5.9 4.1L9.6 6.8C11.1 6.3 12.9 6.3 14.4 6.8L18.1 4.1C18.7 3.7 19.5 4.1 19.4 4.8L18.8 9.4C20.2 10.9 21 12.8 20.6 15C20 18.6 16.4 20.8 12 20.8C7.6 20.8 4 18.6 3.4 15C3 12.8 3.8 10.9 5.2 9.4Z"
+        fill="currentColor"
       />
       <path
-        d="M12 8.2V12.8"
-        stroke="currentColor"
-        strokeWidth="2.2"
+        d="M7.9 11.7L10.1 13.9M10.1 11.7L7.9 13.9M13.9 11.7L16.1 13.9M16.1 11.7L13.9 13.9"
+        stroke="var(--kb-surface-card)"
+        strokeWidth="1.7"
         strokeLinecap="round"
       />
-      <circle cx="12" cy="16" r="1.15" fill="currentColor" />
+      <ellipse cx="12" cy="16.8" rx="1.6" ry="1.4" fill="var(--kb-surface-card)" />
     </svg>
   );
 }

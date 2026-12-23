@@ -1,5 +1,21 @@
 "use client";
 
+import { getColorFilterPreset } from "../../core/color-filters";
+import type { ColorFilterId } from "../../core/editor-types";
+
+const SHOWCASE_FILTER_IDS: readonly ColorFilterId[] = [
+  "pastel-peach",
+  "milk-tea",
+  "seoul-clean",
+  "butter-cream",
+  "rosy-glow",
+  "classic-bw",
+];
+
+const SHOWCASE_FILTERS = SHOWCASE_FILTER_IDS.map((id) =>
+  getColorFilterPreset(id),
+);
+
 export function LandingShowcaseBento() {
   return (
     <section className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-6">
@@ -27,7 +43,7 @@ export function LandingShowcaseBento() {
             </p>
           </div>
           <div className="mt-6 flex items-center justify-center">
-            <div className="w-full max-w-[310px] -rotate-2 rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-4 shadow-[6px_6px_0_rgba(47,38,35,0.13)]">
+            <div className="w-full max-w-[310px] -rotate-2 rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-4 shadow-[var(--kb-shadow-sticker)]">
               <div className="flex items-center justify-between text-xs font-extrabold text-[var(--kb-ink-soft)]">
                 <span>Đếm ngược tự động</span>
                 <span className="kb-tabular rounded-full bg-[var(--kb-strawberry)] px-2.5 py-0.5 text-[var(--kb-surface-card)]">
@@ -52,7 +68,7 @@ export function LandingShowcaseBento() {
           </div>
         </article>
 
-        {/* Card 2: 14 Korean Filters + WebGL Beauty */}
+        {/* Card 2: 14 Korean Filters + WebGL Beauty (Synced 100% with color-filters.ts) */}
         <article
           style={{ ["--kb-bento-edge" as string]: "var(--kb-butter-deep)" }}
           className="kb-bento-card kb-bento-glaze flex flex-col justify-between overflow-hidden bg-[var(--kb-butter-soft)] p-6"
@@ -66,22 +82,20 @@ export function LandingShowcaseBento() {
             </p>
           </div>
           <div className="mt-6 flex items-center justify-center">
-            <div className="w-full max-w-[310px] rotate-2 rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-4 shadow-[6px_6px_0_rgba(47,38,35,0.13)]">
+            <div className="w-full max-w-[310px] rotate-2 rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-4 shadow-[var(--kb-shadow-sticker)]">
               <div className="flex flex-wrap gap-1.5">
-                {["Sữa đào", "Phim Seoul", "Kem bơ", "Hồng phấn", "Đen trắng"].map(
-                  (name, i) => (
-                    <span
-                      key={name}
-                      className={
-                        i === 0
-                          ? "rounded-full bg-[var(--kb-strawberry)] px-3 py-1 text-xs font-extrabold text-[var(--kb-surface-card)]"
-                          : "rounded-full border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] px-3 py-1 text-xs font-bold text-[var(--kb-ink)]"
-                      }
-                    >
-                      {name}
-                    </span>
-                  ),
-                )}
+                {SHOWCASE_FILTERS.map((preset, i) => (
+                  <span
+                    key={preset.id}
+                    className={
+                      i === 0
+                        ? "rounded-full bg-[var(--kb-strawberry)] px-3 py-1 text-xs font-extrabold text-[var(--kb-surface-card)]"
+                        : "rounded-full border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] px-3 py-1 text-xs font-bold text-[var(--kb-ink)]"
+                    }
+                  >
+                    {preset.label}
+                  </span>
+                ))}
               </div>
               <div className="mt-3.5 space-y-2">
                 <div className="flex items-center justify-between text-[11px] font-bold text-[var(--kb-ink-soft)]">
@@ -110,7 +124,7 @@ export function LandingShowcaseBento() {
             </p>
           </div>
           <div className="mt-6 flex items-center justify-center">
-            <div className="w-full max-w-[310px] -rotate-1 rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-4 shadow-[6px_6px_0_rgba(47,38,35,0.13)]">
+            <div className="w-full max-w-[310px] -rotate-1 rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-4 shadow-[var(--kb-shadow-sticker)]">
               <div className="flex items-center justify-between rounded-xl bg-[var(--kb-butter-soft)] px-3.5 py-2.5">
                 <span className="font-[family-name:var(--font-display)] text-base font-extrabold text-[var(--kb-ink-deep)]">
                   Cuối tuần đi chơi nè!
@@ -145,7 +159,7 @@ export function LandingShowcaseBento() {
             </p>
           </div>
           <div className="mt-6 flex items-center justify-center">
-            <div className="flex w-full max-w-[310px] rotate-2 items-center justify-between gap-2 rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-4 shadow-[6px_6px_0_rgba(47,38,35,0.13)]">
+            <div className="flex w-full max-w-[310px] rotate-2 items-center justify-between gap-2 rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-4 shadow-[var(--kb-shadow-sticker)]">
               <div className="flex flex-col gap-2">
                 <span className="rounded-full bg-[var(--kb-strawberry)] px-3.5 py-1 text-center text-xs font-extrabold text-[var(--kb-surface-card)]">
                   Tải HD PNG

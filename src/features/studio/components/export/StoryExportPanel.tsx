@@ -19,6 +19,9 @@ interface StoryExportPanelProps {
   onChangePastelColor: (color: string) => void;
   onDownloadStory: () => void;
   onShareStory: () => void;
+  /** Desktop: preview lives in the left column; this panel only shows options + actions. */
+  hidePreview?: boolean;
+  onBack?: () => void;
 }
 
 export function StoryExportPanel({
@@ -31,6 +34,8 @@ export function StoryExportPanel({
   onChangePastelColor,
   onDownloadStory,
   onShareStory,
+  hidePreview = false,
+  onBack,
 }: StoryExportPanelProps) {
   return (
     <div className="space-y-3 rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-3.5">
@@ -97,19 +102,21 @@ export function StoryExportPanel({
         </div>
       )}
 
-      <div className="flex items-center gap-3">
-        <div className="relative aspect-[9/16] w-[min(40%,112px)] shrink-0 overflow-hidden rounded-[var(--kb-radius-tile)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] shadow-[var(--kb-shadow-soft)]">
-          {generating || !previewUrl ? (
-            <div className="kb-skeleton h-full w-full" />
-          ) : (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={previewUrl}
-              alt="Xem trước ảnh Story 9:16"
-              className="h-full w-full object-contain"
-            />
-          )}
-        </div>
+      <div className={cn("flex gap-3", hidePreview ? "flex-col" : "items-center")}>
+        {!hidePreview && (
+          <div className="relative aspect-[9/16] w-[min(40%,112px)] shrink-0 overflow-hidden rounded-[var(--kb-radius-tile)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] shadow-[var(--kb-shadow-soft)]">
+            {generating || !previewUrl ? (
+              <div className="kb-skeleton h-full w-full" />
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={previewUrl}
+                alt="Xem trước ảnh Story 9:16"
+                className="h-full w-full object-contain"
+              />
+            )}
+          </div>
+        )}
 
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <KittyButton
@@ -120,7 +127,7 @@ export function StoryExportPanel({
             leftIcon={<StoryExportIcon className="h-4 w-4" />}
             onClick={onDownloadStory}
           >
-            Tải Story
+            {hidePreview ? "Tải Story 9:16" : "Tải Story"}
           </KittyButton>
           <KittyButton
             className="min-h-11 px-1"
@@ -132,6 +139,11 @@ export function StoryExportPanel({
           >
             Chia sẻ Story
           </KittyButton>
+          {hidePreview && onBack && (
+            <KittyButton className="min-h-11 px-1" variant="neutral" size="sm" onClick={onBack}>
+              Quay lại ảnh gốc
+            </KittyButton>
+          )}
         </div>
       </div>
     </div>

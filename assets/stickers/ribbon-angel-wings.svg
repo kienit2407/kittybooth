@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" fill="none">
+  <!-- Die-cut sticker halo -->
+  <g fill="#fffdfa" stroke="#fffdfa" stroke-width="16" stroke-linejoin="round">
+    <path d="M80 68 C68 30 32 18 18 36 C12 46 22 58 34 60 C20 68 24 84 42 84 C36 94 52 104 68 92 C76 86 80 78 80 68 Z"/>
+    <path d="M100 68 C112 30 148 18 162 36 C168 46 158 58 146 60 C160 68 156 84 138 84 C144 94 128 104 112 92 C104 86 100 78 100 68 Z"/>
+  </g>
+  <!-- Left angel wing -->
+  <path d="M80 68 C68 30 32 18 18 36 C12 46 22 58 34 60 C20 68 24 84 42 84 C36 94 52 104 68 92 C76 86 80 78 80 68 Z" fill="#fffaf0" stroke="#352824" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M36 58 C48 60 60 64 70 70 M44 82 C54 80 64 78 72 74" stroke="#c7e4ff" stroke-width="4" stroke-linecap="round"/>
+  <!-- Right angel wing -->
+  <path d="M100 68 C112 30 148 18 162 36 C168 46 158 58 146 60 C160 68 156 84 138 84 C144 94 128 104 112 92 C104 86 100 78 100 68 Z" fill="#fffaf0" stroke="#352824" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M144 58 C132 60 120 64 110 70 M136 82 C126 80 116 78 108 74" stroke="#c7e4ff" stroke-width="4" stroke-linecap="round"/>
+  <!-- Center halo sparkle -->
+  <circle cx="90" cy="40" r="7" fill="#f6c959" stroke="#352824" stroke-width="3.2"/>
+</svg>

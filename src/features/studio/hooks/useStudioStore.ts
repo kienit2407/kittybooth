@@ -3,6 +3,10 @@
 import { create } from "zustand";
 import type { StudioStep } from "../core/editor-types";
 import {
+  resolveStudioDeepLink,
+  type StudioDeepLinkParams,
+} from "../core/studio-deeplink";
+import {
   clampBeautyValue,
   computeTargetShotCount,
   DEFAULT_BEAUTY_SETTINGS,
@@ -28,6 +32,7 @@ function safeRevokeUrl(url: string | undefined | null): void {
 export interface StudioState {
   studioStep: StudioStep;
   bootstrappedFrameId: number | null;
+  bootstrappedDeepLinkKey: string | null;
   flowMode: CaptureFlowMode;
   layoutPreset: CaptureLayoutPresetId;
   shootExtra: boolean;
@@ -36,10 +41,12 @@ export interface StudioState {
   retakeSlotIndex: number | null;
   beauty: BeautySettings;
   toolbar: CaptureToolbarSettings;
+  selectedPoseId: string | null;
   recordedClip: RecordedVideoClip | null;
 
   setStudioStep: (step: StudioStep) => void;
   markFrameBootstrapped: (frameId: number) => void;
+  applyDeepLink: (params: StudioDeepLinkParams, key: string) => void;
   setFlowMode: (mode: CaptureFlowMode) => void;
   setLayoutPreset: (preset: CaptureLayoutPresetId) => void;
   setShootExtra: (enabled: boolean) => void;
@@ -57,6 +64,8 @@ export interface StudioState {
   resetBeauty: () => void;
 
   updateToolbar: (patch: Partial<CaptureToolbarSettings>) => void;
+  setSelectedPoseId: (poseId: string | null) => void;
+  selectPoseGuide: (mode: CaptureToolbarSettings["poseGuide"], poseId?: string | null) => void;
   cycleTimer: () => void;
 
   setRecordedClip: (clip: RecordedVideoClip | null) => void;
@@ -70,6 +79,7 @@ const TIMER_CYCLE = [3, 5, 10, 0] as const;
 export const useStudioStore = create<StudioState>((set, get) => ({
   studioStep: "capture",
   bootstrappedFrameId: null,
+  bootstrappedDeepLinkKey: null,
   flowMode: "shoot-first",
   layoutPreset: "1x4",
   shootExtra: false,
@@ -78,6 +88,7 @@ export const useStudioStore = create<StudioState>((set, get) => ({
   retakeSlotIndex: null,
   beauty: { ...DEFAULT_BEAUTY_SETTINGS },
   toolbar: { ...DEFAULT_TOOLBAR_SETTINGS },
+  selectedPoseId: null,
   recordedClip: null,
 
   setStudioStep(step) {
@@ -86,6 +97,25 @@ export const useStudioStore = create<StudioState>((set, get) => ({
 
   markFrameBootstrapped(frameId) {
     set({ bootstrappedFrameId: frameId });
+  },
+
+  applyDeepLink(params, key) {
+    const resolved = resolveStudioDeepLink(params);
+    set((state) => ({
+      studioStep: "capture",
+      bootstrappedDeepLinkKey: key,
+      flowMode: resolved.flowMode,
+      layoutPreset: resolved.layoutPreset,
+      shootExtra: resolved.shootExtra,
+      activeFrame: params.frameId === null ? null : state.activeFrame,
+      retakeSlotIndex: null,
+      selectedPoseId: null,
+      toolbar: {
+        ...state.toolbar,
+        poseGuide: resolved.poseGuide,
+        ghostOverlayEnabled: resolved.ghostOverlayEnabled,
+      },
+    }));
   },
 
   setFlowMode(mode) {
@@ -200,6 +230,20 @@ export const useStudioStore = create<StudioState>((set, get) => ({
   updateToolbar(patch) {
     set((state) => ({
       toolbar: { ...state.toolbar, ...patch },
+      ...(patch.poseGuide !== undefined && patch.poseGuide !== state.toolbar.poseGuide
+        ? { selectedPoseId: null }
+        : {}),
+    }));
+  },
+
+  setSelectedPoseId(poseId) {
+    set({ selectedPoseId: poseId });
+  },
+
+  selectPoseGuide(mode, poseId = null) {
+    set((state) => ({
+      selectedPoseId: mode === "off" ? null : poseId,
+      toolbar: { ...state.toolbar, poseGuide: mode },
     }));
   },
 

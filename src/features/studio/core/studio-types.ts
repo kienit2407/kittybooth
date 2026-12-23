@@ -3,6 +3,20 @@ import type { FrameSlot } from "@/lib/db/schema";
 export type CaptureFlowMode = "shoot-first" | "frame-first";
 
 export type CaptureLayoutPresetId = "1x4" | "2x2" | "2x3";
+export type FrameLayoutFilterPreset = "all" | CaptureLayoutPresetId;
+
+export interface FillLightPreset {
+  readonly id: "white" | "warm" | "peach";
+  readonly label: string;
+  readonly warmth: number;
+  readonly hex: string;
+}
+
+export const FILL_LIGHT_PRESETS: readonly FillLightPreset[] = [
+  { id: "white", label: "Trắng sáng", warmth: 0, hex: "#FFFFFF" },
+  { id: "warm", label: "Kem ấm", warmth: 50, hex: "#FFF5DC" },
+  { id: "peach", label: "Hồng đào", warmth: 100, hex: "#FFE4EC" },
+] as const;
 
 export interface CaptureLayoutPreset {
   readonly id: CaptureLayoutPresetId;
@@ -99,7 +113,7 @@ export const DEFAULT_BEAUTY_SETTINGS: BeautySettings = {
 
 export type TimerSeconds = 0 | 3 | 5 | 10;
 
-export type PoseGuideMode = "off" | "solo" | "couple" | "group";
+export type PoseGuideMode = "off" | "all" | "solo" | "couple" | "group" | "idol";
 
 export interface CaptureToolbarSettings {
   readonly facingMode: CameraFacingMode;
@@ -109,6 +123,7 @@ export interface CaptureToolbarSettings {
   readonly levelerEnabled: boolean;
   readonly fillLightEnabled: boolean;
   readonly fillLightWarmth: number;
+  readonly fillLightIntensity: number;
   readonly poseGuide: PoseGuideMode;
   readonly ghostOverlayEnabled: boolean;
   readonly ghostOpacity: number;
@@ -123,7 +138,8 @@ export const DEFAULT_TOOLBAR_SETTINGS: CaptureToolbarSettings = {
   gridEnabled: false,
   levelerEnabled: false,
   fillLightEnabled: false,
-  fillLightWarmth: 55,
+  fillLightWarmth: 50,
+  fillLightIntensity: 92,
   poseGuide: "off",
   ghostOverlayEnabled: true,
   ghostOpacity: 0.48,
@@ -192,10 +208,23 @@ export function computeTargetShotCount(params: {
   activeFrame: StudioFrame | null;
 }): number {
   if (params.flowMode === "frame-first" && params.activeFrame) {
-    return Math.max(1, params.activeFrame.slots.length || params.activeFrame.slotCount || 4);
+    const base = Math.max(
+      1,
+      params.activeFrame.slots.length || params.activeFrame.slotCount || 4,
+    );
+    return params.shootExtra ? base + 2 : base;
   }
   const preset = getLayoutPreset(params.layoutPreset);
   return params.shootExtra ? preset.extraShotCount : preset.baseShotCount;
+}
+
+export function formatShootExtraSummary(baseCount: number): string {
+  const safeBase = Math.max(1, Math.round(baseCount));
+  return `Chụp ${safeBase + 2} tấm → chọn ${safeBase} tấm đẹp nhất`;
+}
+
+export function stripFrameCategoryPrefix(name: string): string {
+  return name.replace(/^Frame\s+/i, "").trim();
 }
 
 export function clampBeautyValue(value: number): number {
@@ -217,10 +246,32 @@ export function formatKittyBoothFilename(
   return `KittyBooth_${yyyy}${mm}${dd}_${hh}${mi}${ss}.${extension}`;
 }
 
-export function computeFillLightColor(warmth: number): string {
-  const t = Math.max(0, Math.min(100, warmth)) / 100;
-  const r = Math.round(218 + t * (255 - 218));
-  const g = Math.round(238 + (1 - Math.abs(t - 0.5) * 2) * 14 - t * 22);
-  const b = Math.round(255 - t * 77);
-  return `rgb(${r}, ${g}, ${b})`;
+export function computeFillLightColor(warmth: number, intensity = 100): string {
+  const w = Math.max(0, Math.min(100, warmth));
+  const clampedIntensity = Math.max(50, Math.min(100, intensity));
+
+  let r: number;
+  let g: number;
+  let b: number;
+
+  if (w <= 50) {
+    const t = w / 50;
+    // #FFFFFF (255,255,255) -> #FFF5DC (255,245,220)
+    r = 255;
+    g = 255 + t * (245 - 255);
+    b = 255 + t * (220 - 255);
+  } else {
+    const t = (w - 50) / 50;
+    // #FFF5DC (255,245,220) -> #FFE4EC (255,228,236)
+    r = 255;
+    g = 245 + t * (228 - 245);
+    b = 220 + t * (236 - 220);
+  }
+
+  // Intensity 50%..100% blends softly with warm base #e8e0d5 (0..0.35)
+  const dimFactor = ((100 - clampedIntensity) / 50) * 0.35;
+  const fr = Math.round(r * (1 - dimFactor) + 232 * dimFactor);
+  const fg = Math.round(g * (1 - dimFactor) + 224 * dimFactor);
+  const fb = Math.round(b * (1 - dimFactor) + 213 * dimFactor);
+  return `rgb(${fr}, ${fg}, ${fb})`;
 }

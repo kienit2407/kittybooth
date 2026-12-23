@@ -96,32 +96,83 @@ export function drawBasicFrameBackground(
   ctx.restore();
 }
 
+function isDarkHexColor(hex: string): boolean {
+  const clean = hex.replace("#", "").trim();
+  if (clean.length !== 6) return false;
+  const r = Number.parseInt(clean.slice(0, 2), 16);
+  const g = Number.parseInt(clean.slice(2, 4), 16);
+  const b = Number.parseInt(clean.slice(4, 6), 16);
+  if (Number.isNaN(r) || Number.isNaN(g) || Number.isNaN(b)) return false;
+  return 0.299 * r + 0.587 * g + 0.114 * b < 120;
+}
+
 export function drawDateStampLayer(
   ctx: CanvasRenderingContext2D,
   width: number,
   height: number,
   dateStamp: DateStampConfig,
 ): void {
-  if (!dateStamp.enabled || !dateStamp.dateText.trim()) return;
+  const text = dateStamp.dateText.trim();
+  if (!dateStamp.enabled || !text) return;
 
   const fontSize = Math.max(14, Math.round(Math.min(width, height) * 0.036));
-  const padX = Math.round(width * 0.045);
-  const padY = Math.round(height * 0.032);
+  const padX = Math.round(width * 0.042);
+  const padY = Math.round(height * 0.028);
+  const backdrop = dateStamp.backdrop ?? "pill";
+  const hasCustomPos =
+    typeof dateStamp.customX === "number" &&
+    Number.isFinite(dateStamp.customX) &&
+    typeof dateStamp.customY === "number" &&
+    Number.isFinite(dateStamp.customY);
 
   ctx.save();
   ctx.font = `700 ${fontSize}px ui-monospace, "Courier New", monospace`;
-  ctx.textBaseline = dateStamp.corner.startsWith("top") ? "top" : "bottom";
-  ctx.textAlign = dateStamp.corner.endsWith("right") ? "right" : "left";
+  const metrics = ctx.measureText(text);
+  const pillPadX = Math.round(fontSize * 0.46);
+  const pillPadY = Math.round(fontSize * 0.24);
+  const boxW = metrics.width + pillPadX * 2;
+  const boxH = fontSize * 1.14 + pillPadY * 2;
 
-  const x = dateStamp.corner.endsWith("right") ? width - padX : padX;
-  const y = dateStamp.corner.startsWith("top") ? padY : height - padY;
+  let cx: number;
+  let cy: number;
+  if (hasCustomPos) {
+    cx = Math.max(boxW / 2 + 4, Math.min(width - boxW / 2 - 4, dateStamp.customX! * width));
+    cy = Math.max(boxH / 2 + 4, Math.min(height - boxH / 2 - 4, dateStamp.customY! * height));
+  } else {
+    const isRight = dateStamp.corner.endsWith("right");
+    const isTop = dateStamp.corner.startsWith("top");
+    cx = isRight ? width - padX - boxW / 2 : padX + boxW / 2;
+    cy = isTop ? padY + boxH / 2 : height - padY - boxH / 2;
+  }
 
-  ctx.shadowColor = "rgba(35, 25, 22, 0.45)";
-  ctx.shadowBlur = Math.max(2, fontSize * 0.18);
-  ctx.shadowOffsetX = 0;
-  ctx.shadowOffsetY = 1;
+  const darkInk = isDarkHexColor(dateStamp.color);
+
+  if (backdrop === "pill") {
+    drawRoundedRectPath(ctx, cx - boxW / 2, cy - boxH / 2, boxW, boxH, boxH * 0.5);
+    ctx.fillStyle = darkInk ? "rgba(255, 253, 249, 0.92)" : "rgba(43, 33, 30, 0.78)";
+    ctx.fill();
+    ctx.lineWidth = Math.max(1.2, fontSize * 0.07);
+    ctx.strokeStyle = darkInk ? "rgba(53, 40, 36, 0.24)" : "rgba(255, 253, 249, 0.4)";
+    ctx.stroke?.();
+  }
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  if (backdrop === "outline") {
+    ctx.lineJoin = "round";
+    ctx.lineWidth = Math.max(3, Math.round(fontSize * 0.22));
+    ctx.strokeStyle = darkInk ? "rgba(255, 253, 249, 0.96)" : "rgba(43, 33, 30, 0.92)";
+    ctx.strokeText?.(text, cx, cy);
+  } else if (backdrop === "none") {
+    ctx.shadowColor = darkInk ? "rgba(255, 253, 249, 0.9)" : "rgba(35, 25, 22, 0.72)";
+    ctx.shadowBlur = Math.max(3, fontSize * 0.24);
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 1;
+  }
+
   ctx.fillStyle = dateStamp.color;
-  ctx.fillText(dateStamp.dateText.trim(), x, y);
+  ctx.fillText(text, cx, cy);
   ctx.restore();
 }
 

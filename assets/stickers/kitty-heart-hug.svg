@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <!-- Die-cut sticker halo -->
+  <g fill="#fffdfa" stroke="#fffdfa" stroke-width="16" stroke-linejoin="round">
+    <path d="M40 60 L36 28 C35 22 42 19 46 22 L68 38 C76 36 84 36 92 38 L114 22 C118 19 125 22 124 28 L120 60 C128 72 128 96 116 114 L112 136 C100 142 60 142 48 136 L44 114 C32 96 32 72 40 60 Z"/>
+  </g>
+  <!-- Cat head & body -->
+  <path d="M40 60 L36 28 C35 22 42 19 46 22 L68 38 C76 36 84 36 92 38 L114 22 C118 19 125 22 124 28 L120 60 C128 72 128 96 116 114 L112 134 C100 140 60 140 48 134 L44 114 C32 96 32 72 40 60 Z" fill="#fffaf0" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M44 52 L42 32 L60 43 Z" fill="#ffe5e9"/>
+  <path d="M116 52 L118 32 L100 43 Z" fill="#ffe5e9"/>
+  <!-- Cute eyes & blush -->
+  <circle cx="62" cy="70" r="4.5" fill="#352824"/>
+  <circle cx="98" cy="70" r="4.5" fill="#352824"/>
+  <circle cx="60.5" cy="68.5" r="1.6" fill="#fffdfa"/>
+  <circle cx="96.5" cy="68.5" r="1.6" fill="#fffdfa"/>
+  <ellipse cx="52" cy="79" rx="7.5" ry="4.5" fill="#ee6c7f" opacity="0.45"/>
+  <ellipse cx="108" cy="79" rx="7.5" ry="4.5" fill="#ee6c7f" opacity="0.45"/>
+  <path d="M74 78 C77 82 83 82 86 78" stroke="#352824" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Big strawberry heart hugged -->
+  <path d="M80 132 C80 132 48 112 48 96 C48 86 56 80 65 80 C72 80 77 84 80 89 C83 84 88 80 95 80 C104 80 112 86 112 96 C112 112 80 132 80 132 Z" fill="#ee6c7f" stroke="#352824" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M60 92 C60 88 64 86 68 88" stroke="#fffdfa" stroke-width="3.2" stroke-linecap="round" opacity="0.8"/>
+  <!-- Little paws holding heart -->
+  <ellipse cx="52" cy="104" rx="10" ry="7" fill="#fffaf0" stroke="#352824" stroke-width="3.8"/>
+  <ellipse cx="108" cy="104" rx="10" ry="7" fill="#fffaf0" stroke="#352824" stroke-width="3.8"/>
+</svg>

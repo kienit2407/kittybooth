@@ -9,6 +9,7 @@ export function useBoothKeys(booth: Booth) {
       if (e.isComposing || e.metaKey || e.altKey || e.ctrlKey || e.repeat || document.querySelector('[role="dialog"]')) return;
       if (e.code === "Escape") {
         if (booth.running) booth.sequence.cancel();
+        else if (booth.panel) booth.open(null);
         else if (booth.retake) booth.store.setRetakeSlotIndex(null);
       }
       if (e.code !== "Space" || booth.running || booth.full || booth.busy) return;

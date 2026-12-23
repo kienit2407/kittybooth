@@ -6,6 +6,7 @@ import { KittyButton } from "@/components/ui/KittyButton";
 import { KittyMascot } from "@/components/ui/KittyMascot";
 import { KittySheet } from "@/components/ui/KittySheet";
 import { cn } from "@/lib/utils";
+import { labelForStickerCategory } from "../../core/editor-ink";
 import type { StickerCatalogItem, StickerLayer } from "../../core/editor-types";
 import type { UseStickerCatalogResult } from "../../hooks/useStickerCatalog";
 
@@ -16,20 +17,6 @@ interface EditorStickerSheetProps {
   activeStickers: readonly StickerLayer[];
   onAddSticker: (item: StickerCatalogItem) => void;
   onDeleteSticker: (id: string) => void;
-}
-
-const STICKER_CATEGORY_LABELS: Record<string, string> = {
-  all: "Tất cả",
-  cute: "Dễ thương",
-  cats: "Mèo Kitty",
-  sparkle: "Lấp lánh",
-  love: "Tim & Yêu",
-  retro: "Retro",
-  text: "Nhãn dán",
-};
-
-function labelForStickerCategory(cat: string): string {
-  return STICKER_CATEGORY_LABELS[cat.toLowerCase()] ?? cat;
 }
 
 export function EditorStickerSheet({
@@ -43,6 +30,7 @@ export function EditorStickerSheet({
   return (
     <KittySheet
       className="kb-editor-drawer"
+      transparentOverlay
       open={open}
       onOpenChange={onOpenChange}
       title="Nhãn dán"

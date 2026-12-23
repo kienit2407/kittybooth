@@ -1,7 +1,14 @@
 # HANDOFF.md — KittyBooth Session Handoff
 
 ## Current Status
-- **Active Phase:** **Phase 8 — Handcrafted NyanEnglish-Inspired UI Overhaul, Mochi Calico Mascot, Retina Cat-Paw Cursor & Photobooth Capture Rebuild COMPLETE** → **Ready to commit/push & run final Production Deploy (Vercel + R2 Prod Domain CORS & 24h Lifecycle check)**.
+- **All 6 Review Rounds PASS 100% — Pre-Deploy Release Complete (2026-12-23):**
+  - Round 6 (Poses DB/R2 + `/admin` Tab "Quản lý Pose" + PiP Pose Reference Card & Zoom Lightbox on PC/Mobile) **PASS**.
+  - Round 5 (Gallery Header sync, 1×4 card proportions, 2-col GalleryDetailDialog + `/admin` link audit) **PASS (4/4)**.
+  - Round 4 (Cat UI SFX + Print Reveal / Story 9:16 left column / QR copy) **PASS (6/6)**.
+  - Cleaned up `scripts/dump-nyan-cdp.mjs` and removed unused `playwright-core` from `package.json`.
+  - Created `poses` table + `poses_active_category_sort_idx` index on live Neon PostgreSQL (applied directly via `@neondatabase/serverless` to avoid `drizzle-kit 0.30.6` PostgreSQL 18 bogus `DROP CONSTRAINT ..._not_null` bug).
+  - Verified full release gate: `46/46` unit tests PASS, `npm run typecheck` (0 errors), `npm run lint` (0 warnings/errors), `npm run build` (0 errors).
+  - Committed and pushed to `origin main`, ready for Vercel deploy.
 - **Master Plan:** `KITTYBOOTH_PLAN.md`
 - **Design & Motion Spec:** `DESIGN_REFERENCE.md`
 - **Locked Decisions:** `DECISIONS.md`

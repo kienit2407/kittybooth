@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { AdminCategoriesTabIcon } from "@/components/icons/AdminCategoriesTabIcon";
+import { AdminPosesTabIcon } from "@/components/icons/AdminPosesTabIcon";
 import { AdminShieldNavIcon } from "@/components/icons/AdminShieldNavIcon";
 import { AdminStickersTabIcon } from "@/components/icons/AdminStickersTabIcon";
 import { FrameCatalogNavIcon } from "@/components/icons/FrameCatalogNavIcon";
@@ -22,6 +23,7 @@ import { AdminErrorBoundary } from "./AdminErrorBoundary";
 import { AdminSummaryCards } from "./AdminSummaryCards";
 import { CategoriesPanel } from "./CategoriesPanel";
 import { FramesPanel } from "./FramesPanel";
+import { PosesPanel } from "./PosesPanel";
 import { StickersPanel } from "./StickersPanel";
 
 interface AdminDashboardShellProps {
@@ -29,7 +31,7 @@ interface AdminDashboardShellProps {
 }
 
 function parseTab(raw: string | null): AdminTabKey {
-  if (raw === "categories" || raw === "stickers") return raw;
+  if (raw === "categories" || raw === "stickers" || raw === "poses") return raw;
   return "frames";
 }
 
@@ -166,6 +168,17 @@ export function AdminDashboardShell({ admin }: AdminDashboardShellProps) {
             />
             <span>Sticker</span>
           </Tabs.Trigger>
+
+          <Tabs.Trigger
+            value="poses"
+            className="group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[var(--kb-radius-control)] px-4 text-sm font-extrabold text-[var(--kb-ink-soft)] transition-[background-color,color,box-shadow] data-[state=active]:bg-[var(--kb-surface-card)] data-[state=active]:text-[var(--kb-ink-deep)] data-[state=active]:shadow-[0_3px_0_var(--kb-ink-line-strong)]"
+          >
+            <AdminPosesTabIcon
+              className="h-5 w-5"
+              style={{ ["--ni-main" as string]: "var(--kb-lavender)" }}
+            />
+            <span>Quản lý Pose</span>
+          </Tabs.Trigger>
         </Tabs.List>
 
         <Tabs.Content value="frames" className="focus:outline-none">
@@ -192,6 +205,12 @@ export function AdminDashboardShell({ admin }: AdminDashboardShellProps) {
         <Tabs.Content value="stickers" className="focus:outline-none">
           <AdminErrorBoundary sectionName="Sticker">
             <StickersPanel onCountChange={setStickerCount} />
+          </AdminErrorBoundary>
+        </Tabs.Content>
+
+        <Tabs.Content value="poses" className="focus:outline-none">
+          <AdminErrorBoundary sectionName="Quản lý Pose">
+            <PosesPanel />
           </AdminErrorBoundary>
         </Tabs.Content>
       </Tabs.Root>

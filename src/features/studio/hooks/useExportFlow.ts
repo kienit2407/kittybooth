@@ -187,14 +187,22 @@ export function useExportFlow({
     }
   }, [filename, qrState.kind, sourceBlob]);
 
-  const copyQrLink = useCallback(async () => {
-    if (qrState.kind !== "ready") return;
+  const copyQrLink = useCallback(async (): Promise<boolean> => {
+    if (qrState.kind !== "ready") return false;
+    const url = qrState.data.url;
+    let ok = false;
     try {
-      await navigator.clipboard.writeText(qrState.data.url);
-      kittyToast.success({ id: "qr-link-copied", title: "Đã sao chép đường link ảnh 24h" });
+      await navigator.clipboard.writeText(url);
+      ok = true;
     } catch {
+      ok = legacyCopy(url);
+    }
+    if (ok) {
+      kittyToast.success({ id: "qr-link-copied", title: "Đã sao chép đường link ảnh 24h" });
+    } else {
       kittyToast.info({ id: "qr-link-manual", title: "Hãy nhấn giữ đường link để sao chép" });
     }
+    return ok;
   }, [qrState]);
 
   return {
@@ -215,4 +223,21 @@ export function useExportFlow({
     generateQr,
     copyQrLink,
   };
+}
+
+/** Fallback when the async Clipboard API is blocked (insecure origin / permissions). */
+function legacyCopy(text: string): boolean {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:-1000px;opacity:0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return ok;
+  } catch {
+    return false;
+  }
 }

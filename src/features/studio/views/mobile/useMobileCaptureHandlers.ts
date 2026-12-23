@@ -96,7 +96,7 @@ export function useMobileCaptureHandlers(camera: UseCameraCaptureResult) {
       kittyToast.warning({
         id: "upload-shot-partial",
         title: `Đã thêm ${added} ảnh • bỏ qua ${skippedOverflow} ảnh dư`,
-        description: "Các ô chụp đã đầy. Xóa bớt hoặc bật Shoot Extra để thêm.",
+        description: "Các ô chụp đã đầy. Xóa bớt hoặc bật Chụp thêm 2 tấm.",
       });
     } else if (added > 0) {
       kittyToast.success({
@@ -111,7 +111,7 @@ export function useMobileCaptureHandlers(camera: UseCameraCaptureResult) {
       kittyToast.info({
         id: "upload-shot-full",
         title: "Tất cả các ô ảnh đã đầy",
-        description: "Hãy chọn chụp lại / xóa một ô hoặc bật Shoot Extra.",
+        description: "Hãy chọn chụp lại / xóa một ô hoặc bật Chụp thêm 2 tấm.",
       });
     }
   }, []);

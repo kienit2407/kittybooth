@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { KittyDialog } from "@/components/ui/KittyDialog";
 import { kittyToast } from "@/components/ui/KittyToast";
@@ -15,6 +16,7 @@ import { useEditorStore } from "../../hooks/useEditorStore";
 import { useExportFlow } from "../../hooks/useExportFlow";
 import { usePrintBake } from "../../hooks/usePrintBake";
 import { useStudioStore } from "../../hooks/useStudioStore";
+import { DesktopPreviewTabs } from "./DesktopPreviewTabs";
 import { PrintExportActions } from "../mobile/PrintExportActions";
 import { PrintRevealStage } from "../mobile/PrintRevealStage";
 
@@ -106,17 +108,45 @@ export function DesktopExportDialog({
         }
         className="w-[min(840px,calc(100vw-48px))]"
       >
-        <div className="grid grid-cols-2 items-center gap-6">
+        <div className="grid grid-cols-2 items-stretch gap-6">
           <div className="space-y-3 [--kb-print-height:clamp(200px,44dvh,460px)]">
-            <PrintRevealStage
-              previewUrl={bake.previewUrl}
-              rendering={bake.rendering}
-              errorMessage={bake.bakeError}
-              revealed={revealed}
-              onRetry={bake.retryBake}
-              onRevealComplete={() => setRevealed(true)}
-              onSkipReveal={() => setRevealed(true)}
+            <DesktopPreviewTabs
+              storyOpen={storyOpen}
+              disabled={!bake.rendered || bake.rendering}
+              onChange={setStoryOpen}
             />
+            <div hidden={storyOpen}>
+              <PrintRevealStage
+                previewUrl={bake.previewUrl}
+                rendering={bake.rendering}
+                errorMessage={bake.bakeError}
+                revealed={revealed}
+                onRetry={bake.retryBake}
+                onRevealComplete={() => setRevealed(true)}
+                onSkipReveal={() => setRevealed(true)}
+              />
+            </div>
+            {storyOpen && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.22 }}
+                className="flex justify-center rounded-[var(--kb-radius-card)] bg-[var(--kb-paper-grid)] p-4"
+              >
+                <div className="relative aspect-[9/16] h-[clamp(300px,52dvh,500px)] overflow-hidden rounded-[var(--kb-radius-tile)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] shadow-[var(--kb-shadow-soft)]">
+                  {exportFlow.generatingStory || !exportFlow.storyPreviewUrl ? (
+                    <div className="kb-skeleton h-full w-full" />
+                  ) : (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={exportFlow.storyPreviewUrl}
+                      alt="Xem trước ảnh Story 9:16"
+                      className="h-full w-full object-contain"
+                    />
+                  )}
+                </div>
+              </motion.div>
+            )}
             {bake.savedToGallery && (
               <p className="text-center text-xs font-extrabold text-[var(--kb-mint-deep)]">
                 Đã lưu trong mục “Ảnh đã chụp”
@@ -124,9 +154,10 @@ export function DesktopExportDialog({
             )}
           </div>
 
-          <div className="space-y-4">
-            {storyOpen && (
+          <div className="flex flex-col">
+            {storyOpen ? (
               <StoryExportPanel
+                hidePreview
                 mode={exportFlow.storyMode}
                 pastelColor={exportFlow.storyPastelColor}
                 previewUrl={exportFlow.storyPreviewUrl}
@@ -136,22 +167,24 @@ export function DesktopExportDialog({
                 onChangePastelColor={exportFlow.setStoryPastelColor}
                 onDownloadStory={() => void exportFlow.downloadStory()}
                 onShareStory={() => void exportFlow.shareStory()}
+                onBack={() => setStoryOpen(false)}
+              />
+            ) : (
+              <PrintExportActions
+                fill
+                ready={Boolean(bake.rendered && !bake.rendering)}
+                storyOpen={storyOpen}
+                sharing={exportFlow.sharing}
+                recordedClip={recordedClip}
+                onDownloadHd={exportFlow.downloadHd}
+                onToggleStory={() => setStoryOpen((v) => !v)}
+                onShareHd={() => void exportFlow.shareHd()}
+                onOpenQr={handleOpenQr}
+                onDownloadVideo={exportFlow.downloadVideo}
+                onCloseSheet={() => handleOpenChange(false)}
+                onNewSession={handleNewSession}
               />
             )}
-
-            <PrintExportActions
-              ready={Boolean(bake.rendered && !bake.rendering)}
-              storyOpen={storyOpen}
-              sharing={exportFlow.sharing}
-              recordedClip={recordedClip}
-              onDownloadHd={exportFlow.downloadHd}
-              onToggleStory={() => setStoryOpen((v) => !v)}
-              onShareHd={() => void exportFlow.shareHd()}
-              onOpenQr={handleOpenQr}
-              onDownloadVideo={exportFlow.downloadVideo}
-              onCloseSheet={() => handleOpenChange(false)}
-              onNewSession={handleNewSession}
-            />
           </div>
         </div>
       </KittyDialog>

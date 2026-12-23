@@ -36,7 +36,7 @@ export function deleteEditorLayerWithUndo(
   state.removeStickerLayer(id);
   kittyToast.info({
     id: `undo-del-${id}`,
-    title: `Đã xóa sticker "${target.name}"`,
+    title: `Đã xóa nhãn dán "${target.name}"`,
     duration: 5000,
     action: {
       label: "Hoàn tác",

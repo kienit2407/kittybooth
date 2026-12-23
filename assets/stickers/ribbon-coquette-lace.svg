@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" fill="none">
+  <!-- Die-cut sticker halo -->
+  <g fill="#fffdfa" stroke="#fffdfa" stroke-width="16" stroke-linejoin="round">
+    <path d="M84 54 C54 20 18 28 24 58 C28 78 60 78 84 66 Z"/>
+    <path d="M96 54 C126 20 162 28 156 58 C152 78 120 78 96 66 Z"/>
+    <path d="M78 68 C64 96 54 124 44 142 L62 134 L72 144 C78 120 84 96 88 70 Z"/>
+    <path d="M102 68 C116 96 126 124 136 142 L118 134 L108 144 C102 120 96 96 92 70 Z"/>
+  </g>
+  <!-- Long flowing coquette tails -->
+  <path d="M78 68 C64 96 54 124 44 142 L60 132 L70 144 C78 118 84 94 88 70 Z" fill="#ffc4d0" stroke="#352824" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M102 68 C116 96 126 124 136 142 L120 132 L110 144 C102 118 96 94 92 70 Z" fill="#ffc4d0" stroke="#352824" stroke-width="4.2" stroke-linejoin="round"/>
+  <!-- Bow loops -->
+  <path d="M84 54 C54 20 18 28 24 58 C28 78 60 78 84 66 Z" fill="#ffc4d0" stroke="#352824" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M96 54 C126 20 162 28 156 58 C152 78 120 78 96 66 Z" fill="#ffc4d0" stroke="#352824" stroke-width="4.2" stroke-linejoin="round"/>
+  <!-- Lace inner loops -->
+  <path d="M52 50 C60 54 70 57 78 60 M128 50 C120 54 110 57 102 60" stroke="#ee6c7f" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Knot -->
+  <ellipse cx="90" cy="60" rx="13" ry="12" fill="#ffe5e9" stroke="#352824" stroke-width="4.2"/>
+</svg>

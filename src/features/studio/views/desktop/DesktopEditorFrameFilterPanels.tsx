@@ -6,11 +6,15 @@ import { SearchCatalogIcon } from "@/components/icons/SearchCatalogIcon";
 import { KittyButton } from "@/components/ui/KittyButton";
 import { KittyMascot } from "@/components/ui/KittyMascot";
 import { cn } from "@/lib/utils";
+import { FRAME_LAYOUT_CHIPS } from "../../core/editor-ink";
 import {
   isBasicFrameCategory,
   type BasicFrameBackground,
 } from "../../core/editor-types";
-import type { StudioFrame } from "../../core/studio-types";
+import {
+  stripFrameCategoryPrefix,
+  type StudioFrame,
+} from "../../core/studio-types";
 import type { UseStudioCatalogResult } from "../../hooks/useStudioCatalog";
 import { BasicColorPickerSection } from "../mobile/BasicColorPickerSection";
 
@@ -50,15 +54,39 @@ export function DesktopFramePanel({
         />
       </div>
 
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Lọc theo khổ ảnh">
+        <span className="pr-0.5 text-[11px] font-black text-[var(--kb-ink-soft)]">Khổ ảnh:</span>
+        {FRAME_LAYOUT_CHIPS.map((chip) => {
+          const active = catalog.selectedLayoutPreset === chip.id;
+          return (
+            <button
+              key={chip.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => catalog.setSelectedLayoutPreset(chip.id)}
+              className={cn(
+                "min-h-9 cursor-pointer rounded-[var(--kb-radius-pill)] border px-2.5 text-xs font-extrabold transition-colors",
+                active
+                  ? "border-[var(--kb-butter-deep)] bg-[var(--kb-butter)] text-[var(--kb-ink-deep)] shadow-[0_2px_0_var(--kb-butter-deep)]"
+                  : "border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] text-[var(--kb-ink)] hover:bg-[var(--kb-paper-grid)]",
+              )}
+            >
+              {chip.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Lọc theo danh mục">
         <button
           type="button"
+          aria-pressed={catalog.selectedCategory === "all"}
           onClick={() => catalog.setSelectedCategory("all")}
           className={cn(
-            "min-h-11 cursor-pointer rounded-[var(--kb-radius-control)] border px-3 text-xs font-extrabold",
+            "min-h-9 cursor-pointer rounded-[var(--kb-radius-pill)] border px-3 text-xs font-extrabold",
             catalog.selectedCategory === "all"
-              ? "border-[var(--kb-butter)] bg-[var(--kb-butter)] text-[var(--kb-butter-fg)]"
-              : "border-[var(--kb-ink-line)] bg-[var(--kb-paper)] text-[var(--kb-ink-soft)]",
+              ? "border-[var(--kb-strawberry-deep)] bg-[var(--kb-strawberry)] text-[var(--kb-strawberry-fg)]"
+              : "border-[var(--kb-ink-line)] bg-[var(--kb-paper)] text-[var(--kb-ink-soft)] hover:text-[var(--kb-ink-deep)]",
           )}
         >
           Tất cả
@@ -67,15 +95,16 @@ export function DesktopFramePanel({
           <button
             key={cat.id}
             type="button"
+            aria-pressed={catalog.selectedCategory === cat.slug}
             onClick={() => catalog.setSelectedCategory(cat.slug)}
             className={cn(
-              "min-h-11 cursor-pointer rounded-[var(--kb-radius-control)] border px-3 text-xs font-extrabold",
+              "min-h-9 cursor-pointer rounded-[var(--kb-radius-pill)] border px-3 text-xs font-extrabold",
               catalog.selectedCategory === cat.slug
-                ? "border-[var(--kb-butter)] bg-[var(--kb-butter)] text-[var(--kb-butter-fg)]"
-                : "border-[var(--kb-ink-line)] bg-[var(--kb-paper)] text-[var(--kb-ink-soft)]",
+                ? "border-[var(--kb-strawberry-deep)] bg-[var(--kb-strawberry)] text-[var(--kb-strawberry-fg)]"
+                : "border-[var(--kb-ink-line)] bg-[var(--kb-paper)] text-[var(--kb-ink-soft)] hover:text-[var(--kb-ink-deep)]",
             )}
           >
-            {cat.name}
+            {stripFrameCategoryPrefix(cat.name)}
           </button>
         ))}
       </div>

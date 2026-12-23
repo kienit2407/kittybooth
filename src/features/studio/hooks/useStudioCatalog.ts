@@ -7,7 +7,18 @@ import {
   fetchStudioFrameById,
   fetchStudioFrames,
 } from "../core/catalog-client";
-import type { StudioCategory, StudioFrame } from "../core/studio-types";
+import {
+  buildStudioDeepLinkKey,
+  EMPTY_STUDIO_DEEP_LINK,
+  hasStudioDeepLink,
+  resolveStudioDeepLink,
+  type StudioDeepLinkParams,
+} from "../core/studio-deeplink";
+import type {
+  FrameLayoutFilterPreset,
+  StudioCategory,
+  StudioFrame,
+} from "../core/studio-types";
 import { useStudioStore } from "./useStudioStore";
 
 const PAGE_SIZE = 36;
@@ -17,12 +28,14 @@ export interface UseStudioCatalogResult {
   frames: readonly StudioFrame[];
   totalFrames: number;
   selectedCategory: string;
+  selectedLayoutPreset: FrameLayoutFilterPreset;
   searchQuery: string;
   loading: boolean;
   loadingMore: boolean;
   hasMore: boolean;
   error: string | null;
   setSelectedCategory: (slug: string) => void;
+  setSelectedLayoutPreset: (preset: FrameLayoutFilterPreset) => void;
   setSearchQuery: (query: string) => void;
   loadMore: () => void;
   resetFilters: () => void;
@@ -30,14 +43,23 @@ export interface UseStudioCatalogResult {
 }
 
 export function useStudioCatalog(
-  initialFrameId?: number | null,
+  initialDeepLink?: StudioDeepLinkParams | null,
 ): UseStudioCatalogResult {
+  const deepLink = initialDeepLink ?? EMPTY_STUDIO_DEEP_LINK;
+  const deepLinkKey = buildStudioDeepLinkKey(deepLink);
+  const resolvedDeepLink = resolveStudioDeepLink(deepLink);
+  const initialFrameId = deepLink.frameId;
+
   const [categories, setCategories] = useState<readonly StudioCategory[]>([]);
   const [frames, setFrames] = useState<readonly StudioFrame[]>([]);
   const [totalFrames, setTotalFrames] = useState(0);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [selectedCategory, setSelectedCategory] = useState(
+    resolvedDeepLink.catalogCategory,
+  );
+  const [selectedLayoutPreset, setSelectedLayoutPreset] =
+    useState<FrameLayoutFilterPreset>(resolvedDeepLink.catalogLayoutPreset);
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
   const [loading, setLoading] = useState(true);
@@ -45,8 +67,8 @@ export function useStudioCatalog(
   const [error, setError] = useState<string | null>(null);
   const [reloadNonce, setReloadNonce] = useState(0);
 
-
   const loadMoreControllerRef = useRef<AbortController | null>(null);
+  const autoSelectedKeyRef = useRef<string | null>(null);
   const setActiveFrame = useStudioStore((s) => s.setActiveFrame);
   const hasValidInitialFrameId = Boolean(
     initialFrameId && Number.isInteger(initialFrameId),
@@ -57,6 +79,37 @@ export function useStudioCatalog(
       loadMoreControllerRef.current?.abort();
     };
   }, []);
+
+  // Apply `/studio?layout=...&mode=...` deep-link strictly once per unique URL key
+  useEffect(() => {
+    if (!hasStudioDeepLink(deepLink)) return;
+    const state = useStudioStore.getState();
+    if (state.bootstrappedDeepLinkKey === deepLinkKey) return;
+
+    state.applyDeepLink(deepLink, deepLinkKey);
+    setSelectedCategory(resolvedDeepLink.catalogCategory);
+    setSelectedLayoutPreset(resolvedDeepLink.catalogLayoutPreset);
+    autoSelectedKeyRef.current = null;
+
+    if (deepLink.mode === "idol") {
+      kittyToast.info({
+        id: "deeplink-idol",
+        title: "Chế độ chụp cùng Idol",
+        description: "Đã bật hướng dẫn tạo dáng và chọn sẵn khung Idol.",
+      });
+    } else if (deepLink.mode === "mix") {
+      kittyToast.info({
+        id: "deeplink-mix",
+        title: "Chế độ Mix Mode sẵn sàng",
+        description: "Chụp dư 6 tấm hoặc bấm vào từng ô để tải ảnh có sẵn từ máy.",
+      });
+    }
+  }, [
+    deepLink,
+    deepLinkKey,
+    resolvedDeepLink.catalogCategory,
+    resolvedDeepLink.catalogLayoutPreset,
+  ]);
 
   useEffect(() => {
     const id = window.setTimeout(() => setDebouncedQuery(searchQuery.trim()), 280);
@@ -90,13 +143,21 @@ export function useStudioCatalog(
         if (frame) {
           setActiveFrame(frame, true);
         } else {
-          kittyToast.warning({ id:"frame-missing", title:"Khung này không còn trong kho", description:"Bạn có thể chọn khung khác hoặc chụp tự do." });
+          kittyToast.warning({
+            id: "frame-missing",
+            title: "Khung này không còn trong kho",
+            description: "Bạn có thể chọn khung khác hoặc chụp tự do.",
+          });
         }
       })
       .catch(() => {
         if (controller.signal.aborted) return;
         useStudioStore.getState().markFrameBootstrapped(initialFrameId);
-        kittyToast.error({ id:"frame-error", title:"Chưa tải được khung", description:"Kiểm tra kết nối và chọn lại khung." });
+        kittyToast.error({
+          id: "frame-error",
+          title: "Chưa tải được khung",
+          description: "Kiểm tra kết nối và chọn lại khung.",
+        });
       });
     return () => controller.abort();
   }, [hasValidInitialFrameId, initialFrameId, setActiveFrame]);
@@ -111,6 +172,7 @@ export function useStudioCatalog(
 
     fetchStudioFrames({
       category: selectedCategory,
+      preset: selectedLayoutPreset,
       q: debouncedQuery,
       page: 1,
       limit: PAGE_SIZE,
@@ -124,6 +186,17 @@ export function useStudioCatalog(
         setPage(result.page);
         setHasMore(result.hasMore);
 
+        // For `?mode=idol`, auto-activate the first Idol frame once so Ghost Overlay is immediately ready
+        if (
+          resolvedDeepLink.autoSelectFirstCategoryFrame &&
+          selectedCategory === resolvedDeepLink.catalogCategory &&
+          autoSelectedKeyRef.current !== deepLinkKey &&
+          result.items.length > 0 &&
+          !useStudioStore.getState().activeFrame
+        ) {
+          autoSelectedKeyRef.current = deepLinkKey;
+          setActiveFrame(result.items[0]!, true);
+        }
       })
       .catch((err) => {
         if (controller.signal.aborted) return;
@@ -138,10 +211,12 @@ export function useStudioCatalog(
     return () => controller.abort();
   }, [
     debouncedQuery,
-    hasValidInitialFrameId,
-    initialFrameId,
+    deepLinkKey,
     reloadNonce,
+    resolvedDeepLink.autoSelectFirstCategoryFrame,
+    resolvedDeepLink.catalogCategory,
     selectedCategory,
+    selectedLayoutPreset,
     setActiveFrame,
   ]);
 
@@ -154,6 +229,7 @@ export function useStudioCatalog(
 
     fetchStudioFrames({
       category: selectedCategory,
+      preset: selectedLayoutPreset,
       q: debouncedQuery,
       page: page + 1,
       limit: PAGE_SIZE,
@@ -183,10 +259,19 @@ export function useStudioCatalog(
       .finally(() => {
         if (!controller.signal.aborted) setLoadingMore(false);
       });
-  }, [debouncedQuery, hasMore, loading, loadingMore, page, selectedCategory]);
+  }, [
+    debouncedQuery,
+    hasMore,
+    loading,
+    loadingMore,
+    page,
+    selectedCategory,
+    selectedLayoutPreset,
+  ]);
 
   const resetFilters = useCallback(() => {
     setSelectedCategory("all");
+    setSelectedLayoutPreset("all");
     setSearchQuery("");
     setDebouncedQuery("");
   }, []);
@@ -200,12 +285,14 @@ export function useStudioCatalog(
     frames,
     totalFrames,
     selectedCategory,
+    selectedLayoutPreset,
     searchQuery,
     loading,
     loadingMore,
     hasMore,
     error,
     setSelectedCategory,
+    setSelectedLayoutPreset,
     setSearchQuery,
     loadMore,
     resetFilters,

@@ -10,6 +10,7 @@ import { EditorStickerTabIcon } from "@/components/icons/EditorStickerTabIcon";
 import { EditorTextTabIcon } from "@/components/icons/EditorTextTabIcon";
 import { COLOR_FILTER_PRESETS } from "../../core/color-filters";
 import type { EditorToolTab } from "../../core/editor-types";
+import type { StudioDeepLinkParams } from "../../core/studio-deeplink";
 import type { StudioFrame } from "../../core/studio-types";
 import { useEditorAssets } from "../../hooks/useEditorAssets";
 import { useEditorStore } from "../../hooks/useEditorStore";
@@ -24,27 +25,28 @@ import { DesktopExportDialog } from "./DesktopExportDialog";
 const TABS: ReadonlyArray<{
   id: EditorToolTab;
   label: string;
+  colorVar: string;
   Icon: typeof EditorFrameTabIcon;
 }> = [
-  { id: "frame", label: "Khung", Icon: EditorFrameTabIcon },
-  { id: "slots", label: "Ô ảnh", Icon: EditorSlotsTabIcon },
-  { id: "filter", label: "Bộ lọc", Icon: EditorFilterTabIcon },
-  { id: "text", label: "Chữ", Icon: EditorTextTabIcon },
-  { id: "sticker", label: "Nhãn", Icon: EditorStickerTabIcon },
-  { id: "date", label: "Ngày", Icon: EditorDateTabIcon },
+  { id: "frame", label: "Khung", colorVar: "var(--kb-strawberry)", Icon: EditorFrameTabIcon },
+  { id: "slots", label: "Ô ảnh", colorVar: "var(--kb-peach-deep)", Icon: EditorSlotsTabIcon },
+  { id: "filter", label: "Bộ lọc", colorVar: "var(--kb-mint)", Icon: EditorFilterTabIcon },
+  { id: "text", label: "Chữ", colorVar: "var(--kb-sky)", Icon: EditorTextTabIcon },
+  { id: "sticker", label: "Nhãn", colorVar: "var(--kb-lavender)", Icon: EditorStickerTabIcon },
+  { id: "date", label: "Ngày", colorVar: "var(--kb-butter-deep)", Icon: EditorDateTabIcon },
 ];
 
 export function DesktopEditorView({
-  initialFrameId,
+  initialDeepLink,
 }: {
-  initialFrameId?: number | null;
+  initialDeepLink?: StudioDeepLinkParams | null;
 }) {
   const [activeTab, setActiveTab] = useState<EditorToolTab>("frame");
   const [exportOpen, setExportOpen] = useState(false);
 
   const studio = useStudioStore();
   const editor = useEditorStore();
-  const catalog = useStudioCatalog(initialFrameId);
+  const catalog = useStudioCatalog(initialDeepLink);
   const stickerCatalog = useStickerCatalog();
 
   const assets = useEditorAssets({
@@ -62,6 +64,17 @@ export function DesktopEditorView({
       syncSlotsWithShots(slotCount, studio.shots);
     }
   }, [slotCount, studio.shots, syncSlotsWithShots]);
+
+  // Auto-sync right tool panel when user clicks a text, sticker, or date stamp directly on stage
+  useEffect(() => {
+    if (editor.selectedTarget?.kind === "text") {
+      setActiveTab("text");
+    } else if (editor.selectedTarget?.kind === "sticker") {
+      setActiveTab("sticker");
+    } else if (editor.selectedTarget?.kind === "date") {
+      setActiveTab("date");
+    }
+  }, [editor.selectedTarget]);
 
   // Desktop keyboard shortcut: Esc clears selection when no dialog/IME/input is active
   useEffect(() => {
@@ -140,16 +153,23 @@ export function DesktopEditorView({
             aria-label="Công cụ chỉnh ảnh"
             className="kb-scroll-contain flex w-[88px] shrink-0 flex-col gap-2 overflow-y-auto border-r border-[var(--kb-ink-line)] px-2 py-4"
           >
-            {TABS.map(({ id, label, Icon }) => (
-              <Tabs.Trigger
-                key={id}
-                value={id}
-                className="group flex min-h-16 shrink-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-[var(--kb-radius-control)] text-[13px] font-extrabold transition-colors hover:bg-[var(--kb-paper-grid)] data-[state=active]:bg-[var(--kb-butter)] data-[state=active]:text-[var(--kb-butter-fg)] data-[state=active]:shadow-[0_3px_0_var(--kb-butter-deep)]"
-              >
-                <Icon className="size-6" />
-                {label}
-              </Tabs.Trigger>
-            ))}
+            {TABS.map(({ id, label, colorVar, Icon }) => {
+              const isActive = activeTab === id;
+              return (
+                <Tabs.Trigger
+                  key={id}
+                  value={id}
+                  style={{
+                    ["--ni-main" as string]: isActive ? "var(--kb-ink-deep)" : colorVar,
+                    ["--ni-cut" as string]: isActive ? "var(--kb-butter)" : "var(--kb-surface-studio-panel)",
+                  }}
+                  className="group flex min-h-16 shrink-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-[var(--kb-radius-control)] text-[13px] font-extrabold transition-all hover:bg-[var(--kb-paper-grid)] active:translate-y-[2px] data-[state=active]:bg-[var(--kb-butter)] data-[state=active]:text-[var(--kb-butter-fg)] data-[state=active]:shadow-[0_3px_0_var(--kb-butter-deep)]"
+                >
+                  <Icon className="size-6" />
+                  {label}
+                </Tabs.Trigger>
+              );
+            })}
           </Tabs.List>
           <Tabs.Content key={activeTab} value={activeTab} className="kb-scroll-contain min-w-0 flex-1 overflow-y-auto p-5">
             <DesktopEditorTools

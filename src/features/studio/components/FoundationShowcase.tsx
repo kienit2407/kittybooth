@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { AdminShieldNavIcon } from "@/components/icons/AdminShieldNavIcon";
 import { GalleryAlbumNavIcon } from "@/components/icons/GalleryAlbumNavIcon";
 import { StudioCameraNavIcon } from "@/components/icons/StudioCameraNavIcon";
 import { KittyButton } from "@/components/ui/KittyButton";
@@ -44,16 +43,6 @@ export function FoundationShowcase() {
             className="inline-flex min-h-10 items-center rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] px-3.5 text-sm font-extrabold text-[var(--kb-ink)] transition-colors hover:bg-[var(--kb-paper-grid)]"
           >
             Xem trang 404
-          </Link>
-          <Link
-            href="/admin"
-            className="group inline-flex min-h-10 items-center gap-2 rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] px-3.5 text-sm font-extrabold text-[var(--kb-ink-deep)] shadow-[var(--kb-shadow-btn-neutral)] transition-transform active:translate-y-[2px]"
-          >
-            <AdminShieldNavIcon
-              className="h-5 w-5"
-              style={{ ["--ni-main" as string]: "var(--kb-lavender)" }}
-            />
-            <span>Quản trị</span>
           </Link>
         </nav>
       </header>

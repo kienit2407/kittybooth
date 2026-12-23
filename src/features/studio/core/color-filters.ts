@@ -36,7 +36,7 @@ export const COLOR_FILTER_PRESETS: readonly ColorFilterPreset[] = [
   },
   {
     id: "pastel-peach",
-    label: "Pastel Peach",
+    label: "Sữa đào",
     tag: "Hàn Quốc",
     swatch: "#FFD6C4",
     brightness: 1.08,
@@ -49,7 +49,7 @@ export const COLOR_FILTER_PRESETS: readonly ColorFilterPreset[] = [
   },
   {
     id: "milk-tea",
-    label: "Milk Tea",
+    label: "Trà sữa",
     tag: "Ấm dịu",
     swatch: "#E6CDB2",
     brightness: 1.04,
@@ -62,7 +62,7 @@ export const COLOR_FILTER_PRESETS: readonly ColorFilterPreset[] = [
   },
   {
     id: "fuji-film",
-    label: "Fuji Film",
+    label: "Phim màu",
     tag: "Máy phim",
     swatch: "#CBE3D7",
     brightness: 1.03,
@@ -75,7 +75,7 @@ export const COLOR_FILTER_PRESETS: readonly ColorFilterPreset[] = [
   },
   {
     id: "vintage-90s",
-    label: "Vintage 90s",
+    label: "Cổ điển 90s",
     tag: "Hoài niệm",
     swatch: "#DEC39E",
     brightness: 1.02,
@@ -88,7 +88,7 @@ export const COLOR_FILTER_PRESETS: readonly ColorFilterPreset[] = [
   },
   {
     id: "cool-tone",
-    label: "Cool Tone",
+    label: "Tông lạnh",
     tag: "Trong trẻo",
     swatch: "#CFE3FA",
     brightness: 1.06,
@@ -101,7 +101,7 @@ export const COLOR_FILTER_PRESETS: readonly ColorFilterPreset[] = [
   },
   {
     id: "rosy-glow",
-    label: "Rosy Glow",
+    label: "Hồng phấn",
     tag: "Hồng hào",
     swatch: "#FCC8D5",
     brightness: 1.08,
@@ -114,7 +114,7 @@ export const COLOR_FILTER_PRESETS: readonly ColorFilterPreset[] = [
   },
   {
     id: "creamy-latte",
-    label: "Creamy Latte",
+    label: "Cà phê sữa",
     tag: "Kem mịn",
     swatch: "#F1DFC6",
     brightness: 1.09,
@@ -127,7 +127,7 @@ export const COLOR_FILTER_PRESETS: readonly ColorFilterPreset[] = [
   },
   {
     id: "seoul-clean",
-    label: "Seoul Clean",
+    label: "Phim Seoul",
     tag: "Sáng da",
     swatch: "#F6F0EC",
     brightness: 1.11,
@@ -140,7 +140,7 @@ export const COLOR_FILTER_PRESETS: readonly ColorFilterPreset[] = [
   },
   {
     id: "sakura-soft",
-    label: "Sakura Soft",
+    label: "Hoa anh đào",
     tag: "Ngọt ngào",
     swatch: "#FBD6E3",
     brightness: 1.09,
@@ -153,8 +153,8 @@ export const COLOR_FILTER_PRESETS: readonly ColorFilterPreset[] = [
   },
   {
     id: "kodak-gold",
-    label: "Kodak Gold",
-    tag: "Nắng vàng",
+    label: "Nắng vàng",
+    tag: "Ấm áp",
     swatch: "#F3D082",
     brightness: 1.05,
     contrast: 1.1,
@@ -166,7 +166,7 @@ export const COLOR_FILTER_PRESETS: readonly ColorFilterPreset[] = [
   },
   {
     id: "matcha-mist",
-    label: "Matcha Mist",
+    label: "Trà xanh",
     tag: "Nhật Bản",
     swatch: "#CDE3C8",
     brightness: 1.04,
@@ -179,8 +179,8 @@ export const COLOR_FILTER_PRESETS: readonly ColorFilterPreset[] = [
   },
   {
     id: "butter-cream",
-    label: "Butter Cream",
-    tag: "Pastel",
+    label: "Kem bơ",
+    tag: "Ngọt dịu",
     swatch: "#F9E7A6",
     brightness: 1.08,
     contrast: 0.95,
@@ -192,8 +192,8 @@ export const COLOR_FILTER_PRESETS: readonly ColorFilterPreset[] = [
   },
   {
     id: "classic-bw",
-    label: "Classic B&W",
-    tag: "Đen trắng",
+    label: "Đen trắng",
+    tag: "Kinh điển",
     swatch: "#5A5350",
     brightness: 1.04,
     contrast: 1.18,

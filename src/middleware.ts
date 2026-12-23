@@ -26,7 +26,10 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  if (pathname.startsWith("/api/v1/admin")) {
+  if (
+    pathname.startsWith("/api/v1/admin") ||
+    pathname.startsWith("/api/admin")
+  ) {
     return NextResponse.json(
       {
         error: "UNAUTHORIZED",
@@ -42,5 +45,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/api/v1/admin/:path*"],
+  matcher: ["/admin/:path*", "/api/v1/admin/:path*", "/api/admin/:path*"],
 };

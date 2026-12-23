@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <!-- Die-cut sticker halo -->
+  <g fill="#fffdfa" stroke="#fffdfa" stroke-width="16" stroke-linejoin="round">
+    <path d="M96 22 C54 22 26 52 28 90 C30 124 60 144 96 140 C114 138 128 126 136 112 C110 118 86 104 82 80 C78 58 90 36 110 26 C105 23 101 22 96 22 Z"/>
+    <path d="M116 44 L120 56 L132 60 L120 64 L116 76 L112 64 L100 60 L112 56 Z"/>
+  </g>
+  <!-- Moon body -->
+  <path d="M96 22 C54 22 26 52 28 90 C30 124 60 144 96 140 C114 138 128 126 136 112 C110 118 86 104 82 80 C78 58 90 36 110 26 C105 23 101 22 96 22 Z" fill="#fff0a6" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Cute smiling face on moon -->
+  <circle cx="58" cy="84" r="4" fill="#352824"/>
+  <ellipse cx="52" cy="94" rx="6" ry="3.5" fill="#ee6c7f" opacity="0.5"/>
+  <path d="M64 94 C68 99 74 99 78 94" stroke="#352824" stroke-width="3.4" stroke-linecap="round"/>
+  <!-- Sparkling stars -->
+  <path d="M116 42 L120 55 L133 59 L120 63 L116 76 L112 63 L99 59 L112 55 Z" fill="#ee6c7f" stroke="#352824" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M132 82 L134 89 L141 91 L134 93 L132 100 L130 93 L123 91 L130 89 Z" fill="#a78ee0" stroke="#352824" stroke-width="3" stroke-linejoin="round"/>
+</svg>

@@ -33,8 +33,8 @@ void main() {
   vec3 color = center.rgb;
 
   if (u_smooth > 0.001) {
-    vec2 step1 = u_texelSize * (1.6 + u_smooth * 1.4);
-    vec2 step2 = u_texelSize * (3.2 + u_smooth * 2.4);
+    vec2 step1 = u_texelSize * (1.8 + u_smooth * 2.0);
+    vec2 step2 = u_texelSize * (3.6 + u_smooth * 3.2);
     vec3 sum = color;
     float weightSum = 1.0;
 
@@ -51,30 +51,30 @@ void main() {
     for (int i = 0; i < 8; i++) {
       vec3 sampleColor = texture2D(u_image, clamp(uv + offsets[i], 0.0, 1.0)).rgb;
       float diff = length(sampleColor - color);
-      float edgeW = exp(-(diff * diff) / 0.018);
+      float edgeW = exp(-(diff * diff) / 0.022);
       sum += sampleColor * edgeW;
       weightSum += edgeW;
     }
 
     vec3 smoothed = sum / weightSum;
-    float mask = mix(0.35, 1.0, skinWeight(color));
-    color = mix(color, smoothed, u_smooth * 0.72 * mask);
+    float mask = mix(0.45, 1.0, skinWeight(color));
+    color = mix(color, smoothed, u_smooth * 0.85 * mask);
   }
 
   if (u_brighten > 0.001) {
-    float lift = u_brighten * 0.19;
+    float lift = u_brighten * 0.28;
     vec3 lifted = 1.0 - (1.0 - color) * (1.0 - lift);
-    color = mix(color, lifted, 0.85);
+    color = mix(color, lifted, 0.88);
   }
 
   if (u_rosy > 0.001) {
-    float mask = mix(0.28, 1.0, skinWeight(color));
+    float mask = mix(0.35, 1.0, skinWeight(color));
     vec3 blush = vec3(
-      min(1.0, color.r + u_rosy * 0.085 * mask),
-      min(1.0, color.g + u_rosy * 0.015 * mask),
-      min(1.0, color.b + u_rosy * 0.025 * mask)
+      min(1.0, color.r + u_rosy * 0.13 * mask),
+      min(1.0, color.g + u_rosy * 0.025 * mask),
+      min(1.0, color.b + u_rosy * 0.04 * mask)
     );
-    color = mix(color, blush, 0.9);
+    color = mix(color, blush, 0.92);
   }
 
   gl_FragColor = vec4(clamp(color, 0.0, 1.0), center.a);

@@ -11,6 +11,7 @@ const framesQuerySchema = z.object({
   q: z.string().trim().min(1).max(100).optional(),
   shape: z.enum(["square", "bigrectangle", "grid", "custom"]).optional(),
   layout: z.enum(["standard", "custom_5"]).optional(),
+  preset: z.enum(["1x4", "2x2", "2x3"]).optional(),
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(100).default(24),
 });
@@ -27,6 +28,7 @@ export async function GET(request: NextRequest) {
     q: pickParam(searchParams, "q"),
     shape: pickParam(searchParams, "shape"),
     layout: pickParam(searchParams, "layout"),
+    preset: pickParam(searchParams, "preset"),
     page: pickParam(searchParams, "page"),
     limit: pickParam(searchParams, "limit"),
   });
@@ -44,7 +46,7 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  const { category, q, shape, layout, page, limit } = parsed.data;
+  const { category, q, shape, layout, preset, page, limit } = parsed.data;
   const conditions: SQL[] = [eq(categories.isActive, true)];
 
   if (category) {
@@ -69,6 +71,18 @@ export async function GET(request: NextRequest) {
 
   if (layout) {
     conditions.push(eq(frames.layoutType, layout));
+  }
+
+  if (preset === "1x4") {
+    conditions.push(
+      sql`jsonb_array_length(${frames.slots}) = 4 AND (${frames.canvasWidth}::float / NULLIF(${frames.canvasHeight}, 0)) < 0.5`,
+    );
+  } else if (preset === "2x2") {
+    conditions.push(
+      sql`jsonb_array_length(${frames.slots}) = 4 AND (${frames.canvasWidth}::float / NULLIF(${frames.canvasHeight}, 0)) >= 0.5`,
+    );
+  } else if (preset === "2x3") {
+    conditions.push(sql`jsonb_array_length(${frames.slots}) = 6`);
   }
 
   try {

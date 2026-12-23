@@ -14,6 +14,7 @@ import {
 } from "../color-filters";
 import {
   clampSlotTransform,
+  createDefaultDateStamp,
   DEFAULT_BASIC_BG,
   EDITOR_FONT_OPTIONS,
   formatDateStamp,
@@ -105,6 +106,25 @@ test("color-filters exposes 14 presets and scales CSS filter + tint smoothly 0..
   const tintFull = getFilterTintOverlay("pastel-peach", 100);
   assert.ok(tintHalf && tintFull);
   assert.ok(tintFull.alpha > tintHalf.alpha);
+
+  // All 14 filter labels must be Vietnamese (no legacy English labels)
+  const labels = COLOR_FILTER_PRESETS.map((p) => p.label);
+  for (const forbidden of [
+    "Pastel Peach",
+    "Milk Tea",
+    "Fuji Film",
+    "Vintage 90s",
+    "Cool Tone",
+    "Rosy Glow",
+    "Creamy Latte",
+    "Classic B&W",
+  ]) {
+    assert.ok(!labels.includes(forbidden), `Filter label must be Vietnamese, found ${forbidden}`);
+  }
+  assert.ok(labels.includes("Nguyên bản"));
+  assert.ok(labels.includes("Sữa đào"));
+  assert.ok(labels.includes("Phim Seoul"));
+  assert.ok(labels.includes("Đen trắng"));
 });
 
 test("snap-math snaps to center axes and safe margins, and detects trash zone", () => {
@@ -168,11 +188,15 @@ test("hitTestSlotNormalized and convertDeltaToSlotPan account for tilted slot ro
   assert.ok(Math.abs(pan.dPanY - -0.5) < 0.001);
 });
 
-test("editor-types helpers validate Basic category, Date Stamp DD.MM.YYYY, 8 Vietnamese fonts, and clamps", () => {
+test("editor-types helpers validate Basic category, Date Stamp DD.MM.YYYY, 20 Vietnamese fonts, and clamps", () => {
   assert.equal(isBasicFrameCategory(SAMPLE_TILTED_FRAME), true);
   assert.equal(isBasicFrameCategory(null), false);
   assert.equal(formatDateStamp(new Date(2026, 0, 5)), "05.01.2026");
-  assert.equal(EDITOR_FONT_OPTIONS.length, 8);
+  const defaultStamp = createDefaultDateStamp(new Date(2026, 11, 23));
+  assert.equal(defaultStamp.backdrop, "pill");
+  assert.equal(defaultStamp.customX, null);
+  assert.equal(defaultStamp.customY, null);
+  assert.equal(EDITOR_FONT_OPTIONS.length, 20);
   assert.deepEqual(clampSlotTransform({ panX: 5, panY: -5, zoom: 10 }), {
     panX: 1,
     panY: -1,
@@ -192,6 +216,7 @@ test("renderCompositeCanvas executes strict 3-Pass order (Basic BG -> Clipped Sl
     textAlign: "left",
     textBaseline: "alphabetic",
     lineWidth: 1,
+    lineJoin: "miter",
     shadowColor: "",
     shadowBlur: 0,
     shadowOffsetX: 0,
@@ -213,6 +238,8 @@ test("renderCompositeCanvas executes strict 3-Pass order (Basic BG -> Clipped Sl
     quadraticCurveTo: () => {},
     closePath: () => {},
     fill: () => ops.push("fill"),
+    stroke: () => ops.push("stroke"),
+    strokeText: (text: string) => ops.push(`strokeText:${text}`),
     fillText: (text: string) => ops.push(`text:${text}`),
     drawImage: (src: unknown) => ops.push(`draw:${String(src)}`),
   } as unknown as CanvasRenderingContext2D;
@@ -286,9 +313,9 @@ test("renderCompositeCanvas executes strict 3-Pass order (Basic BG -> Clipped Sl
 
   assert.ok(idxShot > 0, "Shot must be drawn in Pass 1");
   assert.ok(idxFrame > idxShot, "Transparent PNG frame must draw AFTER slots (Pass 2)");
-  assert.ok(idxDate > idxFrame, "Date stamp must draw AFTER frame (Pass 3)");
-  assert.ok(idxSticker > idxDate, "Sticker (zIndex 1) draws in Pass 3");
+  assert.ok(idxSticker > idxFrame, "Sticker (zIndex 1) draws AFTER frame (Pass 3)");
   assert.ok(idxText > idxSticker, "Text (zIndex 2) draws AFTER sticker (zIndex 1)");
+  assert.ok(idxDate > idxText, "Date stamp must draw on topmost layer AFTER frame and decorations");
 });
 
 test("reconcileSlotAssignments preserves existing picks and swapSlotRecords exchanges assignments & transforms", () => {

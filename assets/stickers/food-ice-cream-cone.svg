@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <!-- Die-cut sticker halo -->
+  <g fill="#fffdfa" stroke="#fffdfa" stroke-width="16" stroke-linejoin="round">
+    <circle cx="80" cy="46" r="28"/>
+    <circle cx="80" cy="72" r="34"/>
+    <path d="M52 84 L80 144 L108 84 Z"/>
+  </g>
+  <!-- Waffle cone -->
+  <path d="M52 84 H108 L80 144 Z" fill="#f2c48d" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M62 96 L90 120 M70 86 L98 106 M96 96 L70 122" stroke="#c98e54" stroke-width="3" stroke-linecap="round"/>
+  <!-- Bottom mint scoop -->
+  <path d="M44 82 C44 60 116 60 116 82 C116 90 106 94 98 88 C92 94 84 94 80 88 C76 94 68 94 62 88 C54 94 44 90 44 82 Z" fill="#a8e6cf" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Top strawberry scoop -->
+  <circle cx="80" cy="46" r="27" fill="#ff9eb0" stroke="#352824" stroke-width="4.5"/>
+  <!-- Sprinkles & cherry -->
+  <circle cx="80" cy="18" r="9" fill="#ee6c7f" stroke="#352824" stroke-width="3.8"/>
+  <path d="M66 42 L72 46 M92 38 L88 45 M76 54 L84 54" stroke="#fff0a6" stroke-width="4" stroke-linecap="round"/>
+</svg>

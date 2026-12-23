@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <!-- Die-cut sticker halo -->
+  <g fill="#fffdfa" stroke="#fffdfa" stroke-width="16" stroke-linejoin="round">
+    <path d="M56 44 L62 20 L80 34 L98 20 L104 44 Z"/>
+    <path d="M36 74 L30 38 C29 32 36 29 40 32 L64 48 C74 45 86 45 96 48 L120 32 C124 29 131 32 130 38 L124 74 C134 88 134 114 120 128 C108 139 94 143 80 143 C66 143 52 139 40 128 C26 114 26 88 36 74 Z"/>
+  </g>
+  <!-- Cat head -->
+  <path d="M36 74 L30 38 C29 32 36 29 40 32 L64 48 C74 45 86 45 96 48 L120 32 C124 29 131 32 130 38 L124 74 C134 88 134 114 120 128 C108 139 94 143 80 143 C66 143 52 139 40 128 C26 114 26 88 36 74 Z" fill="#fffaf0" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M40 65 L38 42 L56 54 Z" fill="#ffe5e9"/>
+  <path d="M120 65 L122 42 L104 54 Z" fill="#ffe5e9"/>
+  <!-- Golden crown -->
+  <path d="M56 50 L60 24 L80 38 L100 24 L104 50 Z" fill="#f6c959" stroke="#352824" stroke-width="4.2" stroke-linejoin="round"/>
+  <circle cx="80" cy="41" r="4" fill="#ee6c7f"/>
+  <circle cx="66" cy="43" r="2.8" fill="#fffdfa"/>
+  <circle cx="94" cy="43" r="2.8" fill="#fffdfa"/>
+  <!-- Sparkly eyes -->
+  <circle cx="60" cy="92" r="5.5" fill="#352824"/>
+  <circle cx="100" cy="92" r="5.5" fill="#352824"/>
+  <circle cx="58" cy="90" r="2" fill="#fffdfa"/>
+  <circle cx="98" cy="90" r="2" fill="#fffdfa"/>
+  <ellipse cx="48" cy="104" rx="9" ry="5.5" fill="#ee6c7f" opacity="0.45"/>
+  <ellipse cx="112" cy="104" rx="9" ry="5.5" fill="#ee6c7f" opacity="0.45"/>
+  <path d="M76 100 L84 100 L80 105 Z" fill="#ee6c7f"/>
+  <path d="M71 110 C74 115 78 114 80 110 C82 114 86 115 89 110" stroke="#352824" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

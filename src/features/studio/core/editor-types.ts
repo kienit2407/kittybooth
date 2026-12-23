@@ -103,13 +103,25 @@ export type ColorFilterId =
 
 export type EditorFontId =
   | "be-vietnam-pro"
+  | "baloo-2"
   | "quicksand"
+  | "mali"
+  | "coiny"
+  | "sriracha"
   | "dancing-script"
   | "pacifico"
+  | "charm"
+  | "pattaya"
   | "patrick-hand"
+  | "pangolin"
+  | "amatic-sc"
   | "playfair-display"
+  | "fraunces"
   | "vt323"
-  | "bangers";
+  | "bangers"
+  | "bungee"
+  | "chakra-petch"
+  | "jetbrains-mono";
 
 export interface EditorFontOption {
   readonly id: EditorFontId;
@@ -130,12 +142,44 @@ export const EDITOR_FONT_OPTIONS: readonly EditorFontOption[] = [
     sample: "Xinh xắn",
   },
   {
+    id: "baloo-2",
+    label: "Baloo 2",
+    cssVar: "--font-baloo-2",
+    fallbackFamily: "sans-serif",
+    weight: 700,
+    sample: "Mũm mĩm",
+  },
+  {
     id: "quicksand",
     label: "Quicksand",
     cssVar: "--font-quicksand",
     fallbackFamily: "sans-serif",
     weight: 700,
     sample: "Dễ thương",
+  },
+  {
+    id: "mali",
+    label: "Mali",
+    cssVar: "--font-mali",
+    fallbackFamily: "cursive",
+    weight: 600,
+    sample: "Bầu bĩnh",
+  },
+  {
+    id: "coiny",
+    label: "Coiny",
+    cssVar: "--font-coiny",
+    fallbackFamily: "sans-serif",
+    weight: 400,
+    sample: "Bong bóng",
+  },
+  {
+    id: "sriracha",
+    label: "Sriracha",
+    cssVar: "--font-sriracha",
+    fallbackFamily: "cursive",
+    weight: 400,
+    sample: "Tươi tắn",
   },
   {
     id: "dancing-script",
@@ -154,6 +198,22 @@ export const EDITOR_FONT_OPTIONS: readonly EditorFontOption[] = [
     sample: "Ngọt ngào",
   },
   {
+    id: "charm",
+    label: "Charm",
+    cssVar: "--font-charm",
+    fallbackFamily: "cursive",
+    weight: 700,
+    sample: "Dịu dàng",
+  },
+  {
+    id: "pattaya",
+    label: "Pattaya",
+    cssVar: "--font-pattaya",
+    fallbackFamily: "cursive",
+    weight: 400,
+    sample: "Mềm mại",
+  },
+  {
     id: "patrick-hand",
     label: "Patrick Hand",
     cssVar: "--font-patrick-hand",
@@ -162,12 +222,36 @@ export const EDITOR_FONT_OPTIONS: readonly EditorFontOption[] = [
     sample: "Ghi chú",
   },
   {
+    id: "pangolin",
+    label: "Pangolin",
+    cssVar: "--font-pangolin",
+    fallbackFamily: "cursive",
+    weight: 400,
+    sample: "Nhật ký",
+  },
+  {
+    id: "amatic-sc",
+    label: "Amatic SC",
+    cssVar: "--font-amatic-sc",
+    fallbackFamily: "cursive",
+    weight: 700,
+    sample: "INDIE XINH",
+  },
+  {
     id: "playfair-display",
     label: "Playfair Display",
     cssVar: "--font-playfair-display",
     fallbackFamily: "serif",
     weight: 700,
     sample: "Thanh lịch",
+  },
+  {
+    id: "fraunces",
+    label: "Fraunces",
+    cssVar: "--font-fraunces",
+    fallbackFamily: "serif",
+    weight: 700,
+    sample: "Tạp chí",
   },
   {
     id: "vt323",
@@ -184,6 +268,30 @@ export const EDITOR_FONT_OPTIONS: readonly EditorFontOption[] = [
     fallbackFamily: "sans-serif",
     weight: 400,
     sample: "SIÊU CHẤT!",
+  },
+  {
+    id: "bungee",
+    label: "Bungee",
+    cssVar: "--font-bungee",
+    fallbackFamily: "sans-serif",
+    weight: 400,
+    sample: "POSTER Y2K",
+  },
+  {
+    id: "chakra-petch",
+    label: "Chakra Petch",
+    cssVar: "--font-chakra-petch",
+    fallbackFamily: "sans-serif",
+    weight: 700,
+    sample: "CYBER CUTE",
+  },
+  {
+    id: "jetbrains-mono",
+    label: "JetBrains Mono",
+    cssVar: "--font-jetbrains-mono",
+    fallbackFamily: "monospace",
+    weight: 700,
+    sample: "FILM 2026",
   },
 ] as const;
 
@@ -234,11 +342,17 @@ export type DateStampCorner =
   | "top-right"
   | "top-left";
 
+export type DateStampBackdrop = "pill" | "outline" | "none";
+
 export interface DateStampConfig {
   readonly enabled: boolean;
   readonly corner: DateStampCorner;
   readonly color: string;
   readonly dateText: string;
+  readonly backdrop?: DateStampBackdrop;
+  /** Optional normalized 0..1 center when user drags date stamp on stage */
+  readonly customX?: number | null;
+  readonly customY?: number | null;
 }
 
 export function formatDateStamp(date: Date = new Date()): string {
@@ -252,6 +366,9 @@ export function createDefaultDateStamp(date: Date = new Date()): DateStampConfig
     corner: "bottom-right",
     color: "#FF8A3D",
     dateText: formatDateStamp(date),
+    backdrop: "pill",
+    customX: null,
+    customY: null,
   };
 }
 
@@ -265,4 +382,5 @@ export type SelectedEditorTarget =
   | { readonly kind: "slot"; readonly slotIndex: number }
   | { readonly kind: "text"; readonly id: string }
   | { readonly kind: "sticker"; readonly id: string }
+  | { readonly kind: "date" }
   | null;

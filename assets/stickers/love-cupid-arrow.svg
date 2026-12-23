@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" fill="none">
+  <!-- Die-cut sticker halo -->
+  <g fill="#fffdfa" stroke="#fffdfa" stroke-width="16" stroke-linejoin="round">
+    <path d="M24 114 L152 28"/>
+    <path d="M90 108 C90 108 50 82 50 58 C50 44 60 36 72 36 C80 36 86 41 90 47 C94 41 100 36 108 36 C120 36 130 44 130 58 C130 82 90 108 90 108 Z"/>
+  </g>
+  <!-- Arrow back tail -->
+  <path d="M24 114 L64 88" stroke="#352824" stroke-width="6" stroke-linecap="round"/>
+  <path d="M22 102 L40 104 L36 122 L20 118 Z" fill="#f6c959" stroke="#352824" stroke-width="3.6" stroke-linejoin="round"/>
+  <!-- Center plump heart -->
+  <path d="M90 108 C90 108 50 82 50 58 C50 44 60 36 72 36 C80 36 86 41 90 47 C94 41 100 36 108 36 C120 36 130 44 130 58 C130 82 90 108 90 108 Z" fill="#ee6c7f" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M64 52 C66 47 71 45 76 47" stroke="#fffdfa" stroke-width="3.8" stroke-linecap="round" opacity="0.8"/>
+  <!-- Arrow front tip -->
+  <path d="M118 52 L152 28" stroke="#352824" stroke-width="6" stroke-linecap="round"/>
+  <path d="M156 25 L136 28 L146 42 Z" fill="#f6c959" stroke="#352824" stroke-width="3.8" stroke-linejoin="round"/>
+</svg>

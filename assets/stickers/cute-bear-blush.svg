@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <!-- Die-cut sticker halo -->
+  <g fill="#fffdfa" stroke="#fffdfa" stroke-width="16" stroke-linejoin="round">
+    <circle cx="44" cy="46" r="22"/>
+    <circle cx="116" cy="46" r="22"/>
+    <ellipse cx="80" cy="92" rx="54" ry="48"/>
+  </g>
+  <!-- Ears -->
+  <circle cx="44" cy="46" r="21" fill="#d9a577" stroke="#352824" stroke-width="4.5"/>
+  <circle cx="44" cy="46" r="10" fill="#ffe5e9"/>
+  <circle cx="116" cy="46" r="21" fill="#d9a577" stroke="#352824" stroke-width="4.5"/>
+  <circle cx="116" cy="46" r="10" fill="#ffe5e9"/>
+  <!-- Bear head -->
+  <ellipse cx="80" cy="92" rx="53" ry="47" fill="#e6b88e" stroke="#352824" stroke-width="4.5"/>
+  <!-- Muzzle -->
+  <ellipse cx="80" cy="104" rx="22" ry="17" fill="#fffaf0"/>
+  <!-- Eyes & blush -->
+  <circle cx="58" cy="84" r="5" fill="#352824"/>
+  <circle cx="102" cy="84" r="5" fill="#352824"/>
+  <circle cx="56.5" cy="82.5" r="1.8" fill="#fffdfa"/>
+  <circle cx="100.5" cy="82.5" r="1.8" fill="#fffdfa"/>
+  <ellipse cx="44" cy="98" rx="9" ry="5.5" fill="#ee6c7f" opacity="0.5"/>
+  <ellipse cx="116" cy="98" rx="9" ry="5.5" fill="#ee6c7f" opacity="0.5"/>
+  <!-- Nose & smile -->
+  <ellipse cx="80" cy="98" rx="6.5" ry="4.5" fill="#352824"/>
+  <path d="M72 108 C75 113 78 112 80 108 C82 112 85 113 88 108" stroke="#352824" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

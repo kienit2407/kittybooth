@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 130" fill="none">
+  <!-- Die-cut sticker halo -->
+  <rect x="18" y="22" width="144" height="88" rx="14" fill="#fffdfa" stroke="#fffdfa" stroke-width="16" stroke-linejoin="round"/>
+  <!-- Cassette shell -->
+  <rect x="18" y="22" width="144" height="88" rx="12" fill="#ff9eb0" stroke="#352824" stroke-width="4.5"/>
+  <!-- Sticker label -->
+  <rect x="30" y="32" width="120" height="48" rx="8" fill="#fffaf0" stroke="#352824" stroke-width="3.5"/>
+  <rect x="30" y="32" width="120" height="14" rx="6" fill="#f6c959"/>
+  <path d="M30 46 H150" stroke="#352824" stroke-width="2.8"/>
+  <!-- Tape reels window -->
+  <rect x="46" y="52" width="88" height="22" rx="11" fill="#352824"/>
+  <circle cx="64" cy="63" r="8" fill="#fffdfa"/>
+  <circle cx="64" cy="63" r="3" fill="#352824"/>
+  <circle cx="116" cy="63" r="8" fill="#fffdfa"/>
+  <circle cx="116" cy="63" r="3" fill="#352824"/>
+  <!-- Bottom trapezoid -->
+  <path d="M48 110 L56 90 H124 L132 110 Z" fill="#ffe5e9" stroke="#352824" stroke-width="3.6" stroke-linejoin="round"/>
+  <circle cx="66" cy="100" r="3.5" fill="#352824"/>
+  <circle cx="114" cy="100" r="3.5" fill="#352824"/>
+</svg>

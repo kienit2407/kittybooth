@@ -7,6 +7,7 @@ import { useStudioStore } from "../../hooks/useStudioStore";
 import { BeautyControlSheet } from "./BeautyControlSheet";
 import { FlowLayoutSheet } from "./FlowLayoutSheet";
 import { FramePickerSheet } from "./FramePickerSheet";
+import { PosePickerSheet } from "./PosePickerSheet";
 
 interface CaptureSheetsHostProps {
   beautyOpen: boolean;
@@ -15,6 +16,8 @@ interface CaptureSheetsHostProps {
   onLayoutOpenChange: (open: boolean) => void;
   frameOpen: boolean;
   onFrameOpenChange: (open: boolean) => void;
+  poseOpen: boolean;
+  onPoseOpenChange: (open: boolean) => void;
   engineMode: BeautyEngineMode;
   catalog: UseStudioCatalogResult;
   onFreeLayout: () => void;
@@ -28,6 +31,8 @@ export function CaptureSheetsHost({
   onLayoutOpenChange,
   frameOpen,
   onFrameOpenChange,
+  poseOpen,
+  onPoseOpenChange,
   engineMode,
   catalog,
   onFreeLayout,
@@ -44,14 +49,17 @@ export function CaptureSheetsHost({
         engineMode={engineMode}
         fillLightEnabled={store.toolbar.fillLightEnabled}
         fillLightWarmth={store.toolbar.fillLightWarmth}
+        fillLightIntensity={store.toolbar.fillLightIntensity}
         onChangeBeauty={store.setBeautyField}
         onApplyPreset={store.setBeautyPreset}
-        onResetBeauty={store.resetBeauty}
         onToggleFillLight={(enabled) =>
           store.updateToolbar({ fillLightEnabled: enabled })
         }
         onChangeFillWarmth={(warmth) =>
           store.updateToolbar({ fillLightWarmth: warmth })
+        }
+        onChangeFillIntensity={(fillLightIntensity) =>
+          store.updateToolbar({ fillLightIntensity })
         }
       />
 
@@ -61,8 +69,12 @@ export function CaptureSheetsHost({
         layoutPreset={store.layoutPreset}
         shootExtra={store.shootExtra}
         poseGuide={store.toolbar.poseGuide}
-        onSelectLayout={preset => { onFreeLayout(); store.setLayoutPreset(preset); onLayoutOpenChange(false); }}
-        onToggleShootExtra={enabled => { onFreeLayout(); store.setShootExtra(enabled); }}
+        onSelectLayout={(preset) => {
+          onFreeLayout();
+          store.setLayoutPreset(preset);
+          onLayoutOpenChange(false);
+        }}
+        onToggleShootExtra={(enabled) => store.setShootExtra(enabled)}
         onSelectPoseGuide={(poseGuide) => store.updateToolbar({ poseGuide })}
       />
 
@@ -76,12 +88,15 @@ export function CaptureSheetsHost({
         loadingMore={catalog.loadingMore}
         activeFrame={store.activeFrame}
         selectedCategory={catalog.selectedCategory}
+        selectedLayoutPreset={catalog.selectedLayoutPreset}
         searchQuery={catalog.searchQuery}
         loading={catalog.loading}
         error={catalog.error}
         ghostOverlayEnabled={store.toolbar.ghostOverlayEnabled}
         ghostOpacity={store.toolbar.ghostOpacity}
+        shootExtra={store.shootExtra}
         onSelectCategory={catalog.setSelectedCategory}
+        onSelectLayoutPreset={catalog.setSelectedLayoutPreset}
         onChangeSearch={catalog.setSearchQuery}
         onLoadMore={catalog.loadMore}
         onResetFilters={catalog.resetFilters}
@@ -93,6 +108,16 @@ export function CaptureSheetsHost({
         onChangeGhostOpacity={(ghostOpacity) =>
           store.updateToolbar({ ghostOpacity })
         }
+        onToggleShootExtra={(enabled) => store.setShootExtra(enabled)}
+      />
+
+      <PosePickerSheet
+        open={poseOpen}
+        onOpenChange={onPoseOpenChange}
+        poseGuide={store.toolbar.poseGuide}
+        selectedPoseId={store.selectedPoseId}
+        onSelectPose={(mode, poseId) => store.selectPoseGuide(mode, poseId)}
+        onTurnOff={() => store.selectPoseGuide("off")}
       />
     </>
   );

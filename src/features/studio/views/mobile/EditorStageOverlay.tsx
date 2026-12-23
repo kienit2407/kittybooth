@@ -6,6 +6,7 @@ import { LayerScaleRotateIcon } from "@/components/icons/LayerScaleRotateIcon";
 import { TrashDropZoneIcon } from "@/components/icons/TrashDropZoneIcon";
 import { cn } from "@/lib/utils";
 import type {
+  DateStampConfig,
   SelectedEditorTarget,
   SnapGuide,
   StickerLayer,
@@ -15,6 +16,7 @@ import type {
 interface EditorStageOverlayProps {
   textLayers: readonly TextLayer[];
   stickerLayers: readonly StickerLayer[];
+  dateStamp: DateStampConfig;
   selectedTarget: SelectedEditorTarget;
   snapGuides: readonly SnapGuide[];
   draggingLayer: boolean;
@@ -30,6 +32,7 @@ interface EditorStageOverlayProps {
     kind: "text" | "sticker",
     layer: TextLayer | StickerLayer,
   ) => void;
+  onStartDateStampDrag: (e: React.PointerEvent) => void;
   onDeleteLayer: (kind: "text" | "sticker", id: string) => void;
   onPointerMove: (e: React.PointerEvent) => void;
   onPointerEnd: (e: React.PointerEvent) => void;
@@ -38,6 +41,7 @@ interface EditorStageOverlayProps {
 export function EditorStageOverlay({
   textLayers,
   stickerLayers,
+  dateStamp,
   selectedTarget,
   snapGuides,
   draggingLayer,
@@ -45,10 +49,27 @@ export function EditorStageOverlay({
   trashRef,
   onStartLayerDrag,
   onStartLayerTransform,
+  onStartDateStampDrag,
   onDeleteLayer,
   onPointerMove,
   onPointerEnd,
 }: EditorStageOverlayProps) {
+  const showDateHandle = dateStamp.enabled && Boolean(dateStamp.dateText.trim());
+  const dateHasCustomPos =
+    typeof dateStamp.customX === "number" && typeof dateStamp.customY === "number";
+  const dateSelected = selectedTarget?.kind === "date";
+  const dateHandleStyle: React.CSSProperties = dateHasCustomPos
+    ? {
+        left: `${dateStamp.customX! * 100}%`,
+        top: `${dateStamp.customY! * 100}%`,
+        transform: "translate(-50%, -50%)",
+        zIndex: 60,
+      }
+    : {
+        ...(dateStamp.corner.endsWith("right") ? { right: "3.5%" } : { left: "3.5%" }),
+        ...(dateStamp.corner.startsWith("top") ? { top: "2%" } : { bottom: "2%" }),
+        zIndex: 60,
+      };
   return (
     <>
       {/* Snap Alignment Guides */}
@@ -206,6 +227,26 @@ export function EditorStageOverlay({
           </div>
         );
       })}
+
+      {/* Interactive Hit Handle for Date Stamp (draggable to avoid frame artwork) */}
+      {showDateHandle && (
+        <div
+          role="button"
+          tabIndex={0}
+          aria-label={`Tem ngày ${dateStamp.dateText}, kéo để di chuyển`}
+          onPointerDown={onStartDateStampDrag}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerEnd}
+          onPointerCancel={onPointerEnd}
+          style={dateHandleStyle}
+          className={cn(
+            "absolute min-h-[28px] w-[36%] min-w-[84px] max-w-[160px] touch-none select-none rounded-[var(--kb-radius-pill)]",
+            dateSelected
+              ? "cursor-grab border-2 border-dashed border-[var(--kb-strawberry)] bg-[var(--kb-strawberry)]/8 active:cursor-grabbing"
+              : "cursor-grab border border-transparent active:cursor-grabbing",
+          )}
+        />
+      )}
 
       {/* Drag-to-Trash Drop Zone */}
       <AnimatePresence>

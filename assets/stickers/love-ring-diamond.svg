@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <!-- Die-cut sticker halo -->
+  <g fill="#fffdfa" stroke="#fffdfa" stroke-width="16" stroke-linejoin="round">
+    <circle cx="80" cy="100" r="38"/>
+    <path d="M56 44 L66 26 H94 L104 44 L80 68 Z"/>
+  </g>
+  <!-- Gold ring band -->
+  <circle cx="80" cy="100" r="37" stroke="#352824" stroke-width="16"/>
+  <circle cx="80" cy="100" r="37" stroke="#f6c959" stroke-width="8"/>
+  <!-- Diamond gem -->
+  <path d="M54 44 L66 24 H94 L106 44 L80 70 Z" fill="#c7e4ff" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M54 44 H106 M66 24 L74 44 L80 70 M94 24 L86 44 L80 70" stroke="#352824" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M68 29 L73 41 H60 Z" fill="#fffdfa" opacity="0.85"/>
+  <!-- Sparkles -->
+  <path d="M36 30 L38 36 L44 38 L38 40 L36 46 L34 40 L28 38 L34 36 Z" fill="#ee6c7f"/>
+  <path d="M124 26 L126 32 L132 34 L126 36 L124 42 L122 36 L116 34 L122 32 Z" fill="#f6c959"/>
+</svg>

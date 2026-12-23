@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 110" fill="none">
+  <!-- Die-cut sticker halo -->
+  <rect x="16" y="22" width="148" height="66" rx="20" transform="rotate(3 90 55)" fill="#fffdfa" stroke="#fffdfa" stroke-width="14" stroke-linejoin="round"/>
+  <!-- Badge body -->
+  <g transform="rotate(3 90 55)">
+    <rect x="16" y="22" width="148" height="66" rx="20" fill="#fff0a6" stroke="#352824" stroke-width="4.5"/>
+    <text x="90" y="63" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="900" fill="#352824">CUTE XỈU ♡</text>
+  </g>
+  <circle cx="26" cy="24" r="6" fill="#ee6c7f" stroke="#352824" stroke-width="2.8"/>
+</svg>

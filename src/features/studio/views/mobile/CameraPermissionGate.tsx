@@ -86,6 +86,9 @@ export function CameraPermissionGate({
               Tải ảnh lên
             </KittyButton>
           </div>
+          <p className="mt-3 text-[11px] font-bold text-[var(--kb-ink-soft)]">
+            Ảnh xử lý ngay trên máy, không tự tải lên mạng.
+          </p>
         </div>
       </div>
     );

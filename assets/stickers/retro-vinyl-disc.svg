@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <!-- Die-cut sticker halo -->
+  <circle cx="80" cy="80" r="62" fill="#fffdfa" stroke="#fffdfa" stroke-width="14"/>
+  <!-- Vinyl record disc -->
+  <circle cx="80" cy="80" r="60" fill="#352824" stroke="#352824" stroke-width="4"/>
+  <!-- Grooves -->
+  <circle cx="80" cy="80" r="50" stroke="#5e4b56" stroke-width="2.4" stroke-dasharray="18 12"/>
+  <circle cx="80" cy="80" r="40" stroke="#5e4b56" stroke-width="2.4" stroke-dasharray="14 14"/>
+  <!-- Shine arc -->
+  <path d="M40 52 A48 48 0 0 1 68 34" stroke="#fffdfa" stroke-width="4" stroke-linecap="round" opacity="0.35"/>
+  <path d="M120 108 A48 48 0 0 1 92 126" stroke="#fffdfa" stroke-width="4" stroke-linecap="round" opacity="0.35"/>
+  <!-- Pastel label -->
+  <circle cx="80" cy="80" r="24" fill="#ee6c7f" stroke="#fffaf0" stroke-width="3.5"/>
+  <circle cx="80" cy="80" r="7" fill="#fffaf0" stroke="#352824" stroke-width="3"/>
+</svg>

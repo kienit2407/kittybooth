@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { KittyMascot } from "@/components/ui/KittyMascot";
+import type { StudioDeepLinkParams } from "@/features/studio/core/studio-deeplink";
 
 const StudioViewportHost = dynamic(
   () =>
@@ -22,9 +23,9 @@ const StudioViewportHost = dynamic(
 );
 
 export function StudioClientLoader({
-  initialFrameId,
+  initialDeepLink,
 }: {
-  initialFrameId: number | null;
+  initialDeepLink: StudioDeepLinkParams;
 }) {
-  return <StudioViewportHost initialFrameId={initialFrameId} />;
+  return <StudioViewportHost initialDeepLink={initialDeepLink} />;
 }

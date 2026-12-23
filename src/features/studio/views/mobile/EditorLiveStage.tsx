@@ -56,7 +56,7 @@ export function EditorLiveStage({
           onPointerCancel={gestures.onPointerEnd}
           onLostPointerCapture={gestures.onPointerEnd}
           style={{ width: boxSize.width, height: boxSize.height }}
-          className="relative shrink-0 touch-none overflow-hidden rounded-[3px] bg-[var(--kb-surface-card)] shadow-[0_1px_3px_var(--kb-ink-line-strong),0_10px_22px_var(--kb-ink-line)]"
+          className="relative shrink-0 touch-none overflow-hidden rounded-[6px] bg-[var(--kb-surface-card)] ring-1 ring-[var(--kb-ink-line)] shadow-[var(--kb-shadow-card)]"
         >
           <canvas
             ref={canvasRef}
@@ -75,6 +75,7 @@ export function EditorLiveStage({
           <EditorStageOverlay
             textLayers={editor.textLayers}
             stickerLayers={editor.stickerLayers}
+            dateStamp={editor.dateStamp}
             selectedTarget={editor.selectedTarget}
             snapGuides={gestures.snapGuides}
             draggingLayer={gestures.draggingLayer}
@@ -82,6 +83,7 @@ export function EditorLiveStage({
             trashRef={trashRef}
             onStartLayerDrag={gestures.startLayerDrag}
             onStartLayerTransform={gestures.startLayerTransform}
+            onStartDateStampDrag={gestures.startDateStampDrag}
             onDeleteLayer={gestures.deleteLayerWithUndo}
             onPointerMove={gestures.onPointerMove}
             onPointerEnd={gestures.onPointerEnd}
@@ -89,19 +91,19 @@ export function EditorLiveStage({
         </div>
       </div>
 
-      <div className="kb-editor-hint mt-1 flex min-h-11 shrink-0 items-center justify-center text-center text-[13px] font-bold text-[var(--kb-ink-soft)]">
+      <div className="kb-editor-hint mt-1 flex min-h-7 shrink-0 items-center justify-center text-center text-xs font-bold text-[var(--kb-ink-soft)]">
         {highlightedSlotIndex !== null ? (
           <button
             type="button"
             onClick={onQuickOpenSlots}
-            className="min-h-11 cursor-pointer rounded-[var(--kb-radius-control)] bg-[var(--kb-butter-soft)] px-4 font-extrabold text-[var(--kb-ink-deep)] hover:bg-[var(--kb-butter)]"
+            className="min-h-10 cursor-pointer rounded-[var(--kb-radius-pill)] border border-[var(--kb-butter-deep)]/40 bg-[var(--kb-butter-soft)] px-4 text-xs font-extrabold text-[var(--kb-ink-deep)] shadow-[0_2px_0_var(--kb-butter-deep)] transition-transform hover:bg-[var(--kb-butter)] active:translate-y-[1px]"
           >
-            Đổi ảnh hoặc căn lại ô {highlightedSlotIndex + 1}
+            Đổi ảnh hoặc căn lại Ô {highlightedSlotIndex + 1}
           </button>
         ) : (
           <span>
             {hasRepeatedShot
-              ? "Có ảnh lặp lại. Chọn ô ảnh để thay."
+              ? "Có ảnh lặp lại. Chọn Ô ảnh để thay."
               : "Chọn ô để đổi ảnh, kéo để căn lại"}
           </span>
         )}

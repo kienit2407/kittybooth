@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <!-- Die-cut sticker halo -->
+  <path d="M46 44 L56 22 H104 L114 44 L122 56 V136 C122 140 118 144 114 144 H46 C42 144 38 140 38 136 V56 Z" fill="#fffdfa" stroke="#fffdfa" stroke-width="16" stroke-linejoin="round"/>
+  <!-- Milk carton body -->
+  <path d="M38 56 H122 V136 C122 140 118 144 114 144 H46 C42 144 38 140 38 136 Z" fill="#ffe5e9" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Carton roof -->
+  <path d="M38 56 L54 34 H106 L122 56 Z" fill="#fffaf0" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <rect x="54" y="22" width="52" height="12" rx="4" fill="#ee6c7f" stroke="#352824" stroke-width="4"/>
+  <!-- Straw -->
+  <path d="M96 34 L106 16 L120 18" stroke="#352824" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M96 34 L106 16 L120 18" stroke="#f6c959" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Label panel -->
+  <rect x="48" y="68" width="64" height="62" rx="12" fill="#fffaf0" stroke="#352824" stroke-width="3.6"/>
+  <!-- Mini cat face on label -->
+  <path d="M64 88 L62 76 L72 82 C76 81 84 81 88 82 L98 76 L96 88 C100 94 98 106 90 110 C84 113 76 113 70 110 C62 106 60 94 64 88 Z" fill="#ffe5e9" stroke="#352824" stroke-width="3.2" stroke-linejoin="round"/>
+  <circle cx="73" cy="95" r="2.6" fill="#352824"/>
+  <circle cx="87" cy="95" r="2.6" fill="#352824"/>
+  <path d="M77 101 C79 104 81 104 83 101" stroke="#352824" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="80" y="124" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="900" letter-spacing="1" fill="#cc4c61">MILK</text>
+</svg>

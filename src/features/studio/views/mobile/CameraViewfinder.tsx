@@ -25,6 +25,9 @@ interface CameraViewfinderProps {
   ghostOpacity: number;
   gridEnabled: boolean;
   poseGuide: PoseGuideMode;
+  selectedPoseId: string | null;
+  onSelectPoseId: (id: string) => void;
+  onDismissPose: () => void;
   levelerEnabled: boolean;
   levelerReading: LevelerReading;
   onRequestLevelerIOS: () => void;
@@ -45,6 +48,9 @@ export function CameraViewfinder({
   ghostOpacity,
   gridEnabled,
   poseGuide,
+  selectedPoseId,
+  onSelectPoseId,
+  onDismissPose,
   levelerEnabled,
   levelerReading,
   onRequestLevelerIOS,
@@ -99,7 +105,14 @@ export function CameraViewfinder({
             <div className="absolute inset-x-0 inset-y-1/3 border-y border-kb-card/60" />
           </div>
         )}
-        {ready && <PoseGuideOverlay mode={poseGuide} />}
+        {ready && (
+          <PoseGuideOverlay
+            mode={poseGuide}
+            selectedPoseId={selectedPoseId}
+            onSelectPoseId={onSelectPoseId}
+            onDismiss={onDismissPose}
+          />
+        )}
       </div>
 
       {/* Permission Pre-prompt / Error Recovery / Paused State */}

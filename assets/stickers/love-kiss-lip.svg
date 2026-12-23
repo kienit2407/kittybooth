@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" fill="none">
+  <!-- Die-cut sticker halo -->
+  <path d="M24 72 C42 44 68 38 90 52 C112 38 138 44 156 72 C136 106 112 114 90 112 C68 114 44 106 24 72 Z" fill="#fffdfa" stroke="#fffdfa" stroke-width="18" stroke-linejoin="round"/>
+  <!-- Upper lip -->
+  <path d="M24 72 C42 44 68 38 90 54 C112 38 138 44 156 72 C130 78 108 70 90 74 C72 70 50 78 24 72 Z" fill="#ee6c7f" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Lower lip -->
+  <path d="M26 74 C48 106 72 114 90 112 C108 114 132 106 154 74 C130 82 108 76 90 78 C72 76 50 82 26 74 Z" fill="#ff8599" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Gloss shine -->
+  <path d="M56 90 C68 98 84 100 100 96" stroke="#fffdfa" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="114" cy="92" r="3" fill="#fffdfa" opacity="0.85"/>
+</svg>

@@ -91,9 +91,34 @@ export const stickers = pgTable(
   ],
 );
 
+export const poses = pgTable(
+  "poses",
+  {
+    id: serial("id").primaryKey(),
+    title: text("title").notNull(),
+    category: text("category").notNull().default("solo"),
+    imageUrl: text("image_url").notNull(),
+    r2Key: text("r2_key").notNull(),
+    isActive: boolean("is_active").notNull().default(true),
+    sortOrder: integer("sort_order").notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    index("poses_active_category_sort_idx").on(
+      table.isActive,
+      table.category,
+      table.sortOrder,
+    ),
+  ],
+);
+
 export type CategoryRow = typeof categories.$inferSelect;
 export type NewCategoryRow = typeof categories.$inferInsert;
 export type FrameRow = typeof frames.$inferSelect;
 export type NewFrameRow = typeof frames.$inferInsert;
 export type StickerRow = typeof stickers.$inferSelect;
 export type NewStickerRow = typeof stickers.$inferInsert;
+export type PoseRow = typeof poses.$inferSelect;
+export type NewPoseRow = typeof poses.$inferInsert;

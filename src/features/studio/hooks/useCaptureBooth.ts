@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { kittyToast } from "@/components/ui/KittyToast";
 import { boothPrint } from "../core/booth-layout";
+import type { StudioDeepLinkParams } from "../core/studio-deeplink";
 import { useBoothSequence } from "./useBoothSequence";
 import { useCameraCapture } from "./useCameraCapture";
 import { useLeveler } from "./useLeveler";
@@ -10,19 +11,25 @@ import { useShotFiles } from "./useShotFiles";
 import { useStudioCatalog } from "./useStudioCatalog";
 import { useStudioStore } from "./useStudioStore";
 
-type Panel = "frame" | "layout" | "tools" | "beauty" | null;
+type Panel = "frame" | "layout" | "tools" | "beauty" | "pose" | null;
 export type Booth = ReturnType<typeof useCaptureBooth>;
 
-export function useCaptureBooth(initialFrameId?: number | null) {
+export function useCaptureBooth(initialDeepLink?: StudioDeepLinkParams | null) {
+  const initialFrameId = initialDeepLink?.frameId ?? null;
   const [panel, open] = useState<Panel>(null);
   const [leaving, setLeaving] = useState(false);
   const pending = useRef(false);
   const store = useStudioStore();
+  const commitShot = useStudioStore((s) => s.commitShot);
   const files = useShotFiles();
-  const catalog = useStudioCatalog(initialFrameId);
-  const camera = useCameraCapture(store.commitShot, (message, tone) => {
-    kittyToast[tone]({ id: "bts-recording", title: message });
-  });
+  const catalog = useStudioCatalog(initialDeepLink);
+  const handleRecordingNotice = useCallback(
+    (message: string, tone: "info" | "success" | "error") => {
+      kittyToast[tone]({ id: "bts-recording", title: message });
+    },
+    [],
+  );
+  const camera = useCameraCapture(commitShot, handleRecordingNotice);
   const leveler = useLeveler(store.toolbar.levelerEnabled);
   const sequence = useBoothSequence(camera);
   const target = store.getTargetShotCount();
@@ -38,7 +45,7 @@ export function useCaptureBooth(initialFrameId?: number | null) {
   const auto = sequence.auto && !!store.toolbar.timerSeconds;
   const frameFirst = store.flowMode === "frame-first";
   const frame = frameFirst ? store.activeFrame : boothPrint(store.layoutPreset);
-  const action = running ? "Dừng chụp" : full ? "Chỉnh ảnh" : !ready ? "Bật camera" :
+  const action = running ? "Dừng chụp" : full ? "Chỉnh ảnh" : !ready ? "Bật máy ảnh" :
     retake ? "Chụp lại" : auto && remaining > 1 ? "Chụp " + remaining + " tấm" : "Chụp ảnh";
   const hint = files.uploading ? "Đang thêm ảnh…" : loadingFrame ? "Đang lấy khung…" :
     full ? "Chọn tấm muốn chụp lại" : retake ? "Chụp lại tấm " + (slot + 1) :

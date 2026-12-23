@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <!-- Die-cut sticker halo -->
+  <g fill="#fffdfa" stroke="#fffdfa" stroke-width="16" stroke-linejoin="round">
+    <ellipse cx="56" cy="72" rx="20" ry="52" transform="rotate(-12 56 72)"/>
+    <ellipse cx="104" cy="72" rx="20" ry="52" transform="rotate(12 104 72)"/>
+    <path d="M36 122 C54 110 106 110 124 122"/>
+  </g>
+  <!-- Left bunny ear -->
+  <ellipse cx="56" cy="72" rx="19" ry="50" transform="rotate(-12 56 72)" fill="#fffaf0" stroke="#352824" stroke-width="4.5"/>
+  <ellipse cx="57" cy="74" rx="9.5" ry="34" transform="rotate(-12 57 74)" fill="#ffe5e9"/>
+  <!-- Right bunny ear -->
+  <ellipse cx="104" cy="72" rx="19" ry="50" transform="rotate(12 104 72)" fill="#fffaf0" stroke="#352824" stroke-width="4.5"/>
+  <ellipse cx="103" cy="74" rx="9.5" ry="34" transform="rotate(12 103 74)" fill="#ffe5e9"/>
+  <!-- Headband arc -->
+  <path d="M32 126 C52 108 108 108 128 126" stroke="#352824" stroke-width="12" stroke-linecap="round"/>
+  <path d="M32 126 C52 108 108 108 128 126" stroke="#ee6c7f" stroke-width="6.5" stroke-linecap="round"/>
+  <!-- Mini butter bow -->
+  <circle cx="80" cy="113" r="8" fill="#f6c959" stroke="#352824" stroke-width="3.5"/>
+</svg>

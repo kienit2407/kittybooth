@@ -10,6 +10,7 @@ import { useStudioStore } from "./useStudioStore";
 
 interface UseCountdownTriggerParams {
   isCameraReady: boolean;
+  videoRef: React.RefObject<HTMLVideoElement | null>;
   rendererRef: React.RefObject<BeautyCanvasRenderer | null>;
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
   audioRef: React.RefObject<CaptureAudioEngine | null>;
@@ -18,6 +19,7 @@ interface UseCountdownTriggerParams {
 
 export function useCountdownTrigger({
   isCameraReady,
+  videoRef,
   rendererRef,
   canvasRef,
   audioRef,
@@ -132,8 +134,12 @@ export function useCountdownTrigger({
           if (isMountedRef.current) setFlashActive(false);
         }, 180);
 
+        const { beauty, toolbar } = useStudioStore.getState();
+        if (videoRef.current && videoRef.current.readyState >= 2) {
+          rendererRef.current.render(videoRef.current, beauty, toolbar.mirror);
+        }
         const { width, height } = canvasRef.current;
-        const { mirror } = useStudioStore.getState().toolbar;
+        const { mirror } = toolbar;
         const blob = await rendererRef.current.captureBlob("image/jpeg", 0.94);
         if (!isCurrent()) return null;
 
@@ -170,7 +176,7 @@ export function useCountdownTrigger({
         }
       }
     },
-    [audioRef, canvasRef, onShotCaptured, rendererRef],
+    [audioRef, canvasRef, onShotCaptured, rendererRef, videoRef],
   );
 
   return {

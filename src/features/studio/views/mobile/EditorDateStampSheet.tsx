@@ -3,8 +3,12 @@
 import { KittySheet } from "@/components/ui/KittySheet";
 import { KittySwitch } from "@/components/ui/KittySwitch";
 import { cn } from "@/lib/utils";
-import { STAMP_COLORS } from "../../core/editor-ink";
-import type { DateStampConfig, DateStampCorner } from "../../core/editor-types";
+import {
+  DATE_STAMP_BACKDROPS,
+  DATE_STAMP_CORNERS,
+  STAMP_COLORS,
+} from "../../core/editor-ink";
+import type { DateStampConfig } from "../../core/editor-types";
 
 interface EditorDateStampSheetProps {
   open: boolean;
@@ -13,26 +17,24 @@ interface EditorDateStampSheetProps {
   onUpdateDateStamp: (patch: Partial<DateStampConfig>) => void;
 }
 
-const CORNERS: ReadonlyArray<{ id: DateStampCorner; label: string }> = [
-  { id: "bottom-right", label: "Góc dưới phải" },
-  { id: "bottom-left", label: "Góc dưới trái" },
-  { id: "top-right", label: "Góc trên phải" },
-  { id: "top-left", label: "Góc trên trái" },
-];
-
 export function EditorDateStampSheet({
   open,
   onOpenChange,
   dateStamp,
   onUpdateDateStamp,
 }: EditorDateStampSheetProps) {
+  const activeBackdrop = dateStamp.backdrop ?? "pill";
+  const hasCustomPos =
+    typeof dateStamp.customX === "number" && typeof dateStamp.customY === "number";
+
   return (
     <KittySheet
       className="kb-editor-drawer"
+      transparentOverlay
       open={open}
       onOpenChange={onOpenChange}
       title="Ngày chụp"
-      description="Chọn vị trí và màu mực."
+      description="Chọn kiểu nổi, vị trí hoặc kéo trực tiếp trên ảnh."
     >
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-3 rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-3.5">
@@ -72,15 +74,49 @@ export function EditorDateStampSheet({
 
         <div className="space-y-1.5">
           <p className="text-xs font-black text-[var(--kb-ink-deep)]">
-            Vị trí góc trên khung
+            Kiểu nổi chữ ngày
           </p>
+          <div className="grid grid-cols-3 gap-2">
+            {DATE_STAMP_BACKDROPS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={activeBackdrop === item.id}
+                onClick={() =>
+                  onUpdateDateStamp({ backdrop: item.id, enabled: true })
+                }
+                className={cn(
+                  "min-h-10 cursor-pointer rounded-[var(--kb-radius-control)] border-2 px-2 text-xs font-extrabold",
+                  activeBackdrop === item.id
+                    ? "border-[var(--kb-strawberry)] bg-[var(--kb-strawberry-soft)]/50 text-[var(--kb-strawberry-deep)]"
+                    : "border-[var(--kb-ink-line)] bg-[var(--kb-paper)] text-[var(--kb-ink-deep)]",
+                )}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-black text-[var(--kb-ink-deep)]">
+              Vị trí góc trên khung
+            </p>
+            {hasCustomPos && (
+              <span className="rounded-[var(--kb-radius-pill)] bg-[var(--kb-butter-soft)] px-2 py-0.5 text-[10px] font-black text-[var(--kb-ink-deep)]">
+                Vị trí tự kéo
+              </span>
+            )}
+          </div>
           <div className="grid grid-cols-2 gap-2">
-            {CORNERS.map((corner) => {
-              const active = dateStamp.corner === corner.id;
+            {DATE_STAMP_CORNERS.map((corner) => {
+              const active = !hasCustomPos && dateStamp.corner === corner.id;
               return (
                 <button
                   key={corner.id}
                   type="button"
+                  aria-pressed={active}
                   onClick={() =>
                     onUpdateDateStamp({ corner: corner.id, enabled: true })
                   }
@@ -96,6 +132,9 @@ export function EditorDateStampSheet({
               );
             })}
           </div>
+          <p className="text-[11px] font-bold text-[var(--kb-ink-soft)]">
+            Kéo trực tiếp tem ngày trên ảnh để né họa tiết khung.
+          </p>
         </div>
 
         <div className="space-y-1.5">

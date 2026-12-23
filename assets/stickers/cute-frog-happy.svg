@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <!-- Die-cut sticker halo -->
+  <g fill="#fffdfa" stroke="#fffdfa" stroke-width="16" stroke-linejoin="round">
+    <circle cx="52" cy="54" r="22"/>
+    <circle cx="108" cy="54" r="22"/>
+    <ellipse cx="80" cy="96" rx="54" ry="42"/>
+  </g>
+  <!-- Frog eyes bumps -->
+  <circle cx="52" cy="54" r="21" fill="#8fd6b4" stroke="#352824" stroke-width="4.5"/>
+  <circle cx="108" cy="54" r="21" fill="#8fd6b4" stroke="#352824" stroke-width="4.5"/>
+  <!-- Frog face -->
+  <ellipse cx="80" cy="96" rx="53" ry="41" fill="#8fd6b4" stroke="#352824" stroke-width="4.5"/>
+  <ellipse cx="80" cy="112" rx="34" ry="18" fill="#d9f4e7"/>
+  <!-- Pupils -->
+  <circle cx="52" cy="54" r="10" fill="#fffdfa" stroke="#352824" stroke-width="3.2"/>
+  <circle cx="108" cy="54" r="10" fill="#fffdfa" stroke="#352824" stroke-width="3.2"/>
+  <circle cx="53" cy="54" r="5" fill="#352824"/>
+  <circle cx="109" cy="54" r="5" fill="#352824"/>
+  <!-- Rosy blush & happy smile -->
+  <ellipse cx="44" cy="98" rx="10" ry="6" fill="#ee6c7f" opacity="0.5"/>
+  <ellipse cx="116" cy="98" rx="10" ry="6" fill="#ee6c7f" opacity="0.5"/>
+  <path d="M62 98 C70 110 90 110 98 98" stroke="#352824" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -4,13 +4,12 @@ import Link from "next/link";
 import { useState } from "react";
 import { ClearGalleryIcon } from "@/components/icons/ClearGalleryIcon";
 import { DeleteRecordIcon } from "@/components/icons/DeleteRecordIcon";
-import { KittyMascot } from "@/components/ui/KittyMascot";
 import { PrivacyShieldIcon } from "@/components/icons/PrivacyShieldIcon";
-import { ReturnHomeIcon } from "@/components/icons/ReturnHomeIcon";
 import { StudioCameraNavIcon } from "@/components/icons/StudioCameraNavIcon";
 import { KittyButton } from "@/components/ui/KittyButton";
 import { KittyDialog } from "@/components/ui/KittyDialog";
 import { KittyErrorBoundary } from "@/components/ui/KittyErrorBoundary";
+import { KittyMascot } from "@/components/ui/KittyMascot";
 import type { GalleryCaptureRecord } from "../../core/gallery-db";
 import { useLocalGallery } from "../../hooks/useLocalGallery";
 import { GalleryDetailDialog } from "./GalleryDetailDialog";
@@ -47,42 +46,47 @@ function GalleryContent() {
   };
 
   return (
-    <main className="mx-auto min-h-dvh max-w-6xl px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-12">
-      <header className="flex items-center justify-between gap-2 border-b border-[var(--kb-ink-line)] pb-4">
+    <main className="mx-auto min-h-dvh max-w-6xl px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-12 sm:px-6">
+      <header className="flex items-center justify-between gap-3 border-b border-[var(--kb-ink-line)] pb-4">
         <Link
           href="/"
           aria-label="Về trang chủ KittyBooth"
-          className="flex min-h-11 items-center gap-2 text-lg font-black text-[var(--kb-ink-deep)]"
+          className="group flex min-h-11 items-center gap-2 font-[family-name:var(--font-display)] text-2xl font-extrabold tracking-tight text-[var(--kb-ink-deep)]"
         >
-          <ReturnHomeIcon />
-          KittyBooth
+          <KittyMascot expression="peek" size={38} className="translate-y-0.5" />
+          <span>
+            kitty<span className="text-[var(--kb-strawberry)]">booth</span>
+          </span>
         </Link>
-        {gallery.totalCount > 0 && (
-          <Link
-            href="/studio"
-            className="group inline-flex min-h-11 items-center gap-2 rounded-[var(--kb-radius-control)] bg-[var(--kb-strawberry)] px-4 text-sm font-extrabold text-[var(--kb-strawberry-fg)] shadow-[var(--kb-shadow-btn-primary)] transition-transform active:translate-y-[2px]"
-          >
-            <StudioCameraNavIcon
-              style={{
-                ["--ni-main" as string]: "var(--kb-strawberry-fg)",
-                ["--ni-cut" as string]: "var(--kb-strawberry)",
-              }}
-            />
-            Chụp ảnh
-          </Link>
-        )}
+
+        <Link
+          href="/studio"
+          className="group inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-[var(--kb-radius-pill)] bg-[var(--kb-strawberry)] px-4 text-xs font-extrabold text-[var(--kb-strawberry-fg)] shadow-[var(--kb-shadow-btn-primary)] transition-transform hover:-translate-y-0.5 active:translate-y-[2px] sm:px-5 sm:text-sm"
+        >
+          <StudioCameraNavIcon
+            className="size-5"
+            style={{
+              ["--ni-main" as string]: "var(--kb-surface-card)",
+              ["--ni-cut" as string]: "var(--kb-strawberry)",
+            }}
+          />
+          <span>{gallery.totalCount > 0 ? "Chụp bộ mới" : "Vào chụp"}</span>
+        </Link>
       </header>
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-2">
+
+      <div className="mt-7 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <h1 className="text-[clamp(1.5rem,4vw,2.25rem)] font-extrabold">
+          <h1 className="font-[family-name:var(--font-display)] text-[clamp(1.6rem,4vw,2.25rem)] font-extrabold text-[var(--kb-ink-deep)]">
             Ảnh đã chụp
           </h1>
-          {gallery.totalCount > 0 && <KittyMascot expression="peek" size={36} animate={false} />}
+          {gallery.totalCount > 0 && (
+            <KittyMascot expression="peek" size={36} animate={false} />
+          )}
         </div>
         {gallery.totalCount > 0 && (
           <KittyButton
             variant="ghost"
-            className="px-0 text-xs text-[var(--kb-ink-soft)] hover:text-[var(--kb-danger)]"
+            className="px-2 text-xs text-[var(--kb-ink-soft)] hover:text-[var(--kb-danger)]"
             leftIcon={<ClearGalleryIcon className="size-4" />}
             onClick={() => setConfirmClearOpen(true)}
           >
@@ -90,7 +94,8 @@ function GalleryContent() {
           </KittyButton>
         )}
       </div>
-      <p className="mt-1 flex items-center gap-2 text-sm text-[var(--kb-ink-soft)]">
+
+      <p className="mt-1 flex items-center gap-2 text-sm font-semibold text-[var(--kb-ink-soft)]">
         <PrivacyShieldIcon className="size-4 shrink-0" />
         {gallery.totalCount > 0
           ? `${gallery.totalCount} bộ ảnh lưu trên trình duyệt này`
@@ -111,31 +116,30 @@ function GalleryContent() {
       )}
 
       {gallery.status === "ready" && gallery.items.length > 0 && (
-        <section className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(min(100%,clamp(126px,35vw,224px)),1fr))] gap-4">
+        <section className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
           {gallery.items.map(({ record, thumbnailUrl }) => (
-            <article
-              key={record.id}
-              className="group flex min-w-0 flex-col"
-            >
+            <article key={record.id} className="group flex min-w-0 flex-col">
               <button
                 type="button"
                 onClick={() => setSelectedRecord(record)}
-                className="relative aspect-[3/4] w-full cursor-pointer overflow-hidden rounded-[var(--kb-radius-tile)] bg-[var(--kb-paper-grid)] p-3 text-left transition-colors hover:bg-[var(--kb-paper-deep)]"
+                className="relative aspect-[3/4] w-full cursor-pointer overflow-hidden rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-2.5 text-left shadow-[var(--kb-shadow-sticker)] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--kb-strawberry)]/60 active:translate-y-[1px]"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={thumbnailUrl}
-                  alt={record.frameName}
-                  className="mx-auto h-full w-auto object-contain drop-shadow-[0_4px_4px_var(--kb-ink-line-strong)]"
-                />
+                <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-[calc(var(--kb-radius-card)-8px)] border border-[var(--kb-ink-line)]/75 bg-[var(--kb-paper)] p-2.5 sm:p-3.5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={thumbnailUrl}
+                    alt={record.frameName}
+                    className="max-h-full max-w-full rounded-[4px] object-contain shadow-[var(--kb-print-shadow)] transition-transform duration-200 group-hover:scale-[1.03]"
+                  />
+                </div>
                 {record.videoBlob && (
-                  <span className="absolute top-2 right-2 rounded-[var(--kb-radius-pill)] bg-[var(--kb-butter)] px-2 py-0.5 text-[10px] font-black text-[var(--kb-ink-deep)] shadow-sm">
+                  <span className="absolute top-4 right-4 rounded-[var(--kb-radius-pill)] bg-[var(--kb-butter)] px-2.5 py-0.5 text-[10px] font-black text-[var(--kb-ink-deep)] shadow-[0_2px_0_var(--kb-butter-deep)]">
                     + Video
                   </span>
                 )}
               </button>
 
-              <div className="mt-2 flex items-center justify-between gap-1">
+              <div className="mt-2.5 flex items-center justify-between gap-1 px-0.5">
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-extrabold text-[var(--kb-ink-deep)]">
                     {record.frameName}
@@ -149,7 +153,7 @@ function GalleryContent() {
                   type="button"
                   aria-label={`Xóa ảnh ${record.frameName}`}
                   onClick={() => gallery.deleteItemWithUndo(record.id)}
-                  className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[var(--kb-radius-control)] text-[var(--kb-ink-soft)] transition-colors hover:bg-[var(--kb-danger-soft)] hover:text-[var(--kb-danger)]"
+                  className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[var(--kb-radius-control)] text-[var(--kb-ink-soft)] transition-colors hover:bg-[var(--kb-danger-soft)] hover:text-[var(--kb-danger)]"
                 >
                   <DeleteRecordIcon className="h-4 w-4" />
                 </button>
@@ -172,11 +176,7 @@ function GalleryContent() {
         description="Bạn không thể khôi phục ảnh và video đã xóa ở bước này."
         footer={
           <>
-            <KittyButton
-              variant="neutral"
-              size="sm"
-              onClick={() => setConfirmClearOpen(false)}
-            >
+            <KittyButton variant="neutral" size="sm" onClick={() => setConfirmClearOpen(false)}>
               Giữ lại
             </KittyButton>
             <KittyButton

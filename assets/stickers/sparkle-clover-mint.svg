@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <!-- Die-cut sticker halo -->
+  <g fill="#fffdfa" stroke="#fffdfa" stroke-width="16" stroke-linejoin="round">
+    <circle cx="62" cy="54" r="24"/>
+    <circle cx="98" cy="54" r="24"/>
+    <circle cx="62" cy="92" r="24"/>
+    <circle cx="98" cy="92" r="24"/>
+    <path d="M80 98 C82 118 92 134 106 142"/>
+  </g>
+  <!-- Stem -->
+  <path d="M80 94 C82 116 92 132 106 140" stroke="#352824" stroke-width="9" stroke-linecap="round"/>
+  <path d="M80 94 C82 116 92 132 106 140" stroke="#7cc9a7" stroke-width="4" stroke-linecap="round"/>
+  <!-- 4 heart-shaped clover leaves -->
+  <path d="M80 72 C74 44 46 30 38 50 C32 66 56 76 80 72 Z" fill="#8fd6b4" stroke="#352824" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M80 72 C86 44 114 30 122 50 C128 66 104 76 80 72 Z" fill="#7cc9a7" stroke="#352824" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M80 74 C54 72 34 92 44 110 C56 124 76 104 80 74 Z" fill="#7cc9a7" stroke="#352824" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M80 74 C106 72 126 92 116 110 C104 124 84 104 80 74 Z" fill="#8fd6b4" stroke="#352824" stroke-width="4.2" stroke-linejoin="round"/>
+  <!-- Center dot & mini sparkle -->
+  <circle cx="80" cy="73" r="6" fill="#fff0a6" stroke="#352824" stroke-width="3.2"/>
+  <circle cx="48" cy="48" r="3" fill="#fffdfa" opacity="0.8"/>
+</svg>

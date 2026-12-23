@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 
 interface CaptureTopBarProps {
   flowMode: CaptureFlowMode;
+  fillLightActive?: boolean;
   onChangeFlow: (mode: CaptureFlowMode) => void;
   isRecording: boolean;
   recordingMs: number;
@@ -25,6 +26,7 @@ function formatRecordingClock(ms: number): string {
 
 export function CaptureTopBar({
   flowMode,
+  fillLightActive = false,
   onChangeFlow,
   isRecording,
   recordingMs,
@@ -33,7 +35,10 @@ export function CaptureTopBar({
 }: CaptureTopBarProps) {
   return (
     <header
-      className="z-[var(--z-header)] flex shrink-0 items-center justify-between gap-2 px-3 pb-2"
+      className={cn(
+        "z-[var(--z-header)] flex shrink-0 items-center justify-between gap-2 px-3 pb-2 transition-colors duration-200",
+        fillLightActive && "bg-transparent",
+      )}
       style={{ paddingTop: "max(10px, env(safe-area-inset-top))" }}
     >
       <Link

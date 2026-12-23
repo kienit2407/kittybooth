@@ -20,7 +20,7 @@ export function LandingPage() {
         <LandingNavbar galleryCount={galleryCount ?? 0} />
         <main>
           <LandingHeroSection />
-          <LandingModesBento onPickCategory={setSelectedCategorySlug} />
+          <LandingModesBento />
           <LandingShowcaseBento />
           <LandingFeaturedFrames
             selectedSlug={selectedCategorySlug}

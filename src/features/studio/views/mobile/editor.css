@@ -1,7 +1,7 @@
 /* Keep the print visible and color-accurate behind the editing drawer. */
 .kb-mobile-edit[data-tool-open] {
   padding-top: env(safe-area-inset-top);
-  padding-bottom: 54dvh;
+  padding-bottom: 50dvh;
 }
 
 .kb-mobile-edit[data-tool-open] :is(header, nav, .kb-editor-hint) {
@@ -9,10 +9,10 @@
 }
 
 .kb-editor-drawer[data-vaul-drawer] {
-  height: 54dvh;
-  max-height: 54dvh;
+  height: 50dvh;
+  max-height: 50dvh;
   max-width: 640px;
-  box-shadow: var(--kb-shadow-soft);
+  box-shadow: var(--kb-shadow-sheet);
 }
 
 .kb-editor-drawer button {
@@ -28,15 +28,15 @@
 }
 
 @media (min-height: 700px) {
-  .kb-mobile-edit[data-tool-open="filter"] { padding-bottom: 348px; }
+  .kb-mobile-edit[data-tool-open="filter"] { padding-bottom: 316px; }
   .kb-editor-drawer.kb-filter-drawer[data-vaul-drawer] {
-    height: 348px;
-    max-height: 348px;
+    height: 316px;
+    max-height: 316px;
   }
 }
 
 @media (max-height: 480px) {
   .kb-mobile-edit .kb-editor-hint { display: none; }
-  .kb-mobile-edit[data-tool-open] { padding-bottom: 64dvh; }
-  .kb-editor-drawer[data-vaul-drawer] { height: 64dvh; max-height: 64dvh; }
+  .kb-mobile-edit[data-tool-open] { padding-bottom: 60dvh; }
+  .kb-editor-drawer[data-vaul-drawer] { height: 60dvh; max-height: 60dvh; }
 }

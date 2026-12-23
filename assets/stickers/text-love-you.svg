@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 110" fill="none">
+  <!-- Die-cut sticker halo -->
+  <path d="M22 24 H158 C164 24 168 28 168 34 V74 C168 80 164 84 158 84 H74 L52 100 L56 84 H22 C16 84 12 80 12 74 V34 C12 28 16 24 22 24 Z" fill="#fffdfa" stroke="#fffdfa" stroke-width="14" stroke-linejoin="round"/>
+  <!-- Speech bubble -->
+  <path d="M22 24 H158 C164 24 168 28 168 34 V74 C168 80 164 84 158 84 H74 L52 100 L56 84 H22 C16 84 12 80 12 74 V34 C12 28 16 24 22 24 Z" fill="#ee6c7f" stroke="#352824" stroke-width="4.5" stroke-linejoin="round"/>
+  <text x="90" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="900" letter-spacing="0.8" fill="#fffdfa">LOVE YOU</text>
+</svg>

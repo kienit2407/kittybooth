@@ -2,16 +2,12 @@
 
 import { KittySwitch } from "@/components/ui/KittySwitch";
 import { cn } from "@/lib/utils";
-import { STAMP_COLORS } from "../../core/editor-ink";
-import type { DateStampConfig, DateStampCorner } from "../../core/editor-types";
-
-const DATE_CORNERS: ReadonlyArray<{ id: DateStampCorner; label: string }> = [
-  { id: "bottom-right", label: "Góc phải dưới" },
-  { id: "bottom-left", label: "Góc trái dưới" },
-  { id: "top-right", label: "Góc phải trên" },
-  { id: "top-left", label: "Góc trái trên" },
-];
-
+import {
+  DATE_STAMP_BACKDROPS,
+  DATE_STAMP_CORNERS,
+  STAMP_COLORS,
+} from "../../core/editor-ink";
+import type { DateStampConfig } from "../../core/editor-types";
 
 export function DesktopDateStampPanel({
   dateStamp,
@@ -20,6 +16,10 @@ export function DesktopDateStampPanel({
   dateStamp: DateStampConfig;
   onUpdateDateStamp: (patch: Partial<DateStampConfig>) => void;
 }) {
+  const activeBackdrop = dateStamp.backdrop ?? "pill";
+  const hasCustomPos =
+    typeof dateStamp.customX === "number" && typeof dateStamp.customY === "number";
+
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-3">
@@ -57,25 +57,62 @@ export function DesktopDateStampPanel({
               className="kb-tabular h-10 w-full rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-input)] px-3 text-xs font-extrabold text-[var(--kb-ink-deep)]"
             />
           </div>
+
           <div className="space-y-1.5">
-            <p className="text-xs font-black text-[var(--kb-ink-deep)]">Vị trí dấu ngày</p>
-            <div className="grid grid-cols-2 gap-1.5">
-              {DATE_CORNERS.map((pos) => (
+            <p className="text-xs font-black text-[var(--kb-ink-deep)]">Kiểu nổi chữ ngày</p>
+            <div className="grid grid-cols-3 gap-1.5">
+              {DATE_STAMP_BACKDROPS.map((item) => (
                 <button
-                  key={pos.id}
+                  key={item.id}
                   type="button"
-                  onClick={() => onUpdateDateStamp({ corner: pos.id })}
+                  aria-pressed={activeBackdrop === item.id}
+                  onClick={() => onUpdateDateStamp({ backdrop: item.id })}
                   className={cn(
-                    "min-h-11 cursor-pointer rounded-[var(--kb-radius-control)] border-2 px-3 text-left text-xs font-extrabold",
-                    dateStamp.corner === pos.id
+                    "min-h-10 cursor-pointer rounded-[var(--kb-radius-control)] border-2 px-2 text-xs font-extrabold",
+                    activeBackdrop === item.id
                       ? "border-[var(--kb-strawberry)] bg-[var(--kb-strawberry-soft)]/70 text-[var(--kb-strawberry-deep)]"
                       : "border-[var(--kb-ink-line)] bg-[var(--kb-paper)] text-[var(--kb-ink)]",
                   )}
                 >
-                  {pos.label}
+                  {item.label}
                 </button>
               ))}
             </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-black text-[var(--kb-ink-deep)]">Vị trí dấu ngày</p>
+              {hasCustomPos && (
+                <span className="rounded-[var(--kb-radius-pill)] bg-[var(--kb-butter-soft)] px-2 py-0.5 text-[10px] font-black text-[var(--kb-ink-deep)]">
+                  Vị trí tự kéo
+                </span>
+              )}
+            </div>
+            <div className="grid grid-cols-2 gap-1.5">
+              {DATE_STAMP_CORNERS.map((pos) => {
+                const active = !hasCustomPos && dateStamp.corner === pos.id;
+                return (
+                  <button
+                    key={pos.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => onUpdateDateStamp({ corner: pos.id })}
+                    className={cn(
+                      "min-h-11 cursor-pointer rounded-[var(--kb-radius-control)] border-2 px-3 text-left text-xs font-extrabold",
+                      active
+                        ? "border-[var(--kb-strawberry)] bg-[var(--kb-strawberry-soft)]/70 text-[var(--kb-strawberry-deep)]"
+                        : "border-[var(--kb-ink-line)] bg-[var(--kb-paper)] text-[var(--kb-ink)]",
+                    )}
+                  >
+                    {pos.label}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-[11px] font-bold text-[var(--kb-ink-soft)]">
+              Kéo trực tiếp tem ngày trên ảnh để tránh họa tiết khung.
+            </p>
           </div>
 
           <div className="space-y-1.5">

@@ -12,22 +12,34 @@ import {
   Shutter,
 } from "../../components/capture/BoothControls";
 import { BoothLens } from "../../components/capture/BoothLens";
-import { BoothPanels } from "../../components/capture/BoothPanels";
+import type { StudioDeepLinkParams } from "../../core/studio-deeplink";
+import { computeFillLightColor } from "../../core/studio-types";
 import { useBoothKeys } from "../../hooks/useBoothKeys";
 import { useCaptureBooth } from "../../hooks/useCaptureBooth";
+import { DesktopCapturePanels } from "./DesktopCapturePanels";
 import { DesktopFilm } from "./DesktopFilm";
 import "./desktop-capture.css";
 
 export function DesktopCaptureView({
-  initialFrameId,
+  initialDeepLink,
 }: {
-  initialFrameId?: number | null;
+  initialDeepLink?: StudioDeepLinkParams | null;
 }) {
-  const b = useCaptureBooth(initialFrameId);
+  const b = useCaptureBooth(initialDeepLink);
   useBoothKeys(b);
 
+  const t = b.store.toolbar;
+  const fillLightBg = t.fillLightEnabled
+    ? computeFillLightColor(t.fillLightWarmth, t.fillLightIntensity)
+    : undefined;
+  const showBottomControls = b.ready || b.store.shots.length > 0;
+
   return (
-    <div className="desk-capture">
+    <div
+      className="desk-capture"
+      data-fill-light={t.fillLightEnabled}
+      style={fillLightBg ? { backgroundColor: fillLightBg } : undefined}
+    >
       <header className="desk-header">
         <Link
           href="/"
@@ -55,28 +67,37 @@ export function DesktopCaptureView({
       </header>
 
       <main className="desk-stage">
-        {/* Left/Center: Spacious Photobooth Mirror + Bottom Tactile Dock */}
+        {/* Left/Center: Harmonious Photobooth Mirror + Bottom Tactile Dock */}
         <section className="desk-mirror" aria-label="Gương máy ảnh">
           <BoothLens booth={b} />
-          <div className="desk-shutter-row">
-            <div className="booth-tools">
-              <FileAction booth={b} />
-            </div>
 
-            <Shutter booth={b} />
+          {showBottomControls ? (
+            <div className="desk-shutter-row">
+              <div className="booth-tools">
+                <FileAction booth={b} />
+              </div>
 
-            <div className="flex items-center justify-end gap-2 text-xs font-extrabold text-[var(--kb-ink-soft)]">
-              <span className="rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] px-3 py-1.5">
-                {b.running
-                  ? "Esc để dừng"
-                  : b.full
-                    ? "Đã đủ ảnh"
-                    : b.auto && !b.retake
-                      ? "Tự động · Space chụp"
-                      : "Chụp từng tấm · Space"}
-              </span>
+              <Shutter booth={b} />
+
+              <div className="flex items-center justify-end gap-2 text-xs font-extrabold text-[var(--kb-ink-soft)]">
+                <span className="rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] px-3 py-1.5">
+                  {b.running
+                    ? "Esc để dừng"
+                    : b.full
+                      ? "Đã đủ ảnh"
+                      : b.auto && !b.retake
+                        ? "Tự động · Space chụp"
+                        : "Chụp từng tấm · Space"}
+                </span>
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="desk-shutter-row desk-shutter-row-idle">
+              <p className="text-center text-xs font-extrabold text-[var(--kb-ink-soft)]">
+                Bật máy ảnh hoặc tải ảnh ở khung phía trên để bắt đầu · Phím Space chụp nhanh khi máy ảnh sẵn sàng
+              </p>
+            </div>
+          )}
         </section>
 
         {/* Right: Real-time Physical Photo Strip Tray */}
@@ -105,7 +126,7 @@ export function DesktopCaptureView({
         </aside>
       </main>
 
-      <BoothPanels booth={b} />
+      <DesktopCapturePanels booth={b} />
     </div>
   );
 }
