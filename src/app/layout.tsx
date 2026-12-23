@@ -1,20 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Baloo_2, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { KittyToaster } from "@/components/ui/KittyToast";
 import { OfflineBanner } from "@/components/ui/OfflineBanner";
 import "./globals.css";
 
-const baloo2 = Baloo_2({
-  subsets: ["latin", "vietnamese"],
-  weight: ["500", "600", "700", "800"],
+const baloo2 = localFont({
+  src: [
+    { path: "./fonts/baloo-2-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/baloo-2-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/baloo-2-700.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/baloo-2-800.woff2", weight: "800", style: "normal" },
+  ],
   variable: "--font-baloo-2",
   display: "swap",
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin", "vietnamese"],
-  weight: ["500", "600", "700", "800"],
+const plusJakartaSans = localFont({
+  src: [
+    { path: "./fonts/plus-jakarta-sans-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/plus-jakarta-sans-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/plus-jakarta-sans-700.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/plus-jakarta-sans-800.woff2", weight: "800", style: "normal" },
+  ],
   variable: "--font-plus-jakarta",
   display: "swap",
 });

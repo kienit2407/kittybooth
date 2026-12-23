@@ -1,6 +1,9 @@
 # HANDOFF.md — KittyBooth Session Handoff
 
 ## Current Status
+- **100% Offline Local Fonts Migration Complete (2026-12-23):**
+  - Replaced all 33 `next/font/google` calls (`src/app/layout.tsx` + `src/app/(studio)/studio/layout.tsx`) with `next/font/local` backed by 54 Latin+Vietnamese subset `.woff2` files (`1.61 MB` total) stored in `src/app/fonts/`.
+  - Verified zero remaining `next/font/google` / `fonts.googleapis.com` references and confirmed full clean build (`rm -rf .next && npm run typecheck && npm run lint && npm run build`) succeeds **100% offline** in `12.5s`.
 - **Pre-Deploy QA 10-Bug Fix Pass Complete (2026-12-23):**
   - Fixed all 4 P1 bugs & 6 P2 bugs from `QA_REPORT_FINAL.md` and verified 10/10 PASS on live Chrome (`390×844` & `1440×900`), `npm run typecheck` (0 errors), `npm run lint` (0 warnings/errors), and unit tests (`export-phase6.test.ts` PASS):
     - **P1-01:** Compacted mobile Landing navbar (`LandingNavbar.tsx`) so logo + `Góp khung` + Gallery (`aria-label`) + `Vào chụp` fit cleanly inside `390px` (`right <= 370px`, `scrollWidth = 390`).
