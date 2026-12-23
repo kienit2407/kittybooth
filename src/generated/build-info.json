@@ -1,11 +1,11 @@
 {
-  "buildId": "0.2.0-c3ba8ef",
+  "buildId": "0.2.0-ee73dfd",
   "version": "0.2.0",
-  "commitSha": "c3ba8ef83f92e8c433ccda33fceec19c2fcba0ce",
-  "shortSha": "c3ba8ef",
+  "commitSha": "ee73dfd87b100406146d68bf2948dba6bac47b81",
+  "shortSha": "ee73dfd",
   "branch": "main",
-  "commitCount": 9,
-  "builtAt": "2026-12-23T08:06:12.300Z",
+  "commitCount": 10,
+  "builtAt": "2026-12-23T08:20:55.502Z",
   "repoUrl": "https://github.com/kienit2407/kittybooth",
   "releases": [
     {
@@ -32,6 +32,17 @@
     }
   ],
   "commits": [
+    {
+      "sha": "ee73dfd87b100406146d68bf2948dba6bac47b81",
+      "shortSha": "ee73dfd",
+      "date": "2026-12-23T15:08:39+07:00",
+      "author": "Trung Kien",
+      "subject": "feat(v0.2.0): nâng cấp mây trôi, cuộn mượt Lenis, tự động cập nhật và sửa lỗi mobile",
+      "body": "",
+      "category": "feat",
+      "scope": "v0.2.0",
+      "summary": "nâng cấp mây trôi, cuộn mượt Lenis, tự động cập nhật và sửa lỗi mobile"
+    },
     {
       "sha": "c3ba8ef83f92e8c433ccda33fceec19c2fcba0ce",
       "shortSha": "c3ba8ef",

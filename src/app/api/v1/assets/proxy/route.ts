@@ -1,20 +1,24 @@
 import { NextResponse } from "next/server";
-import { getR2Config } from "@/lib/env";
 import { validateProxyAssetUrl } from "@/lib/r2/proxy-guard";
+
+export const runtime = "edge";
 
 const ALLOWED_IMAGE_MIME_RE = /^image\/(png|webp|jpeg|svg\+xml)(\s*;.*)?$/i;
 const MAX_PROXY_BYTES = 20 * 1024 * 1024;
-const FETCH_TIMEOUT_MS = 15_000;
+const FETCH_TIMEOUT_MS = 12_000;
 
 /**
- * Same-origin read-only fallback proxy for public KittyBooth R2 catalog assets.
- * Prevents Canvas CORS failures across www/apex domains, Vercel previews,
- * and iOS Safari CORS cache poisoning.
+ * Same-origin Edge streaming proxy for public KittyBooth R2 catalog assets.
+ * Runs at the nearest Edge POP (zero cold start, streams large PNGs without
+ * Node.js serverless payload limits) and prevents Canvas CORS failures across
+ * www/apex domains and iOS Safari.
  */
 export async function GET(request: Request) {
+  const publicUrl = process.env.R2_PUBLIC_URL?.trim();
   let allowedOrigin: string;
   try {
-    allowedOrigin = new URL(getR2Config().publicUrl).origin;
+    if (!publicUrl) throw new Error("missing R2_PUBLIC_URL");
+    allowedOrigin = new URL(publicUrl).origin;
   } catch {
     return NextResponse.json(
       { error: "Chưa cấu hình kho ảnh R2." },
@@ -38,7 +42,7 @@ export async function GET(request: Request) {
       signal: controller.signal,
     });
 
-    if (!upstream.ok) {
+    if (!upstream.ok || !upstream.body) {
       return NextResponse.json(
         { error: "Không tìm thấy ảnh khung trên kho lưu trữ." },
         { status: upstream.status === 404 ? 404 : 502 },
@@ -61,21 +65,18 @@ export async function GET(request: Request) {
       );
     }
 
-    const buffer = await upstream.arrayBuffer();
-    if (buffer.byteLength === 0 || buffer.byteLength > MAX_PROXY_BYTES) {
-      return NextResponse.json(
-        { error: "Dữ liệu ảnh không hợp lệ." },
-        { status: 502 },
-      );
+    const headers = new Headers({
+      "Content-Type": contentType,
+      "Cache-Control": "public, max-age=31536000, immutable",
+      "X-Content-Type-Options": "nosniff",
+    });
+    if (Number.isFinite(contentLength) && contentLength > 0) {
+      headers.set("Content-Length", String(contentLength));
     }
 
-    return new NextResponse(buffer, {
+    return new NextResponse(upstream.body, {
       status: 200,
-      headers: {
-        "Content-Type": contentType,
-        "Cache-Control": "public, max-age=31536000, immutable",
-        "X-Content-Type-Options": "nosniff",
-      },
+      headers,
     });
   } catch {
     return NextResponse.json(

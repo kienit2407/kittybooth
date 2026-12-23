@@ -46,9 +46,16 @@ export function EditorLiveStage({
       {assets.frameCorsError && (
         <div
           role="status"
-          className="mb-2 w-full max-w-[340px] rounded-[var(--kb-radius-control)] border border-[var(--kb-warning)]/40 bg-[var(--kb-warning-soft)] px-3 py-1.5 text-center text-[11px] font-extrabold text-[var(--kb-ink-deep)]"
+          className="mb-2 flex w-full max-w-[380px] items-center justify-between gap-2 rounded-[var(--kb-radius-control)] border border-[var(--kb-warning)]/45 bg-[var(--kb-warning-soft)] px-3 py-1.5 text-[11px] font-extrabold text-[var(--kb-ink-deep)]"
         >
-          Chưa tải được khung. Hãy chọn một khung khác rồi thử lại.
+          <span>Chưa tải được khung này.</span>
+          <button
+            type="button"
+            onClick={assets.retryFrameLoad}
+            className="shrink-0 cursor-pointer rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] px-2.5 py-0.5 text-[11px] font-extrabold text-[var(--kb-strawberry-deep)] shadow-xs hover:bg-[var(--kb-paper)]"
+          >
+            Thử lại
+          </button>
         </div>
       )}
 

@@ -10,39 +10,86 @@ import {
 } from "../core/editor-types";
 import type { StudioFrame, StudioShot } from "../core/studio-types";
 
+const IMAGE_LOAD_TIMEOUT_MS = 12_000;
+const MAX_CACHED_FRAMES = 24;
+
+/**
+ * Remembers remote origins (e.g. R2 public bucket missing www origin CORS) that
+ * already rejected anonymous CORS in this session so subsequent frame clicks go
+ * straight to the fast same-origin Edge proxy without double-downloading.
+ */
+const corsBlockedOrigins = new Set<string>();
+
+function getRemoteOrigin(src: string): string | null {
+  if (!/^https?:\/\//i.test(src)) return null;
+  try {
+    return new URL(src).origin;
+  } catch {
+    return null;
+  }
+}
+
 function loadHtmlImage(
   src: string,
   withCors: boolean,
+  timeoutMs = IMAGE_LOAD_TIMEOUT_MS,
 ): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();
+    let settled = false;
+    const timer = window.setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      img.onload = null;
+      img.onerror = null;
+      img.src = "";
+      reject(new Error(`Hết thời gian nạp ảnh: ${src}`));
+    }, timeoutMs);
+
+    const finish = (cb: () => void) => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timer);
+      cb();
+    };
+
     if (withCors) img.crossOrigin = "anonymous";
     img.decoding = "async";
-    img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error(`Không thể nạp ảnh: ${src}`));
+    img.onload = () => finish(() => resolve(img));
+    img.onerror = () => finish(() => reject(new Error(`Không thể nạp ảnh: ${src}`)));
     img.src = src;
   });
 }
 
-function isRemoteHttpUrl(src: string): boolean {
-  return /^https?:\/\//i.test(src);
+function buildProxyUrl(src: string, attempt = 0): string {
+  const base = `/api/v1/assets/proxy?url=${encodeURIComponent(src)}`;
+  return attempt > 0 ? `${base}&r=${attempt}` : base;
 }
 
 /**
  * Loads an image safely for Canvas 2D export without tainting.
- * Tries direct CORS load first; if blocked by R2 CORS mismatch (e.g. www vs apex,
- * preview domain) or iOS Safari CORS cache poisoning, falls back transparently
- * to the same-origin `/api/v1/assets/proxy` endpoint.
+ * Uses direct CORS when supported; remembers blocked origins and switches straight
+ * to the same-origin Edge proxy with 1 automatic retry & hard timeout so loading
+ * can never hang indefinitely.
  */
 async function loadCanvasSafeImage(src: string): Promise<HTMLImageElement> {
-  if (!isRemoteHttpUrl(src)) {
+  const origin = getRemoteOrigin(src);
+  if (!origin) {
     return loadHtmlImage(src, false);
   }
+
+  if (!corsBlockedOrigins.has(origin)) {
+    try {
+      return await loadHtmlImage(src, true, 8000);
+    } catch {
+      corsBlockedOrigins.add(origin);
+    }
+  }
+
   try {
-    return await loadHtmlImage(src, true);
+    return await loadHtmlImage(buildProxyUrl(src, 0), false);
   } catch {
-    const proxyUrl = `/api/v1/assets/proxy?url=${encodeURIComponent(src)}`;
-    return loadHtmlImage(proxyUrl, false);
+    return loadHtmlImage(buildProxyUrl(src, 1), false);
   }
 }
 
@@ -50,6 +97,7 @@ export interface EditorAssetsState {
   readonly frameImage: HTMLImageElement | null;
   readonly frameLoading: boolean;
   readonly frameCorsError: boolean;
+  readonly retryFrameLoad: () => void;
   readonly shotImagesById: ReadonlyMap<string, LoadedImageSource>;
   readonly stickerImagesByUrl: ReadonlyMap<string, HTMLImageElement>;
   readonly assetsVersion: number;
@@ -67,12 +115,20 @@ export function useEditorAssets(params: {
   const [frameImage, setFrameImage] = useState<HTMLImageElement | null>(null);
   const [frameLoading, setFrameLoading] = useState(false);
   const [frameCorsError, setFrameCorsError] = useState(false);
+  const [frameRetrySeq, setFrameRetrySeq] = useState(0);
   const [assetsVersion, setAssetsVersion] = useState(0);
 
+  const frameCacheRef = useRef<Map<string, HTMLImageElement>>(new Map());
   const shotCacheRef = useRef<Map<string, { url: string; item: LoadedImageSource }>>(
     new Map(),
   );
   const stickerCacheRef = useRef<Map<string, HTMLImageElement>>(new Map());
+
+  const retryFrameLoad = useCallback(() => {
+    const url = activeFrame?.imageUrl;
+    if (url) frameCacheRef.current.delete(url);
+    setFrameRetrySeq((n) => n + 1);
+  }, [activeFrame?.imageUrl]);
 
   const resolveCanvasFont = useCallback((fontId: EditorFontId): string => {
     const option =
@@ -92,22 +148,39 @@ export function useEditorAssets(params: {
       : `"${option.label}", ${option.fallbackFamily}`;
   }, []);
 
-  // 1. Load active raw PNG frame with CORS enabled
+  // 1. Load active raw PNG frame cleanly (clear previous frame immediately to avoid aspect stretch)
   useEffect(() => {
-    if (!activeFrame?.imageUrl) {
+    const imageUrl = activeFrame?.imageUrl;
+    if (!imageUrl) {
       setFrameImage(null);
       setFrameLoading(false);
       setFrameCorsError(false);
       return;
     }
 
+    const cached = frameCacheRef.current.get(imageUrl);
+    if (cached && cached.complete && cached.naturalWidth > 0) {
+      setFrameImage(cached);
+      setFrameLoading(false);
+      setFrameCorsError(false);
+      setAssetsVersion((v) => v + 1);
+      return;
+    }
+
     let cancelled = false;
+    // Drop previous frame image immediately so switching 4-slot -> 6-slot never stretches the old PNG.
+    setFrameImage(null);
     setFrameLoading(true);
     setFrameCorsError(false);
 
-    loadCanvasSafeImage(activeFrame.imageUrl)
+    loadCanvasSafeImage(imageUrl)
       .then((img) => {
         if (cancelled) return;
+        if (frameCacheRef.current.size >= MAX_CACHED_FRAMES) {
+          const oldestKey = frameCacheRef.current.keys().next().value;
+          if (oldestKey) frameCacheRef.current.delete(oldestKey);
+        }
+        frameCacheRef.current.set(imageUrl, img);
         setFrameImage(img);
         setFrameLoading(false);
         setAssetsVersion((v) => v + 1);
@@ -123,7 +196,7 @@ export function useEditorAssets(params: {
     return () => {
       cancelled = true;
     };
-  }, [activeFrame?.imageUrl]);
+  }, [activeFrame?.imageUrl, frameRetrySeq]);
 
   // 2. Load shot object URLs into cached HTMLImageElements
   useEffect(() => {
@@ -174,7 +247,7 @@ export function useEditorAssets(params: {
     };
   }, [shots]);
 
-  // 3. Load active sticker SVG/PNG URLs with CORS
+  // 3. Load active sticker SVG/PNG URLs with CORS / Edge proxy fallback
   useEffect(() => {
     let cancelled = false;
     const uniqueUrls = Array.from(new Set(stickerLayers.map((l) => l.imageUrl)));
@@ -200,7 +273,7 @@ export function useEditorAssets(params: {
     };
   }, [stickerLayers]);
 
-  // 4. Actively load Vietnamese Google Fonts used by text layers + listen to loadingdone
+  // 4. Actively load Vietnamese fonts used by text layers + listen to loadingdone
   const activeFontKey = Array.from(new Set(textLayers.map((l) => l.fontId)))
     .sort()
     .join(",");
@@ -249,6 +322,7 @@ export function useEditorAssets(params: {
     frameImage,
     frameLoading,
     frameCorsError,
+    retryFrameLoad,
     shotImagesById,
     stickerImagesByUrl: stickerCacheRef.current,
     assetsVersion,
