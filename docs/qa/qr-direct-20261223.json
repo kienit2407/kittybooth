@@ -1,0 +1,17 @@
+{
+  "size": 7500000,
+  "progressCount": 12,
+  "first": {
+    "stage": "preparing",
+    "percent": 0
+  },
+  "last": {
+    "stage": "verifying",
+    "percent": 100
+  },
+  "hasIntermediate": true,
+  "qrValid": true,
+  "https": true,
+  "expires": 24,
+  "elapsedSeconds": 3.268
+}

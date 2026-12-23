@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { kittyToast } from "@/components/ui/KittyToast";
 import { loadBlobAsImage, triggerBlobDownload } from "../core/export-engine";
-import { uploadTempExportForQr, type TempQrUploadResult } from "../core/qr-svg";
+import { uploadTempExportForQr, type TempQrUploadResult, type QrUploadProgress } from "../core/qr-svg";
 import {
   renderStory9x16Canvas,
   STORY_PASTEL_PRESETS,
@@ -14,7 +14,7 @@ import { shareOrDownloadFile } from "../core/web-share";
 
 export type QrTransferState =
   | { readonly kind: "idle" }
-  | { readonly kind: "uploading" }
+  | { readonly kind: "uploading"; readonly progress: QrUploadProgress }
   | { readonly kind: "ready"; readonly data: TempQrUploadResult }
   | { readonly kind: "error"; readonly message: string };
 
@@ -46,11 +46,13 @@ export function useExportFlow({
   const [qrState, setQrState] = useState<QrTransferState>({ kind: "idle" });
 
   const qrBlobRef = useRef<Blob | null>(null);
+  const qrSourceRef = useRef<Blob | null>(sourceBlob);
   const qrAbortRef = useRef<AbortController | null>(null);
 
   // Reset cached QR and Story whenever source photo changes
   useEffect(() => {
-    if (qrBlobRef.current !== sourceBlob) {
+    if (qrSourceRef.current !== sourceBlob) {
+      qrSourceRef.current = sourceBlob;
       qrAbortRef.current?.abort();
       qrAbortRef.current = null;
       qrBlobRef.current = null;
@@ -175,16 +177,18 @@ export function useExportFlow({
   );
 
   const generateQr = useCallback(async () => {
-    if (!sourceBlob || qrState.kind === "uploading") return;
+    if (!sourceBlob) { setQrState({ kind: "error", message: "Ảnh chưa sẵn sàng. Vui lòng xuất ảnh và thử lại." }); return; }
+    if (qrAbortRef.current) return;
     if (qrState.kind === "ready" && qrBlobRef.current === sourceBlob) return;
 
-    qrAbortRef.current?.abort();
     const controller = new AbortController();
     qrAbortRef.current = controller;
-    setQrState({ kind: "uploading" });
+    setQrState({ kind: "uploading", progress: { stage: "preparing", percent: 0 } });
 
     try {
-      const data = await uploadTempExportForQr(sourceBlob, filename, controller.signal);
+      const data = await uploadTempExportForQr(sourceBlob, filename, controller.signal, (progress) => {
+        if (!controller.signal.aborted && qrAbortRef.current === controller) setQrState({ kind: "uploading", progress });
+      });
       if (controller.signal.aborted) return;
       qrBlobRef.current = sourceBlob;
       setQrState({ kind: "ready", data });
@@ -197,8 +201,17 @@ export function useExportFlow({
             ? err.message
             : "Không thể tạo mã QR lúc này. Vui lòng thử lại.",
       });
+    } finally {
+      if (qrAbortRef.current === controller) qrAbortRef.current = null;
     }
   }, [filename, qrState.kind, sourceBlob]);
+
+  const cancelQr = useCallback(() => {
+    if (!qrAbortRef.current) return;
+    qrAbortRef.current.abort();
+    qrAbortRef.current = null;
+    setQrState({ kind: "idle" });
+  }, []);
 
   const copyQrLink = useCallback(async (): Promise<boolean> => {
     if (qrState.kind !== "ready") return false;
@@ -234,6 +247,7 @@ export function useExportFlow({
     shareHd: () => shareFile("hd"),
     shareStory: () => shareFile("story"),
     generateQr,
+    cancelQr,
     copyQrLink,
   };
 }

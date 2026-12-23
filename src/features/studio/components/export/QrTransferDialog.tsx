@@ -14,6 +14,7 @@ interface QrTransferDialogProps {
   onOpenChange: (open: boolean) => void;
   qrState: QrTransferState;
   onRetry: () => void;
+  onCancel: () => void;
   onCopyLink: () => Promise<boolean> | void;
 }
 
@@ -22,6 +23,7 @@ export function QrTransferDialog({
   onOpenChange,
   qrState,
   onRetry,
+  onCancel,
   onCopyLink,
 }: QrTransferDialogProps) {
   const [copied, setCopied] = useState(false);
@@ -48,21 +50,31 @@ export function QrTransferDialog({
   return (
     <KittyDialog
       open={open}
-      onOpenChange={onOpenChange}
+      onOpenChange={(next) => { if (!next) onCancel(); onOpenChange(next); }}
       nested
       headerTheme="sky"
       mascotExpression="happy"
       title="Quét mã QR để tải ảnh"
       description="Dùng máy ảnh điện thoại để mở liên kết tải ảnh."
     >
-      {qrState.kind === "uploading" || qrState.kind === "idle" ? (
+      {qrState.kind === "uploading" ? (
         <div className="flex flex-col items-center py-4 text-center">
-          <KittyLoader
-            variant="card"
-            expression="happy"
-            label="Đang tạo mã QR"
-            description="Liên kết tải ảnh có hiệu lực trong 24 giờ."
-          />
+          <KittyLoader variant="card" expression="happy"
+            label={qrState.progress.stage === "preparing" ? "Đang chuẩn bị tải ảnh" : qrState.progress.stage === "verifying" ? "Đang xác nhận ảnh" : "Đang tải ảnh HD"}
+            description="Ảnh PNG giữ nguyên chất lượng." />
+          <div className="w-full max-w-[260px]">
+            <div role="progressbar" aria-label="Tiến trình tải ảnh" aria-valuemin={0} aria-valuemax={100} aria-valuenow={qrState.progress.percent} className="h-2.5 overflow-hidden rounded-full bg-[var(--kb-butter-soft)]">
+              <div className="h-full rounded-full bg-[var(--kb-mint-deep)] transition-[width] motion-reduce:transition-none" style={{ width: qrState.progress.percent + "%" }} />
+            </div>
+            <p className="mt-1 text-sm font-extrabold text-[var(--kb-ink-deep)]">{qrState.progress.percent}%</p>
+          </div>
+          <KittyButton variant="butter" size="sm" className="mt-3" onClick={onCancel}>Hủy tải ảnh</KittyButton>
+        </div>
+      ) : qrState.kind === "idle" ? (
+        <div className="flex flex-col items-center py-4 text-center">
+          <KittyMascot expression="happy" size={76} />
+          <p className="mb-3 text-sm font-bold text-[var(--kb-ink-soft)]">Sẵn sàng tạo mã QR tải ảnh HD.</p>
+          <KittyButton variant="primary" size="sm" onClick={onRetry}>Tạo mã QR</KittyButton>
         </div>
       ) : qrState.kind === "error" ? (
         <div className="flex flex-col items-center rounded-[var(--kb-radius-tile)] border border-[var(--kb-danger)]/30 bg-[var(--kb-danger-soft)]/60 p-4 text-center">

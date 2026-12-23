@@ -152,6 +152,7 @@ export function EditorExportReadySheet({
         onOpenChange={setQrDialogOpen}
         qrState={exportFlow.qrState}
         onRetry={() => void exportFlow.generateQr()}
+        onCancel={exportFlow.cancelQr}
         onCopyLink={() => void exportFlow.copyQrLink()}
       />
     </>

@@ -219,6 +219,7 @@ export function GalleryDetailDialog({
         onOpenChange={setQrOpen}
         qrState={exportFlow.qrState}
         onRetry={() => void exportFlow.generateQr()}
+        onCancel={exportFlow.cancelQr}
         onCopyLink={() => void exportFlow.copyQrLink()}
       />
     </>
