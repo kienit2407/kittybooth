@@ -190,8 +190,8 @@ export function DesktopFramePanel({
       )}
 
       <InfiniteLoadSentinel
-        hasMore={catalog.hasMore}
-        loading={catalog.loadingMore}
+        hasMore={catalog.hasMore && !catalog.error}
+        loading={catalog.loading || catalog.loadingMore}
         onLoadMore={catalog.loadMore}
         loadedCount={catalog.frames.length}
         totalCount={catalog.totalFrames}

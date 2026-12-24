@@ -8,7 +8,6 @@ interface InfiniteLoadSentinelProps {
   onLoadMore: () => void;
   loadedCount?: number;
   totalCount?: number;
-  rootMargin?: string;
 }
 
 function findScrollParent(node: HTMLElement | null): HTMLElement | null {
@@ -23,46 +22,87 @@ function findScrollParent(node: HTMLElement | null): HTMLElement | null {
   return null;
 }
 
-/**
- * Automatic infinite-scroll sentinel using IntersectionObserver.
- * Triggers `onLoadMore` smoothly as the user scrolls near the bottom of the list.
- */
+const PRELOAD_DISTANCE_PX = 100;
+
+/** Measure the actual visible scroll viewport, including a translated bottom sheet. */
+function remainingDistance(el: HTMLElement, root: HTMLElement | null) {
+  const viewport = window.visualViewport;
+  let visibleTop = viewport?.offsetTop ?? 0;
+  let visibleBottom = visibleTop + (viewport?.height ?? window.innerHeight);
+  for (let parent = el.parentElement; parent; parent = parent.parentElement) {
+    if (!/(auto|scroll|overlay|hidden|clip)/.test(window.getComputedStyle(parent).overflowY)) continue;
+    const rect = parent.getBoundingClientRect();
+    const top = rect.top + parent.clientTop;
+    visibleTop = Math.max(visibleTop, top);
+    visibleBottom = Math.min(visibleBottom, top + parent.clientHeight);
+  }
+  if (visibleBottom <= visibleTop || !el.getClientRects().length) return Infinity;
+  if (!root) return Math.round(Math.max(0, el.getBoundingClientRect().bottom - visibleBottom));
+  const rect = root.getBoundingClientRect();
+  const clippedBottom = Math.max(0, rect.top + root.clientTop + root.clientHeight - visibleBottom);
+  return Math.round(Math.max(0, root.scrollHeight - root.scrollTop - root.clientHeight) + clippedBottom);
+}
+
 export function InfiniteLoadSentinel({
   hasMore,
   loading,
   onLoadMore,
   loadedCount,
   totalCount,
-  rootMargin = "260px 0px",
 }: InfiniteLoadSentinelProps) {
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   const onLoadMoreRef = useRef(onLoadMore);
   onLoadMoreRef.current = onLoadMore;
+  const requested = useRef<{ count: number | undefined } | null>(null);
 
   useEffect(() => {
-    if (!hasMore || loading) return;
+    if (!hasMore) {
+      requested.current = null;
+      return;
+    }
+    if (loading) return;
     const el = sentinelRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (!el) return;
 
     const root = findScrollParent(el);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          onLoadMoreRef.current();
-        }
-      },
-      { root, rootMargin, threshold: 0.01 },
-    );
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      if (remainingDistance(el, root) > PRELOAD_DISTANCE_PX) {
+        requested.current = null;
+        return;
+      }
+      if (requested.current && requested.current.count === loadedCount) return;
+      requested.current = { count: loadedCount };
+      onLoadMoreRef.current();
+    };
+    const schedule = () => {
+      if (!raf) raf = window.requestAnimationFrame(check);
+    };
 
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [hasMore, loading, rootMargin]);
+    // Capture nested scroll events instead of relying on an observer's clipped root margin.
+    window.addEventListener("scroll", schedule, { capture: true, passive: true });
+    window.addEventListener("resize", schedule);
+    window.visualViewport?.addEventListener("resize", schedule);
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
+    if (root) observer?.observe(root);
+    if (el.parentElement) observer?.observe(el.parentElement);
+    schedule();
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", schedule, true);
+      window.removeEventListener("resize", schedule);
+      window.visualViewport?.removeEventListener("resize", schedule);
+      observer?.disconnect();
+    };
+  }, [hasMore, loading, loadedCount]);
 
   if (!hasMore && !loading) return null;
 
   return (
     <div
       ref={sentinelRef}
+      data-infinite-load-sentinel
       aria-live="polite"
       className="flex min-h-9 items-center justify-center py-2 text-xs font-extrabold text-[var(--kb-ink-soft)]"
     >

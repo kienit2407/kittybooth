@@ -167,9 +167,11 @@ export function useStudioCatalog(
 
   useEffect(() => {
     loadMoreControllerRef.current?.abort();
+    loadMoreControllerRef.current = null;
     const controller = new AbortController();
     setLoading(true);
     setLoadingMore(false);
+    setHasMore(false);
     setError(null);
     setPage(1);
 
@@ -225,8 +227,7 @@ export function useStudioCatalog(
   ]);
 
   const loadMore = useCallback(() => {
-    if (loading || loadingMore || !hasMore) return;
-    loadMoreControllerRef.current?.abort();
+    if (loading || loadingMore || !hasMore || loadMoreControllerRef.current) return;
     const controller = new AbortController();
     loadMoreControllerRef.current = controller;
     setLoadingMore(true);
@@ -262,7 +263,10 @@ export function useStudioCatalog(
         });
       })
       .finally(() => {
-        if (!controller.signal.aborted) setLoadingMore(false);
+        if (loadMoreControllerRef.current === controller) {
+          loadMoreControllerRef.current = null;
+          setLoadingMore(false);
+        }
       });
   }, [
     debouncedQuery,
