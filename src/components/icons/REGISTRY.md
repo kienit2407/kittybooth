@@ -116,3 +116,5 @@ Driven by `currentColor`, `strokeWidth={2.2}`, `strokeLinecap="round"`, `strokeL
 | `ZoomOutPoseIcon.tsx` | `ZoomOutPoseIcon` | Zoom out (-) control inside interactive Pose lightbox viewer |
 | `MoreSlotActionsIcon.tsx` | `MoreSlotActionsIcon` | Three-dot action menu trigger on mobile shot slot cards |
 | `GitBranchBadgeIcon.tsx` | `GitBranchBadgeIcon` | Git branch & commit hash badge in auto-update changelog |
+| `PhotoSlotBadgeIcon.tsx` | `PhotoSlotBadgeIcon` | Kitty photo-slot number badge |
+| `DeleteAllShotsIcon.tsx` | `DeleteAllShotsIcon` | Clear all photos in current capture only, confirmation dialog |

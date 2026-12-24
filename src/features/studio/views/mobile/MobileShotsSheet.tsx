@@ -1,5 +1,7 @@
 "use client";
 
+import { ClearCapturePhotosButton } from "@/features/studio/components/ClearCapturePhotosButton";
+import { PhotoSlotBadge } from "@/features/studio/components/PhotoSlotBadge";
 import { useRef, useState } from "react";
 import { ProceedEditorIcon } from "@/components/icons/ProceedEditorIcon";
 import { UploadSlotPhotoIcon } from "@/components/icons/UploadSlotPhotoIcon";
@@ -154,10 +156,11 @@ export function MobileShotsSheet({
       description="Giữ và kéo thẻ ảnh sang ô khác để đổi vị trí, hoặc bấm ⋯ để tùy chọn."
     >
       <div className="space-y-4">
+        <div className="flex items-center justify-between gap-2">
         <KittyButton
           variant="primary"
           size="md"
-          className="w-full"
+          className="min-w-0 flex-1 px-2 text-xs"
           disabled={sequenceRunning || remainingSlots === 0}
           leftIcon={<UploadSlotPhotoIcon className="size-5" />}
           onClick={() => onTriggerUpload()}
@@ -166,8 +169,10 @@ export function MobileShotsSheet({
             ? `Tải ảnh từ thư viện (chọn tối đa ${remainingSlots} ảnh)`
             : "Đã đủ ảnh — kéo để đổi ô hoặc bấm ⋯"}
         </KittyButton>
+        <ClearCapturePhotosButton nested disabled={sequenceRunning} />
+        </div>
 
-        <div className="grid grid-cols-2 gap-2.5">
+        <div className="grid grid-cols-2 gap-x-2.5 gap-y-5 pt-3">
           {slotIndices.map((index) => {
             const shot = shotBySlot.get(index);
             const isTarget = activeSlotIndex === index;
@@ -191,7 +196,7 @@ export function MobileShotsSheet({
                 onPointerUp={shot ? handleCardPointerEnd : undefined}
                 onPointerCancel={shot ? handleCardPointerEnd : undefined}
                 className={cn(
-                  "relative overflow-hidden rounded-[var(--kb-radius-tile)] border-2 bg-[var(--kb-paper)] p-1.5 transition-all select-none",
+                  "relative rounded-[var(--kb-radius-tile)] border-2 bg-[var(--kb-paper)] p-1.5 transition-all select-none",
                   shot && "touch-none cursor-grab active:cursor-grabbing",
                   isDraggingSource && "scale-95 opacity-45",
                   isDropOver
@@ -203,6 +208,7 @@ export function MobileShotsSheet({
                         : "border-[var(--kb-ink-line)]",
                 )}
               >
+                {shot && <PhotoSlotBadge index={index} uploaded={shot.source === "upload"} active={isRetake} className="absolute -top-3 -left-1 z-10" />}
                 {shot ? (
                   <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[12px] bg-[var(--kb-paper-grid)]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -212,9 +218,6 @@ export function MobileShotsSheet({
                       draggable={false}
                       className="pointer-events-none size-full object-cover"
                     />
-                    <span className="kb-tabular pointer-events-none absolute top-1.5 left-1.5 rounded-[var(--kb-radius-pill)] bg-[var(--kb-ink-deep)]/78 px-2 py-0.5 text-[10px] font-black text-[var(--kb-surface-card)]">
-                      Ô #{index + 1}
-                    </span>
 
                     <div className="absolute top-1.5 right-1.5 z-10">
                       <MobileShotSlotMenu
@@ -245,9 +248,7 @@ export function MobileShotsSheet({
                     className="flex aspect-[4/3] w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-[12px] border border-dashed border-[var(--kb-ink-line-strong)] bg-[var(--kb-surface-card)] text-[var(--kb-ink-soft)] transition-colors hover:border-[var(--kb-strawberry)] hover:text-[var(--kb-strawberry-deep)] active:scale-98"
                   >
                     <UploadSlotPhotoIcon className="size-5" />
-                    <span className="kb-tabular text-xs font-black">
-                      Ô #{index + 1}
-                    </span>
+                    <PhotoSlotBadge index={index} active={isTarget} />
                     <span className="text-[10px] font-bold">
                       {isDropOver ? "Thả vào ô này" : "Chạm để thêm 1 ảnh"}
                     </span>
@@ -291,9 +292,7 @@ export function MobileShotsSheet({
             alt=""
             className="size-full object-cover"
           />
-          <span className="kb-tabular absolute top-1 left-1 rounded-full bg-[var(--kb-strawberry)] px-1.5 py-0.5 text-[9px] font-black text-[var(--kb-strawberry-fg)]">
-            Ô #{dragState.fromSlot + 1}
-          </span>
+          <PhotoSlotBadge index={dragState.fromSlot} active className="absolute top-1 left-1" />
         </div>
       )}
     </KittySheet>

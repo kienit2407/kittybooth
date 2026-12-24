@@ -129,7 +129,7 @@ export function useMobileCaptureHandlers(camera: UseCameraCaptureResult) {
 
     kittyToast.info({
       id: `undo-shot-${removed.id}`,
-      title: `Đã xóa ảnh ở ô #${removed.slotIndex + 1}`,
+      title: `Đã xóa ảnh ở ô ${removed.slotIndex + 1}`,
       duration: 5000,
       action: {
         label: "Hoàn tác",

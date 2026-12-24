@@ -2,11 +2,17 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Drawer } from "vaul";
+import * as Dialog from "@radix-ui/react-dialog";
 import { CloseModalIcon } from "@/components/icons/CloseModalIcon";
 import { cn } from "@/lib/utils";
 import { sheetSnapHeights, useSheetViewport } from "./sheet-viewport";
 import { SheetGrip } from "./SheetGrip";
 import "./kitty-sheet.css";
+
+// Vaul 1.1.2 does not forward modal=false to its internal Radix Root.
+function PreviewDialogScope({ enabled, open, onOpenChange, children }: { enabled: boolean; open: boolean; onOpenChange: (open: boolean) => void; children: ReactNode }) {
+  return enabled ? <Dialog.Root modal={false} open={open} onOpenChange={onOpenChange}>{children}</Dialog.Root> : children;
+}
 
 interface KittySheetProps {
   open: boolean;
@@ -18,6 +24,8 @@ interface KittySheetProps {
   children: ReactNode;
   className?: string;
   transparentOverlay?: boolean;
+  /** Non-modal editing panel: allow direct manipulation of the visible preview. */
+  allowPreviewInteraction?: boolean;
   overlayClassName?: string;
   /**
    * Enable 2-step bottom sheet snapping (Step 1: compact current height,
@@ -63,6 +71,7 @@ export function KittySheet({
   children,
   className,
   transparentOverlay = false,
+  allowPreviewInteraction = false,
   overlayClassName,
   expandable = true,
   snapPoints: snapPointsProp,
@@ -133,6 +142,7 @@ export function KittySheet({
       open={open}
       onOpenChange={onOpenChange}
       handleOnly
+      modal={!allowPreviewInteraction}
       repositionInputs={false}
       snapPoints={snapPointsList}
       activeSnapPoint={expandable ? (showExpanded ? high : low) : undefined}
@@ -141,6 +151,7 @@ export function KittySheet({
       } : undefined}
       snapToSequentialPoint={expandable}
     >
+      <PreviewDialogScope enabled={allowPreviewInteraction} open={open} onOpenChange={onOpenChange}>
       <Drawer.Portal>
         <Drawer.Overlay
           className={cn(
@@ -153,6 +164,7 @@ export function KittySheet({
         />
         <Drawer.Content
           ref={contentRef}
+          onInteractOutside={e => { if (allowPreviewInteraction) e.preventDefault(); }}
           data-expanded={isExpanded ? "true" : undefined}
           data-kb-keyboard={keyboard ? "true" : undefined}
           style={{
@@ -168,17 +180,16 @@ export function KittySheet({
         >
           <div className="flex min-h-0 flex-col" style={{ height: expandable ? bodyHeight : undefined, maxHeight: expandable ? bodyHeight : "inherit" }}>
           <div
-            className="shrink-0 rounded-t-[calc(var(--kb-radius-bento)-2px)] border-b border-[var(--kb-ink-line)]"
+            className="relative isolate shrink-0 rounded-t-[calc(var(--kb-radius-bento)-2px)] border-b border-[var(--kb-ink-line)]"
             style={{
               background:
                 "linear-gradient(180deg, color-mix(in srgb, var(--kb-butter-soft) 72%, var(--kb-surface-card)) 0%, var(--kb-surface-card) 100%)",
             }}
           >
-            <div className="flex shrink-0 flex-col items-center pt-2 pb-0.5">
-              <SheetGrip expandable={expandable} expanded={showExpanded} onToggle={toggleExpand} />
-            </div>
+            <SheetGrip expandable={expandable} expanded={showExpanded} onToggle={toggleExpand} />
+            <div aria-hidden="true" className="h-[34px] shrink-0" />
 
-            <div className="flex shrink-0 items-start justify-between gap-3 px-4 pt-0.5 pb-3">
+            <div className="pointer-events-none relative z-[1] flex shrink-0 items-start justify-between gap-3 px-4 pt-0.5 pb-3">
               <div className="min-w-0">
                 <Drawer.Title className="font-[family-name:var(--font-display)] text-[17px] font-extrabold text-[var(--kb-ink-deep)]">
                   {title}
@@ -190,7 +201,7 @@ export function KittySheet({
                 )}
               </div>
 
-              <div className="flex shrink-0 items-center gap-2">
+              <div className="pointer-events-auto flex shrink-0 items-center gap-2">
                 {headerRight}
                 <Drawer.Close asChild>
                   <button
@@ -217,6 +228,7 @@ export function KittySheet({
           </div>
         </Drawer.Content>
       </Drawer.Portal>
+      </PreviewDialogScope>
     </Drawer.Root>
   );
 }

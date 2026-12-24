@@ -19,7 +19,10 @@ export function SheetGrip({ expandable, expanded, onToggle }: { expandable: bool
       onPointerMoveCapture={e => {
         if (Math.abs(e.clientY - pointer.current.y) > 8 || Math.abs(e.clientX - pointer.current.x) > 8) pointer.current.moved = true;
       }}
-      onClick={() => { if (!pointer.current.moved) onToggle(); }}
+      onClick={e => {
+        // Tapping the original grip still toggles; the rest of the header is drag-only.
+        if (!pointer.current.moved && (e.detail === 0 || e.clientY - e.currentTarget.getBoundingClientRect().top <= 34)) onToggle();
+      }}
       onKeyDown={e => {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onToggle(); }
       }}

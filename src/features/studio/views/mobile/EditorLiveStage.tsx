@@ -82,6 +82,8 @@ export function EditorLiveStage({
           <EditorStageOverlay
             textLayers={editor.textLayers}
             stickerLayers={editor.stickerLayers}
+            stickerImages={assets.stickerImagesByUrl}
+            stageSize={boxSize}
             dateStamp={editor.dateStamp}
             selectedTarget={editor.selectedTarget}
             snapGuides={gestures.snapGuides}

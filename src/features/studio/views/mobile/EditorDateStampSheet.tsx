@@ -31,6 +31,7 @@ export function EditorDateStampSheet({
     <KittySheet
       className="kb-editor-drawer"
       transparentOverlay
+      allowPreviewInteraction
       open={open}
       onOpenChange={onOpenChange}
       title="Ngày chụp"

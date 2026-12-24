@@ -1,4 +1,4 @@
-/* Only the dedicated grip owns the drawer drag gesture. */
+/* The complete header is a drag target; action buttons sit above it. */
 .kb-sheet[data-vaul-drawer] { touch-action: auto; }
 .kb-sheet .kb-sheet-scroll {
   overscroll-behavior: contain;
@@ -6,18 +6,24 @@
   touch-action: auto;
 }
 .kb-sheet .kb-sheet-grip[data-vaul-handle] {
-  width: 80px;
-  height: 24px;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
   opacity: 1;
   border-radius: var(--kb-radius-pill);
   background: transparent;
   touch-action: none;
   cursor: grab;
-  display: grid;
-  place-items: center;
+  display: block;
 }
 .kb-sheet .kb-sheet-grip[data-vaul-handle]::before {
   content: "";
+  position: absolute;
+  top: 17px;
+  left: 50%;
+  transform: translateX(-50%);
   width: 44px;
   height: 6px;
   border-radius: var(--kb-radius-pill);

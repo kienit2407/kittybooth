@@ -31,6 +31,7 @@ export function EditorStickerSheet({
     <KittySheet
       className="kb-editor-drawer"
       transparentOverlay
+      allowPreviewInteraction
       open={open}
       onOpenChange={onOpenChange}
       title="Nhãn dán"
@@ -136,11 +137,11 @@ export function EditorStickerSheet({
             <p className="text-xs font-black text-[var(--kb-ink-deep)]">
               Nhãn trên ảnh ({activeStickers.length})
             </p>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-3 pt-1 pr-1">
               {activeStickers.map((layer) => (
                 <span
                   key={layer.id}
-                  className="inline-flex items-center gap-1.5 rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] py-1 pr-1.5 pl-2 text-xs font-bold text-[var(--kb-ink-deep)]"
+                  className="relative inline-flex items-center gap-1.5 rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] py-2 pr-7 pl-2.5 text-xs font-bold text-[var(--kb-ink-deep)]"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -153,7 +154,8 @@ export function EditorStickerSheet({
                     type="button"
                     aria-label={`Xóa nhãn ${layer.name}`}
                     onClick={() => onDeleteSticker(layer.id)}
-                    className="flex h-5 w-5 cursor-pointer items-center justify-center rounded-full bg-[var(--kb-danger-soft)] text-[var(--kb-danger)]"
+                    data-kb-compact-button
+                    className="absolute -top-[3px] -right-[3px] flex size-6 cursor-pointer items-center justify-center rounded-full border border-[var(--kb-ink-line-strong)] bg-[var(--kb-surface-card)] text-[var(--kb-danger)] shadow-[0_2px_0_var(--kb-ink-line-strong)] after:absolute after:-inset-1.5"
                   >
                     <DeleteLayerIcon className="h-3 w-3" />
                   </button>

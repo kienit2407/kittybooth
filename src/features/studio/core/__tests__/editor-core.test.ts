@@ -301,7 +301,7 @@ test("renderCompositeCanvas executes strict 3-Pass order (Basic BG -> Clipped Sl
     stickerImagesByUrl: new Map([
       [
         "https://example.r2.dev/stickers/cat.svg",
-        "STICKER_CAT" as unknown as CanvasImageSource,
+        { naturalWidth: 160, naturalHeight: 80, toString: () => "STICKER_CAT" } as unknown as CanvasImageSource,
       ],
     ]),
   });

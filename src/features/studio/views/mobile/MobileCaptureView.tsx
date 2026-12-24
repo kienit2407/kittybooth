@@ -256,7 +256,7 @@ function MobileCaptureContent({ initialDeepLink }: MobileCaptureViewProps) {
           store.setRetakeSlotIndex(idx);
           kittyToast.info({
             id: "retake-slot",
-            title: `Đang chọn chụp lại ô #${idx + 1}`,
+            title: `Đang chọn chụp lại ô ${idx + 1}`,
             description: "Nhấn nút CHỤP hoặc tải ảnh để thay thế ô này.",
           });
         }}

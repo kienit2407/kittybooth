@@ -49,6 +49,7 @@ export function EditorTextSheet({
     <KittySheet
       className="kb-editor-drawer"
       transparentOverlay
+      allowPreviewInteraction
       open={open}
       onOpenChange={onOpenChange}
       title="Chữ"

@@ -1,5 +1,6 @@
 "use client";
 
+import { PhotoSlotBadge } from "@/features/studio/components/PhotoSlotBadge";
 import { ResetSlotCropIcon } from "@/components/icons/ResetSlotCropIcon";
 import { KittyButton } from "@/components/ui/KittyButton";
 import { KittySheet } from "@/components/ui/KittySheet";
@@ -48,6 +49,7 @@ export function EditorSlotsSheet({
     <KittySheet
       className="kb-editor-drawer"
       transparentOverlay
+      allowPreviewInteraction
       open={open}
       onOpenChange={onOpenChange}
       title="Ô ảnh"
@@ -60,7 +62,7 @@ export function EditorSlotsSheet({
             Các ô trong khung ({slotCount} ô)
           </span>
 
-          <div className="flex items-center gap-2 overflow-x-auto pb-1">
+          <div className="flex items-center gap-2 overflow-x-auto px-1.5 pt-4 pb-1">
             {Array.from({ length: slotCount }, (_, idx) => {
               const sid = slotAssignments[idx];
               const shot = sid ? shotMap.get(sid) : undefined;
@@ -72,7 +74,7 @@ export function EditorSlotsSheet({
                   type="button"
                   onClick={() => onSelectSlot(idx)}
                   className={cn(
-                    "relative h-16 w-16 shrink-0 cursor-pointer overflow-hidden rounded-[var(--kb-radius-control)] border-2 bg-[var(--kb-paper)] transition-colors",
+                    "relative h-16 w-16 shrink-0 cursor-pointer rounded-[var(--kb-radius-control)] border-2 bg-[var(--kb-paper)] transition-colors",
                     isSelected
                       ? "border-[var(--kb-strawberry)] ring-2 ring-[var(--kb-strawberry-soft)]"
                       : "border-[var(--kb-ink-line)]",
@@ -83,16 +85,14 @@ export function EditorSlotsSheet({
                     <img
                       src={shot.objectUrl}
                       alt={`Ảnh đang gán cho ô ${idx + 1}`}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full rounded-[calc(var(--kb-radius-control)-2px)] object-cover"
                     />
                   ) : (
                     <span className="flex h-full w-full items-center justify-center text-xs font-black text-[var(--kb-ink-muted)]">
                       Trống
                     </span>
                   )}
-                  <span className="kb-tabular absolute bottom-0.5 left-0.5 rounded bg-[var(--kb-ink-deep)]/75 px-1.5 py-0.5 text-[9.5px] font-black text-[var(--kb-surface-card)]">
-                    Ô {idx + 1}
-                  </span>
+                  <PhotoSlotBadge index={idx} active={isSelected} className="absolute -top-3 -right-1 z-10" />
                 </button>
               );
             })}
@@ -111,7 +111,7 @@ export function EditorSlotsSheet({
               </span>
             )}
           </div>
-          <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-4 gap-x-2 gap-y-5 pt-3 pr-1">
             {shots.map((shot, idx) => {
               const isAssignedHere = assignedShotId === shot.id;
               return (
@@ -120,7 +120,7 @@ export function EditorSlotsSheet({
                   type="button"
                   onClick={() => onAssignShot(safeSlot, shot.id)}
                   className={cn(
-                    "relative aspect-square cursor-pointer overflow-hidden rounded-[var(--kb-radius-control)] border-2 transition-transform active:scale-95",
+                    "relative aspect-square cursor-pointer rounded-[var(--kb-radius-control)] border-2 transition-transform active:scale-95",
                     isAssignedHere
                       ? "border-[var(--kb-strawberry)] ring-2 ring-[var(--kb-strawberry-soft)]"
                       : "border-[var(--kb-ink-line)]",
@@ -130,11 +130,9 @@ export function EditorSlotsSheet({
                   <img
                     src={shot.objectUrl}
                     alt={`Tấm ảnh ${idx + 1}`}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full rounded-[calc(var(--kb-radius-control)-2px)] object-cover"
                   />
-                  <span className="kb-tabular absolute top-1 left-1 rounded bg-[var(--kb-ink-deep)]/70 px-1 text-[9px] font-black text-[var(--kb-surface-card)]">
-                    #{idx + 1}
-                  </span>
+                  <PhotoSlotBadge index={idx} uploaded={shot.source === "upload"} active={isAssignedHere} className="absolute -top-3 -right-1 z-10" />
                 </button>
               );
             })}

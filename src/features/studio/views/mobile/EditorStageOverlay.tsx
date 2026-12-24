@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
+import { computeStickerDrawSize, stickerImageSize } from "../../core/sticker-geometry";
 import { DeleteLayerIcon } from "@/components/icons/DeleteLayerIcon";
 import { LayerScaleRotateIcon } from "@/components/icons/LayerScaleRotateIcon";
 import { TrashDropZoneIcon } from "@/components/icons/TrashDropZoneIcon";
@@ -16,6 +17,8 @@ import type {
 interface EditorStageOverlayProps {
   textLayers: readonly TextLayer[];
   stickerLayers: readonly StickerLayer[];
+  stickerImages: ReadonlyMap<string, HTMLImageElement>;
+  stageSize: { width: number; height: number };
   dateStamp: DateStampConfig;
   selectedTarget: SelectedEditorTarget;
   snapGuides: readonly SnapGuide[];
@@ -41,6 +44,8 @@ interface EditorStageOverlayProps {
 export function EditorStageOverlay({
   textLayers,
   stickerLayers,
+  stickerImages,
+  stageSize,
   dateStamp,
   selectedTarget,
   snapGuides,
@@ -105,7 +110,8 @@ export function EditorStageOverlay({
       {stickerLayers.map((layer) => {
         const isSelected =
           selectedTarget?.kind === "sticker" && selectedTarget.id === layer.id;
-        const boxPct = Math.max(16, Math.min(46, 21 * layer.scale));
+        const source = stickerImageSize(stickerImages.get(layer.imageUrl));
+        const size = computeStickerDrawSize(stageSize.width, stageSize.height, layer.scale, source.width, source.height);
 
         return (
           <div
@@ -120,22 +126,21 @@ export function EditorStageOverlay({
             style={{
               left: `${layer.x * 100}%`,
               top: `${layer.y * 100}%`,
-              width: `${boxPct}%`,
-              minWidth: "52px",
-              minHeight: "52px",
-              aspectRatio: "1 / 1",
+              width: Math.max(52, size.width + 4),
+              height: Math.max(52, size.height + 4),
               transform: `translate(-50%, -50%) rotate(${layer.rotation}deg)`,
               zIndex: 10 + layer.zIndex,
             }}
             className={cn(
               "absolute touch-none select-none rounded-[var(--kb-radius-control)] transition-shadow",
               isSelected
-                ? "cursor-grab border-2 border-[var(--kb-strawberry)] bg-[var(--kb-strawberry)]/8 active:cursor-grabbing"
-                : "cursor-pointer border border-transparent",
+                ? "cursor-grab active:cursor-grabbing"
+                : "cursor-pointer",
             )}
           >
             {isSelected && (
               <>
+                <div aria-hidden="true" data-kb-sticker-bounds className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-[3px] border-2 border-[var(--kb-strawberry)]" style={{ width: size.width + 4, height: size.height + 4 }} />
                 <button
                   type="button"
                   aria-label={`Xóa nhãn ${layer.name}`}
@@ -144,7 +149,7 @@ export function EditorStageOverlay({
                     e.stopPropagation();
                     onDeleteLayer("sticker", layer.id);
                   }}
-                  className="absolute -top-5 -left-5 flex size-7 cursor-pointer items-center justify-center rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-danger)] text-[var(--kb-strawberry-fg)] shadow-sm after:absolute after:-top-2 after:right-0 after:bottom-0 after:-left-2"
+                  className="absolute -top-3 -left-3 flex size-7 cursor-pointer items-center justify-center rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-danger)] text-[var(--kb-strawberry-fg)] shadow-sm after:absolute after:-top-2 after:right-0 after:bottom-0 after:-left-2"
                 >
                   <DeleteLayerIcon className="h-3.5 w-3.5" />
                 </button>
@@ -155,7 +160,7 @@ export function EditorStageOverlay({
                   onPointerMove={onPointerMove}
                   onPointerUp={onPointerEnd}
                   onPointerCancel={onPointerEnd}
-                  className="absolute -right-5 -bottom-5 flex size-7 cursor-nwse-resize items-center justify-center rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-strawberry)] text-[var(--kb-strawberry-fg)] shadow-sm after:absolute after:top-0 after:-right-2 after:-bottom-2 after:left-0"
+                  className="absolute -right-3 -bottom-3 flex size-7 cursor-nwse-resize items-center justify-center rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-strawberry)] text-[var(--kb-strawberry-fg)] shadow-sm after:absolute after:top-0 after:-right-2 after:-bottom-2 after:left-0"
                 >
                   <LayerScaleRotateIcon className="h-3.5 w-3.5" />
                 </button>

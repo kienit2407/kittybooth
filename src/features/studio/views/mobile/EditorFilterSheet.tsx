@@ -34,6 +34,7 @@ export function EditorFilterSheet({
     <KittySheet
       className="kb-editor-drawer kb-filter-drawer"
       transparentOverlay
+      allowPreviewInteraction
       open={open}
       onOpenChange={onOpenChange}
       title="Bộ lọc"

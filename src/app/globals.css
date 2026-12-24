@@ -610,8 +610,8 @@ a:hover .ni-eyes-happy {
   100% { transform: translateY(0); }
 }
 
-@keyframes kb-toast-slide-bottom-in {
-  0% { opacity: 0; transform: translateY(100%); }
+@keyframes kb-toast-slide-top-in {
+  0% { opacity: 0; transform: translateY(-18px); }
   100% { opacity: 1; transform: translateY(0); }
 }
 

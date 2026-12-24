@@ -18,7 +18,7 @@ html[data-kb-sheet-expanded="true"] .kb-mobile-edit[data-tool-open] {
   box-shadow: var(--kb-shadow-sheet);
 }
 
-.kb-editor-drawer button {
+.kb-editor-drawer button:not([role="switch"]):not([data-kb-compact-button]) {
   min-height: 44px;
 }
 

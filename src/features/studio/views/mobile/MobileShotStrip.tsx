@@ -1,5 +1,6 @@
 "use client";
 
+import { PhotoSlotBadge } from "@/features/studio/components/PhotoSlotBadge";
 import { useState } from "react";
 import * as Popover from "@radix-ui/react-popover";
 import { DeleteShotIcon } from "@/components/icons/DeleteShotIcon";
@@ -38,7 +39,7 @@ export function MobileShotStrip({
 
   return (
     <div className="mb-2.5 flex items-center gap-2">
-      <div className="flex min-w-0 flex-1 snap-x snap-mandatory items-center gap-2 overflow-x-auto p-1">
+      <div className="flex min-w-0 flex-1 snap-x snap-mandatory items-center gap-2 overflow-x-auto px-2 pt-4 pb-1">
         {slotIndices.map((index) => {
           const shot = shotBySlot.get(index);
           const isTarget = activeSlotIndex === index;
@@ -49,7 +50,7 @@ export function MobileShotStrip({
             <div
               key={index}
               className={cn(
-                "relative h-14 w-14 shrink-0 snap-center overflow-hidden rounded-[var(--kb-radius-control)] border-2 transition-all",
+                "relative h-14 w-14 shrink-0 snap-center rounded-[var(--kb-radius-control)] border-2 transition-all",
                 isMenuOpen
                   ? "border-[var(--kb-strawberry-deep)] ring-2 ring-[var(--kb-strawberry)]"
                   : isRetake
@@ -74,11 +75,9 @@ export function MobileShotStrip({
                       <img
                         src={shot.objectUrl}
                         alt={`Ảnh ô ${index + 1}`}
-                        className="h-full w-full object-cover"
+                        className="h-full w-full rounded-[calc(var(--kb-radius-control)-2px)] object-cover"
                       />
-                      <span className="kb-tabular absolute bottom-0.5 left-0.5 rounded-[4px] bg-[var(--kb-ink-deep)]/75 px-1 text-[9px] font-extrabold text-[var(--kb-surface-card)]">
-                        {shot.source === "upload" ? "Tải" : `#${index + 1}`}
-                      </span>
+                      <PhotoSlotBadge index={index} uploaded={shot.source === "upload"} active={isRetake} className="absolute -top-3 -right-1 z-10" />
                     </button>
                   </Popover.Trigger>
 
@@ -91,7 +90,7 @@ export function MobileShotStrip({
                       className="z-[var(--z-popover)] w-[176px] animate-[kb-modal-card-in_160ms_var(--kb-ease-snappy)] rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-1.5 shadow-[0_18px_36px_-18px_rgba(47,38,35,0.34),0_2px_0_rgba(47,38,35,0.06)] outline-none"
                     >
                       <p className="kb-tabular px-2.5 pt-1 pb-1.5 text-[11px] font-black text-[var(--kb-ink-soft)]">
-                        Ảnh ô #{index + 1}
+                        Ảnh <PhotoSlotBadge index={index} />
                       </p>
                       <div className="flex flex-col gap-1">
                         <button
@@ -138,9 +137,7 @@ export function MobileShotStrip({
                   aria-label={`Tải ảnh vào ô ${index + 1}`}
                   className="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-0.5 text-[var(--kb-ink-soft)] hover:bg-[var(--kb-paper-grid)]/60"
                 >
-                  <span className="kb-tabular text-xs font-black">
-                    {index + 1}
-                  </span>
+                  <PhotoSlotBadge index={index} active={isTarget} />
                   <span className="text-[8.5px] font-bold">Trống</span>
                 </button>
               )}

@@ -69,6 +69,8 @@ export function CameraViewfinder({
     ? activeFrame.canvasWidth * slot.w / (activeFrame.canvasHeight * slot.h)
     : 4 / 3;
   const ready = status.kind === "ready";
+  // Mobile keeps the camera full-bleed; only the ghost is cropped to the slot.
+  const fitToSlot = !fullBleed;
 
   return (
     <div className="booth-window" data-ready={ready}>
@@ -82,9 +84,9 @@ export function CameraViewfinder({
       />
 
       <div
-        className={fullBleed ? "relative size-full overflow-hidden" : "booth-crop"}
+        className={fitToSlot ? "booth-crop" : "relative size-full overflow-hidden"}
         style={
-          fullBleed
+          !fitToSlot
             ? { visibility: ready ? "visible" : "hidden" }
             : {
                 width: "min(100cqw, " + ratio * 100 + "cqh)",
@@ -96,14 +98,36 @@ export function CameraViewfinder({
         <canvas
           ref={canvasRef}
           className="size-full object-cover"
-          style={fullBleed ? undefined : { transform: "scale(" + SLOT_BLEED_FACTOR + ")" }}
+          style={!fitToSlot ? undefined : { transform: "scale(" + SLOT_BLEED_FACTOR + ")" }}
         />
+        {fullBleed && showGhost && slot && ready && (
+          <div
+            aria-hidden="true"
+            data-ghost-outside
+            className="pointer-events-none absolute inset-0 grid"
+            style={{
+              gridTemplateColumns: `1fr min(100cqw, ${ratio * 100}cqh) 1fr`,
+              gridTemplateRows: `1fr min(100cqh, ${100 / ratio}cqw) 1fr`,
+            }}
+          >
+            <div className="col-span-3 col-start-1 row-start-1 bg-black/45" />
+            <div className="col-start-1 row-start-2 bg-black/45" />
+            <div className="col-start-3 row-start-2 bg-black/45" />
+            <div className="col-span-3 col-start-1 row-start-3 bg-black/45" />
+          </div>
+        )}
         {showGhost && slot && ready && (
-          // eslint-disable-next-line @next/next/no-img-element
+          <div
+            data-ghost-slot
+            className={fullBleed ? "pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 overflow-hidden" : "pointer-events-none absolute inset-0 overflow-hidden"}
+            style={fullBleed ? { width: "min(100cqw, " + ratio * 100 + "cqh)", aspectRatio: ratio } : undefined}
+          >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             aria-hidden
             alt=""
             src={activeFrame.imageUrl}
+            data-ghost-overlay
             className="pointer-events-none absolute max-w-none"
             style={{
               width: 100 / slot.w + "%",
@@ -119,6 +143,7 @@ export function CameraViewfinder({
               transform: "rotate(" + -slot.rotation + "deg)",
             }}
           />
+          </div>
         )}
         {gridEnabled && ready && (
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">

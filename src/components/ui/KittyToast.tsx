@@ -72,7 +72,7 @@ function KittyToastCard({
   action,
 }: KittyToastOptions & { toastId: string | number }) {
   const style = toneStyles[tone];
-  const isSingleLine = !description && !action;
+  const isSingleLine = !description;
 
   return (
     <div
@@ -80,7 +80,7 @@ function KittyToastCard({
       aria-live={tone === "error" ? "assertive" : "polite"}
       style={{ ["--kb-toast-edge" as string]: style.edgeVar }}
       className={cn(
-        "pointer-events-auto flex w-[min(360px,calc(100vw-24px))] animate-[kb-toast-slide-bottom-in_240ms_var(--kb-ease-spring)] gap-2.5 rounded-[var(--kb-radius-card)] border-2 bg-[var(--kb-surface-card)] p-3 text-[var(--kb-ink-deep)] shadow-[var(--kb-shadow-toast)] sm:gap-3 sm:p-3.5",
+        "pointer-events-auto relative mx-auto flex w-[min(360px,calc(100vw-24px))] animate-[kb-toast-slide-top-in_240ms_var(--kb-ease-spring)] gap-2.5 rounded-[var(--kb-radius-card)] border-2 bg-[var(--kb-surface-card)] p-3 pr-9 text-[var(--kb-ink-deep)] shadow-[var(--kb-shadow-toast)] sm:gap-3 sm:p-3.5 sm:pr-9",
         isSingleLine ? "items-center" : "items-start",
         style.borderColor,
       )}
@@ -101,30 +101,31 @@ function KittyToastCard({
           {title}
         </p>
         {description && (
-          <p className="mt-0.5 truncate text-[12px] leading-snug font-semibold text-[var(--kb-ink-soft)] sm:whitespace-normal sm:text-[13px]">
+          <p className="mt-0.5 line-clamp-2 break-words text-[12px] leading-snug font-semibold text-[var(--kb-ink-soft)] sm:whitespace-normal sm:text-[13px]">
             {description}
           </p>
         )}
-        {action && (
-          <button
-            type="button"
-            onClick={() => {
-              action.onClick();
-              toast.dismiss(toastId);
-            }}
-            className="mt-2 inline-flex min-h-8 cursor-pointer items-center rounded-[var(--kb-radius-sm)] bg-[var(--kb-butter)] px-3 py-1 text-xs font-extrabold text-[var(--kb-ink-deep)] shadow-[0_2px_0_var(--kb-butter-deep)] transition-transform active:translate-y-[1px]"
-          >
-            {action.label}
-          </button>
-        )}
       </div>
+
+      {action && (
+        <button
+          type="button"
+          onClick={() => {
+            action.onClick();
+            toast.dismiss(toastId);
+          }}
+          className="inline-flex min-h-10 max-w-[112px] shrink-0 cursor-pointer items-center justify-center self-center rounded-[var(--kb-radius-sm)] bg-[var(--kb-butter)] px-3 py-1 text-center text-xs font-extrabold text-[var(--kb-ink-deep)] shadow-[0_2px_0_var(--kb-butter-deep)] transition-transform active:translate-y-[1px]"
+        >
+          {action.label}
+        </button>
+      )}
 
       <button
         type="button"
         aria-label="Đóng thông báo"
         onClick={() => toast.dismiss(toastId)}
         className={cn(
-          "flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center self-center rounded-full text-[var(--kb-ink-soft)] transition-colors hover:bg-[var(--kb-paper-grid)] hover:text-[var(--kb-ink-deep)]",
+          "absolute -right-[3px] -top-[3px] flex size-7 cursor-pointer items-center justify-center rounded-full border border-[var(--kb-ink-line-strong)] bg-[var(--kb-surface-card)] text-[var(--kb-ink-soft)] shadow-[0_2px_0_var(--kb-ink-line-strong)] transition-colors hover:bg-[var(--kb-paper-grid)] hover:text-[var(--kb-ink-deep)] after:absolute after:-inset-1.5",
         )}
       >
         <DismissToastIcon />
@@ -175,16 +176,17 @@ export function KittyToaster() {
 
   return (
     <Toaster
-      position={isMobile ? "bottom-center" : "top-center"}
+      position="top-center"
       visibleToasts={isMobile ? 2 : 3}
       gap={8}
       offset={16}
-      mobileOffset={{ bottom: 16, left: 12, right: 12 }}
+      mobileOffset={{ top: "max(16px, calc(env(safe-area-inset-top) + 8px))", left: 12, right: 12 }}
       toastOptions={{
         unstyled: true,
       }}
       style={{
         zIndex: "var(--z-toast)",
+        ["--width" as string]: "360px",
       }}
     />
   );

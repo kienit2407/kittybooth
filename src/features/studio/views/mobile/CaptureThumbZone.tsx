@@ -273,7 +273,7 @@ export function CaptureThumbZone({
                     <circle cx="16.6" cy="6.8" r="1.7" fill="currentColor" />
                   </svg>
                   <span className="font-[family-name:var(--font-display)] text-[11px] leading-none font-extrabold tracking-wide">
-                    {retakeSlotIndex !== null ? `#${retakeSlotIndex + 1}` : "CHỤP"}
+                    {retakeSlotIndex !== null ? `Ô ${retakeSlotIndex + 1}` : "CHỤP"}
                   </span>
                 </span>
               </button>

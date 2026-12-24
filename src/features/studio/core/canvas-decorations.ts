@@ -1,3 +1,4 @@
+import { computeStickerDrawSize, stickerImageSize } from "./sticker-geometry";
 import {
   EDITOR_FONT_OPTIONS,
   type BasicFrameBackground,
@@ -252,12 +253,12 @@ export function drawStickerLayer(
   image: CanvasImageSource | undefined,
 ): void {
   if (!image) return;
-  const baseSize = Math.min(width, height) * 0.2;
-  const drawSize = baseSize * layer.scale;
+  const source = stickerImageSize(image);
+  const size = computeStickerDrawSize(width, height, layer.scale, source.width, source.height);
 
   ctx.save();
   ctx.translate(layer.x * width, layer.y * height);
   ctx.rotate((layer.rotation * Math.PI) / 180);
-  ctx.drawImage(image, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
+  ctx.drawImage(image, -size.width / 2, -size.height / 2, size.width, size.height);
   ctx.restore();
 }

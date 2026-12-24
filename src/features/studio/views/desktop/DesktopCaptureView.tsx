@@ -23,6 +23,7 @@ import {
   StudioBackdropAccents,
 } from "./DesktopBoothDecor";
 import { DesktopCapturePanels } from "./DesktopCapturePanels";
+import { ClearCapturePhotosButton } from "../../components/ClearCapturePhotosButton";
 import { DesktopFilm } from "./DesktopFilm";
 import "./desktop-capture.css";
 
@@ -191,8 +192,9 @@ export function DesktopCaptureView({
                     ? "Bấm vào từng ô để chụp lại hoặc xóa"
                     : "Bấm vào ô bất kỳ để thêm ảnh có sẵn"}
               </p>
-              <div className="booth-tools justify-center">
-                <EditAction booth={b} />
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <div className="booth-tools justify-center"><EditAction booth={b} /></div>
+                <ClearCapturePhotosButton disabled={b.locked} />
               </div>
             </div>
           </div>
