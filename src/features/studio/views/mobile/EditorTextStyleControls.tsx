@@ -11,31 +11,34 @@ import {
 
 interface EditorTextStyleControlsProps {
   layer: TextLayer;
+  section?: "all" | "font" | "style";
   onUpdate: (patch: Partial<Omit<TextLayer, "id">>) => void;
 }
 
 export function EditorTextStyleControls({
   layer,
   onUpdate,
+  section = "all",
 }: EditorTextStyleControlsProps) {
   return (
     <div className="space-y-3.5">
-      <div className="space-y-1.5">
+      {section !== "style" && <div className="space-y-1.5">
         <div className="flex items-center justify-between">
           <p className="text-xs font-black text-[var(--kb-ink-deep)]">
-            Kiểu chữ
+            {section === "all" ? "Kiểu chữ" : "Phông chữ"}
           </p>
           <span className="text-[11px] font-bold text-[var(--kb-ink-soft)]">
             {EDITOR_FONT_OPTIONS.length} font tiếng Việt
           </span>
         </div>
-        <div className="grid max-h-56 grid-cols-2 gap-2 overflow-y-auto pr-1">
+        <div className={cn("grid grid-cols-2 gap-2", section === "all" && "max-h-56 overflow-y-auto pr-1")}>
           {EDITOR_FONT_OPTIONS.map((font) => {
             const selected = layer.fontId === font.id;
             return (
               <button
                 key={font.id}
                 type="button"
+                aria-pressed={selected}
                 onClick={() => onUpdate({ fontId: font.id as EditorFontId })}
                 className={cn(
                   "cursor-pointer rounded-[var(--kb-radius-control)] border-2 px-3 py-2 text-left transition-colors",
@@ -60,8 +63,9 @@ export function EditorTextStyleControls({
             );
           })}
         </div>
-      </div>
+      </div>}
 
+      {section !== "font" && <>
       <div className="grid grid-cols-1 gap-3 rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-3">
         <div className="space-y-1.5">
           <span className="text-xs font-black text-[var(--kb-ink-deep)]">
@@ -134,6 +138,7 @@ export function EditorTextStyleControls({
           onValueChange={(val) => onUpdate({ rotation: val })}
         />
       </div>
+      </>}
     </div>
   );
 }

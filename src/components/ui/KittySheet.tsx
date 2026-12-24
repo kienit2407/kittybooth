@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Drawer } from "vaul";
 import { CloseModalIcon } from "@/components/icons/CloseModalIcon";
 import { cn } from "@/lib/utils";
+import { sheetSnapHeights, useSheetViewport } from "./sheet-viewport";
+import { SheetGrip } from "./SheetGrip";
+import "./kitty-sheet.css";
 
 interface KittySheetProps {
   open: boolean;
@@ -11,6 +14,7 @@ interface KittySheetProps {
   title: string;
   description?: string;
   headerRight?: ReactNode;
+  headerBottom?: ReactNode;
   children: ReactNode;
   className?: string;
   transparentOverlay?: boolean;
@@ -55,6 +59,7 @@ export function KittySheet({
   title,
   description,
   headerRight,
+  headerBottom,
   children,
   className,
   transparentOverlay = false,
@@ -67,25 +72,20 @@ export function KittySheet({
     () => snapPointsProp ?? resolveDefaultSnapPoints(className),
     [snapPointsProp, className],
   );
-  const snapPointsList = useMemo(
-    () => (expandable ? [collapsedSnap, expandedSnap] : undefined),
-    [expandable, collapsedSnap, expandedSnap],
-  );
+  const contentRef = useRef<HTMLDivElement>(null);
+  const viewport = useSheetViewport(open, contentRef);
+  const [expanded, setExpanded] = useState(false);
+  const keyboard = viewport?.keyboard ?? false;
+  const heights = viewport ? sheetSnapHeights(viewport, collapsedSnap, expandedSnap) : null;
+  const low = heights ? `${heights[0]}px` : collapsedSnap;
+  const high = heights ? `${heights[1]}px` : expandedSnap;
+  const snapPointsList = useMemo(() => expandable ? [low, high] : undefined, [expandable, low, high]);
+  const isExpanded = expandable && open && expanded;
+  const showExpanded = expandable && (expanded || keyboard);
+  const actualHeight = heights ? heights[showExpanded ? 1 : 0] + "px" : `${(showExpanded ? expandedSnap : collapsedSnap) * 100}dvh`;
+  const bodyHeight = `calc(${actualHeight} - 2px)`;
 
-  const [activeSnap, setActiveSnap] = useState<number | string | null>(
-    collapsedSnap,
-  );
-
-  // Always start cleanly at Step 1 (compact height) on both open and close
-  useEffect(() => {
-    if (!open) {
-      setActiveSnap(collapsedSnap);
-    } else {
-      setActiveSnap((prev) =>
-        prev === collapsedSnap || prev === expandedSnap ? prev : collapsedSnap,
-      );
-    }
-  }, [open, collapsedSnap, expandedSnap]);
+  useEffect(() => { if (!open) setExpanded(false); }, [open]);
 
   // iOS Safari safety net: ensure stale body pointer-events lock never blocks reopening sheets
   useEffect(() => {
@@ -109,15 +109,7 @@ export function KittySheet({
     };
   }, [open]);
 
-  const effectiveSnap =
-    activeSnap === collapsedSnap || activeSnap === expandedSnap
-      ? activeSnap
-      : collapsedSnap;
-  const isExpanded = expandable && open && effectiveSnap === expandedSnap;
   const expandedDvh = Math.round(expandedSnap * 100);
-  const currentSnapRatio =
-    typeof effectiveSnap === "number" ? effectiveSnap : collapsedSnap;
-  const hiddenBottomDvh = Math.max(0, Math.round((1 - currentSnapRatio) * 100));
 
   useEffect(() => {
     if (!expandable) return;
@@ -133,29 +125,20 @@ export function KittySheet({
   }, [isExpanded, expandedDvh]);
 
   const toggleExpand = () => {
-    if (!expandable) return;
-    setActiveSnap((prev) =>
-      prev === expandedSnap ? collapsedSnap : expandedSnap,
-    );
+    if (expandable && !keyboard) setExpanded(prev => !prev);
   };
 
   return (
     <Drawer.Root
       open={open}
       onOpenChange={onOpenChange}
+      handleOnly
+      repositionInputs={false}
       snapPoints={snapPointsList}
-      activeSnapPoint={expandable ? effectiveSnap : undefined}
-      setActiveSnapPoint={
-        expandable
-          ? (next) => {
-              if (next === null) {
-                setActiveSnap(collapsedSnap);
-                return;
-              }
-              setActiveSnap(next);
-            }
-          : undefined
-      }
+      activeSnapPoint={expandable ? (showExpanded ? high : low) : undefined}
+      setActiveSnapPoint={expandable ? next => {
+        if (!keyboard && next !== null) setExpanded(next === high);
+      } : undefined}
       snapToSequentialPoint={expandable}
     >
       <Drawer.Portal>
@@ -169,19 +152,21 @@ export function KittySheet({
           )}
         />
         <Drawer.Content
+          ref={contentRef}
           data-expanded={isExpanded ? "true" : undefined}
-          style={
-            expandable
-              ? { height: "100dvh", maxHeight: "100dvh" }
-              : undefined
-          }
+          data-kb-keyboard={keyboard ? "true" : undefined}
+          style={{
+            bottom: viewport?.bottom ?? 0,
+            height: expandable ? (viewport ? viewport.layoutHeight + "px" : "100dvh") : undefined,
+            maxHeight: expandable ? (viewport ? viewport.layoutHeight + "px" : "100dvh") : (viewport ? Math.floor(viewport.visibleHeight * (keyboard ? 0.98 : 0.84)) + "px" : "84dvh"),
+          }}
           className={cn(
-            "kb-scroll-contain fixed inset-x-0 bottom-0 z-[var(--z-modal)] mx-auto flex w-full max-w-[520px] flex-col rounded-t-[var(--kb-radius-bento)] border-t-2 border-x-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] shadow-[var(--kb-shadow-sheet)] outline-none",
-            !expandable &&
-              "max-h-[84dvh] animate-[kb-slide-over-in-y_280ms_var(--kb-ease-smooth)]",
+            "kb-sheet kb-scroll-contain fixed inset-x-0 bottom-0 z-[var(--z-modal)] mx-auto flex w-full max-w-[520px] flex-col rounded-t-[var(--kb-radius-bento)] border-t-2 border-x-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] shadow-[var(--kb-shadow-sheet)] outline-none",
+            !expandable && "animate-[kb-slide-over-in-y_280ms_var(--kb-ease-smooth)]",
             className,
           )}
         >
+          <div className="flex min-h-0 flex-col" style={{ height: expandable ? bodyHeight : undefined, maxHeight: expandable ? bodyHeight : "inherit" }}>
           <div
             className="shrink-0 rounded-t-[calc(var(--kb-radius-bento)-2px)] border-b border-[var(--kb-ink-line)]"
             style={{
@@ -190,34 +175,7 @@ export function KittySheet({
             }}
           >
             <div className="flex shrink-0 flex-col items-center pt-2 pb-0.5">
-              {expandable ? (
-                <button
-                  type="button"
-                  onClick={toggleExpand}
-                  aria-expanded={isExpanded}
-                  aria-label={
-                    isExpanded
-                      ? "Thu gọn bảng chọn về nấc thấp"
-                      : "Mở rộng bảng chọn lên cao hơn"
-                  }
-                  className="group flex cursor-pointer items-center gap-2 rounded-[var(--kb-radius-pill)] px-6 py-1.5 transition-colors hover:bg-[var(--kb-surface-card)]/70 active:scale-95"
-                >
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "h-1.5 rounded-[var(--kb-radius-pill)] transition-all duration-200",
-                      isExpanded
-                        ? "w-14 bg-[var(--kb-strawberry)]"
-                        : "w-11 bg-[var(--kb-ink-line-strong)] group-hover:w-14 group-hover:bg-[var(--kb-strawberry)]",
-                    )}
-                  />
-                </button>
-              ) : (
-                <span
-                  aria-hidden="true"
-                  className="my-1 h-1.5 w-11 rounded-[var(--kb-radius-pill)] bg-[var(--kb-ink-line-strong)]"
-                />
-              )}
+              <SheetGrip expandable={expandable} expanded={showExpanded} onToggle={toggleExpand} />
             </div>
 
             <div className="flex shrink-0 items-start justify-between gap-3 px-4 pt-0.5 pb-3">
@@ -247,15 +205,15 @@ export function KittySheet({
             </div>
           </div>
 
+          {headerBottom && <div data-vaul-no-drag className="shrink-0 px-4 pt-2">{headerBottom}</div>}
           <div
-            className="kb-scroll-contain min-h-0 flex-1 overflow-y-auto px-4 pt-3.5"
-            style={{
-              paddingBottom: expandable
-                ? `calc(${hiddenBottomDvh}dvh + max(18px, env(safe-area-inset-bottom)))`
-                : "max(18px, env(safe-area-inset-bottom))",
-            }}
+            data-kb-sheet-scroll
+            data-vaul-no-drag
+            className="kb-sheet-scroll kb-scroll-contain min-h-0 flex-1 overflow-y-auto px-4 pt-3.5"
+            style={{ paddingBottom: "max(18px, env(safe-area-inset-bottom))" }}
           >
             {children}
+          </div>
           </div>
         </Drawer.Content>
       </Drawer.Portal>

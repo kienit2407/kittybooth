@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+import * as Tabs from "@radix-ui/react-tabs";
 import { AddTextLayerIcon } from "@/components/icons/AddTextLayerIcon";
 import { DeleteLayerIcon } from "@/components/icons/DeleteLayerIcon";
 import { KittyButton } from "@/components/ui/KittyButton";
@@ -29,12 +31,21 @@ export function EditorTextSheet({
   onUpdateText,
   onDeleteText,
 }: EditorTextSheetProps) {
+  const [tab, setTab] = useState("content");
+  const panelRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const scroller = panelRef.current?.closest<HTMLElement>("[data-kb-sheet-scroll]");
+    if (scroller) scroller.scrollTop = 0;
+  }, [tab]);
+  useEffect(() => { if (!open) setTab("content"); }, [open]);
+  const addText = () => { setTab("content"); onAddText(); };
   const activeLayer =
     textLayers.find((layer) => layer.id === selectedTextId) ??
     textLayers[textLayers.length - 1] ??
     null;
 
   return (
+    <Tabs.Root value={tab} onValueChange={setTab}>
     <KittySheet
       className="kb-editor-drawer"
       transparentOverlay
@@ -42,18 +53,31 @@ export function EditorTextSheet({
       onOpenChange={onOpenChange}
       title="Chữ"
       description="Kéo chữ trên ảnh để di chuyển."
+      headerBottom={activeLayer && (
+        <Tabs.List aria-label="Chỉnh chữ" className="grid grid-cols-3 gap-1 rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-1">
+          {([
+            ["content", "Nội dung"],
+            ["font", "Phông chữ"],
+            ["style", "Kiểu chữ"],
+          ] as const).map(([value, label]) => (
+            <Tabs.Trigger key={value} value={value} className="min-h-10 rounded-[var(--kb-radius-control)] px-1 text-xs font-extrabold text-[var(--kb-ink-soft)] transition-colors data-[state=active]:bg-[var(--kb-strawberry)] data-[state=active]:text-[var(--kb-strawberry-fg)] data-[state=active]:shadow-[0_2px_0_var(--kb-strawberry-deep)]">
+              {label}
+            </Tabs.Trigger>
+          ))}
+        </Tabs.List>
+      )}
       headerRight={activeLayer && (
         <KittyButton
           variant="primary"
           size="sm"
           leftIcon={<AddTextLayerIcon className="h-3.5 w-3.5" />}
-          onClick={onAddText}
+          onClick={addText}
         >
           Thêm chữ
         </KittyButton>
       )}
     >
-      <div className="space-y-4">
+      <div ref={panelRef} className="space-y-4">
         {textLayers.length > 0 && (
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
             {textLayers.map((layer, idx) => {
@@ -90,13 +114,14 @@ export function EditorTextSheet({
               size="sm"
               className="mt-3"
               leftIcon={<AddTextLayerIcon className="h-4 w-4" />}
-              onClick={onAddText}
+              onClick={addText}
             >
               Thêm lớp chữ đầu tiên
             </KittyButton>
           </div>
         ) : (
           <div className="space-y-3.5">
+            <Tabs.Content value="content" className="outline-none">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <input
@@ -150,13 +175,17 @@ export function EditorTextSheet({
               </div>
             </div>
 
-            <EditorTextStyleControls
-              layer={activeLayer}
-              onUpdate={(patch) => onUpdateText(activeLayer.id, patch)}
-            />
+            </Tabs.Content>
+            <Tabs.Content value="font" className="outline-none">
+              <EditorTextStyleControls section="font" layer={activeLayer} onUpdate={patch => onUpdateText(activeLayer.id, patch)} />
+            </Tabs.Content>
+            <Tabs.Content value="style" className="outline-none">
+              <EditorTextStyleControls section="style" layer={activeLayer} onUpdate={patch => onUpdateText(activeLayer.id, patch)} />
+            </Tabs.Content>
           </div>
         )}
       </div>
     </KittySheet>
+    </Tabs.Root>
   );
 }
