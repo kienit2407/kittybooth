@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
 import { NextResponse, type NextRequest } from "next/server";
 import { formatKittyBoothFilename } from "@/features/studio/core/studio-types";
-import { getR2Config } from "@/lib/env";
+import { getQrR2Config } from "@/lib/env";
 import {
   checkTempExportRateLimit,
   extractClientIp,
@@ -13,8 +13,8 @@ import {
   validateTempPngBuffer,
   validateTempPngMetadata,
 } from "@/lib/exports/temp-export-guard";
-import { getR2Client } from "@/lib/r2/client";
-import { getR2PublicUrl } from "@/lib/r2/helpers";
+import { getQrR2Client } from "@/lib/r2/client";
+import { QR_CACHE_CONTROL, qrDownloadUrl } from "@/lib/exports/qr-download";
 
 export const dynamic = "force-dynamic";
 
@@ -93,25 +93,28 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: validated.error }, { status: validated.status });
   }
 
-  const key = `temp/${randomUUID()}.png`;
+  const id = randomUUID();
+  const key = `temp/${id}.png`;
   const downloadFilename = formatKittyBoothFilename("png");
 
   try {
-    const { bucketName } = getR2Config();
-    await getR2Client().send(
+    const { bucketName } = getQrR2Config();
+    const uploadedAt = new Date();
+    await getQrR2Client().send(
       new PutObjectCommand({
         Bucket: bucketName,
         Key: key,
         Body: validated.bytes,
         ContentType: "image/png",
-        CacheControl: "public, max-age=86400",
+        CacheControl: QR_CACHE_CONTROL,
+        IfNoneMatch: "*",
         ContentDisposition: `inline; filename="${downloadFilename}"`,
       }),
     );
 
     return NextResponse.json(
       {
-        url: getR2PublicUrl(key),
+        url: qrDownloadUrl(id, uploadedAt, request.nextUrl.origin),
         expiresInHours: TEMP_EXPORT_EXPIRES_HOURS,
       },
       {

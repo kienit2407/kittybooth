@@ -22,7 +22,8 @@ Defined in `src/lib/db/schema.ts`:
 - `frames/raw/<filename>.png` — Original transparent PNG frames
 - `frames/thumbs/<filename>.webp` — 480px WebP thumbnails
 - `stickers/<category>/<filename>.(png|svg)` — Draggable sticker assets
-- `temp/<uuid>.png` — Temporary QR download exports (auto-deleted via 24h R2 Lifecycle Rule)
+- `kittybooth-assets` is public catalog storage only; legacy `temp/` remains under its original one-day lifecycle.
+- `kittybooth-qr-private/temp/<uuid>.png` — Private QR exports. Public access OFF; one-day lifecycle scoped to `temp/` (physical R2 deletion is asynchronous). Upload stays direct to R2; the app signs an immutable 24-hour QR expiry based on object creation, then redirects to an R2 GET signed for at most 60 seconds and never beyond the original deadline. No-store on the object and redirect.
 
 ## 5. REST API Contract (`/api/v1/*`)
 - `GET /api/v1/health` — Live Neon DB + R2 bucket connectivity probe
@@ -33,4 +34,6 @@ Defined in `src/lib/db/schema.ts`:
 - `GET /api/v1/categories` — Active categories ordered by `sort_order` with live `frameCount`
 - `GET /api/v1/frames` — Paginated public frame catalog with Zod-validated `category`, `q`, `shape`, `layout`, `page`, `limit`
 - `GET /api/v1/stickers` — Active custom SVG stickers with `category` and `q` filters
+- `POST /api/v1/exports/temp/direct` — Prepare/complete direct private R2 upload (PNG up to 12 MiB).
+- `GET /api/v1/exports/temp/download/[token]` — Verify signed QR grant; 302 to R2 if valid, 410 after expiry, 404 for invalid signatures.
 - *(Phase 3)* `/api/v1/admin/*` CRUD + presigned R2 upload routes.

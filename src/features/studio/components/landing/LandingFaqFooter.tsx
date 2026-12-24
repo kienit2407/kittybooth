@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 const FAQ_ITEMS = [
   {
     q: "Ảnh chụp trên KittyBooth có bị lưu lên máy chủ không?",
-    a: "Không. Toàn bộ quá trình chụp, ghép khung và làm đẹp chạy trực tiếp trên trình duyệt của bạn. Ảnh in được lưu cục bộ trong mục Ảnh của bạn (IndexedDB) ngay trên thiết bị. Chỉ khi bạn chủ động bấm tạo mã QR chuyển sang điện thoại, ảnh mới được lưu tạm 24 giờ rồi tự xóa.",
+    a: "Không. Toàn bộ quá trình chụp, ghép khung và làm đẹp chạy trực tiếp trên trình duyệt của bạn. Ảnh in được lưu cục bộ trong mục Ảnh của bạn (IndexedDB) ngay trên thiết bị. Chỉ khi bạn chủ động bấm tạo mã QR chuyển sang điện thoại, ảnh mới được lưu tạm trong kho riêng tư. Liên kết hết hạn sau 24 giờ và ảnh được tự động dọn khỏi kho.",
   },
   {
     q: "Chụp không đủ sáng hoặc dùng máy tính bàn thì sao?",

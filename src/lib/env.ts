@@ -62,6 +62,29 @@ export function getR2Config() {
   };
 }
 
+/** QR images must not share the publicly readable catalog bucket. */
+export function getQrR2Config() {
+  const catalog = getR2Config();
+  const parsed = z.object({
+    R2_QR_BUCKET_NAME: nonEmpty,
+    R2_QR_ACCESS_KEY_ID: nonEmpty,
+    R2_QR_SECRET_ACCESS_KEY: nonEmpty,
+  }).parse({
+    R2_QR_BUCKET_NAME: process.env.R2_QR_BUCKET_NAME,
+    R2_QR_ACCESS_KEY_ID: process.env.R2_QR_ACCESS_KEY_ID,
+    R2_QR_SECRET_ACCESS_KEY: process.env.R2_QR_SECRET_ACCESS_KEY,
+  });
+  if (parsed.R2_QR_BUCKET_NAME === catalog.bucketName) {
+    throw new Error("Ảnh QR phải dùng bucket R2 riêng tư.");
+  }
+  return {
+    accountId: catalog.accountId,
+    bucketName: parsed.R2_QR_BUCKET_NAME,
+    accessKeyId: parsed.R2_QR_ACCESS_KEY_ID,
+    secretAccessKey: parsed.R2_QR_SECRET_ACCESS_KEY,
+  };
+}
+
 export function getAdminAllowedEmails(): Set<string> {
   const raw = process.env.ADMIN_ALLOWED_EMAILS ?? "";
   return new Set(

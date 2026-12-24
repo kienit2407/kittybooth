@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
     if (data.data.action === "prepare") {
       return NextResponse.json(await prepareDirectTempExport(data.data.size), { headers: { "Cache-Control": "no-store" } });
     }
-    const res = await completeDirectTempExport(data.data.ticket);
+    const res = await completeDirectTempExport(data.data.ticket, request.nextUrl.origin);
     if (!res.ok) return NextResponse.json({ error: res.error }, { status: res.status });
     return NextResponse.json({ url: res.url, expiresInHours: res.expiresInHours }, { headers: { "Cache-Control": "no-store" } });
   } catch (err) {
