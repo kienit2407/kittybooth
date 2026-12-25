@@ -144,7 +144,7 @@ export function SubmissionsPanel({
 
   if (loading) {
     return (
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
         {Array.from({ length: 3 }, (_, i) => (
           <div key={i} className="kb-skeleton h-64 rounded-[var(--kb-radius-card)]" />
         ))}
@@ -178,7 +178,7 @@ export function SubmissionsPanel({
             Khung người dùng đóng góp ({items.length})
           </h2>
           <p className="text-xs font-semibold text-[var(--kb-ink-soft)]">
-            Duyệt khung sẽ tự thêm vào kho và mở trình chỉnh ô (Slot Editor).
+            Duyệt để tạo bản nháp, chỉnh ô ảnh rồi xuất bản vào kho.
           </p>
         </div>
 
@@ -218,7 +218,7 @@ export function SubmissionsPanel({
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           {items.map((item) => (
             <article
               key={item.id}
@@ -244,7 +244,7 @@ export function SubmissionsPanel({
                   </span>
                 </div>
 
-                <div className="kb-checkerboard flex h-44 w-full items-center justify-center overflow-hidden rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] p-2">
+                <div className="kb-checkerboard flex h-44 w-full lg:h-56 items-center justify-center overflow-hidden rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] p-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={item.imageUrl}

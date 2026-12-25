@@ -40,11 +40,11 @@ export function SlotEditorHost({ frameId }: SlotEditorHostProps) {
 
   if (editor.loading) {
     return (
-      <main className="mx-auto min-h-dvh max-w-6xl px-4 py-6 sm:px-6">
+      <main className="min-h-dvh w-full px-4 py-6 sm:px-6 lg:px-8">
         <div className="kb-skeleton h-16 w-full rounded-[var(--kb-radius-card)]" />
-        <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12">
-          <div className="kb-skeleton min-h-[540px] rounded-[var(--kb-radius-card)] lg:col-span-8" />
-          <div className="kb-skeleton min-h-[540px] rounded-[var(--kb-radius-card)] lg:col-span-4" />
+        <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
+          <div className="kb-skeleton min-h-[540px] rounded-[var(--kb-radius-card)]" />
+          <div className="kb-skeleton min-h-[540px] rounded-[var(--kb-radius-card)]" />
         </div>
       </main>
     );
@@ -86,7 +86,7 @@ export function SlotEditorHost({ frameId }: SlotEditorHostProps) {
   const community = isCommunityFrame(frame.sourceFilename);
 
   return (
-    <main className="mx-auto min-h-dvh max-w-6xl px-4 py-5 sm:px-6">
+    <main className="min-h-dvh w-full px-4 py-5 sm:px-6 lg:px-8">
       <header className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] px-4 py-3.5 shadow-[var(--kb-shadow-soft)]">
         <div className="flex min-w-0 items-center gap-3">
           <KittyButton
@@ -134,8 +134,8 @@ export function SlotEditorHost({ frameId }: SlotEditorHostProps) {
         </div>
       )}
 
-      <div className="mt-4 grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
-        <div className="lg:col-span-8">
+      <div className="mt-4 grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="min-w-0">
           <KonvaSlotCanvas
             imageUrl={frame.imageUrl}
             canvasWidth={frame.canvasWidth}
@@ -149,7 +149,7 @@ export function SlotEditorHost({ frameId }: SlotEditorHostProps) {
           />
         </div>
 
-        <div className="lg:col-span-4">
+        <div className="min-w-0">
           <SlotInspectorPanel
             slots={editor.slots}
             selectedIndex={editor.selectedIndex}
