@@ -24,7 +24,7 @@ function findScrollParent(node: HTMLElement | null): HTMLElement | null {
   return null;
 }
 
-const PRELOAD_DISTANCE_PX = 100;
+const PRELOAD_DISTANCE_PX = 200;
 
 /** Measure the actual visible scroll viewport, including a translated bottom sheet. */
 function remainingDistance(el: HTMLElement) {
