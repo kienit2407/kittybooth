@@ -11,6 +11,8 @@ interface InfiniteLoadSentinelProps {
 }
 
 function findScrollParent(node: HTMLElement | null): HTMLElement | null {
+  const sheet = node?.closest<HTMLElement>("[data-kb-sheet-scroll]");
+  if (sheet) return sheet;
   let parent = node?.parentElement ?? null;
   while (parent) {
     const style = window.getComputedStyle(parent);
@@ -25,7 +27,7 @@ function findScrollParent(node: HTMLElement | null): HTMLElement | null {
 const PRELOAD_DISTANCE_PX = 100;
 
 /** Measure the actual visible scroll viewport, including a translated bottom sheet. */
-function remainingDistance(el: HTMLElement, root: HTMLElement | null) {
+function remainingDistance(el: HTMLElement) {
   const viewport = window.visualViewport;
   let visibleTop = viewport?.offsetTop ?? 0;
   let visibleBottom = visibleTop + (viewport?.height ?? window.innerHeight);
@@ -37,10 +39,10 @@ function remainingDistance(el: HTMLElement, root: HTMLElement | null) {
     visibleBottom = Math.min(visibleBottom, top + parent.clientHeight);
   }
   if (visibleBottom <= visibleTop || !el.getClientRects().length) return Infinity;
-  if (!root) return Math.round(Math.max(0, el.getBoundingClientRect().bottom - visibleBottom));
-  const rect = root.getBoundingClientRect();
-  const clippedBottom = Math.max(0, rect.top + root.clientTop + root.clientHeight - visibleBottom);
-  return Math.round(Math.max(0, root.scrollHeight - root.scrollTop - root.clientHeight) + clippedBottom);
+  // The user reaches the last card before reaching the loading row and safe-area padding.
+  // Measure against the grid itself, not the blank space beneath it.
+  const gridBottom = el.previousElementSibling?.getBoundingClientRect().bottom ?? el.getBoundingClientRect().top;
+  return Math.round(Math.max(0, gridBottom - visibleBottom));
 }
 
 export function InfiniteLoadSentinel({
@@ -68,7 +70,7 @@ export function InfiniteLoadSentinel({
     let raf = 0;
     const check = () => {
       raf = 0;
-      if (remainingDistance(el, root) > PRELOAD_DISTANCE_PX) {
+      if (remainingDistance(el) > PRELOAD_DISTANCE_PX) {
         requested.current = null;
         return;
       }
@@ -80,20 +82,36 @@ export function InfiniteLoadSentinel({
       if (!raf) raf = window.requestAnimationFrame(check);
     };
 
-    // Capture nested scroll events instead of relying on an observer's clipped root margin.
+    // Native scroller events are essential for momentum scrolling inside iOS drawers.
+    root?.addEventListener("scroll", schedule, { passive: true });
+    root?.addEventListener("touchmove", schedule, { passive: true });
+    root?.addEventListener("touchend", schedule, { passive: true });
     window.addEventListener("scroll", schedule, { capture: true, passive: true });
     window.addEventListener("resize", schedule);
     window.visualViewport?.addEventListener("resize", schedule);
+    window.visualViewport?.addEventListener("scroll", schedule);
     const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
     if (root) observer?.observe(root);
     if (el.parentElement) observer?.observe(el.parentElement);
+    // Wake up when the compositor crosses the threshold, even if touch scrolling coalesces events.
+    const gridBottom = el.previousElementSibling?.getBoundingClientRect().bottom ?? el.getBoundingClientRect().top;
+    const gap = Math.max(0, el.getBoundingClientRect().top - gridBottom);
+    const intersection = typeof IntersectionObserver !== "undefined"
+      ? new IntersectionObserver(schedule, { root, rootMargin: `0px 0px ${PRELOAD_DISTANCE_PX + gap}px 0px` })
+      : null;
+    intersection?.observe(el);
     schedule();
     return () => {
       if (raf) window.cancelAnimationFrame(raf);
+      root?.removeEventListener("scroll", schedule);
+      root?.removeEventListener("touchmove", schedule);
+      root?.removeEventListener("touchend", schedule);
       window.removeEventListener("scroll", schedule, true);
       window.removeEventListener("resize", schedule);
       window.visualViewport?.removeEventListener("resize", schedule);
+      window.visualViewport?.removeEventListener("scroll", schedule);
       observer?.disconnect();
+      intersection?.disconnect();
     };
   }, [hasMore, loading, loadedCount]);
 
