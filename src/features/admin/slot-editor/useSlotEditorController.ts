@@ -12,6 +12,7 @@ import {
 } from "@/features/admin/core/slot-math";
 import type { AdminFrameItem } from "@/features/admin/core/types";
 import type { FrameSlot } from "@/lib/db/schema";
+import { isCommunityFrame } from "@/lib/frame-publication";
 
 export function useSlotEditorController(frameId: number) {
   const router = useRouter();
@@ -91,7 +92,9 @@ export function useSlotEditorController(frameId: number) {
         kittyToast.success({
           id: `frame-slot-saved-${frame.id}`,
           title: verify
-            ? "Đã lưu & đánh dấu đã duyệt!"
+            ? isCommunityFrame(frame.sourceFilename)
+              ? "Đã xuất bản khung!"
+              : "Đã lưu & đánh dấu đã duyệt!"
             : "Đã lưu nháp toạ độ Slot",
           description: `${res.data.name} (${updatedSlots.length} ô ảnh)`,
         });

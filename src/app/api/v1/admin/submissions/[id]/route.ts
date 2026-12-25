@@ -5,6 +5,7 @@ import { boothPrint } from "@/features/studio/core/booth-layout";
 import type { CaptureLayoutPresetId } from "@/features/studio/core/studio-types";
 import { requireAdminSession } from "@/lib/auth/admin-guard";
 import { getDb } from "@/lib/db";
+import { COMMUNITY_FRAME_PREFIX } from "@/lib/frame-publication";
 import { categories, frames, frameSubmissions } from "@/lib/db/schema";
 import { deleteR2Object } from "@/lib/r2/helpers";
 
@@ -70,6 +71,13 @@ export async function PATCH(
       );
     }
 
+    if (sub.status !== "pending") {
+      return NextResponse.json(
+        { error: "ALREADY_REVIEWED", message: "Khung đóng góp này đã được xử lý." },
+        { status: 409 },
+      );
+    }
+
     if (parsed.data.action === "reject") {
       const [updated] = await db
         .update(frameSubmissions)
@@ -106,7 +114,7 @@ export async function PATCH(
       .insert(frames)
       .values({
         categoryId: targetCategoryId,
-        sourceFilename: `community_${sub.id}_${Date.now()}.png`,
+        sourceFilename: `${COMMUNITY_FRAME_PREFIX}${sub.id}_${Date.now()}.png`,
         name: sub.title,
         frameShape: "grid",
         layoutType: preset,

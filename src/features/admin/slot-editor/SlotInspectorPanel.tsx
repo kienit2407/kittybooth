@@ -19,6 +19,7 @@ interface SlotInspectorPanelProps {
   previewSample: boolean;
   isDirty: boolean;
   isVerified: boolean;
+  community: boolean;
   savingMode: "draft" | "verify" | null;
   onSelectSlot: (index: number) => void;
   onAddSlot: () => void;
@@ -36,6 +37,7 @@ export function SlotInspectorPanel({
   previewSample,
   isDirty,
   isVerified,
+  community,
   savingMode,
   onSelectSlot,
   onAddSlot,
@@ -187,8 +189,8 @@ export function SlotInspectorPanel({
             {isDirty
               ? "Có thay đổi chưa lưu"
               : isVerified
-                ? "Đã lưu & Đã duyệt"
-                : "Đã lưu nháp (chưa duyệt)"}
+                ? community ? "Đã xuất bản" : "Đã lưu & Đã duyệt"
+                : community ? "Đã lưu nháp (chưa xuất bản)" : "Đã lưu nháp (chưa duyệt)"}
           </span>
         </div>
 
@@ -212,7 +214,7 @@ export function SlotInspectorPanel({
             leftIcon={<ApproveFrameIcon className="h-4 w-4" />}
             onClick={onSaveAndVerify}
           >
-            Lưu &amp; Đánh dấu đã duyệt
+            {community ? "Lưu & xuất bản" : "Lưu & đánh dấu đã duyệt"}
           </KittyButton>
         </div>
       </div>

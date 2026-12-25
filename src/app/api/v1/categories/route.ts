@@ -1,6 +1,7 @@
-import { asc, eq, sql } from "drizzle-orm";
+import { and, asc, eq, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
+import { publicFrameVisibility } from "@/lib/db/frame-visibility";
 import { categories, frames } from "@/lib/db/schema";
 
 export const dynamic = "force-dynamic";
@@ -17,7 +18,7 @@ export async function GET() {
         frameCount: sql<number>`count(${frames.id})::int`,
       })
       .from(categories)
-      .leftJoin(frames, eq(frames.categoryId, categories.id))
+      .leftJoin(frames, and(eq(frames.categoryId, categories.id), publicFrameVisibility()))
       .where(eq(categories.isActive, true))
       .groupBy(categories.id)
       .orderBy(asc(categories.sortOrder), asc(categories.id));

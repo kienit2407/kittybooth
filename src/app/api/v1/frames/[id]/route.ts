@@ -2,6 +2,7 @@ import { and, eq } from "drizzle-orm";
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { getDb } from "@/lib/db";
+import { publicFrameVisibility } from "@/lib/db/frame-visibility";
 import { categories, frames } from "@/lib/db/schema";
 
 export const dynamic = "force-dynamic";
@@ -48,7 +49,7 @@ export async function GET(
       })
       .from(frames)
       .innerJoin(categories, eq(frames.categoryId, categories.id))
-      .where(and(eq(frames.id, frameId), eq(categories.isActive, true)))
+      .where(and(eq(frames.id, frameId), eq(categories.isActive, true), publicFrameVisibility()))
       .limit(1);
 
     const row = rows[0];

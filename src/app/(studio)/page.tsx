@@ -1,8 +1,9 @@
-import { eq, sql } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { LandingPage } from "@/features/studio/components/landing/LandingPage";
 import type { LandingLiveStats } from "@/features/studio/components/landing/LandingStatsBanner";
 import { EDITOR_FONT_OPTIONS } from "@/features/studio/core/editor-types";
 import { getDb } from "@/lib/db";
+import { publicFrameVisibility } from "@/lib/db/frame-visibility";
 import { categories, frames, poses, stickers } from "@/lib/db/schema";
 
 export const revalidate = 60;
@@ -22,7 +23,7 @@ async function getLandingStats(): Promise<LandingLiveStats> {
         .select({ count: sql<number>`count(*)::int` })
         .from(frames)
         .innerJoin(categories, eq(frames.categoryId, categories.id))
-        .where(eq(categories.isActive, true)),
+        .where(and(eq(categories.isActive, true), publicFrameVisibility())),
       db
         .select({ count: sql<number>`count(*)::int` })
         .from(poses)

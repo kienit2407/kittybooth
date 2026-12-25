@@ -100,7 +100,7 @@ export function SubmissionsPanel({
         kittyToast.success({
           id: `sub-approve-${item.id}`,
           title: `Đã duyệt "${item.title}"`,
-          description: "Đang mở trình chỉnh ô (Slot Editor) để bạn hoàn thiện.",
+          description: "Khung vẫn là bản nháp. Chỉnh ô ảnh trước khi xuất bản.",
         });
         router.push(`/admin/frames/${res.approvedFrameId}`);
       } else {

@@ -2,6 +2,7 @@ import { and, desc, eq, ilike, or, sql, type SQL } from "drizzle-orm";
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { getDb } from "@/lib/db";
+import { publicFrameVisibility } from "@/lib/db/frame-visibility";
 import { categories, frames } from "@/lib/db/schema";
 
 export const dynamic = "force-dynamic";
@@ -49,7 +50,7 @@ export async function GET(request: NextRequest) {
   }
 
   const { category, q, shape, layout, preset, page, limit, offset: explicitOffset } = parsed.data;
-  const conditions: SQL[] = [eq(categories.isActive, true)];
+  const conditions: SQL[] = [eq(categories.isActive, true), publicFrameVisibility()];
 
   if (category) {
     if (/^\d+$/.test(category)) {
