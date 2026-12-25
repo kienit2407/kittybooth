@@ -102,12 +102,12 @@ export function CaptureThumbZone({
           <button
             type="button"
             onClick={onOpenModeSheet}
-            className="inline-flex min-h-9 max-w-[58%] cursor-pointer items-center gap-1.5 rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] px-2.5 text-[11px] font-black text-[var(--kb-ink-deep)] active:scale-95"
+            className="inline-flex min-h-9 max-w-[58%] cursor-pointer items-center gap-1.5 rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] px-2 text-[11px] font-black text-[var(--kb-ink-deep)] active:scale-95"
           >
             {flowMode === "frame-first" ? (
-              <FramePickerIcon className="size-4" />
+              <FramePickerIcon className="size-5" />
             ) : (
-              <LayoutModeIcon className="size-4" />
+              <LayoutModeIcon className="size-5" />
             )}
             <span className="truncate">
               {flowMode === "frame-first"
@@ -122,13 +122,13 @@ export function CaptureThumbZone({
             disabled={sequenceRunning}
             onClick={onToggleAutoSequence}
             className={cn(
-              "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-[var(--kb-radius-pill)] border px-3 text-[11px] font-extrabold transition-all active:scale-95 disabled:opacity-50",
+              "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-[var(--kb-radius-pill)] border px-[9px] text-[11px] font-extrabold transition-all active:scale-95 disabled:opacity-50",
               autoSequence
                 ? "border-[var(--kb-butter-deep)] bg-[var(--kb-butter)] text-[var(--kb-ink-deep)] shadow-[0_2px_0_var(--kb-butter-deep)]"
                 : "border-[var(--kb-ink-line)] bg-[var(--kb-paper)] text-[var(--kb-ink-soft)]",
             )}
           >
-            <AutoSequenceIcon className="h-3.5 w-3.5" />
+            <AutoSequenceIcon className="size-5 shrink-0" />
             <span>{autoSequence ? "Tự động: Bật" : "Tự động"}</span>
           </button>
         </div>
