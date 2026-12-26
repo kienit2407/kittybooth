@@ -1,5 +1,6 @@
 "use client";
 
+import { KittyButton } from "@/components/ui/KittyButton";
 import { KittyDropzone } from "@/components/ui/KittyDropzone";
 import { KittySelect } from "@/components/ui/KittySelect";
 import type {
@@ -25,7 +26,10 @@ interface FrameFormFieldsProps {
   isEditing: boolean;
   categories: AdminCategoryItem[];
   selectedFile: string | null;
-  uploading: boolean;
+  previewUrl: string | null;
+  inspecting: boolean;
+  submitting: boolean;
+  onClearFile: () => void;
   uploadError: string | null;
   onPatch: (patch: Partial<FrameFormState>) => void;
   onPngSelected: (file: File) => void;
@@ -51,7 +55,10 @@ export function FrameFormFields({
   isEditing,
   categories,
   selectedFile,
-  uploading,
+  previewUrl,
+  inspecting,
+  submitting,
+  onClearFile,
   uploadError,
   onPatch,
   onPngSelected,
@@ -66,13 +73,20 @@ export function FrameFormFields({
       <KittyDropzone
         accept="image/png"
         label="Kéo thả hoặc chọn tệp khung PNG gốc"
-        hint="Tự động đo kích thước canvas & tạo thumbnail WebP tải lên R2"
+        hint="Đo kích thước và tạo ảnh thu nhỏ trên máy. Chỉ tải lên R2 khi lưu khung."
         selectedFileName={selectedFile}
-        previewUrl={state.thumbnailUrl || state.imageUrl || null}
-        uploading={uploading}
+        previewUrl={previewUrl || state.thumbnailUrl || state.imageUrl || null}
+        uploading={inspecting || submitting}
+        busyLabel={inspecting ? "Đang đọc ảnh PNG..." : "Đang lưu khung ảnh..."}
         error={uploadError}
         onFileSelected={onPngSelected}
       />
+      {selectedFile && (
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-xs font-semibold text-[var(--kb-ink-soft)]">Ảnh xem trước cục bộ. R2 chỉ được cập nhật khi lưu.</p>
+          <KittyButton variant="ghost" size="sm" disabled={inspecting || submitting} onClick={onClearFile}>Bỏ tệp</KittyButton>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <label className="block space-y-1.5">
@@ -167,11 +181,11 @@ export function FrameFormFields({
           </span>
           <input
             type="text"
-            required
+            required={!selectedFile}
             maxLength={180}
             value={state.sourceFilename}
             onChange={(e) => onPatch({ sourceFilename: e.target.value })}
-            placeholder="pastel-kitty-strip.png"
+            placeholder={selectedFile ? "Tự tạo tên duy nhất khi lưu" : "pastel-kitty-strip.png"}
             className={`${INPUT_CLASS} text-xs`}
           />
         </label>
@@ -184,10 +198,11 @@ export function FrameFormFields({
           </span>
           <input
             type="url"
-            required
-            value={state.imageUrl}
+            required={!selectedFile}
+            disabled={Boolean(selectedFile)}
+            value={selectedFile ? "" : state.imageUrl}
             onChange={(e) => onPatch({ imageUrl: e.target.value })}
-            placeholder="https://..."
+            placeholder={selectedFile ? "Tự tạo sau khi lưu" : "https://..."}
             className={`${INPUT_CLASS} px-3 text-xs`}
           />
         </label>
@@ -197,10 +212,11 @@ export function FrameFormFields({
           </span>
           <input
             type="url"
-            required
-            value={state.thumbnailUrl}
+            required={!selectedFile}
+            disabled={Boolean(selectedFile)}
+            value={selectedFile ? "" : state.thumbnailUrl}
             onChange={(e) => onPatch({ thumbnailUrl: e.target.value })}
-            placeholder="https://..."
+            placeholder={selectedFile ? "Tự tạo sau khi lưu" : "https://..."}
             className={`${INPUT_CLASS} px-3 text-xs`}
           />
         </label>

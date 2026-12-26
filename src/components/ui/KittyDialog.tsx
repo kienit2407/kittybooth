@@ -19,6 +19,7 @@ interface KittyDialogProps {
   footer?: ReactNode;
   className?: string;
   nested?: boolean;
+  closeDisabled?: boolean;
   headerTheme?: DialogHeaderTheme;
   mascotExpression?: MascotExpression;
 }
@@ -40,6 +41,7 @@ export function KittyDialog({
   footer,
   className,
   nested = false,
+  closeDisabled = false,
   headerTheme = "plain",
   mascotExpression = "peek",
 }: KittyDialogProps) {
@@ -112,7 +114,8 @@ export function KittyDialog({
                         <button
                           type="button"
                           aria-label="Đóng hộp thoại"
-                          className="relative z-[2] flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[var(--kb-radius-pill)] border-[1.5px] border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)]/95 text-[var(--kb-ink-soft)] shadow-[0_2px_0_var(--kb-ink-line-strong)] transition-all hover:bg-[var(--kb-surface-card)] hover:text-[var(--kb-ink-deep)] active:translate-y-[1px]"
+                          disabled={closeDisabled}
+                          className="relative z-[2] flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[var(--kb-radius-pill)] border-[1.5px] border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)]/95 text-[var(--kb-ink-soft)] shadow-[0_2px_0_var(--kb-ink-line-strong)] transition-all hover:bg-[var(--kb-surface-card)] hover:text-[var(--kb-ink-deep)] active:translate-y-[1px] disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           <CloseModalIcon className="size-4" />
                         </button>
@@ -142,7 +145,8 @@ export function KittyDialog({
                       <button
                         type="button"
                         aria-label="Đóng hộp thoại"
-                        className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] text-[var(--kb-ink-soft)] transition-all hover:bg-[var(--kb-paper-grid)] hover:text-[var(--kb-ink-deep)] active:scale-95"
+                        disabled={closeDisabled}
+                        className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] text-[var(--kb-ink-soft)] transition-all hover:bg-[var(--kb-paper-grid)] hover:text-[var(--kb-ink-deep)] active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         <CloseModalIcon className="size-4" />
                       </button>

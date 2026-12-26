@@ -12,6 +12,7 @@ interface KittyDropzoneProps {
   previewUrl?: string | null;
   error?: string | null;
   uploading?: boolean;
+  busyLabel?: string;
   disabled?: boolean;
   onFileSelected: (file: File) => void;
   className?: string;
@@ -25,6 +26,7 @@ export function KittyDropzone({
   previewUrl,
   error,
   uploading = false,
+  busyLabel = "Đang tải tệp lên Cloudflare R2...",
   disabled = false,
   onFileSelected,
   className,
@@ -96,7 +98,7 @@ export function KittyDropzone({
         <div className="space-y-0.5">
           <p className="text-sm font-extrabold text-[var(--kb-ink-deep)]">
             {uploading
-              ? "Đang tải tệp lên Cloudflare R2..."
+              ? busyLabel
               : selectedFileName || label}
           </p>
           <p className="text-xs font-semibold text-[var(--kb-ink-soft)]">
