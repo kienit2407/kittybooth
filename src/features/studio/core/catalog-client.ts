@@ -83,7 +83,7 @@ export interface StudioFramesPage {
 export async function fetchStudioCategories(
   signal?: AbortSignal,
 ): Promise<readonly StudioCategory[]> {
-  const res = await fetch("/api/v1/categories", { signal });
+  const res = await fetch("/api/v1/categories", { signal, cache: "no-store" });
   if (!res.ok) {
     throw new Error("Không thể tải danh mục khung ảnh.");
   }
@@ -122,6 +122,7 @@ export async function fetchStudioFrames(params: {
 
   const res = await fetch(`/api/v1/frames?${search.toString()}`, {
     signal: params.signal,
+    cache: "no-store",
   });
   if (!res.ok) {
     throw new Error("Không thể tải danh sách khung ảnh.");
@@ -144,7 +145,7 @@ export async function fetchStudioFrameById(
   frameId: number,
   signal?: AbortSignal,
 ): Promise<StudioFrame | null> {
-  const res = await fetch(`/api/v1/frames/${frameId}`, { signal });
+  const res = await fetch(`/api/v1/frames/${frameId}`, { signal, cache: "no-store" });
   if (res.status === 404) return null;
   if (!res.ok) {
     throw new Error("Không thể tải khung ảnh đã chọn.");

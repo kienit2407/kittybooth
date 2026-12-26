@@ -10,7 +10,7 @@ export const revalidate = 60;
 
 async function getLandingStats(): Promise<LandingLiveStats> {
   const fallback: LandingLiveStats = {
-    frameCount: 249,
+    frameCount: 0,
     poseCount: 52,
     stickerCount: 48,
     fontCount: EDITOR_FONT_OPTIONS.length,
@@ -35,7 +35,7 @@ async function getLandingStats(): Promise<LandingLiveStats> {
     ]);
 
     return {
-      frameCount: frameRes[0]?.count || fallback.frameCount,
+      frameCount: frameRes[0]?.count ?? fallback.frameCount,
       poseCount: poseRes[0]?.count || fallback.poseCount,
       stickerCount: stickerRes[0]?.count || fallback.stickerCount,
       fontCount: EDITOR_FONT_OPTIONS.length,

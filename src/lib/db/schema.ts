@@ -1,5 +1,6 @@
 import {
   boolean,
+  check,
   index,
   integer,
   jsonb,
@@ -9,6 +10,7 @@ import {
   timestamp,
 } from "drizzle-orm/pg-core";
 import { z } from "zod";
+import { sql } from "drizzle-orm";
 
 export const frameSlotSchema = z.object({
   index: z.number().int().min(0),
@@ -55,6 +57,7 @@ export const frames = pgTable(
     visibleLocales: jsonb("visible_locales").$type<string[] | null>().default(null),
     isPro: boolean("is_pro").notNull().default(false),
     isVerified: boolean("is_verified").notNull().default(false),
+    isPublished: boolean("is_published").notNull().default(false),
     createdAt: timestamp("created_at", { withTimezone: true })
       .notNull()
       .defaultNow(),
@@ -65,6 +68,7 @@ export const frames = pgTable(
   (table) => [
     index("frames_category_idx").on(table.categoryId),
     index("frames_verified_idx").on(table.isVerified),
+    check("frames_published_requires_approval", sql`not ${table.isPublished} or ${table.isVerified}`),
     index("frames_shape_layout_idx").on(table.frameShape, table.layoutType),
   ],
 );

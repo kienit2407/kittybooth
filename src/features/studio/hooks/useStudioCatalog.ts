@@ -19,6 +19,7 @@ import type {
   StudioCategory,
   StudioFrame,
 } from "../core/studio-types";
+import { useCatalogRefreshOnReturn } from "./useCatalogRefreshOnReturn";
 import { useStudioStore } from "./useStudioStore";
 
 // Page 1 fetches 23 frames so `+1 CustomFrameTileButton = 24` (full rows on 2, 3, and 4-col grids).
@@ -69,6 +70,7 @@ export function useStudioCatalog(
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [reloadNonce, setReloadNonce] = useState(0);
+  useCatalogRefreshOnReturn(() => setReloadNonce((n) => n + 1));
 
   const loadMoreControllerRef = useRef<AbortController | null>(null);
   const autoSelectedKeyRef = useRef<string | null>(null);

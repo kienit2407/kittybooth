@@ -1,7 +1,6 @@
 "use client";
 
 import { AddSlotIcon } from "@/components/icons/AddSlotIcon";
-import { ApproveFrameIcon } from "@/components/icons/ApproveFrameIcon";
 import { MoveSlotDownIcon } from "@/components/icons/MoveSlotDownIcon";
 import { MoveSlotUpIcon } from "@/components/icons/MoveSlotUpIcon";
 import { PreviewSampleIcon } from "@/components/icons/PreviewSampleIcon";
@@ -19,16 +18,15 @@ interface SlotInspectorPanelProps {
   previewSample: boolean;
   isDirty: boolean;
   isVerified: boolean;
-  community: boolean;
-  savingMode: "draft" | "verify" | null;
+  isPublished: boolean;
+  savingMode: "save" | null;
   onSelectSlot: (index: number) => void;
   onAddSlot: () => void;
   onRemoveSlot: (index: number) => void;
   onMoveSlot: (fromIndex: number, toIndex: number) => void;
   onUpdateSlot: (index: number, next: FrameSlot) => void;
   onTogglePreviewSample: (checked: boolean) => void;
-  onSaveDraft: () => void;
-  onSaveAndVerify: () => void;
+  onSave: () => void;
 }
 
 export function SlotInspectorPanel({
@@ -37,7 +35,7 @@ export function SlotInspectorPanel({
   previewSample,
   isDirty,
   isVerified,
-  community,
+  isPublished,
   savingMode,
   onSelectSlot,
   onAddSlot,
@@ -45,8 +43,7 @@ export function SlotInspectorPanel({
   onMoveSlot,
   onUpdateSlot,
   onTogglePreviewSample,
-  onSaveDraft,
-  onSaveAndVerify,
+  onSave,
 }: SlotInspectorPanelProps) {
   const selectedSlot =
     selectedIndex !== null ? (slots[selectedIndex] ?? null) : null;
@@ -189,34 +186,22 @@ export function SlotInspectorPanel({
             {isDirty
               ? "Có thay đổi chưa lưu"
               : isVerified
-                ? community ? "Đã xuất bản" : "Đã lưu & Đã duyệt"
-                : community ? "Đã lưu nháp (chưa xuất bản)" : "Đã lưu nháp (chưa duyệt)"}
+                ? isPublished ? "Đã duyệt · Hiện" : "Đã duyệt · Ẩn"
+                : "Chờ duyệt · Ẩn"}
           </span>
         </div>
 
-        <div className="grid grid-cols-1 gap-2">
-          <KittyButton
-            variant="neutral"
-            size="md"
-            loading={savingMode === "draft"}
-            disabled={busy}
-            leftIcon={<SaveChangesIcon className="h-4 w-4" />}
-            onClick={onSaveDraft}
-          >
-            Lưu nháp
-          </KittyButton>
-
-          <KittyButton
-            variant="primary"
-            size="md"
-            loading={savingMode === "verify"}
-            disabled={busy || slots.length === 0}
-            leftIcon={<ApproveFrameIcon className="h-4 w-4" />}
-            onClick={onSaveAndVerify}
-          >
-            {community ? "Lưu & xuất bản" : "Lưu & đánh dấu đã duyệt"}
-          </KittyButton>
-        </div>
+        <p className="text-xs font-semibold text-[var(--kb-ink-soft)]">Lưu tọa độ ảnh không thay đổi trạng thái duyệt hoặc hiển thị. Quản lý duyệt và ẩn/hiện ở danh sách khung.</p>
+        <KittyButton
+          variant="primary"
+          size="md"
+          loading={savingMode === "save"}
+          disabled={busy}
+          leftIcon={<SaveChangesIcon className="h-4 w-4" />}
+          onClick={onSave}
+        >
+          Lưu thay đổi
+        </KittyButton>
       </div>
     </aside>
   );

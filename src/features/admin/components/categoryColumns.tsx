@@ -49,7 +49,7 @@ export function createCategoryColumns({
           </span>
           {row.original.unverifiedCount > 0 && (
             <span className="rounded-[var(--kb-radius-pill)] bg-[var(--kb-warning-soft)] px-2 py-0.5 text-[11px] font-extrabold text-[var(--kb-warning)]">
-              {row.original.unverifiedCount} chưa duyệt
+              {row.original.unverifiedCount} chờ duyệt
             </span>
           )}
         </div>

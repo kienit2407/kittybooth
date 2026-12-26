@@ -203,7 +203,7 @@ export function LandingStatsBanner({ stats }: { stats: LandingLiveStats }) {
                 wrapperClassName="-mb-12 mr-2"
                 bubbleOffsetClassName="-top-11"
                 thoughts={[
-                  "Hơn 240 khung lận á~",
+                  "Thật nhiều khung xinh á~",
                   "Chụp thử liền đuyy~",
                   "Xoa đầu tui nữa đi ♡",
                 ]}

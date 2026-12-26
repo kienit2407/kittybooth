@@ -3,6 +3,7 @@ import { categories, frames } from "@/lib/db/schema";
 
 export interface AdminFramesFilterInput {
   is_verified: "all" | "true" | "false";
+  visibility?: "all" | "visible" | "hidden";
   category?: string;
   shape?: "square" | "bigrectangle" | "grid" | "custom";
   layout?: "standard" | "custom_5";
@@ -17,6 +18,9 @@ export function buildAdminFrameConditions(input: AdminFramesFilterInput): SQL[] 
   } else if (input.is_verified === "false") {
     conditions.push(eq(frames.isVerified, false));
   }
+
+  if (input.visibility === "visible") conditions.push(eq(frames.isPublished, true));
+  else if (input.visibility === "hidden") conditions.push(eq(frames.isVerified, true), eq(frames.isPublished, false));
 
   if (input.category) {
     if (/^\d+$/.test(input.category)) {
@@ -56,6 +60,7 @@ export const adminFrameSelectFields = {
   slots: frames.slots,
   isPro: frames.isPro,
   isVerified: frames.isVerified,
+  isPublished: frames.isPublished,
   createdAt: frames.createdAt,
   updatedAt: frames.updatedAt,
   category: {

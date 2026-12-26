@@ -118,3 +118,6 @@ Driven by `currentColor`, `strokeWidth={2.2}`, `strokeLinecap="round"`, `strokeL
 | `GitBranchBadgeIcon.tsx` | `GitBranchBadgeIcon` | Git branch & commit hash badge in auto-update changelog |
 | `PhotoSlotBadgeIcon.tsx` | `PhotoSlotBadgeIcon` | Kitty photo-slot number badge |
 | `DeleteAllShotsIcon.tsx` | `DeleteAllShotsIcon` | Clear all photos in current capture only, confirmation dialog |
+
+| `QuickSlotApprovalIcon.tsx` | `QuickSlotApprovalIcon` | Admin quick approve existing frame slots |
+| `BulkSlotApprovalIcon.tsx` | `BulkSlotApprovalIcon` | Admin confirm batch approval of filtered existing slots |

@@ -10,7 +10,6 @@ import { VerifiedBadgeIcon } from "@/components/icons/VerifiedBadgeIcon";
 import { KittyButton } from "@/components/ui/KittyButton";
 import { KittyDialog } from "@/components/ui/KittyDialog";
 import { KittyMascot } from "@/components/ui/KittyMascot";
-import { isCommunityFrame } from "@/lib/frame-publication";
 import { SlotInspectorPanel } from "./SlotInspectorPanel";
 import { useSlotEditorController } from "./useSlotEditorController";
 
@@ -83,7 +82,6 @@ export function SlotEditorHost({ frameId }: SlotEditorHostProps) {
   }
 
   const { frame } = editor;
-  const community = isCommunityFrame(frame.sourceFilename);
 
   return (
     <main className="min-h-dvh w-full px-4 py-5 sm:px-6 lg:px-8">
@@ -111,12 +109,12 @@ export function SlotEditorHost({ frameId }: SlotEditorHostProps) {
           {frame.isVerified ? (
             <span className="inline-flex items-center gap-1 rounded-[var(--kb-radius-pill)] bg-[var(--kb-success-soft)] px-3 py-1 text-xs font-extrabold text-[var(--kb-success)]">
               <VerifiedBadgeIcon className="h-3.5 w-3.5" />
-              <span>{community ? "Đã xuất bản" : "Đã duyệt"}</span>
+              <span>{frame.isPublished ? "Đã duyệt · Hiện" : "Đã duyệt · Ẩn"}</span>
             </span>
           ) : (
             <span className="inline-flex items-center gap-1 rounded-[var(--kb-radius-pill)] bg-[var(--kb-warning-soft)] px-3 py-1 text-xs font-extrabold text-[var(--kb-warning)]">
               <PendingBadgeIcon className="h-3.5 w-3.5" />
-              <span>{community ? "Chưa xuất bản" : "Chưa duyệt"}</span>
+              <span>Chờ duyệt · Ẩn</span>
             </span>
           )}
         </div>
@@ -156,7 +154,7 @@ export function SlotEditorHost({ frameId }: SlotEditorHostProps) {
             previewSample={editor.previewSample}
             isDirty={editor.isDirty}
             isVerified={frame.isVerified}
-            community={community}
+            isPublished={frame.isPublished}
             savingMode={editor.savingMode}
             onSelectSlot={editor.setSelectedIndex}
             onAddSlot={editor.addSlot}
@@ -164,8 +162,7 @@ export function SlotEditorHost({ frameId }: SlotEditorHostProps) {
             onMoveSlot={editor.moveSlot}
             onUpdateSlot={editor.updateSlot}
             onTogglePreviewSample={editor.setPreviewSample}
-            onSaveDraft={() => void editor.handleSave(false)}
-            onSaveAndVerify={() => void editor.handleSave(true)}
+            onSave={() => void editor.handleSave()}
           />
         </div>
       </div>
@@ -195,7 +192,7 @@ export function SlotEditorHost({ frameId }: SlotEditorHostProps) {
         }
       >
         <p>
-          Bạn có thể nhấn <strong>Lưu nháp</strong> trước khi quay về danh sách
+          Bạn có thể nhấn <strong>Lưu thay đổi</strong> trước khi quay về danh sách
           khung ảnh.
         </p>
       </KittyDialog>

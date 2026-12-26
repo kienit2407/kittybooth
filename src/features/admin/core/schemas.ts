@@ -59,6 +59,7 @@ export const slugSchema = z
 
 export const adminFramesQuerySchema = z.object({
   is_verified: z.enum(["all", "true", "false"]).default("all"),
+  visibility: z.enum(["all", "visible", "hidden"]).optional(),
   category: z.string().trim().min(1).max(64).optional(),
   shape: z.enum(FRAME_SHAPES).optional(),
   layout: z.enum(FRAME_LAYOUTS).optional(),
@@ -82,7 +83,7 @@ export const createFrameSchema = z.object({
   canvasWidth: z.coerce.number().int().min(64).max(12000),
   canvasHeight: z.coerce.number().int().min(64).max(12000),
   slots: z.array(frameSlotSchema).max(16).default([]),
-  isVerified: z.boolean().default(false),
+  isVerified: z.literal(false).optional(),
 });
 
 export const updateFrameSchema = z
@@ -96,7 +97,7 @@ export const updateFrameSchema = z
     canvasWidth: z.coerce.number().int().min(64).max(12000).optional(),
     canvasHeight: z.coerce.number().int().min(64).max(12000).optional(),
     slots: z.array(frameSlotSchema).max(16).optional(),
-    isVerified: z.boolean().optional(),
+
   })
   .refine((data) => Object.keys(data).length > 0, {
     message: "Cần ít nhất một trường dữ liệu để cập nhật.",

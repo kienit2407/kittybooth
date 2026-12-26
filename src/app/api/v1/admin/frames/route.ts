@@ -28,6 +28,7 @@ export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const parsed = adminFramesQuerySchema.safeParse({
     is_verified: pickParam(searchParams, "is_verified") ?? "all",
+    visibility: pickParam(searchParams, "visibility"),
     category: pickParam(searchParams, "category"),
     shape: pickParam(searchParams, "shape"),
     layout: pickParam(searchParams, "layout"),
@@ -69,6 +70,8 @@ export async function GET(request: NextRequest) {
           totalFrames: sql<number>`count(*)::int`,
           verifiedCount: sql<number>`count(*) filter (where ${frames.isVerified} = true)::int`,
           unverifiedCount: sql<number>`count(*) filter (where ${frames.isVerified} = false)::int`,
+          publishedCount: sql<number>`count(*) filter (where ${frames.isPublished} = true)::int`,
+          hiddenApprovedCount: sql<number>`count(*) filter (where ${frames.isVerified} = true and ${frames.isPublished} = false)::int`,
         })
         .from(frames),
       db
@@ -87,6 +90,8 @@ export async function GET(request: NextRequest) {
       totalFrames: 0,
       verifiedCount: 0,
       unverifiedCount: 0,
+      publishedCount: 0,
+      hiddenApprovedCount: 0,
     };
 
     return NextResponse.json({
@@ -164,15 +169,6 @@ export async function POST(request: NextRequest) {
     }
 
     const normalizedSlots = normalizeSlotList(parsed.data.slots);
-    if (parsed.data.isVerified && normalizedSlots.length === 0) {
-      return NextResponse.json(
-        {
-          error: "EMPTY_SLOTS_CANNOT_VERIFY",
-          message: "Không thể đánh dấu đã duyệt cho khung ảnh chưa có ô ảnh (slot).",
-        },
-        { status: 400 },
-      );
-    }
 
     if (
       !isAllowedR2AssetUrl(parsed.data.imageUrl) ||
@@ -201,7 +197,8 @@ export async function POST(request: NextRequest) {
         canvasHeight: parsed.data.canvasHeight,
         slots: normalizedSlots,
         isPro: false,
-        isVerified: parsed.data.isVerified,
+        isVerified: false,
+        isPublished: false,
       })
       .returning();
 

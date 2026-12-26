@@ -12,7 +12,6 @@ import {
 } from "@/features/admin/core/slot-math";
 import type { AdminFrameItem } from "@/features/admin/core/types";
 import type { FrameSlot } from "@/lib/db/schema";
-import { isCommunityFrame } from "@/lib/frame-publication";
 
 export function useSlotEditorController(frameId: number) {
   const router = useRouter();
@@ -24,7 +23,7 @@ export function useSlotEditorController(frameId: number) {
   const [corsWarning, setCorsWarning] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [savingMode, setSavingMode] = useState<"draft" | "verify" | null>(null);
+  const [savingMode, setSavingMode] = useState<"save" | null>(null);
 
   const isDirty = useMemo(
     () => JSON.stringify(slots) !== savedSnapshot,
@@ -69,9 +68,9 @@ export function useSlotEditorController(frameId: number) {
   }, [isDirty]);
 
   const handleSave = useCallback(
-    async (verify: boolean) => {
+    async () => {
       if (!frame || savingMode) return;
-      setSavingMode(verify ? "verify" : "draft");
+      setSavingMode("save");
 
       try {
         const cleanSlots = reindexSlots(slots);
@@ -81,7 +80,6 @@ export function useSlotEditorController(frameId: number) {
             method: "PATCH",
             body: JSON.stringify({
               slots: cleanSlots,
-              isVerified: verify ? true : frame.isVerified,
             }),
           },
         );
@@ -91,11 +89,7 @@ export function useSlotEditorController(frameId: number) {
         setSavedSnapshot(JSON.stringify(updatedSlots));
         kittyToast.success({
           id: `frame-slot-saved-${frame.id}`,
-          title: verify
-            ? isCommunityFrame(frame.sourceFilename)
-              ? "Đã xuất bản khung!"
-              : "Đã lưu & đánh dấu đã duyệt!"
-            : "Đã lưu nháp toạ độ Slot",
+          title: "Đã lưu tọa độ slot",
           description: `${res.data.name} (${updatedSlots.length} ô ảnh)`,
         });
       } catch (err) {
@@ -135,7 +129,7 @@ export function useSlotEditorController(frameId: number) {
 
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "s") {
         event.preventDefault();
-        void handleSave(false);
+        void handleSave();
         return;
       }
 

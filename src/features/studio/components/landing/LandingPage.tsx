@@ -15,7 +15,7 @@ import { ScrollPawTrail } from "./ScrollPawTrail";
 import { ScrollRevealSection } from "./ScrollRevealSection";
 
 const DEFAULT_STATS: LandingLiveStats = {
-  frameCount: 249,
+  frameCount: 0,
   poseCount: 52,
   stickerCount: 48,
   fontCount: 32,
@@ -24,6 +24,7 @@ const DEFAULT_STATS: LandingLiveStats = {
 export function LandingPage({ stats = DEFAULT_STATS }: { stats?: LandingLiveStats }) {
   const [selectedCategorySlug, setSelectedCategorySlug] = useState("all");
   const galleryCount = useGalleryCount();
+  const [liveFrameCount, setLiveFrameCount] = useState<number | null>(null);
 
   return (
     <KittyErrorBoundary fallbackTitle="Chưa mở được trang chủ">
@@ -34,7 +35,7 @@ export function LandingPage({ stats = DEFAULT_STATS }: { stats?: LandingLiveStat
         <main>
           <LandingHeroSection />
           <ScrollRevealSection>
-            <LandingStatsBanner stats={stats} />
+            <LandingStatsBanner stats={{ ...stats, frameCount: liveFrameCount ?? stats.frameCount }} />
           </ScrollRevealSection>
           <ScrollRevealSection>
             <LandingModesBento />
@@ -46,6 +47,7 @@ export function LandingPage({ stats = DEFAULT_STATS }: { stats?: LandingLiveStat
             <LandingFeaturedFrames
               selectedSlug={selectedCategorySlug}
               onSelectSlug={setSelectedCategorySlug}
+              onTotalFramesResolved={setLiveFrameCount}
             />
           </ScrollRevealSection>
         </main>

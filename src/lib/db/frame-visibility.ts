@@ -1,11 +1,7 @@
-import { eq, or, sql, type SQL } from "drizzle-orm";
-import { COMMUNITY_FRAME_PREFIX } from "@/lib/frame-publication";
+import { and, eq, type SQL } from "drizzle-orm";
 import { frames } from "./schema";
 
-/** Legacy imports were published before isVerified existed. Only community drafts are hidden. */
+/** Only approved, explicitly visible frames belong to the public catalog. */
 export function publicFrameVisibility(): SQL {
-  return or(
-    sql`left(${frames.sourceFilename}, ${COMMUNITY_FRAME_PREFIX.length}) <> ${COMMUNITY_FRAME_PREFIX}`,
-    eq(frames.isVerified, true),
-  )!;
+  return and(eq(frames.isVerified, true), eq(frames.isPublished, true))!;
 }

@@ -100,7 +100,7 @@ export function SubmissionsPanel({
         kittyToast.success({
           id: `sub-approve-${item.id}`,
           title: `Đã duyệt "${item.title}"`,
-          description: "Khung vẫn là bản nháp. Chỉnh ô ảnh trước khi xuất bản.",
+          description: "Khung đang chờ duyệt và được ẩn. Lưu ô ảnh rồi duyệt riêng ở danh sách khung.",
         });
         router.push(`/admin/frames/${res.approvedFrameId}`);
       } else {
@@ -178,7 +178,7 @@ export function SubmissionsPanel({
             Khung người dùng đóng góp ({items.length})
           </h2>
           <p className="text-xs font-semibold text-[var(--kb-ink-soft)]">
-            Duyệt để tạo bản nháp, chỉnh ô ảnh rồi xuất bản vào kho.
+            Duyệt đóng góp để tạo bản nháp, lưu ô ảnh rồi duyệt riêng để hiện trong kho.
           </p>
         </div>
 

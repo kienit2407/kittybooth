@@ -139,7 +139,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
       parsed.data.slots !== undefined
         ? normalizeSlotList(parsed.data.slots)
         : existingFrame.slots;
-    const effectiveVerified = parsed.data.isVerified ?? existingFrame.isVerified;
+    const effectiveVerified = existingFrame.isVerified;
 
     if (effectiveVerified && effectiveSlots.length === 0) {
       return NextResponse.json(
@@ -178,7 +178,6 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     if (parsed.data.canvasWidth !== undefined) updatePayload.canvasWidth = parsed.data.canvasWidth;
     if (parsed.data.canvasHeight !== undefined) updatePayload.canvasHeight = parsed.data.canvasHeight;
     if (parsed.data.slots !== undefined) updatePayload.slots = effectiveSlots;
-    if (parsed.data.isVerified !== undefined) updatePayload.isVerified = parsed.data.isVerified;
 
     await db.update(frames).set(updatePayload).where(eq(frames.id, parsedId.data));
 

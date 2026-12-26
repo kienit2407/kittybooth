@@ -26,7 +26,7 @@ export function AdminSummaryCards({
       </div>
       <div className="rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-warning)]/35 bg-[var(--kb-warning-soft)]/70 p-4">
         <p className="text-xs font-black text-[var(--kb-warning)] uppercase">
-          Chờ duyệt Slot
+          Chờ duyệt
         </p>
         <p className="kb-tabular mt-1 text-2xl font-black text-[var(--kb-ink-deep)]">
           {frameSummary?.unverifiedCount ?? "—"}
@@ -34,11 +34,12 @@ export function AdminSummaryCards({
       </div>
       <div className="rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-success)]/30 bg-[var(--kb-success-soft)]/70 p-4">
         <p className="text-xs font-black text-[var(--kb-success)] uppercase">
-          Đã duyệt Slot
+          Đã duyệt
         </p>
         <p className="kb-tabular mt-1 text-2xl font-black text-[var(--kb-ink-deep)]">
           {frameSummary?.verifiedCount ?? "—"}
         </p>
+        <p className="kb-tabular mt-1 text-xs font-bold text-[var(--kb-success-edge)]">{frameSummary?.publishedCount ?? "—"} hiện · {frameSummary?.hiddenApprovedCount ?? "—"} ẩn</p>
       </div>
       <div className="rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-peach-soft)]/60 p-4">
         <p className="text-xs font-black text-[var(--kb-peach-deep)] uppercase">

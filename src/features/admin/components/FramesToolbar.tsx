@@ -1,5 +1,6 @@
 "use client";
 
+import { BulkSlotApprovalIcon } from "@/components/icons/BulkSlotApprovalIcon";
 import { AddItemIcon } from "@/components/icons/AddItemIcon";
 import { FilterUnverifiedIcon } from "@/components/icons/FilterUnverifiedIcon";
 import { SearchCatalogIcon } from "@/components/icons/SearchCatalogIcon";
@@ -8,11 +9,13 @@ import { KittySelect } from "@/components/ui/KittySelect";
 import type { AdminCategoryItem } from "@/features/admin/core/types";
 import { cn } from "@/lib/utils";
 
+export type FrameStatusFilter = "all" | "true" | "false" | "visible" | "hidden";
+
 interface FramesToolbarProps {
   search: string;
   onSearchChange: (value: string) => void;
-  verifiedFilter: "all" | "true" | "false";
-  onVerifiedFilterChange: (value: "all" | "true" | "false") => void;
+  verifiedFilter: FrameStatusFilter;
+  onVerifiedFilterChange: (value: FrameStatusFilter) => void;
   unverifiedCount: number;
   categoryFilter: string;
   onCategoryFilterChange: (value: string) => void;
@@ -20,6 +23,10 @@ interface FramesToolbarProps {
   onShapeFilterChange: (value: string) => void;
   categories: AdminCategoryItem[];
   onCreateNew: () => void;
+  onBulkApprove: () => void;
+  bulkDisabled: boolean;
+  approvalBusy: boolean;
+  previewing: boolean;
 }
 
 const SHAPE_FILTER_OPTIONS = [
@@ -32,8 +39,10 @@ const SHAPE_FILTER_OPTIONS = [
 
 const VERIFIED_OPTIONS = [
   { value: "all", label: "Tất cả trạng thái" },
-  { value: "false", label: "Chưa duyệt" },
+  { value: "false", label: "Chờ duyệt" },
   { value: "true", label: "Đã duyệt" },
+  { value: "visible", label: "Đang hiện" },
+  { value: "hidden", label: "Đã duyệt · Đang ẩn" },
 ];
 
 export function FramesToolbar({
@@ -48,6 +57,10 @@ export function FramesToolbar({
   onShapeFilterChange,
   categories,
   onCreateNew,
+  onBulkApprove,
+  bulkDisabled,
+  approvalBusy,
+  previewing,
 }: FramesToolbarProps) {
   const onlyUnverified = verifiedFilter === "false";
   const categoryOptions = [
@@ -67,6 +80,7 @@ export function FramesToolbar({
             onClick={() =>
               onVerifiedFilterChange(onlyUnverified ? "all" : "false")
             }
+            disabled={approvalBusy}
             aria-pressed={onlyUnverified}
             className={cn(
               "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[var(--kb-radius-pill)] border-2 px-4 text-sm font-extrabold transition-[transform,box-shadow,background-color,border-color] duration-[var(--kb-dur-fast)] active:translate-y-[2px]",
@@ -76,31 +90,33 @@ export function FramesToolbar({
             )}
           >
             <FilterUnverifiedIcon className="h-4 w-4" />
-            <span>Chưa duyệt</span>
+            <span>Chờ duyệt</span>
             <span className="kb-tabular rounded-[var(--kb-radius-pill)] bg-[var(--kb-surface-card)] px-2 py-0.5 text-xs font-black text-[var(--kb-warning)]">
               {unverifiedCount}
             </span>
           </button>
 
-          <div className="w-44">
+          <div className="w-52">
             <KittySelect
               value={verifiedFilter}
               onValueChange={(v) =>
-                onVerifiedFilterChange(v as "all" | "true" | "false")
+                onVerifiedFilterChange(v as FrameStatusFilter)
               }
+              disabled={approvalBusy}
               options={VERIFIED_OPTIONS}
               ariaLabel="Lọc trạng thái duyệt khung"
             />
           </div>
         </div>
 
-        <KittyButton
-          size="sm"
-          leftIcon={<AddItemIcon className="h-4 w-4" />}
-          onClick={onCreateNew}
-        >
-          Tải khung mới
-        </KittyButton>
+        <div className="flex flex-wrap items-center gap-2">
+          <KittyButton size="sm" variant="neutral" className="border-[var(--kb-success)]/30 bg-[var(--kb-success-soft)] text-[var(--kb-success-edge)]" leftIcon={<BulkSlotApprovalIcon className="h-4 w-4" />} loading={previewing} disabled={bulkDisabled} onClick={onBulkApprove}>
+            Duyệt tất cả
+          </KittyButton>
+          <KittyButton size="sm" leftIcon={<AddItemIcon className="h-4 w-4" />} disabled={approvalBusy} onClick={onCreateNew}>
+            Tải khung mới
+          </KittyButton>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-2.5 md:grid-cols-12">
@@ -110,6 +126,7 @@ export function FramesToolbar({
             id="admin-frames-search"
             name="framesSearch"
             type="search"
+            disabled={approvalBusy}
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Tìm theo tên khung, tên file hoặc danh mục..."
@@ -119,6 +136,7 @@ export function FramesToolbar({
 
         <div className="md:col-span-3">
           <KittySelect
+            disabled={approvalBusy}
             value={categoryFilter}
             onValueChange={onCategoryFilterChange}
             options={categoryOptions}
@@ -128,6 +146,7 @@ export function FramesToolbar({
 
         <div className="md:col-span-3">
           <KittySelect
+            disabled={approvalBusy}
             value={shapeFilter}
             onValueChange={onShapeFilterChange}
             options={SHAPE_FILTER_OPTIONS}

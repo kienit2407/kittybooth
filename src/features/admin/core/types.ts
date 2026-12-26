@@ -48,6 +48,7 @@ export interface AdminFrameItem {
   slotCount: number;
   isPro: boolean;
   isVerified: boolean;
+  isPublished: boolean;
   createdAt: string;
   updatedAt: string;
   category: AdminFrameCategoryRef;
@@ -57,6 +58,8 @@ export interface AdminFramesSummary {
   totalFrames: number;
   verifiedCount: number;
   unverifiedCount: number;
+  publishedCount: number;
+  hiddenApprovedCount: number;
 }
 
 export interface PaginationMeta {

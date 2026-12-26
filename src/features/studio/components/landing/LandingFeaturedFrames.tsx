@@ -1,5 +1,6 @@
 "use client";
 
+import { useCatalogRefreshOnReturn } from "../../hooks/useCatalogRefreshOnReturn";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import {
@@ -82,7 +83,7 @@ export function LandingFeaturedFrames({
 
   const abortRef = useRef<AbortController | null>(null);
   const catAbortRef = useRef<AbortController | null>(null);
-  const reportedTotalRef = useRef(false);
+
 
   const loadCategories = useCallback(async () => {
     catAbortRef.current?.abort();
@@ -93,13 +94,8 @@ export function LandingFeaturedFrames({
       if (controller.signal.aborted) return;
       setCategories(list);
       const sum = list.reduce((acc, item) => acc + item.frameCount, 0);
-      if (sum > 0) {
-        setOverallTotal(sum);
-        if (!reportedTotalRef.current) {
-          reportedTotalRef.current = true;
-          onTotalFramesResolved?.(sum);
-        }
-      }
+      setOverallTotal(sum);
+      onTotalFramesResolved?.(sum);
     } catch {
       // Category chips recover cleanly when frames retry
     }
@@ -128,10 +124,7 @@ export function LandingFeaturedFrames({
 
         if (slug === "all") {
           setOverallTotal(res.total);
-          if (!reportedTotalRef.current) {
-            reportedTotalRef.current = true;
-            onTotalFramesResolved?.(res.total);
-          }
+          onTotalFramesResolved?.(res.total);
         }
       } catch (err) {
         if (controller.signal.aborted) return;
@@ -162,6 +155,8 @@ export function LandingFeaturedFrames({
       abortRef.current?.abort();
     };
   }, [loadFrames, selectedSlug]);
+
+  useCatalogRefreshOnReturn(() => { void loadCategories(); void loadFrames(selectedSlug); });
 
   const handleRetry = () => {
     void loadCategories();
