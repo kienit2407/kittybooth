@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { getPublicBuildIdentity, isAdminOnlyCommit } from "./public-build-identity.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -91,7 +92,7 @@ function readChangelogReleases() {
 
 function readGitCommits() {
   const format = "%H%x1f%h%x1f%aI%x1f%an%x1f%s%x1f%b%x1e";
-  const raw = git(["log", "-n", String(MAX_COMMITS), `--pretty=format:${format}`]);
+  const raw = git(["log", "-n", "100", `--pretty=format:${format}`]);
   if (!raw) return [];
 
   return raw
@@ -121,13 +122,11 @@ function main() {
   const pkg = JSON.parse(readFileSync(path.join(ROOT, "package.json"), "utf8"));
   const pkgVersion =
     typeof pkg.version === "string" && pkg.version ? pkg.version : "0.1.0";
-  const exactTag = git(["describe", "--tags", "--exact-match", "HEAD"]);
-  const version = exactTag ? exactTag.replace(/^v/, "") : pkgVersion;
 
   const envSha = process.env.VERCEL_GIT_COMMIT_SHA?.trim() || "";
   const gitSha = git(["rev-parse", "HEAD"]);
-  const commitSha = envSha || gitSha || "dev";
-  const shortSha = commitSha === "dev" ? "dev" : commitSha.slice(0, 7);
+  const deploymentSha = envSha || gitSha || "dev";
+  const deploymentShortSha = deploymentSha === "dev" ? "dev" : deploymentSha.slice(0, 7);
 
   const envBranch = process.env.VERCEL_GIT_COMMIT_REF?.trim() || "";
   const gitBranch = git(["rev-parse", "--abbrev-ref", "HEAD"]);
@@ -140,15 +139,15 @@ function main() {
   const releases = readChangelogReleases();
 
   let commits = readGitCommits();
-  if (commits.length === 0 && commitSha !== "dev") {
+  if (commits.length === 0 && deploymentSha !== "dev") {
     const fallbackSubject =
       process.env.VERCEL_GIT_COMMIT_MESSAGE?.trim().split("\n")[0] ||
-      `Cập nhật bản ${shortSha}`;
+      `Cập nhật bản ${deploymentShortSha}`;
     const parsed = classifyCommit(fallbackSubject);
     commits = [
       {
-        sha: commitSha,
-        shortSha,
+        sha: deploymentSha,
+        shortSha: deploymentShortSha,
         date: new Date().toISOString(),
         author:
           process.env.VERCEL_GIT_COMMIT_AUTHOR_NAME?.trim() || "KittyBooth",
@@ -161,20 +160,22 @@ function main() {
     ];
   }
 
-  const builtAt = new Date().toISOString();
-  const deployId = process.env.VERCEL_DEPLOYMENT_ID?.trim();
-  const buildId = deployId
-    ? `${version}-${shortSha}-${deployId.slice(-6)}`
-    : `${version}-${shortSha}`;
+  // Filter explicitly internal commits; unknown/mixed scopes stay public.
+  commits = commits.filter((commit) => !isAdminOnlyCommit(commit.subject));
+  const latestPublicCommit = commits[0];
+  const exactTag = latestPublicCommit
+    ? git(["describe", "--tags", "--exact-match", latestPublicCommit.sha])
+    : "";
+  const version = exactTag ? exactTag.replace(/^v/, "") : pkgVersion;
+  const publicIdentity = getPublicBuildIdentity({ latestPublicCommit, version, deploymentSha });
+  commits = commits.slice(0, MAX_COMMITS);
 
   const info = {
-    buildId,
-    version,
-    commitSha,
-    shortSha,
+    ...publicIdentity,
+    deploymentSha,
+    deploymentShortSha,
     branch,
     commitCount: Math.max(commitCount, commits.length),
-    builtAt,
     repoUrl,
     releases,
     commits,
