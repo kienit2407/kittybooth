@@ -251,6 +251,16 @@
   }
 }
 
+/* Radix's scroll lock compensates for a removed scrollbar with body margin.
+   The normal document gutter is already retained on the admin dashboard, so
+   that second compensation shifts every column. Keep the lock, not its gap.
+   Scope to admin; Studio/Vaul and other routes retain their existing behavior. */
+@supports (scrollbar-gutter: stable) {
+  html:has(.kb-admin-dashboard) body[data-scroll-locked] {
+    margin-right: 0 !important;
+  }
+}
+
 /* --- Retina Cat-Paw Custom Cursor (Desktop Pointer Devices Only) --- */
 @media (pointer: fine) {
   html[data-cursor="kitty"] {

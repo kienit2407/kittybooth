@@ -106,7 +106,7 @@ export function AdminDashboardShell({ admin }: AdminDashboardShellProps) {
   }
 
   return (
-    <main className="min-h-dvh w-full">
+    <main className="kb-admin-dashboard min-h-dvh w-full">
       <Tabs.Root
         value={activeTab}
         onValueChange={handleTabChange}
