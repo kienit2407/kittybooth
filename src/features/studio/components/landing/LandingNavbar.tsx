@@ -86,6 +86,7 @@ export function LandingNavbar({ galleryCount }: LandingNavbarProps) {
 
           <Link
             href="/studio"
+            prefetch={true}
             className="kb-hover-icon-btn group inline-flex min-h-10 shrink-0 items-center gap-1 whitespace-nowrap rounded-[var(--kb-radius-pill)] bg-[var(--kb-strawberry)] px-2.5 text-[11px] font-extrabold text-[var(--kb-strawberry-fg)] shadow-[var(--kb-shadow-btn-primary)] transition-transform hover:-translate-y-0.5 active:translate-y-[2px] sm:min-h-11 sm:gap-2 sm:px-5 sm:text-sm"
           >
             <StudioCameraNavIcon

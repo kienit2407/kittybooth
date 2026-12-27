@@ -79,6 +79,22 @@ export function parseStudioSearchParams(
   };
 }
 
+/**
+ * Client-side URL adapter. Preserve the old Next searchParams contract:
+ * the first occurrence wins (including an empty/invalid first value).
+ * Only the three recognized keys are read.
+ */
+export function parseStudioUrlSearchParams(
+  raw: Pick<URLSearchParams, "get"> | null | undefined,
+): StudioDeepLinkParams {
+  if (!raw) return EMPTY_STUDIO_DEEP_LINK;
+  return parseStudioSearchParams({
+    frameId: raw.get("frameId") ?? undefined,
+    layout: raw.get("layout") ?? undefined,
+    mode: raw.get("mode") ?? undefined,
+  });
+}
+
 export function hasStudioDeepLink(
   params: StudioDeepLinkParams | null | undefined,
 ): boolean {

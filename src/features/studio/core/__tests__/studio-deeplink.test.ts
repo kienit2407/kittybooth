@@ -6,6 +6,7 @@ import {
   hasStudioDeepLink,
   IDOL_CATEGORY_SLUG,
   parseStudioSearchParams,
+  parseStudioUrlSearchParams,
   resolveStudioDeepLink,
 } from "../studio-deeplink";
 
@@ -102,4 +103,17 @@ test("parseStudioSearchParams falls back safely on invalid or empty inputs", () 
   assert.equal(resolvedDefault.catalogLayoutPreset, "all");
   assert.equal(resolvedDefault.shootExtra, false);
   assert.equal(resolvedDefault.poseGuide, "off");
+});
+
+
+test("URL search adapter preserves SSR parser semantics, including duplicates", () => {
+  assert.deepEqual(
+    parseStudioUrlSearchParams(new URLSearchParams("frameId=247&frameId=999&layout=2X2&mode=+IDOL+&irrelevant=1")),
+    parseStudioSearchParams({ frameId: ["247", "999"], layout: "2X2", mode: " IDOL " }),
+  );
+  assert.deepEqual(
+    parseStudioUrlSearchParams(new URLSearchParams("frameId=&frameId=247&layout=9x9&mode=pro")),
+    EMPTY_STUDIO_DEEP_LINK,
+  );
+  assert.deepEqual(parseStudioUrlSearchParams(null), EMPTY_STUDIO_DEEP_LINK);
 });

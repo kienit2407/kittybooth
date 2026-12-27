@@ -120,6 +120,7 @@ export function LandingHeroSection() {
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3 sm:mt-6 sm:gap-3.5">
             <Link
               href="/studio"
+              prefetch={true}
               className="kb-hover-icon-btn group inline-flex min-h-13 items-center gap-2.5 rounded-[var(--kb-radius-pill)] bg-[var(--kb-ink-deep)] pr-2.5 pl-5 font-[family-name:var(--font-display)] text-base font-extrabold text-[var(--kb-surface-card)] shadow-[var(--kb-shadow-stamp)] transition-transform hover:-translate-y-0.5 active:translate-y-[2px] sm:min-h-14 sm:gap-3 sm:pr-3 sm:pl-6 sm:text-lg"
             >
               <StudioCameraNavIcon

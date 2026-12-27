@@ -1,8 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { KittyLoader } from "@/components/ui/KittyLoader";
-import type { StudioDeepLinkParams } from "@/features/studio/core/studio-deeplink";
+import { useSearchParams } from "next/navigation";
+import { useMemo } from "react";
+import { parseStudioUrlSearchParams } from "@/features/studio/core/studio-deeplink";
+import { StudioEntryFallback } from "./StudioEntryFallback";
 
 const StudioViewportHost = dynamic(
   () =>
@@ -11,23 +13,16 @@ const StudioViewportHost = dynamic(
     ),
   {
     ssr: false,
-    loading: () => (
-      <div className="flex h-dvh w-full flex-col items-center justify-center bg-[var(--kb-surface-studio)] px-6 text-center">
-        <KittyLoader
-          variant="card"
-          expression="camera"
-          label="Đang chuẩn bị buồng chụp"
-          description="Kitty đang bật đèn và xếp khung ảnh cho bạn..."
-        />
-      </div>
-    ),
+    loading: StudioEntryFallback,
   },
 );
 
-export function StudioClientLoader({
-  initialDeepLink,
-}: {
-  initialDeepLink: StudioDeepLinkParams;
-}) {
+export function StudioClientLoader() {
+  const searchParams = useSearchParams();
+  const initialDeepLink = useMemo(
+    () => parseStudioUrlSearchParams(searchParams),
+    [searchParams],
+  );
+
   return <StudioViewportHost initialDeepLink={initialDeepLink} />;
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { parseStudioSearchParams } from "@/features/studio/core/studio-deeplink";
+import { Suspense } from "react";
 import { StudioClientLoader } from "./StudioClientLoader";
+import { StudioEntryFallback } from "./StudioEntryFallback";
 
 export const metadata: Metadata = {
   title: "Buồng chụp ảnh",
@@ -8,17 +9,12 @@ export const metadata: Metadata = {
     "Chụp ảnh photobooth trực tiếp với khung ảnh Idol mờ, làm đẹp WebGL 60fps và trộn ảnh thư viện Mix Mode.",
 };
 
-interface StudioPageProps {
-  searchParams: Promise<{
-    frameId?: string | string[];
-    layout?: string | string[];
-    mode?: string | string[];
-  }>;
-}
-
-export default async function StudioPage({ searchParams }: StudioPageProps) {
-  const params = await searchParams;
-  const initialDeepLink = parseStudioSearchParams(params);
-
-  return <StudioClientLoader initialDeepLink={initialDeepLink} />;
+// Studio has no request-dependent server data. Keep its shell static so Link
+// can prefetch it from the CDN; query-specific setup runs only after navigation.
+export default function StudioPage() {
+  return (
+    <Suspense fallback={<StudioEntryFallback />}>
+      <StudioClientLoader />
+    </Suspense>
+  );
 }
