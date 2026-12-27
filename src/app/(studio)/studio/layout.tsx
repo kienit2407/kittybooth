@@ -1,3 +1,5 @@
+import "@/features/studio/components/capture/booth.css";
+import "@/features/studio/views/desktop/desktop-capture.css";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 

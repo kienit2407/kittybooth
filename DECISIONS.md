@@ -42,3 +42,21 @@ Do not silently reverse or deviate from locked decisions below without explicit 
 | 2026-12-27 | Frame review vs publication | `isVerified` remains approval, additive `isPublished` controls catalog visibility; new pending hidden; first approval publishes; approved may hide/show; slot save geometry only. Bulk approval explicitly previews filtered all-page scope and skips invalid/empty/contribution drafts. | Separates QA from visibility without deleting assets or slot coordinates. One-time migration keeps existing approved frames visible, leaves pending hidden, and reruns do not undo intentional hides. |
 | 2026-12-27 | Static Studio entry pilot (DEV only) | Keep /studio request-independent static shell; resolve query params in a client Suspense boundary with existing validated parser; generic CTA route prefetch; disable editor-only font preloads. | Eliminates dynamic route wait on prefetched navigation, keeps catalog freshness and camera/draft permissions on actual entry, avoids fetching dozens of unused font files. |
 | 2026-12-27 | Studio client-safe schema and intent-driven editor preload (DEV only) | Extract FrameSlot schema from Drizzle to a shared Zod module. Lazy active-platform Editor with shared import promise on first photo, no component mount; skip speculative preload in Save-Data. | Cuts initial capture JS 12.9% while normal and fast editor entry remain within baseline timing; avoids premature catalog/camera work and retries failed preload. |
+
+| 2026-12-27 | Production baseline and camera failure | Rebuild feature DEV from exact e9769d8; load unchanged capture CSS in route layout. Bound explicit/remembered source requests to 10s, allow immediate cancel and dispose late streams. | Restores real production geometry and prevents virtual/disconnected camera hanging; no renderer redesign, no production deployment. |
+
+| 2026-12-27 | Four-photo strip physical print (DEV) | In the existing result panel, choose one or two identical strips on 4×6 paper; use original HD blob in a dedicated print iframe and intercept Ctrl/Cmd+P only there. | Preserves aspect ratio and original downloads, prevents print media causing Studio viewport remount, relies on browser/OS print dialog; commercial native printer integration separate. |
+
+| 2026-12-27 | Compact print strip UI | Use actual 4×6 paper in existing print reveal, animated 1/2 chips directly beneath and quiet Ctrl/Cmd+P action; remove separate print card. | Stable paper geometry with animated image arrangement; preserve original HD and physical print iframe. |
+
+| 2026-12-27 | Lazy image placeholders | Shared SkeletonImage inside the existing fixed-ratio photo container, independent per image and cached-load/error aware. | No blank thumbnail while network loads, no change to catalog fetch thresholds, masonry geometry, or unrelated pages. |
+
+| 2026-12-27 | All frame formats browser printing | Shared isolated print shortcut for original HD photo on 4×6 paper, portrait/landscape by aspect; preserve 1×4-only copy controls. | No cropping, no duplicate controls in other frames or changes to existing preview/download. |
+
+| 2026-12-27 | Keep frame picker uniform | User rejected mixed-height masonry in frame catalog; restore original uniform 3:4 tiles for All too. | Gallery masonry remains as previously approved. |
+
+| 2026-12-27 | Direct stack gestures desktop and mobile | Bấm xem, giữ yên 450ms ghim/bỏ ghim, kéo hất; remove redundant desktop action row and grow board. | Same behavior on mouse or touch, keyboard alternative preserved, no changes to physics. |
+
+| 2026-12-27 | Curated Stack album | Maximum 12 per board; default latest until explicitly selected. Private imports and selection saved atomically in existing Stack IDB settings; no Gallery deletion or copying captured blobs. | Supports replacing photos, undoing uncommitted import, empty boards and independent video selection; handles local storage failures. |
+
+| 2026-12-27 | Year-end memory video | Local-only silent portrait recap, select 1–30 independently of board, adaptive duration, preview/cancel, export browser MP4/WebM. | No minimum beyond one photo; no audio/network dependencies; original Gallery remains unchanged. |

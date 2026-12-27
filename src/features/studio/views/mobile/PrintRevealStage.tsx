@@ -2,6 +2,8 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { PhotoPrintShortcut } from "../../components/export/PhotoPrintShortcut";
+import { StripPrintOptions } from "../../components/export/StripPrintOptions";
 import { PrintCelebration } from "../../components/export/PrintCelebration";
 import { uiSfx } from "../../core/ui-sfx";
 import { RetryActionIcon } from "@/components/icons/RetryActionIcon";
@@ -11,6 +13,9 @@ import { KittyMascot } from "@/components/ui/KittyMascot";
 
 interface PrintRevealStageProps {
   previewUrl: string | null;
+  stripPrint?: boolean;
+  printEnabled?: boolean;
+  landscapePrint?: boolean;
   rendering: boolean;
   errorMessage?: string | null;
   revealed: boolean;
@@ -21,6 +26,9 @@ interface PrintRevealStageProps {
 
 export function PrintRevealStage({
   previewUrl,
+  stripPrint = false,
+  printEnabled = false,
+  landscapePrint = false,
   rendering,
   errorMessage,
   revealed,
@@ -70,6 +78,15 @@ export function PrintRevealStage({
           <div className="h-3 w-full rounded-full bg-[var(--kb-ink-deep)]" />
         </div>
       </div>
+      {stripPrint && !rendering && previewUrl ? (
+        <StripPrintOptions
+          key={previewUrl}
+          photoUrl={previewUrl}
+          skipMotion={skipMotion}
+          reducedMotion={Boolean(prefersReducedMotion)}
+          onRevealComplete={() => { if (!revealed) onRevealComplete(); }}
+        />
+      ) : (
       <div className="relative -mt-4 flex h-[var(--kb-print-height,clamp(148px,29dvh,312px))] w-[84%] max-w-[280px] justify-center overflow-hidden pb-4">
         {rendering || !previewUrl ? (
           <div className="flex h-full w-full items-center justify-center">
@@ -99,11 +116,15 @@ export function PrintRevealStage({
           </motion.div>
         )}
       </div>
+      )}
+      {printEnabled && !stripPrint && !rendering && previewUrl && (
+        <PhotoPrintShortcut key={previewUrl} photoUrl={previewUrl} landscape={landscapePrint} />
+      )}
       {!rendering && previewUrl && !skipMotion && (
         <button
           type="button"
           onClick={onSkipReveal}
-          className="absolute right-2 bottom-2 min-h-11 cursor-pointer rounded-[var(--kb-radius-control)] bg-[var(--kb-surface-card)] px-3 text-xs font-extrabold hover:bg-[var(--kb-paper)]"
+          className={`absolute right-2 ${stripPrint ? "bottom-20" : printEnabled ? "bottom-11" : "bottom-2"} min-h-11 cursor-pointer rounded-[var(--kb-radius-control)] bg-[var(--kb-surface-card)] px-3 text-xs font-extrabold hover:bg-[var(--kb-paper)]`}
         >
           Bỏ qua
         </button>

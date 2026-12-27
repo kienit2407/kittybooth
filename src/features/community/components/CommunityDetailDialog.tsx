@@ -1,0 +1,22 @@
+"use client";
+/* eslint-disable @next/next/no-img-element -- Direct authorized no-store media and local Blob URLs must not be cached by an image optimizer. */
+import { useEffect,useState } from "react";
+import { KittyDialog } from "@/components/ui/KittyDialog";
+import { KittyButton } from "@/components/ui/KittyButton";
+import { KittySelect } from "@/components/ui/KittySelect";
+import { kittyToast } from "@/components/ui/KittyToast";
+import { CommunityLikeIcon } from "@/components/icons/CommunityLikeIcon";
+import { CommunityShareLinkIcon } from "@/components/icons/CommunityShareLinkIcon";
+import { CommunityReportIcon } from "@/components/icons/CommunityReportIcon";
+import { reportPost } from "../core/client";
+import { reportOptions,type CommunityPost,type CommunityReportReason } from "../core/types";
+export function CommunityDetailDialog({open,post,loading,error,busy,onClose,onLike,onShare,onRetry}:{open:boolean;post:CommunityPost|null;loading:boolean;error:string|null;busy:boolean;onClose:()=>void;onLike:()=>void;onShare:()=>void;onRetry:()=>void}){
+  const [reporting,setReporting]=useState(false),[reason,setReason]=useState<CommunityReportReason>("privacy"),[sending,setSending]=useState(false),[reportError,setReportError]=useState<string|null>(null),[failed,setFailed]=useState(false);
+  useEffect(()=>{setReporting(false);setReason("privacy");setSending(false);setReportError(null);setFailed(false);},[post?.id,open]);
+  async function report(){if(!post||sending)return;setSending(true);setReportError(null);try{await reportPost(post.id,reason);setReporting(false);kittyToast.success({id:"community-report",title:"Đã gửi báo cáo",description:"Kitty sẽ kiểm tra nội dung này."});}catch(e){setReportError(e instanceof Error?e.message:"Chưa gửi được báo cáo.");}finally{setSending(false);}}
+  return <KittyDialog open={open} onOpenChange={v=>{if(!v&&!sending)onClose();}} closeDisabled={sending} title={post?`Ảnh của ${post.nickname??"Ẩn danh"}`:"Góc ảnh KittyBooth"} description={post?"Ảnh đã được kiểm duyệt trước khi hiển thị công khai.":undefined} className="w-[min(640px,calc(100vw-24px))]" footer={post&&!reporting?<><KittyButton variant="ghost" size="sm" leftIcon={<CommunityReportIcon className="size-4"/>} onClick={()=>setReporting(true)}>Báo cáo</KittyButton><KittyButton variant="neutral" size="sm" disabled={busy} aria-pressed={post.liked} leftIcon={<CommunityLikeIcon className="size-5 text-[var(--kb-strawberry-deep)]" active={post.liked}/>} onClick={onLike}>{post.likes}</KittyButton><KittyButton size="sm" leftIcon={<CommunityShareLinkIcon className="size-5"/>} onClick={onShare}>Chia sẻ</KittyButton></>:reporting?<><KittyButton variant="neutral" disabled={sending} onClick={()=>setReporting(false)}>Hủy</KittyButton><KittyButton loading={sending} onClick={()=>void report()}>Gửi báo cáo</KittyButton></>:undefined}>
+    {loading&&!post?<div className="kb-skeleton mx-auto h-64 w-48 rounded-xl"/>:error?<div className="grid justify-items-center gap-3 py-6 text-center"><p role="alert">{error}</p><KittyButton variant="neutral" onClick={onRetry}>Thử lại</KittyButton></div>:post?<div className="grid gap-3">
+      {!reporting?<><div className="grid min-h-32 place-items-center rounded-[var(--kb-radius-card)] bg-[var(--kb-paper-grid)] p-2">{failed?<button className="min-h-11 font-extrabold" onClick={()=>setFailed(false)}>Ảnh chưa tải được. Thử lại.</button>:<img src={`/api/v1/community/${post.id}/image`} alt={`Ảnh của ${post.nickname??"Ẩn danh"}`} width={post.width} height={post.height} className="max-h-[54dvh] max-w-full object-contain" onError={()=>setFailed(true)}/>}</div><label className="text-xs text-[var(--kb-ink-soft)]">Đường dẫn ảnh<input readOnly value={typeof window!=="undefined"?`${location.origin}/community/${post.id}`:""} onFocus={e=>e.target.select()} className="mt-1 block min-h-10 w-full rounded-lg border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] px-3 text-xs"/></label></>:<div className="grid gap-3 py-3"><p className="font-extrabold">Bạn muốn báo cáo vì lý do gì?</p><KittySelect ariaLabel="Lý do báo cáo" options={[...reportOptions]} value={reason} onValueChange={v=>setReason(v as CommunityReportReason)} disabled={sending}/><p className="text-xs text-[var(--kb-ink-soft)]">Báo cáo được gửi riêng cho quản trị viên, không hiện công khai.</p>{reportError&&<p role="alert" className="text-[var(--kb-danger-edge)]">{reportError}</p>}</div>}
+    </div>:null}
+  </KittyDialog>;
+}

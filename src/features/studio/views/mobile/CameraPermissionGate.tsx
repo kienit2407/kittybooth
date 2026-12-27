@@ -11,12 +11,14 @@ import type { CameraStatus } from "../../core/studio-types";
 interface CameraPermissionGateProps {
   status: Exclude<CameraStatus, { kind: "ready" }>;
   onRequestCamera: () => void;
+  onCancelCameraRequest: () => void;
   onTriggerUpload: () => void;
 }
 
 export function CameraPermissionGate({
   status,
   onRequestCamera,
+  onCancelCameraRequest,
   onTriggerUpload,
 }: CameraPermissionGateProps) {
   if (status.kind === "requesting") {
@@ -26,8 +28,9 @@ export function CameraPermissionGate({
           variant="card"
           expression="camera"
           label="Đang mở ống kính"
-          description="Nhấn “Cho phép” trên hộp thoại của trình duyệt nhé."
+          description={status.sourceLabel ? `Đang kết nối ${status.sourceLabel}…` : "Nhấn “Cho phép” trên hộp thoại của trình duyệt nhé."}
         />
+        {status.sourceLabel && <KittyButton variant="neutral" size="sm" className="mt-2" onClick={onCancelCameraRequest}>Hủy kết nối</KittyButton>}
       </div>
     );
   }

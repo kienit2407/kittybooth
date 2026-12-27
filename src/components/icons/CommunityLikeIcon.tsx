@@ -1,0 +1,2 @@
+import type {SVGProps} from "react";
+export function CommunityLikeIcon({active=false,...props}:SVGProps<SVGSVGElement>&{active?:boolean}){return <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" {...props}><path d="M12 20.4 4.7 13.3C-.1 8.5 6.2 2.4 10.4 7L12 8.7l1.6-1.8c4.2-4.5 10.5 1.6 5.7 6.4L12 20.4Z" fill={active?"currentColor":"none"} stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>}

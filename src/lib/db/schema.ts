@@ -147,3 +147,5 @@ export type PoseRow = typeof poses.$inferSelect;
 export type NewPoseRow = typeof poses.$inferInsert;
 export type FrameSubmissionRow = typeof frameSubmissions.$inferSelect;
 export type NewFrameSubmissionRow = typeof frameSubmissions.$inferInsert;
+
+export * from "./community-schema";

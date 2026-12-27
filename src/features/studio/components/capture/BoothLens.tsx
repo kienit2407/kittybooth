@@ -35,6 +35,7 @@ export function BoothLens({ booth }: { booth: Booth }) {
         countdown={camera.countdown}
         flashActive={camera.flashActive}
         onRequestCamera={booth.sequence.start}
+        onCancelCameraRequest={booth.camera.cancelCameraRequest}
         onTriggerUpload={() => files.handleTriggerUpload()}
       />
     </div>

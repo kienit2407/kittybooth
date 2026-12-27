@@ -1,0 +1,2 @@
+import type {SVGProps} from "react";
+export function CommunityShareLinkIcon(props:SVGProps<SVGSVGElement>){return <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" {...props}><path d="m9.6 13.9 4.7-3.8m-6-2.2 2.8-2.3a4 4 0 0 1 5.1 6.1l-2.2 1.8m1.6 2.4-2.8 2.3a4 4 0 0 1-5.1-6.1l2.2-1.8" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>}

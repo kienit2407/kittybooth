@@ -121,3 +121,30 @@ Driven by `currentColor`, `strokeWidth={2.2}`, `strokeLinecap="round"`, `strokeL
 
 | `QuickSlotApprovalIcon.tsx` | `QuickSlotApprovalIcon` | Admin quick approve existing frame slots |
 | `BulkSlotApprovalIcon.tsx` | `BulkSlotApprovalIcon` | Admin confirm batch approval of filtered existing slots |
+
+### Community photos (2026-12-27 DEV)
+- `CommunityPublishIcon` — post final photo to community (duotone).
+- `CommunityEntranceIcon` — homepage entrance to community (duotone).
+- `CommunityLikeIcon` — heart/undo heart (stroke, active fill).
+- `CommunityShareLinkIcon` — share post URL (stroke).
+- `CommunityReportIcon` — report a public post (stroke).
+- `CommunityOwnPostsIcon` — manage own submissions without login (stroke).
+- `AdminCommunityTabIcon` — moderation navigation (duotone).
+
+### Stack gallery (local memory box)
+- `GalleryGridViewIcon`: GalleryGridView.
+- `GalleryStackViewIcon`: GalleryStackView.
+- `StackPinIcon`: StackPin.
+- `StackPushpinArtwork`: Realistic decorative thumbtack on pinned Stack photos; not a control.
+- `StackShuffleIcon`: StackShuffle.
+- `StackTiltIcon`: StackTilt.
+- `StackPauseIcon`: StackPause.
+- `StackResumeIcon`: StackResume.
+- `StackBackgroundIcon`: StackBackground.
+- `StackInspectIcon`: StackInspect.
+
+- `CameraSourceIcon`: choose camera hardware source (integrated / USB / capture card), distinct from front/back flip.
+
+- `CameraRefreshIcon`: refresh the camera device list in mobile settings.
+
+| `StackAlbumMenuIcon.tsx` | Menu quản lý Hộp kỷ niệm, ba chấm tai mèo |

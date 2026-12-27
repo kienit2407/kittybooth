@@ -7,7 +7,6 @@ import { KittyDialog } from "@/components/ui/KittyDialog";
 import { KittyMascot } from "@/components/ui/KittyMascot";
 import { BeautyPanelContent } from "../../components/capture/BeautyPanelContent";
 import { FramePickerContent } from "../../components/capture/FramePickerContent";
-import "../../components/capture/booth.css";
 import type { Booth } from "../../hooks/useCaptureBooth";
 
 export function DesktopCapturePanels({ booth }: { booth: Booth }) {

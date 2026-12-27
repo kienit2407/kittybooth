@@ -1,5 +1,7 @@
 "use client";
 
+import { SkeletonImage } from "@/components/ui/SkeletonImage";
+
 import { RetryActionIcon } from "@/components/icons/RetryActionIcon";
 import { InfiniteLoadSentinel } from "@/components/ui/InfiniteLoadSentinel";
 import { KittyButton } from "@/components/ui/KittyButton";
@@ -94,9 +96,8 @@ export function EditorFrameSheetGrid({
                   : "border-[var(--kb-ink-line)] hover:border-[var(--kb-strawberry)]",
               )}
             >
-              <div className="flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-[var(--kb-radius-control)] bg-[var(--kb-paper-grid)] p-1">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+              <div className="relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-[var(--kb-radius-control)] bg-[var(--kb-paper-grid)] p-1">
+                <SkeletonImage
                   src={frame.thumbnailUrl}
                   alt={frame.name}
                   width={120}

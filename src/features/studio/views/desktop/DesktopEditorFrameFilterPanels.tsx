@@ -1,5 +1,7 @@
 "use client";
 
+import { SkeletonImage } from "@/components/ui/SkeletonImage";
+
 import { RetryActionIcon } from "@/components/icons/RetryActionIcon";
 import { SearchCatalogIcon } from "@/components/icons/SearchCatalogIcon";
 import { InfiniteLoadSentinel } from "@/components/ui/InfiniteLoadSentinel";
@@ -168,9 +170,8 @@ export function DesktopFramePanel({
                     : "border-[var(--kb-ink-line)] hover:border-[var(--kb-ink-line-strong)]",
                 )}
               >
-                <div className="bg-[var(--kb-paper-grid)] aspect-[3/4] w-full overflow-hidden rounded-[var(--kb-radius-sm)] p-1">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                <div className="bg-[var(--kb-paper-grid)] relative aspect-[3/4] w-full overflow-hidden rounded-[var(--kb-radius-sm)] p-1">
+                  <SkeletonImage
                     src={frame.thumbnailUrl}
                     alt={frame.name}
                     width={140}

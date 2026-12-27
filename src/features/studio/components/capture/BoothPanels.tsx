@@ -4,7 +4,6 @@ import { KittySheet } from "@/components/ui/KittySheet";
 import type { Booth } from "../../hooks/useCaptureBooth";
 import { CaptureSheetsHost } from "../../views/mobile/CaptureSheetsHost";
 import { BoothSettingsContent } from "./BoothSettingsContent";
-import "./booth.css";
 
 export function BoothPanels({ booth }: { booth: Booth }) {
   const { panel, open, files, catalog, camera, store } = booth;

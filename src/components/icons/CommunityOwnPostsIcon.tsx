@@ -1,0 +1,2 @@
+import type {SVGProps} from "react";
+export function CommunityOwnPostsIcon(props:SVGProps<SVGSVGElement>){return <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" {...props}><path d="M5 3.8h11a3 3 0 0 1 3 3v13.4H7.8a3.8 3.8 0 0 1-3.8-3.8V5a1.2 1.2 0 0 1 1-1.2Z" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round"/><path d="M4.5 16.1H19M9 8.5c0-2 3-2.1 3-.2 0-1.9 3-1.8 3 .2 0 1.4-1.8 2.6-3 3.6-1.2-1-3-2.2-3-3.6Z" fill="currentColor"/></svg>}

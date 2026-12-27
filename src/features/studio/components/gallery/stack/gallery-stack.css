@@ -1,0 +1,79 @@
+.stack-shell {
+  border: 2px solid var(--kb-ink-line);
+  border-radius: var(--kb-radius-bento);
+  background: var(--kb-surface-card);
+  box-shadow: var(--kb-shadow-soft);
+  padding: 18px;
+}
+.stack-header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 2px 14px; }
+.stack-header > div:first-child { min-width:0; }
+.stack-header h2 { font-family:var(--font-display); font-size:clamp(1.45rem,3vw,2rem); line-height:1.15; font-weight:800; color:var(--kb-ink-deep); }
+.stack-header p { color:var(--kb-ink-soft); font-size:.82rem; font-weight:600; margin-top:3px; }
+.stack-counter { border:1px solid var(--kb-butter-deep); background:var(--kb-butter-soft); color:var(--kb-butter-fg); border-radius:999px; padding:6px 10px; font-size:.7rem; font-weight:800; white-space:nowrap; }
+.stack-board-frame { border:2px solid var(--kb-ink-line-strong); border-radius:20px; padding:8px; background:var(--kb-paper-deep); box-shadow:0 4px 0 var(--kb-ink-line-strong); }
+.stack-board {
+  position:relative; isolation:isolate; overflow:hidden; border:1.5px solid var(--kb-ink-line-strong);
+  border-radius:13px; height: clamp(548px,calc(62dvh + 48px),768px);
+  touch-action:none; overscroll-behavior:contain; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+  background-position:center; box-shadow:inset 0 3px 9px color-mix(in srgb,var(--kb-ink-soft) 13%,transparent);
+}
+.stack-board[data-backdrop="cork"],.stack-swatch[data-backdrop="cork"] {
+  background-color:var(--kb-paper-deep);
+  background-image:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--kb-ink-soft) 18%,transparent) .6px,transparent 1.35px),
+    radial-gradient(circle at 6px 7px,color-mix(in srgb,var(--kb-peach-deep) 12%,transparent) .6px,transparent 1px),
+    linear-gradient(130deg,var(--kb-custard),var(--kb-paper-deep) 90%);
+  background-size:9px 9px,13px 13px,100% 100%;
+}
+.stack-board[data-backdrop="gingham"],.stack-swatch[data-backdrop="gingham"] {
+  background-color:var(--kb-strawberry-soft);
+  background-image:linear-gradient(90deg,color-mix(in srgb,var(--kb-strawberry) 15%,transparent) 50%,transparent 50%),
+    linear-gradient(color-mix(in srgb,var(--kb-strawberry) 15%,transparent) 50%,transparent 50%);
+  background-size:32px 32px;
+}
+.stack-board[data-backdrop="sky"],.stack-swatch[data-backdrop="sky"] {
+  background-color:var(--kb-sky-soft);
+  background-image:radial-gradient(ellipse at 10% 20%,var(--kb-surface-card) 0 12%,transparent 12.5%),
+    radial-gradient(ellipse at 26% 15%,var(--kb-surface-card) 0 11%,transparent 11.5%),
+    radial-gradient(ellipse at 20% 25%,var(--kb-surface-card) 0 12%,transparent 12.5%),
+    linear-gradient(var(--kb-sky-hero-mid),var(--kb-sky-soft));
+  background-size:260px 140px,260px 140px,260px 140px,100% 100%;
+}
+.stack-board[data-backdrop="lavender"],.stack-swatch[data-backdrop="lavender"] {
+  background-color:var(--kb-lavender-soft);
+  background-image:radial-gradient(circle,color-mix(in srgb,var(--kb-lavender) 26%,transparent) 1.4px,transparent 1.7px);
+  background-size:22px 22px;
+}
+.stack-board-flourish { position:absolute; inset:0; pointer-events:none; z-index:0; }
+.stack-washi { position:absolute; top:8px; width:60px; height:20px; opacity:.7; background:repeating-linear-gradient(45deg,var(--kb-strawberry-soft) 0 5px,var(--kb-strawberry) 5px 7px); border-radius:2px; }
+.stack-washi-left { left:-9px; transform:rotate(-33deg); }
+.stack-washi-right { right:-9px; transform:rotate(33deg); background:repeating-linear-gradient(45deg,var(--kb-mint-soft) 0 5px,var(--kb-mint) 5px 7px); }
+.stack-photo {
+  position:absolute; left:0; top:0; visibility:hidden; transform-origin:center;
+  background:var(--kb-surface-card); border:1px solid var(--kb-ink-line);
+  border-radius:3px; box-shadow:0 3px 0 color-mix(in srgb,var(--kb-ink) 15%,transparent),var(--kb-print-shadow);
+  cursor:grab; touch-action:none; user-select:none; -webkit-touch-callout:none; will-change:transform;
+}
+.stack-photo:active { cursor:grabbing; }
+.stack-photo[data-selected="true"] { outline:2px solid var(--kb-strawberry-deep); outline-offset:2px; }
+.stack-photo:focus-visible { outline:3px solid var(--kb-sky-deep); outline-offset:4px; }
+.stack-photo img { width:100%; height:100%; object-fit:contain; display:block; pointer-events:none; user-select:none; }
+.stack-pin { position:absolute; left:50%; top:4px; transform:translate(-50%,-82%) rotate(-18deg); transform-origin:50% 82%; width:28px; height:31px; overflow:visible; pointer-events:none; filter:drop-shadow(1px 2px 1px color-mix(in srgb,var(--kb-ink) 28%,transparent)); }
+.stack-load-label { position:absolute; top:8px; left:50%; transform:translateX(-50%); padding:8px 12px; border-radius:var(--kb-radius-control); background:var(--kb-surface-card); color:var(--kb-ink); }
+.stack-control-tray { margin-top:18px; display:flex; flex-direction:column; gap:10px; }
+.stack-note { color:var(--kb-ink-soft); font-size:.73rem; font-weight:700; text-align:center; }
+.stack-note button { color:var(--kb-sky-deep); padding:8px; text-decoration:underline; }
+.stack-error { color:var(--kb-danger-edge); }
+.stack-swatch { position:relative; border:2px solid var(--kb-ink-line); border-radius:var(--kb-radius-control); overflow:hidden; cursor:pointer; }
+.stack-swatch[aria-pressed="true"] { border-color:var(--kb-strawberry-deep); box-shadow:0 3px 0 var(--kb-strawberry-deep); }
+.stack-swatch span { position:absolute; bottom:6px; left:6px; right:6px; background:var(--kb-surface-card); border-radius:8px; color:var(--kb-ink-deep); font-weight:800; font-size:.8rem; padding:5px; }
+@media (max-width: 640px) {
+  .stack-shell { padding:10px; border-radius:20px; }
+  .stack-header { gap:5px; margin:2px 1px 10px; }
+  .stack-header > div:last-child { gap:4px; }
+  .stack-header h2 { font-size:1.18rem; }
+  .stack-header p { font-size:.68rem; }
+  .stack-counter { font-size:.67rem; padding:4px 8px; }
+  .stack-board-frame { border-radius:15px; padding:5px; }
+  .stack-board { height:clamp(380px,calc(100dvh - 298px),780px); border-radius:10px; }
+  .stack-control-tray { margin-top:14px; }
+}

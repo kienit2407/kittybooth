@@ -1,0 +1,2 @@
+import type {SVGProps} from "react";
+export function AdminCommunityTabIcon(props:SVGProps<SVGSVGElement>){return <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" {...props}><path d="m5.6 7.4-.3-3.2 4.1 2h5.2l4.1-2-.3 3.2" fill="var(--ni-main)"/><rect x="3.4" y="6.3" width="17.2" height="14.6" rx="4.2" fill="var(--ni-main)"/><rect x="6.2" y="9.1" width="11.6" height="8.5" rx="2" fill="var(--ni-cut)"/><path d="m9.3 13.1 2 2 3.7-4" stroke="var(--ni-main)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>}

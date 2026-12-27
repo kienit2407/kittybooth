@@ -1,12 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { kittyToast } from "@/components/ui/KittyToast";
+import { readCameraPreference, type CameraPreference, type CameraSource } from "../core/camera-source";
+import { useCameraSources } from "./useCameraSources";
 import { CaptureAudioEngine } from "../core/capture-audio";
 import {
-  hasMultipleCameras,
+  CAMERA_SOURCE_TIMEOUT_MS,
   mapCameraError,
   requestCameraStream,
   stopMediaStream,
+  waitForCameraOperation,
 } from "../core/camera-stream";
 import type {
   CameraFacingMode,
@@ -27,13 +31,22 @@ export interface UseCameraCaptureResult {
   status: CameraStatus;
   engineMode: BeautyEngineMode;
   canFlipCamera: boolean;
+  cameraSources: readonly CameraSource[];
+  cameraSourcesLoaded: boolean;
+  cameraSourcesError: boolean;
+  cameraPreference: CameraPreference | null;
+  activeCamera: CameraPreference | null;
+  cameraPreferenceStorageError: boolean;
+  selectCameraSource: (deviceId: string | null) => Promise<boolean>;
+  cancelCameraRequest: () => void;
+  refreshCameraSources: () => Promise<CameraSource[] | null>;
   canRecordVideo: boolean;
   countdown: number | null;
   flashActive: boolean;
   isCapturing: boolean;
   isRecording: boolean;
   recordingMs: number;
-  startCamera: (overrideFacing?: CameraFacingMode) => Promise<void>;
+  startCamera: (overrideFacing?: CameraFacingMode) => Promise<boolean>;
   stopCamera: () => void;
   flipCamera: () => Promise<void>;
   triggerCapture: (targetSlotIndex: number) => Promise<StudioShot | null>;
@@ -54,10 +67,18 @@ export function useCameraCapture(
   const isMountedRef = useRef(true);
   const startSeqRef = useRef(0);
   const resumeAfterHiddenRef = useRef(false);
+  const detachTrackEndedRef = useRef<(() => void) | null>(null);
+  const lostHandlerRef = useRef<((stream: MediaStream) => void) | null>(null);
+  const sourceSwitchingRef = useRef(false);
+  const requestRef = useRef<AbortController | null>(null);
+  const source = useCameraSources();
+  const { refresh: refreshCameraSources, choose: chooseCamera, connected, resolve,
+    activeRef, sourcesRef, preferenceRef } = source;
 
   const [status, setStatus] = useState<CameraStatus>({ kind: "pre-prompt" });
   const [engineMode, setEngineMode] = useState<BeautyEngineMode>("webgl");
-  const [canFlipCamera, setCanFlipCamera] = useState(true);
+  const statusRef = useRef(status);
+  statusRef.current = status;
 
   const soundMuted = useStudioStore((s) => s.toolbar.soundMuted);
   const updateToolbar = useStudioStore((s) => s.updateToolbar);
@@ -75,6 +96,9 @@ export function useCameraCapture(
       audioRef,
       onShotCaptured,
     });
+
+  const captureBusyRef = useRef(false);
+  captureBusyRef.current = isCapturing || recording.isRecording;
 
   useEffect(() => {
     const engine = new CaptureAudioEngine();
@@ -140,46 +164,100 @@ export function useCameraCapture(
     rafRef.current = requestAnimationFrame(tick);
   }, [stopRenderLoop]);
 
-  const stopCamera = useCallback(() => {
-    startSeqRef.current += 1;
-    cancelCountdown();
-    stopRenderLoop();
-    void stopRecording();
+  const releaseStream = useCallback(() => {
+    detachTrackEndedRef.current?.();
+    detachTrackEndedRef.current = null;
     stopMediaStream(streamRef.current);
     streamRef.current = null;
     if (videoRef.current) videoRef.current.srcObject = null;
-  }, [cancelCountdown, stopRecording, stopRenderLoop]);
+    connected(null);
+  }, [connected]);
+
+  const stopCamera = useCallback(() => {
+    startSeqRef.current += 1;
+    requestRef.current?.abort(new DOMException("Camera request cancelled", "AbortError"));
+    requestRef.current = null;
+    cancelCountdown();
+    stopRenderLoop();
+    void stopRecording().catch(() => kittyToast.error({ id: "camera-video-stop", title: "Không thể hoàn tất video hậu trường" }));
+    releaseStream();
+    sourceSwitchingRef.current = false;
+  }, [cancelCountdown, stopRecording, stopRenderLoop, releaseStream]);
+
+  const cancelCameraRequest = useCallback(() => {
+    if (!sourceSwitchingRef.current || captureBusyRef.current) return;
+    resumeAfterHiddenRef.current = false;
+    stopCamera();
+    // A failed/cancelled selection was never saved. Restore the previous
+    // remembered source rather than making the abandoned device the default.
+    chooseCamera(readCameraPreference());
+    setStatus({ kind: "pre-prompt" });
+  }, [chooseCamera, stopCamera]);
+
+  lostHandlerRef.current = (stream: MediaStream) => {
+    if (!isMountedRef.current || stream !== streamRef.current) return;
+    const label = activeRef.current?.label || "Camera";
+    // Never switch to a different device on hot unplug; stop capture/recording, keep committed shots.
+    resumeAfterHiddenRef.current = false;
+    stopCamera();
+    setStatus({
+      kind: "error", code: "not-found", title: "Camera đã ngắt kết nối",
+      message: `${label} không còn kết nối. Ảnh đã chụp vẫn được giữ lại.`,
+      recoverySteps: ["Cắm lại thiết bị rồi nhấn Thử mở lại.", "Hoặc mở chọn nguồn camera và chọn thiết bị khác."],
+      canRetry: true,
+    });
+    kittyToast.error({
+      id: "camera-disconnected", title: "Camera đã ngắt kết nối",
+      description: "Đã dừng chụp/quay. Ảnh đã chụp vẫn được giữ lại.",
+    });
+    void refreshCameraSources();
+  };
 
   const startCamera = useCallback(
-    async (overrideFacing?: CameraFacingMode) => {
+    async (overrideFacing?: CameraFacingMode, exactChoice?: CameraPreference, explicit = false) => {
+      if (sourceSwitchingRef.current || captureBusyRef.current || document.hidden) return false;
+      sourceSwitchingRef.current = true;
       const seq = ++startSeqRef.current;
+      const request = new AbortController();
+      requestRef.current = request;
+      const { signal } = request;
+      const selected = exactChoice ?? (!overrideFacing ? preferenceRef.current : null);
+      const sourceLabel = explicit || selected ? selected?.label || "Camera mặc định" : undefined;
+      const timeout = sourceLabel ? window.setTimeout(() => {
+        request.abort(new DOMException("Camera source timed out", "TimeoutError"));
+      }, CAMERA_SOURCE_TIMEOUT_MS) : undefined;
       const targetFacing =
         overrideFacing ?? useStudioStore.getState().toolbar.facingMode;
-
+      // An explicit front/back flip returns to facing mode. Device selection stays exact.
+      if (overrideFacing) chooseCamera(null, true);
+      setStatus({ kind: "requesting", sourceLabel });
       cancelCountdown();
-      await stopRecording();
-      if (!isMountedRef.current || seq !== startSeqRef.current) return;
-
-      setStatus({ kind: "requesting" });
-      stopRenderLoop();
-      stopMediaStream(streamRef.current);
-      streamRef.current = null;
-
       try {
-        const result = await requestCameraStream(targetFacing);
+        await waitForCameraOperation(stopRecording, signal);
+        if (!isMountedRef.current || seq !== startSeqRef.current) return false;
+        stopRenderLoop();
+        releaseStream();
+        const desired = exactChoice ?? await waitForCameraOperation(resolve, signal);
+        if (!isMountedRef.current || seq !== startSeqRef.current) return false;
+        const result = await requestCameraStream(targetFacing, desired?.deviceId, signal);
 
         if (!isMountedRef.current || seq !== startSeqRef.current) {
           stopMediaStream(result.stream);
-          return;
+          return false;
         }
         if (document.hidden) {
           stopMediaStream(result.stream);
           resumeAfterHiddenRef.current = true;
           setStatus({ kind: "paused-background" });
-          return;
+          return false;
         }
 
         streamRef.current = result.stream;
+        const track = result.stream.getVideoTracks()[0];
+        const handleEnded = () => lostHandlerRef.current?.(result.stream);
+        track?.addEventListener("ended", handleEnded);
+        detachTrackEndedRef.current = () => track?.removeEventListener("ended", handleEnded);
+        connected({ deviceId: result.deviceId, label: result.deviceLabel });
         try {
           window.sessionStorage.setItem("kb_camera_granted", "1");
         } catch {
@@ -190,26 +268,29 @@ export function useCameraCapture(
           video.srcObject = result.stream;
           video.muted = true;
           video.playsInline = true;
-          await video.play().catch(() => {});
+          await waitForCameraOperation(() => video.play().catch(() => {}), signal);
         }
 
         if (!isMountedRef.current || seq !== startSeqRef.current || document.hidden) {
-          stopMediaStream(result.stream);
-          if (streamRef.current === result.stream) streamRef.current = null;
+          if (streamRef.current === result.stream) releaseStream();
+          else stopMediaStream(result.stream);
           if (isMountedRef.current && document.hidden) {
             resumeAfterHiddenRef.current = true;
             setStatus({ kind: "paused-background" });
           }
-          return;
+          return false;
         }
 
-        const multi = await hasMultipleCameras();
-        if (!isMountedRef.current || seq !== startSeqRef.current) return;
-
-        setCanFlipCamera(multi);
+        await waitForCameraOperation(refreshCameraSources, signal);
+        if (!isMountedRef.current || seq !== startSeqRef.current) return false;
+        if (track?.readyState === "ended") {
+          lostHandlerRef.current?.(result.stream);
+          return false;
+        }
+        if (desired) chooseCamera({ deviceId: result.deviceId, label: track?.label || desired.label }, true);
         updateToolbar({
           facingMode: result.facingMode,
-          mirror: result.facingMode === "user",
+          ...(!desired ? { mirror: result.facingMode === "user" } : {}),
         });
 
         setStatus({
@@ -220,19 +301,64 @@ export function useCameraCapture(
           deviceLabel: result.deviceLabel,
         });
         startRenderLoop();
+        return true;
       } catch (err) {
-        if (!isMountedRef.current || seq !== startSeqRef.current) return;
+        if (!isMountedRef.current || seq !== startSeqRef.current) return false;
+        releaseStream();
         setStatus(mapCameraError(err));
+        void refreshCameraSources();
+        return false;
+      } finally {
+        window.clearTimeout(timeout);
+        if (requestRef.current === request) requestRef.current = null;
+        if (seq === startSeqRef.current) sourceSwitchingRef.current = false;
       }
     },
-    [cancelCountdown, startRenderLoop, stopRecording, stopRenderLoop, updateToolbar],
+    [cancelCountdown, startRenderLoop, stopRecording, stopRenderLoop, updateToolbar,
+      chooseCamera, connected, preferenceRef, refreshCameraSources, releaseStream, resolve],
   );
 
   const flipCamera = useCallback(async () => {
-    if (status.kind === "requesting") return;
+    if (sourceSwitchingRef.current || captureBusyRef.current) return;
     const current = useStudioStore.getState().toolbar.facingMode;
     await startCamera(current === "user" ? "environment" : "user");
-  }, [startCamera, status.kind]);
+  }, [startCamera]);
+
+  const selectCameraSource = useCallback(async (deviceId: string | null) => {
+    if (sourceSwitchingRef.current || captureBusyRef.current || document.hidden) return false;
+    if (deviceId === null) {
+      chooseCamera(null, true);
+      return startCamera(undefined, undefined, true);
+    }
+    const item = source.sources.find(s => s.deviceId === deviceId);
+    if (!item) return false;
+    if (statusRef.current.kind === "ready" && activeRef.current?.deviceId === deviceId) {
+      chooseCamera({ deviceId, label: activeRef.current.label || item.label }, true);
+      return true;
+    }
+    chooseCamera(item);
+    return startCamera(undefined, item, true);
+  }, [activeRef, chooseCamera, startCamera, source.sources]);
+
+  useEffect(() => {
+    const media = navigator.mediaDevices;
+    if (!media?.addEventListener) return;
+    let version = 0;
+    const changed = async () => {
+      const token = ++version;
+      const stream = streamRef.current;
+      const activeId = activeRef.current?.deviceId;
+      const wasListed = sourcesRef.current.some(s => s.deviceId === activeId);
+      const list = await refreshCameraSources();
+      if (token !== version || !stream || stream !== streamRef.current) return;
+      const ended = stream.getVideoTracks().every(track => track.readyState === "ended");
+      if (ended || (wasListed && list && !list.some(s => s.deviceId === activeId))) {
+        lostHandlerRef.current?.(stream);
+      }
+    };
+    media.addEventListener("devicechange", changed);
+    return () => { version++; media.removeEventListener("devicechange", changed); };
+  }, [activeRef, refreshCameraSources, sourcesRef]);
 
   useEffect(() => {
     const handleVisibility = () => {
@@ -286,12 +412,17 @@ export function useCameraCapture(
       cancelled = true;
       isMountedRef.current = false;
       startSeqRef.current += 1;
+      requestRef.current?.abort(new DOMException("Camera request cancelled", "AbortError"));
+      requestRef.current = null;
       cancelCountdown();
       stopRenderLoop();
       rendererRef.current?.dispose();
       rendererRef.current = null;
+      detachTrackEndedRef.current?.();
+      detachTrackEndedRef.current = null;
       stopMediaStream(streamRef.current);
       streamRef.current = null;
+      sourceSwitchingRef.current = false;
     };
   }, [cancelCountdown, startCamera, stopRenderLoop]);
 
@@ -300,7 +431,16 @@ export function useCameraCapture(
     canvasRef,
     status,
     engineMode,
-    canFlipCamera,
+    canFlipCamera: source.sources.length > 1,
+    cameraSources: source.sources,
+    cameraSourcesLoaded: source.loaded,
+    cameraSourcesError: source.listError,
+    cameraPreference: source.preference,
+    activeCamera: source.active,
+    cameraPreferenceStorageError: source.storageError,
+    selectCameraSource,
+    cancelCameraRequest,
+    refreshCameraSources,
     canRecordVideo: recording.canRecordVideo,
     countdown,
     flashActive,

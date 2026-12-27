@@ -2,12 +2,15 @@ import type { CameraErrorCode, CameraFacingMode, CameraStatus } from "./studio-t
 
 export type CameraErrorState = Extract<CameraStatus, { kind: "error" }>;
 
+export const CAMERA_SOURCE_TIMEOUT_MS = 10_000;
+
 export interface CameraStreamResult {
   readonly stream: MediaStream;
   readonly facingMode: CameraFacingMode;
   readonly width: number;
   readonly height: number;
   readonly deviceLabel: string;
+  readonly deviceId: string;
 }
 
 function getErrorName(error: unknown): string {
@@ -26,6 +29,19 @@ function getErrorName(error: unknown): string {
 
 export function mapCameraError(error: unknown): CameraErrorState {
   const name = getErrorName(error);
+
+  if (name === "TimeoutError") {
+    return createCameraError(
+      "timeout",
+      "Camera không phản hồi",
+      "Thiết bị chưa kết nối được sau 10 giây.",
+      [
+        "Kiểm tra cáp và chế độ webcam trên thiết bị.",
+        "Chọn nguồn camera khác hoặc nhấn Thử mở lại.",
+      ],
+      true,
+    );
+  }
 
   if (name === "NotAllowedError" || name === "PermissionDeniedError" || name === "SecurityError") {
     return createCameraError(
@@ -128,8 +144,40 @@ export function stopMediaStream(stream: MediaStream | null | undefined): void {
   }
 }
 
+/** Browsers cannot abort getUserMedia. Abandon the wait and dispose any
+ * stream that resolves after cancellation, without starting a relaxed retry. */
+export function waitForCameraOperation<T>(
+  operation: () => Promise<T>,
+  signal: AbortSignal,
+  discard?: (value: T) => void,
+): Promise<T> {
+  if (signal.aborted) return Promise.reject(signal.reason);
+  return new Promise<T>((resolve, reject) => {
+    const cancelled = () => reject(signal.reason);
+    signal.addEventListener("abort", cancelled, { once: true });
+    const detach = () => signal.removeEventListener("abort", cancelled);
+    try {
+      operation().then(value => {
+        detach();
+        if (signal.aborted) {
+          discard?.(value);
+          reject(signal.reason);
+        } else resolve(value);
+      }, error => {
+        detach();
+        reject(error);
+      });
+    } catch (error) {
+      detach();
+      reject(error);
+    }
+  });
+}
+
 export async function requestCameraStream(
   facingMode: CameraFacingMode,
+  deviceId?: string,
+  signal?: AbortSignal,
 ): Promise<CameraStreamResult> {
   if (!isCameraSupported()) {
     throw new DOMException("MediaDevices unavailable", "NotSupportedError");
@@ -138,32 +186,47 @@ export async function requestCameraStream(
   const primaryConstraints: MediaStreamConstraints = {
     audio: false,
     video: {
-      facingMode: { ideal: facingMode },
+      ...(deviceId ? { deviceId: { exact: deviceId } } : { facingMode: { ideal: facingMode } }),
       width: { ideal: 1280, max: 1920 },
       height: { ideal: 960, max: 1440 },
       frameRate: { ideal: 30, max: 60 },
     },
   };
 
+  const getStream = (constraints: MediaStreamConstraints) => signal
+    ? waitForCameraOperation(() => navigator.mediaDevices.getUserMedia(constraints), signal, stopMediaStream)
+    : navigator.mediaDevices.getUserMedia(constraints);
+
   let stream: MediaStream;
   try {
-    stream = await navigator.mediaDevices.getUserMedia(primaryConstraints);
+    stream = await getStream(primaryConstraints);
   } catch (err) {
     const name = getErrorName(err);
+    if (signal?.aborted) throw signal.reason;
     if (name === "OverconstrainedError") {
-      stream = await navigator.mediaDevices.getUserMedia({
+      stream = await getStream({
         audio: false,
-        video: true,
+        video: deviceId ? { deviceId: { exact: deviceId } } : true,
       });
     } else {
       throw err;
     }
   }
 
+  if (signal?.aborted) {
+    stopMediaStream(stream);
+    throw signal.reason;
+  }
   const videoTrack = stream.getVideoTracks()[0];
   const settings = videoTrack?.getSettings();
+  if (!videoTrack || videoTrack.readyState === "ended" ||
+      (deviceId && settings?.deviceId && settings.deviceId !== deviceId)) {
+    stopMediaStream(stream);
+    throw new DOMException("Requested camera unavailable", "NotFoundError");
+  }
   const resolvedFacing: CameraFacingMode =
-    settings?.facingMode === "environment" ? "environment" : facingMode;
+    settings?.facingMode === "environment" ? "environment" :
+    settings?.facingMode === "user" ? "user" : facingMode;
 
   return {
     stream,
@@ -171,6 +234,7 @@ export async function requestCameraStream(
     width: settings?.width ?? 1280,
     height: settings?.height ?? 960,
     deviceLabel: videoTrack?.label || "Camera",
+    deviceId: settings?.deviceId || deviceId || "",
   };
 }
 

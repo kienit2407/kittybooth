@@ -8,7 +8,8 @@ export type AdminTabKey =
   | "categories"
   | "stickers"
   | "poses"
-  | "submissions";
+  | "submissions"
+  | "community";
 
 export interface AdminUserSummary {
   email: string;

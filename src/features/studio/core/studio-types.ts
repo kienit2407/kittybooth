@@ -63,11 +63,12 @@ export type CameraErrorCode =
   | "not-found"
   | "in-use"
   | "unsupported"
+  | "timeout"
   | "unknown";
 
 export type CameraStatus =
   | { readonly kind: "pre-prompt" }
-  | { readonly kind: "requesting" }
+  | { readonly kind: "requesting"; readonly sourceLabel?: string }
   | {
       readonly kind: "ready";
       readonly facingMode: CameraFacingMode;

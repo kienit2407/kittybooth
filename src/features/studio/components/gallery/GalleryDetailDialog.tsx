@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CommunityShareButton } from "@/features/community/components/CommunityShareButton";
 import { DeleteRecordIcon } from "@/components/icons/DeleteRecordIcon";
 import { DownloadClipIcon } from "@/components/icons/DownloadClipIcon";
 import { DownloadHdIcon } from "@/components/icons/DownloadHdIcon";
@@ -155,6 +156,7 @@ export function GalleryDetailDialog({
                   Tải ảnh HD
                 </KittyButton>
 
+                <CommunityShareButton source={record.imageBlob} />
                 <div className="grid grid-cols-2 gap-2 lg:gap-3">
                   <KittyButton
                     variant={storyOpen ? "butter" : "neutral"}

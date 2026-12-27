@@ -12,14 +12,14 @@ export function GalleryLoadingSkeleton() {
   return (
     <section
       aria-label="Đang tải ảnh đã chụp"
-      className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4"
+      className="mt-6 columns-2 gap-3.5 sm:columns-3 sm:gap-5 lg:columns-4"
     >
       {Array.from({ length: 4 }).map((_, idx) => (
         <div
           key={idx}
-          className="overflow-hidden"
+          className="mb-4 inline-block w-full break-inside-avoid overflow-hidden"
         >
-          <div className="kb-skeleton aspect-[3/4] w-full rounded-[var(--kb-radius-tile)]" />
+          <div className="kb-skeleton w-full rounded-[var(--kb-radius-tile)]" style={{ aspectRatio: idx % 2 ? "1 / 1" : "3 / 5" }} />
           <div className="kb-skeleton mt-2.5 h-3.5 w-3/4 rounded-full" />
           <div className="kb-skeleton mt-1.5 h-3 w-1/2 rounded-full" />
         </div>

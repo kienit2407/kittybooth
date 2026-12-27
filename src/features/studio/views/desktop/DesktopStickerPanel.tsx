@@ -1,5 +1,7 @@
 "use client";
 
+import { SkeletonImage } from "@/components/ui/SkeletonImage";
+
 import { DeleteLayerIcon } from "@/components/icons/DeleteLayerIcon";
 import { RetryActionIcon } from "@/components/icons/RetryActionIcon";
 import { KittyButton } from "@/components/ui/KittyButton";
@@ -91,10 +93,9 @@ export function DesktopStickerPanel({
                   key={item.id}
                   type="button"
                   onClick={() => onAddSticker(item)}
-                  className="flex aspect-square cursor-pointer items-center justify-center rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-2 transition-transform hover:scale-105 hover:border-[var(--kb-strawberry)] active:scale-95"
+                  className="relative flex aspect-square cursor-pointer items-center justify-center overflow-hidden rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-2 transition-transform hover:scale-105 hover:border-[var(--kb-strawberry)] active:scale-95"
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <SkeletonImage
                     src={item.imageUrl}
                     alt={item.name}
                     width={52}

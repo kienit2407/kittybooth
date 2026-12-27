@@ -14,6 +14,7 @@ import {
 import type { EditorAssetsState } from "../../hooks/useEditorAssets";
 import { useEditorStore } from "../../hooks/useEditorStore";
 import { useExportFlow } from "../../hooks/useExportFlow";
+import { isFourPhotoStrip } from "../../core/print-strip";
 import { usePrintBake } from "../../hooks/usePrintBake";
 import { useStudioStore } from "../../hooks/useStudioStore";
 import { DesktopPreviewTabs } from "./DesktopPreviewTabs";
@@ -120,6 +121,9 @@ export function DesktopExportDialog({
             <div hidden={storyOpen}>
               <PrintRevealStage
                 previewUrl={bake.previewUrl}
+                stripPrint={open && !storyOpen && isFourPhotoStrip(activeFrame)}
+                printEnabled={open && !storyOpen}
+                landscapePrint={Boolean(bake.rendered && bake.rendered.width > bake.rendered.height)}
                 rendering={bake.rendering}
                 errorMessage={bake.bakeError}
                 revealed={revealed}
@@ -175,6 +179,7 @@ export function DesktopExportDialog({
               <PrintExportActions
                 fill
                 ready={Boolean(bake.rendered && !bake.rendering)}
+                communitySource={bake.rendered?.blob ?? null}
                 storyOpen={storyOpen}
                 sharing={exportFlow.sharing}
                 recordedClip={recordedClip}

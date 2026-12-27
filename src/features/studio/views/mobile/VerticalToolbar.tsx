@@ -3,14 +3,15 @@
 import type { ReactNode } from "react";
 import * as Popover from "@radix-ui/react-popover";
 import { BeautySparkleIcon } from "@/components/icons/BeautySparkleIcon";
+import { CameraSourceIcon } from "@/components/icons/CameraSourceIcon";
+import { GridOverlayIcon } from "@/components/icons/GridOverlayIcon";
+import { MirrorFlipIcon } from "@/components/icons/MirrorFlipIcon";
+import { RecordVideoIcon } from "@/components/icons/RecordVideoIcon";
 import { BoothSettingsIcon } from "@/components/icons/BoothSettingsIcon";
 import { FillLightIcon } from "@/components/icons/FillLightIcon";
 import { FlipCameraIcon } from "@/components/icons/FlipCameraIcon";
 import { GhostOverlayIcon } from "@/components/icons/GhostOverlayIcon";
-import { GridOverlayIcon } from "@/components/icons/GridOverlayIcon";
-import { MirrorFlipIcon } from "@/components/icons/MirrorFlipIcon";
 import { PoseGuideIcon } from "@/components/icons/PoseGuideIcon";
-import { RecordVideoIcon } from "@/components/icons/RecordVideoIcon";
 import { TimerCountdownIcon } from "@/components/icons/TimerCountdownIcon";
 import { KittySlider } from "@/components/ui/KittySlider";
 import { KittySwitch } from "@/components/ui/KittySwitch";
@@ -28,45 +29,48 @@ interface VerticalToolbarProps {
   toolbar: CaptureToolbarSettings;
   hasBeautyActive: boolean;
   canFlipCamera: boolean;
+  cameraReady: boolean;
   canRecordVideo: boolean;
+  onToggleGrid: () => void;
+  onToggleMirror: () => void;
+  onToggleRecord: () => void;
+  onOpenCameraSource: () => void;
   isRecording: boolean;
   onFlipCamera: () => void;
   onToggleFillLight: () => void;
   onChangeFillWarmth?: (warmth: number) => void;
   onChangeFillIntensity?: (intensity: number) => void;
   onToggleLeveler?: () => void;
-  onToggleGrid: () => void;
   onCycleTimer: () => void;
-  onToggleMirror: () => void;
   onOpenBeauty: () => void;
   onOpenPosePicker: () => void;
-  onToggleRecord: () => void;
   onToggleGhost: () => void;
   onChangeGhostOpacity?: (opacity: number) => void;
 }
 
+const TOOL_DISC = "kb-hover-icon-btn relative flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-[1.5px] p-1 shadow-xs backdrop-blur-md transition-[background-color,border-color,transform] active:scale-92 disabled:opacity-45";
+const TOOL_NEUTRAL = "border-[var(--kb-surface-card)]/85 bg-[var(--kb-surface-card)]/74 text-[var(--kb-ink-deep)]";
+
 interface ToolItemProps {
   label: string;
   active?: boolean;
-  danger?: boolean;
   disabled?: boolean;
-  badge?: string;
   showLabel?: boolean;
+  danger?: boolean;
+  badge?: string;
   icon: ReactNode;
   onClick: () => void;
-  className?: string;
 }
 
 function ToolButton({
   label,
   active = false,
-  danger = false,
   disabled = false,
-  badge,
   showLabel = false,
+  danger = false,
+  badge,
   icon,
   onClick,
-  className,
 }: ToolItemProps) {
   return (
     <button
@@ -76,20 +80,12 @@ function ToolButton({
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "kb-hover-icon-btn relative flex shrink-0 cursor-pointer items-center justify-center transition-all active:scale-92 disabled:cursor-not-allowed disabled:opacity-45",
         showLabel
-          ? "min-h-11 w-full flex-col gap-0.5 rounded-[var(--kb-radius-control)] border px-2 py-1.5 text-center"
-          : "size-11 rounded-full border p-1 shadow-xs backdrop-blur-md",
-        danger
-          ? "border-[var(--kb-danger-edge)] bg-[var(--kb-danger)] text-[var(--kb-strawberry-fg)] shadow-[0_2px_0_var(--kb-danger-edge)]"
-          : active
-            ? showLabel
-              ? "border-[var(--kb-strawberry-deep)] bg-[var(--kb-strawberry)] text-[var(--kb-strawberry-fg)] shadow-[0_2px_0_var(--kb-strawberry-deep)]"
-              : "border-[var(--kb-strawberry)] bg-[var(--kb-strawberry-soft)]/88 text-[var(--kb-ink-deep)] ring-2 ring-[var(--kb-strawberry)]/30"
-            : showLabel
-              ? "border-[var(--kb-ink-line)] bg-[var(--kb-paper)] text-[var(--kb-ink-deep)] hover:bg-[var(--kb-paper-grid)]"
-              : "border-[var(--kb-surface-card)]/85 bg-[var(--kb-surface-card)]/68 text-[var(--kb-ink-deep)]",
-        className,
+          ? "kb-hover-icon-btn relative flex min-h-11 w-full flex-col items-center justify-center gap-0.5 rounded-[var(--kb-radius-control)] border px-2 py-1.5 text-center transition-colors disabled:opacity-45"
+          : TOOL_DISC,
+        danger ? "border-[var(--kb-danger-edge)] bg-[var(--kb-danger)] text-[var(--kb-strawberry-fg)]"
+          : active ? "border-[var(--kb-strawberry-deep)] bg-[var(--kb-strawberry-soft)]/92 text-[var(--kb-ink-deep)]"
+            : showLabel ? "border-[var(--kb-ink-line)] bg-[var(--kb-paper)] text-[var(--kb-ink-deep)]" : TOOL_NEUTRAL,
       )}
     >
       {badge && (
@@ -98,11 +94,7 @@ function ToolButton({
         </span>
       )}
       {icon}
-      {showLabel && (
-        <span className="w-full truncate text-[10px] leading-tight font-extrabold">
-          {label}
-        </span>
-      )}
+      {showLabel && <span className="w-full truncate text-[10px] leading-tight font-extrabold">{label}</span>}
     </button>
   );
 }
@@ -114,18 +106,20 @@ export function VerticalToolbar({
   toolbar,
   hasBeautyActive,
   canFlipCamera,
+  cameraReady,
   canRecordVideo,
+  onToggleGrid,
+  onToggleMirror,
+  onToggleRecord,
+  onOpenCameraSource,
   isRecording,
   onFlipCamera,
   onToggleFillLight,
   onChangeFillWarmth,
   onChangeFillIntensity,
-  onToggleGrid,
   onCycleTimer,
-  onToggleMirror,
   onOpenBeauty,
   onOpenPosePicker,
-  onToggleRecord,
   onToggleGhost,
   onChangeGhostOpacity,
 }: VerticalToolbarProps) {
@@ -138,10 +132,11 @@ export function VerticalToolbar({
       aria-label="Thanh công cụ chụp ảnh"
       className="absolute top-3.5 right-3.5 z-[var(--z-header)] flex flex-col items-end gap-1.5"
     >
+      {cameraReady && <>
       <ToolButton
         label="Lật cam"
         disabled={!canFlipCamera}
-        icon={<FlipCameraIcon className="size-6" />}
+        icon={<FlipCameraIcon className="size-[25px] text-[var(--kb-mint-deep)]" />}
         onClick={onFlipCamera}
       />
 
@@ -149,14 +144,14 @@ export function VerticalToolbar({
         label="Hẹn giờ"
         active={toolbar.timerSeconds > 0}
         badge={timerBadge}
-        icon={<TimerCountdownIcon className="size-6" />}
+        icon={<TimerCountdownIcon className="size-[23px]" />}
         onClick={onCycleTimer}
       />
 
       <ToolButton
         label="Làm đẹp"
         active={hasBeautyActive}
-        icon={<BeautySparkleIcon className="size-6" />}
+        icon={<BeautySparkleIcon className="size-[23px]" />}
         onClick={onOpenBeauty}
       />
 
@@ -167,13 +162,13 @@ export function VerticalToolbar({
             aria-label="Đèn trợ sáng"
             aria-pressed={toolbar.fillLightEnabled}
             className={cn(
-              "relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border p-1 shadow-xs backdrop-blur-md transition-all active:scale-92",
+              TOOL_DISC,
               toolbar.fillLightEnabled
-                ? "border-[var(--kb-butter-deep)] bg-[var(--kb-butter-soft)]/92 text-[var(--kb-ink-deep)] ring-2 ring-[var(--kb-butter)]/45"
-                : "border-[var(--kb-surface-card)]/85 bg-[var(--kb-surface-card)]/68 text-[var(--kb-ink-deep)]",
+                ? "border-[var(--kb-butter-deep)] bg-[var(--kb-butter-soft)]/92 text-[var(--kb-ink-deep)]"
+                : TOOL_NEUTRAL,
             )}
           >
-            <FillLightIcon className="size-6" />
+            <FillLightIcon className="size-[22px]" />
           </button>
         </Popover.Trigger>
         <Popover.Portal>
@@ -281,13 +276,13 @@ export function VerticalToolbar({
               aria-label="Chỉnh lớp khung mờ"
               aria-pressed={toolbar.ghostOverlayEnabled}
               className={cn(
-                "relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border p-1 shadow-xs backdrop-blur-md transition-all active:scale-92",
+                TOOL_DISC,
                 toolbar.ghostOverlayEnabled
-                  ? "border-[var(--kb-strawberry)] bg-[var(--kb-strawberry-soft)]/88 text-[var(--kb-ink-deep)] ring-2 ring-[var(--kb-strawberry)]/30"
-                  : "border-[var(--kb-surface-card)]/85 bg-[var(--kb-surface-card)]/68 text-[var(--kb-ink-deep)]",
+                  ? "border-[var(--kb-strawberry)] bg-[var(--kb-strawberry-soft)]/88 text-[var(--kb-ink-deep)]"
+                  : TOOL_NEUTRAL,
               )}
             >
-              <GhostOverlayIcon className="size-6" />
+              <GhostOverlayIcon className="size-[25px] text-[var(--kb-lavender-deep)]" />
             </button>
           </Popover.Trigger>
           <Popover.Portal>
@@ -326,64 +321,27 @@ export function VerticalToolbar({
         </Popover.Root>
       )}
 
-      {/* Compact 2-column Popover for Secondary Tools (Labels appear only inside Expanded Popover) */}
+      </>}
       <Popover.Root open={expanded} onOpenChange={onExpandedChange}>
         <Popover.Trigger asChild>
-          <button
-            type="button"
-            aria-expanded={expanded}
-            aria-label={expanded ? "Đóng công cụ phụ" : "Mở thêm công cụ chụp"}
-            className={cn(
-              "relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border p-1 shadow-xs backdrop-blur-md transition-all active:scale-92",
-              expanded || hasSecondaryActive
-                ? "border-[var(--kb-butter-deep)] bg-[var(--kb-butter-soft)]/90 text-[var(--kb-ink-deep)] ring-2 ring-[var(--kb-butter)]/45"
-                : "border-[var(--kb-surface-card)]/85 bg-[var(--kb-surface-card)]/68 text-[var(--kb-ink-deep)]",
-            )}
-          >
-            <BoothSettingsIcon className="size-6" />
-            {hasSecondaryActive && !expanded && (
-              <span
-                aria-hidden="true"
-                className="absolute top-0.5 right-0.5 size-2.5 rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-strawberry)]"
-              />
-            )}
+          <button type="button" aria-label="Cài đặt" aria-expanded={expanded}
+            className={cn(TOOL_DISC, expanded || hasSecondaryActive
+              ? "border-[var(--kb-butter-deep)] bg-[var(--kb-butter-soft)]/90 text-[var(--kb-ink-deep)]" : TOOL_NEUTRAL)}>
+            <BoothSettingsIcon className="size-[23px]" />
+            {hasSecondaryActive && !expanded && <span aria-hidden="true" className="absolute top-0.5 right-0.5 size-2.5 rounded-full border border-[var(--kb-surface-card)] bg-[var(--kb-strawberry)]" />}
           </button>
         </Popover.Trigger>
-
         <Popover.Portal>
-          <Popover.Content
-            side="left"
-            align="end"
-            sideOffset={10}
-            collisionPadding={12}
-            className="z-[var(--z-popover)] w-[228px] animate-[kb-modal-card-in_160ms_var(--kb-ease-snappy)] rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-2.5 shadow-[var(--kb-shadow-soft)] outline-none"
-          >
-            <p className="mb-2 px-1 text-[11px] font-black text-[var(--kb-ink-soft)]">
-              Công cụ hỗ trợ chụp
-            </p>
+          <Popover.Content side="left" align="end" sideOffset={10} collisionPadding={12}
+            className="z-[var(--z-popover)] w-[228px] animate-[kb-modal-card-in_160ms_var(--kb-ease-snappy)] rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-2.5 shadow-[var(--kb-shadow-soft)] outline-none">
+            <p className="mb-2 px-1 text-[11px] font-black text-[var(--kb-ink-soft)]">Cài đặt buồng chụp</p>
             <div className="grid grid-cols-2 gap-1.5">
-              <ToolButton
-                showLabel
-                label="Lưới 3×3"
-                active={toolbar.gridEnabled}
-                icon={<GridOverlayIcon className="h-[18px] w-[18px]" />}
-                onClick={onToggleGrid}
-              />
-              <ToolButton
-                showLabel
-                label="Lật gương"
-                active={toolbar.mirror}
-                icon={<MirrorFlipIcon className="h-[18px] w-[18px]" />}
-                onClick={onToggleMirror}
-              />
-              <ToolButton
-                showLabel
-                label={isRecording ? "Dừng BTS" : "Quay BTS"}
-                danger={isRecording}
-                disabled={!canRecordVideo}
-                icon={<RecordVideoIcon className="h-[18px] w-[18px]" />}
-                onClick={onToggleRecord}
-              />
+              <ToolButton showLabel label="Lưới 3×3" active={toolbar.gridEnabled} icon={<GridOverlayIcon className="size-[18px]" />} onClick={onToggleGrid} />
+              <ToolButton showLabel label="Lật gương" active={toolbar.mirror} icon={<MirrorFlipIcon className="size-[18px]" />} onClick={onToggleMirror} />
+              <ToolButton showLabel label={isRecording ? "Dừng BTS" : "Quay BTS"} danger={isRecording}
+                disabled={!canRecordVideo || !cameraReady} icon={<RecordVideoIcon className="size-[18px]" />} onClick={onToggleRecord} />
+              <ToolButton showLabel label="Nguồn camera" icon={<CameraSourceIcon className="size-[18px]" />}
+                onClick={() => { onExpandedChange(false); onOpenCameraSource(); }} />
             </div>
           </Popover.Content>
         </Popover.Portal>

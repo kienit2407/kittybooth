@@ -1,5 +1,7 @@
 "use client";
 
+import { SkeletonImage } from "@/components/ui/SkeletonImage";
+
 import { DeleteLayerIcon } from "@/components/icons/DeleteLayerIcon";
 import { RetryActionIcon } from "@/components/icons/RetryActionIcon";
 import { KittyButton } from "@/components/ui/KittyButton";
@@ -114,15 +116,16 @@ export function EditorStickerSheet({
                 onClick={() => onAddSticker(item)}
                 className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-1 rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-2 transition-transform hover:border-[var(--kb-strawberry)] active:scale-95"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={item.imageUrl}
-                  alt={item.name}
-                  width={44}
-                  height={44}
-                  loading="lazy"
-                  className="h-11 w-11 object-contain"
-                />
+                <span className="relative block h-11 w-11 shrink-0 overflow-hidden rounded-[var(--kb-radius-sm)]">
+                  <SkeletonImage
+                    src={item.imageUrl}
+                    alt={item.name}
+                    width={44}
+                    height={44}
+                    loading="lazy"
+                    className="h-11 w-11 object-contain"
+                  />
+                </span>
                 <span className="w-full truncate text-center text-[10px] font-bold text-[var(--kb-ink-soft)]">
                   {item.name}
                 </span>

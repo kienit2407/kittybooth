@@ -1,5 +1,7 @@
 "use client";
 
+import { SkeletonImage } from "@/components/ui/SkeletonImage";
+
 import { StudioEntryLink } from "../StudioEntryLink";
 import { ArrowRightPillIcon } from "@/components/icons/ArrowRightPillIcon";
 import { RetryActionIcon } from "@/components/icons/RetryActionIcon";
@@ -97,8 +99,7 @@ export function LandingFrameCardGrid({
             className="group flex w-[42%] min-w-[144px] max-w-[164px] shrink-0 snap-start flex-col rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-2.5 shadow-[var(--kb-shadow-btn-neutral)] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--kb-strawberry)]/60 md:w-auto md:min-w-0 md:max-w-none"
           >
             <div className="relative aspect-[2/3] w-full overflow-hidden rounded-[var(--kb-radius-tile)] bg-[var(--kb-paper-grid)] p-2">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <SkeletonImage
                 src={frame.thumbnailUrl}
                 alt={frame.name}
                 loading="lazy"

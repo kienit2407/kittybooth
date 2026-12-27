@@ -25,7 +25,6 @@ import {
 import { DesktopCapturePanels } from "./DesktopCapturePanels";
 import { ClearCapturePhotosButton } from "../../components/ClearCapturePhotosButton";
 import { DesktopFilm } from "./DesktopFilm";
-import "./desktop-capture.css";
 
 export function DesktopCaptureView({
   initialDeepLink,

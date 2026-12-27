@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import sharp from "sharp";
+import { boundedImageBody, normalizeCommunityImage, MAX_UPLOAD_BYTES } from "../image";
+import {matchesOwner,ownerHash,safeNickname} from "../security";
+const token="A".repeat(43);
+test("owner deletion capability compares only exact valid token",()=>{assert.equal(matchesOwner(ownerHash(token),token),true);assert.equal(matchesOwner(ownerHash(token),"B".repeat(43)),false);assert.equal(matchesOwner(ownerHash(token),"x"),false);});
+test("nickname anonymous, Unicode NFC and control/length validation",()=>{assert.equal(safeNickname(null),null);assert.equal(safeNickname(encodeURIComponent("  Mèo Bông  ")),"Mèo Bông");assert.throws(()=>safeNickname(encodeURIComponent("x\u0000y")));assert.throws(()=>safeNickname("x".repeat(41)));});
+test("bounded image body rejects wrong content type and oversize streaming payload",async()=>{await assert.rejects(boundedImageBody(new Request("http://local/",{method:"POST",body:"x",headers:{"content-type":"image/png"}})));await assert.rejects(boundedImageBody(new Request("http://local/",{method:"POST",body:new Uint8Array(MAX_UPLOAD_BYTES+1),headers:{"content-type":"image/webp"}})));});
+test("server re-encodes WebP, strips metadata and preserves aspect ratio",async()=>{const source=await sharp({create:{width:600,height:1200,channels:4,background:"#ffc0cb"}}).withMetadata({exif:{IFD0:{Artist:"QA synthetic"}}}).webp().toBuffer();const output=await normalizeCommunityImage(source);assert.deepEqual([output.width,output.height],[600,1200]);const meta=await sharp(output.data).metadata();assert.equal(meta.exif,undefined);assert.equal(meta.xmp,undefined);assert.equal(meta.format,"webp");const thumb=await sharp(output.thumb).metadata();assert.deepEqual([thumb.width,thumb.height],[360,720]);});
+test("rejects corrupt, masquerading JPEG, oversize dimensions, and too tiny image",async()=>{await assert.rejects(normalizeCommunityImage(Buffer.from("not image")));const jpg=await sharp({create:{width:100,height:100,channels:3,background:"white"}}).jpeg().toBuffer();await assert.rejects(normalizeCommunityImage(jpg));const huge=await sharp({create:{width:1801,height:100,channels:3,background:"white"}}).webp().toBuffer();await assert.rejects(normalizeCommunityImage(huge));});

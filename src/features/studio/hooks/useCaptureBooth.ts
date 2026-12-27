@@ -42,6 +42,7 @@ export function useCaptureBooth(initialDeepLink?: StudioDeepLinkParams | null) {
   const loadingFrame = !!initialFrameId && store.bootstrappedFrameId !== initialFrameId;
   const busy = files.uploading || leaving || loadingFrame || camera.status.kind === "requesting";
   const locked = running || busy;
+  const cameraSourceLocked = running || files.uploading || leaving || loadingFrame;
   const auto = sequence.auto && !!store.toolbar.timerSeconds;
   const frameFirst = store.flowMode === "frame-first";
   const frame = frameFirst ? store.activeFrame : boothPrint(store.layoutPreset);
@@ -89,5 +90,5 @@ export function useCaptureBooth(initialDeepLink?: StudioDeepLinkParams | null) {
   }
 
   return { panel, open, store, camera, catalog, leveler, files, sequence, full, frameFirst,
-    slot, target, frame, ready, retake, auto, running, busy, locked, action, hint, press, edit, selectSlot };
+    slot, target, frame, ready, retake, auto, running, busy, locked, cameraSourceLocked, action, hint, press, edit, selectSlot };
 }

@@ -1,7 +1,7 @@
 "use client";
 
-import "../../components/capture/booth.css";
 import { useCallback, useRef, useState } from "react";
+import { MobileCameraSourceSheet } from "./MobileCameraSourceSheet";
 import { kittyToast } from "@/components/ui/KittyToast";
 import { cn } from "@/lib/utils";
 import {
@@ -23,6 +23,7 @@ import { VerticalToolbar } from "./VerticalToolbar";
 
 function MobileCaptureContent() {
   const [toolbarExpanded, setToolbarExpanded] = useState(false);
+  const [sourceOpen, setSourceOpen] = useState(false);
   const [beautySheetOpen, setBeautySheetOpen] = useState(false);
   const [layoutSheetOpen, setLayoutSheetOpen] = useState(false);
   const [frameSheetOpen, setFrameSheetOpen] = useState(false);
@@ -164,18 +165,23 @@ function MobileCaptureContent() {
             flashActive={camera.flashActive}
             fullBleed
             onRequestCamera={() => void camera.startCamera()}
+            onCancelCameraRequest={camera.cancelCameraRequest}
             onTriggerUpload={() => handlers.handleTriggerUpload()}
           />
 
-          {camera.status.kind === "ready" && (
             <VerticalToolbar
               expanded={toolbarExpanded}
               onExpandedChange={setToolbarExpanded}
               flowMode={store.flowMode}
               toolbar={store.toolbar}
               hasBeautyActive={hasBeautyActive}
-              canFlipCamera={camera.canFlipCamera}
+              canFlipCamera={camera.canFlipCamera && !sequence.running && !camera.isCapturing && !camera.isRecording}
+              cameraReady={camera.status.kind === "ready"}
               canRecordVideo={camera.canRecordVideo}
+              onToggleGrid={() => store.updateToolbar({ gridEnabled: !store.toolbar.gridEnabled })}
+              onToggleMirror={() => store.updateToolbar({ mirror: !store.toolbar.mirror })}
+              onToggleRecord={() => void camera.toggleRecording()}
+              onOpenCameraSource={() => setSourceOpen(true)}
               isRecording={camera.isRecording}
               onFlipCamera={() => void camera.flipCamera()}
               onToggleFillLight={() =>
@@ -194,16 +200,9 @@ function MobileCaptureContent() {
                   levelerEnabled: !store.toolbar.levelerEnabled,
                 })
               }
-              onToggleGrid={() =>
-                store.updateToolbar({ gridEnabled: !store.toolbar.gridEnabled })
-              }
               onCycleTimer={() => store.cycleTimer()}
-              onToggleMirror={() =>
-                store.updateToolbar({ mirror: !store.toolbar.mirror })
-              }
               onOpenBeauty={() => setBeautySheetOpen(true)}
               onOpenPosePicker={() => setPoseSheetOpen(true)}
-              onToggleRecord={() => void camera.toggleRecording()}
               onToggleGhost={() =>
                 store.updateToolbar({
                   ghostOverlayEnabled: !store.toolbar.ghostOverlayEnabled,
@@ -213,7 +212,6 @@ function MobileCaptureContent() {
                 store.updateToolbar({ ghostOpacity })
               }
             />
-          )}
         </div>
       </main>
 
@@ -281,6 +279,9 @@ function MobileCaptureContent() {
         }}
         onDownloadClip={handlers.handleDownloadClip}
       />
+
+      <MobileCameraSourceSheet open={sourceOpen} onOpenChange={setSourceOpen}
+        camera={camera} locked={sequence.running} />
 
       <CaptureSheetsHost
         beautyOpen={beautySheetOpen}

@@ -1,10 +1,13 @@
 "use client";
 
+import Link from "next/link";
+
 import type { CSSProperties } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
 import { StudioEntryLink } from "../StudioEntryLink";
 import { useRef } from "react";
+import { CommunityEntranceIcon } from "@/components/icons/CommunityEntranceIcon";
 import { ArrowRightPillIcon } from "@/components/icons/ArrowRightPillIcon";
 import { StudioCameraNavIcon } from "@/components/icons/StudioCameraNavIcon";
 import { InteractiveKittyMascot } from "@/components/ui/InteractiveKittyMascot";
@@ -142,6 +145,9 @@ export function LandingHeroSection() {
             >
               Xem kho khung
             </a>
+            <Link href="/community" className="kb-hover-icon-btn group inline-flex min-h-13 items-center gap-2 rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-mint-soft)] px-5 font-[family-name:var(--font-display)] text-sm font-extrabold text-[var(--kb-mint-deep)] shadow-[var(--kb-shadow-btn-neutral)] transition-transform hover:-translate-y-0.5 active:translate-y-[2px] sm:min-h-14 sm:text-base">
+              <CommunityEntranceIcon className="size-6" style={{["--ni-main" as string]:"var(--kb-mint)",["--ni-soft" as string]:"var(--kb-butter)"}} /> Góc ảnh cộng đồng
+            </Link>
           </div>
         </div>
 

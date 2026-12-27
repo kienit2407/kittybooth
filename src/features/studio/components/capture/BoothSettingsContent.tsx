@@ -5,6 +5,7 @@ import { RecordVideoIcon } from "@/components/icons/RecordVideoIcon";
 import { KittyButton } from "@/components/ui/KittyButton";
 import { KittySwitch } from "@/components/ui/KittySwitch";
 import { VersionFooterBadge } from "@/features/updates/components/VersionFooterBadge";
+import { CameraSourcePanel } from "./CameraSourcePanel";
 import type { Booth } from "../../hooks/useCaptureBooth";
 
 interface BoothSettingsContentProps {
@@ -21,6 +22,7 @@ export function BoothSettingsContent({
 
   return (
     <div className="booth-options">
+      <CameraSourcePanel camera={camera} locked={booth.cameraSourceLocked} onClose={onClose} />
       <label>
         <span>Chụp liên tiếp tự động</span>
         <KittySwitch

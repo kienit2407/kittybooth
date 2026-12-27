@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CommunityShareButton } from "@/features/community/components/CommunityShareButton";
 import { DownloadClipIcon } from "@/components/icons/DownloadClipIcon";
 import { DownloadHdIcon } from "@/components/icons/DownloadHdIcon";
 import { GalleryAlbumNavIcon } from "@/components/icons/GalleryAlbumNavIcon";
@@ -17,6 +18,7 @@ const CARD_BTN =
 
 interface PrintExportActionsProps {
   ready: boolean;
+  communitySource: Blob | null;
   storyOpen: boolean;
   sharing: boolean;
   recordedClip: RecordedVideoClip | null;
@@ -33,6 +35,7 @@ interface PrintExportActionsProps {
 
 export function PrintExportActions({
   ready,
+  communitySource,
   storyOpen,
   sharing,
   recordedClip,
@@ -87,6 +90,7 @@ export function PrintExportActions({
             Tạo mã QR
           </KittyButton>
         </div>
+        <CommunityShareButton source={communitySource} disabled={!ready} />
         <p className="text-center text-xs text-[var(--kb-ink-soft)]">
           Khi tạo mã QR, ảnh được tải lên máy chủ trong 24 giờ.
         </p>

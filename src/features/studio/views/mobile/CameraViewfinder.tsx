@@ -37,6 +37,7 @@ interface CameraViewfinderProps {
   flashActive: boolean;
   fullBleed?: boolean;
   onRequestCamera: () => void;
+  onCancelCameraRequest: () => void;
   onTriggerUpload: () => void;
 }
 
@@ -59,6 +60,7 @@ export function CameraViewfinder({
   flashActive,
   fullBleed = false,
   onRequestCamera,
+  onCancelCameraRequest,
   onTriggerUpload,
 }: CameraViewfinderProps) {
   const reduced = useReducedMotion();
@@ -168,6 +170,7 @@ export function CameraViewfinder({
           <CameraPermissionGate
             status={status}
             onRequestCamera={onRequestCamera}
+            onCancelCameraRequest={onCancelCameraRequest}
             onTriggerUpload={onTriggerUpload}
           />
         </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminCommunityTabIcon } from "@/components/icons/AdminCommunityTabIcon";
 import * as Tabs from "@radix-ui/react-tabs";
 import { AdminCategoriesTabIcon } from "@/components/icons/AdminCategoriesTabIcon";
 import { AdminPosesTabIcon } from "@/components/icons/AdminPosesTabIcon";
@@ -15,6 +16,7 @@ const items = [
   { value: "stickers", label: "Sticker", Icon: AdminStickersTabIcon, color: "var(--kb-mint)" },
   { value: "poses", label: "Quản lý Pose", Icon: AdminPosesTabIcon, color: "var(--kb-lavender)" },
   { value: "submissions", label: "Khung đóng góp", Icon: AdminSubmissionsTabIcon, color: "var(--kb-sky)" },
+  { value: "community", label: "Ảnh cộng đồng", Icon: AdminCommunityTabIcon, color: "var(--kb-mint)" },
 ] as const;
 
 export function adminTabLabel(tab: AdminTabKey) {

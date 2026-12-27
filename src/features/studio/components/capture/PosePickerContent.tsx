@@ -1,5 +1,7 @@
 "use client";
 
+import { SkeletonImage } from "@/components/ui/SkeletonImage";
+
 import { useState } from "react";
 import { KittyButton } from "@/components/ui/KittyButton";
 import { cn } from "@/lib/utils";
@@ -100,8 +102,7 @@ export function PosePickerContent({
                 )}
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[10px] bg-[var(--kb-paper)] p-1">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <SkeletonImage
                     src={pose.imageUrl}
                     alt={pose.title}
                     className="size-full rounded-[6px] object-contain transition-transform duration-200 group-hover:scale-[1.03]"

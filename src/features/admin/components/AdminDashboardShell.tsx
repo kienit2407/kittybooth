@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminCommunityPanel } from "@/features/community/components/AdminCommunityPanel";
 import * as Tabs from "@radix-ui/react-tabs";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -33,7 +34,7 @@ function parseTab(raw: string | null): AdminTabKey {
     raw === "categories" ||
     raw === "stickers" ||
     raw === "poses" ||
-    raw === "submissions"
+    raw === "submissions" || raw === "community"
   ) {
     return raw;
   }
@@ -63,7 +64,7 @@ export function AdminDashboardShell({ admin }: AdminDashboardShellProps) {
   }, []);
 
   useEffect(() => {
-    if (activeTab === "frames" || frameSummary !== null) return;
+    if (activeTab === "frames" || activeTab === "community" || frameSummary !== null) return;
     let ignore = false;
     adminFetchJson<AdminFramesResponse>("/api/v1/admin/frames?limit=1")
       .then((res) => { if (!ignore) setFrameSummary(res.summary); })
@@ -90,6 +91,7 @@ export function AdminDashboardShell({ admin }: AdminDashboardShellProps) {
     }
   }, []);
 
+  const needsCatalog = activeTab !== "community";
   useEffect(() => {
     void loadCategories();
     adminFetchJson<AdminStickersResponse>("/api/v1/admin/stickers")
@@ -128,11 +130,11 @@ export function AdminDashboardShell({ admin }: AdminDashboardShellProps) {
               <AdminLogoutButton />
             </div>
           </header>
-          <AdminSummaryCards
+          {needsCatalog && <AdminSummaryCards
             frameSummary={frameSummary}
             categoryCount={catLoading ? null : categories.length}
             stickerCount={stickerCount}
-          />
+          />}
           <div className="mt-5 min-w-0">
             <Tabs.Content value="frames" className="focus:outline-none">
               <AdminErrorBoundary sectionName="Khung ảnh">
@@ -167,6 +169,9 @@ export function AdminDashboardShell({ admin }: AdminDashboardShellProps) {
               </AdminErrorBoundary>
             </Tabs.Content>
 
+            <Tabs.Content value="community" className="focus:outline-none">
+              <AdminErrorBoundary sectionName="Ảnh cộng đồng"><AdminCommunityPanel /></AdminErrorBoundary>
+            </Tabs.Content>
             <Tabs.Content value="submissions" className="focus:outline-none">
               <AdminErrorBoundary sectionName="Khung đóng góp">
                 <SubmissionsPanel categories={categories} />

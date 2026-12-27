@@ -1,0 +1,2 @@
+import type {SVGProps} from "react";
+export function CommunityReportIcon(props:SVGProps<SVGSVGElement>){return <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true" {...props}><path d="M5.8 20V4.5m.2 1.1c4.2-3 6.2 3.4 12-.1v9c-5.7 3.5-7.9-3-12 .1" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/><path d="M3.7 20h4.2" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/></svg>}
