@@ -9,19 +9,10 @@ import {
   text,
   timestamp,
 } from "drizzle-orm/pg-core";
-import { z } from "zod";
 import { sql } from "drizzle-orm";
 
-export const frameSlotSchema = z.object({
-  index: z.number().int().min(0),
-  x: z.number().min(0).max(1),
-  y: z.number().min(0).max(1),
-  w: z.number().gt(0).max(1),
-  h: z.number().gt(0).max(1),
-  rotation: z.number().min(-180).max(180).default(0),
-});
-
-export type FrameSlot = z.infer<typeof frameSlotSchema>;
+import type { FrameSlot } from "@/lib/frame-slot-schema";
+export { frameSlotSchema, type FrameSlot } from "@/lib/frame-slot-schema";
 
 export const categories = pgTable(
   "categories",

@@ -1,4 +1,4 @@
-import type { FrameSlot } from "@/lib/db/schema";
+import type { FrameSlot } from "@/lib/frame-slot-schema";
 
 export const BLEED_FACTOR = 1.025;
 export const MIN_SLOT_SIZE = 0.02;

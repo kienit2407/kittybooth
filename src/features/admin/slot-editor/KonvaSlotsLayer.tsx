@@ -7,7 +7,7 @@ import {
   konvaRectToNormalized,
   normalizedToKonvaRect,
 } from "@/features/admin/core/slot-math";
-import type { FrameSlot } from "@/lib/db/schema";
+import type { FrameSlot } from "@/lib/frame-slot-schema";
 
 interface KonvaSlotsLayerProps {
   slots: FrameSlot[];

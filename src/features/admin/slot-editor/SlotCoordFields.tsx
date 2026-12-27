@@ -2,7 +2,7 @@
 
 import { ResetRotationIcon } from "@/components/icons/ResetRotationIcon";
 import { updateSlotField } from "@/features/admin/core/slot-math";
-import type { FrameSlot } from "@/lib/db/schema";
+import type { FrameSlot } from "@/lib/frame-slot-schema";
 
 interface SlotCoordFieldsProps {
   slot: FrameSlot;

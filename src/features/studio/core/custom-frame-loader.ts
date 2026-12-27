@@ -1,4 +1,4 @@
-import type { FrameSlot } from "@/lib/db/schema";
+import type { FrameSlot } from "@/lib/frame-slot-schema";
 import { boothPrint } from "./booth-layout";
 import type { StudioFrame } from "./studio-types";
 

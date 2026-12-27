@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { frameSlotSchema } from "@/lib/db/schema";
+import { frameSlotSchema } from "@/lib/frame-slot-schema";
 import type { StickerCatalogItem } from "./editor-types";
 import type {
   FrameLayoutFilterPreset,

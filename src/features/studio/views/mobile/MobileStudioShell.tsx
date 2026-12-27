@@ -1,14 +1,25 @@
 "use client";
 
-import { useStudioStore } from "../../hooks/useStudioStore";
 import { MobileCaptureView } from "./MobileCaptureView";
-import { MobileEditorView } from "./MobileEditorView";
+import dynamic from "next/dynamic";
+import { StudioEditorEntryFallback } from "../../components/StudioEditorEntryFallback";
+import { createEditorEntryLoader } from "../../core/editor-entry-loader";
+import { useStudioEditorEntry } from "../../hooks/useStudioEditorEntry";
+
+const editorLoader = createEditorEntryLoader(
+  () => import("./MobileEditorView").then((mod) => mod.MobileEditorView),
+);
+
+const LazyEditor = dynamic(editorLoader.load, {
+  ssr: false,
+  loading: StudioEditorEntryFallback,
+});
 
 export function MobileStudioShell() {
-  const studioStep = useStudioStore((s) => s.studioStep);
+  const { studioStep, Editor } = useStudioEditorEntry(editorLoader, LazyEditor);
 
   if (studioStep === "editor") {
-    return <MobileEditorView />;
+    return <Editor />;
   }
 
   return <MobileCaptureView />;

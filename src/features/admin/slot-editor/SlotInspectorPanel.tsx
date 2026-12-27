@@ -8,7 +8,7 @@ import { RemoveSlotIcon } from "@/components/icons/RemoveSlotIcon";
 import { SaveChangesIcon } from "@/components/icons/SaveChangesIcon";
 import { KittyButton } from "@/components/ui/KittyButton";
 import { KittySwitch } from "@/components/ui/KittySwitch";
-import type { FrameSlot } from "@/lib/db/schema";
+import type { FrameSlot } from "@/lib/frame-slot-schema";
 import { cn } from "@/lib/utils";
 import { SlotCoordFields } from "./SlotCoordFields";
 

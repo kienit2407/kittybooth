@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { frameSlotSchema, type FrameSlot } from "@/lib/db/schema";
+import { frameSlotSchema, type FrameSlot } from "@/lib/frame-slot-schema";
 
 export const FRAME_SHAPES = [
   "square",

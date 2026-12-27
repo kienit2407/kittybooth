@@ -1,22 +1,28 @@
 "use client";
 
 import { KittyErrorBoundary } from "@/components/ui/KittyErrorBoundary";
-import type { StudioDeepLinkParams } from "../../core/studio-deeplink";
-import { useStudioStore } from "../../hooks/useStudioStore";
 import { DesktopCaptureView } from "./DesktopCaptureView";
-import { DesktopEditorView } from "./DesktopEditorView";
+import dynamic from "next/dynamic";
+import { StudioEditorEntryFallback } from "../../components/StudioEditorEntryFallback";
+import { createEditorEntryLoader } from "../../core/editor-entry-loader";
+import { useStudioEditorEntry, type StudioEditorEntryProps } from "../../hooks/useStudioEditorEntry";
 
-interface DesktopStudioShellProps {
-  initialDeepLink?: StudioDeepLinkParams | null;
-}
+const editorLoader = createEditorEntryLoader(
+  () => import("./DesktopEditorView").then((mod) => mod.DesktopEditorView),
+);
 
-export function DesktopStudioShell({ initialDeepLink }: DesktopStudioShellProps) {
-  const studioStep = useStudioStore((s) => s.studioStep);
+const LazyEditor = dynamic(editorLoader.load, {
+  ssr: false,
+  loading: StudioEditorEntryFallback,
+});
+
+export function DesktopStudioShell({ initialDeepLink }: StudioEditorEntryProps) {
+  const { studioStep, Editor } = useStudioEditorEntry(editorLoader, LazyEditor);
 
   return (
     <KittyErrorBoundary fallbackTitle="Buồng chụp Desktop vừa gặp trục trặc nhỏ">
       {studioStep === "editor" ? (
-        <DesktopEditorView />
+        <Editor />
       ) : (
         <DesktopCaptureView initialDeepLink={initialDeepLink} />
       )}

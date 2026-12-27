@@ -11,7 +11,7 @@ import {
   updateSlotField,
 } from "@/features/admin/core/slot-math";
 import type { AdminFrameItem } from "@/features/admin/core/types";
-import type { FrameSlot } from "@/lib/db/schema";
+import type { FrameSlot } from "@/lib/frame-slot-schema";
 
 export function useSlotEditorController(frameId: number) {
   const router = useRouter();

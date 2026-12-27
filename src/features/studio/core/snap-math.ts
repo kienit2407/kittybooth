@@ -1,4 +1,4 @@
-import type { FrameSlot } from "@/lib/db/schema";
+import type { FrameSlot } from "@/lib/frame-slot-schema";
 import type { SnapGuide } from "./editor-types";
 
 export const DEFAULT_SNAP_THRESHOLD = 0.025;

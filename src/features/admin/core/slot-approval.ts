@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { frameSlotSchema } from "@/lib/db/schema";
+import { frameSlotSchema } from "@/lib/frame-slot-schema";
 import { isCommunityFrame } from "@/lib/frame-publication";
 import { adminFramesQuerySchema, positiveIntIdSchema } from "./schemas";
 

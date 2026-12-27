@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { Group, Image as KonvaImage, Layer } from "react-konva";
 import { computeBleedRect } from "@/features/admin/core/slot-math";
-import type { FrameSlot } from "@/lib/db/schema";
+import type { FrameSlot } from "@/lib/frame-slot-schema";
 import { getSamplePreviewCanvas } from "./sample-preview";
 
 interface KonvaSampleLayerProps {

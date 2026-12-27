@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Image as KonvaImage, Layer, Stage } from "react-konva";
 import { RetryActionIcon } from "@/components/icons/RetryActionIcon";
 import { KittyButton } from "@/components/ui/KittyButton";
-import type { FrameSlot } from "@/lib/db/schema";
+import type { FrameSlot } from "@/lib/frame-slot-schema";
 import { KonvaSampleLayer } from "./KonvaSampleLayer";
 import { KonvaSlotsLayer } from "./KonvaSlotsLayer";
 import { useFrameImage } from "./useFrameImage";

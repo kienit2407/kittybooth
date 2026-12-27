@@ -1,5 +1,5 @@
 import type { PoseCategory } from "@/features/studio/core/pose-catalog";
-import type { FrameSlot } from "@/lib/db/schema";
+import type { FrameSlot } from "@/lib/frame-slot-schema";
 
 export type FrameShape = "square" | "bigrectangle" | "grid" | "custom";
 export type FrameLayoutType = "standard" | "custom_5";
