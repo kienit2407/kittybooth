@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { fetchStudioStickers } from "../core/catalog-client";
 import type { StickerCatalogItem } from "../core/editor-types";
 
@@ -12,6 +12,7 @@ export interface UseStickerCatalogResult {
   error: string | null;
   setSelectedCategory: (category: string) => void;
   retry: () => void;
+  activate: () => void;
 }
 
 export function useStickerCatalog(): UseStickerCatalogResult {
@@ -21,8 +22,18 @@ export function useStickerCatalog(): UseStickerCatalogResult {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [reloadNonce, setReloadNonce] = useState(0);
+  const [activated, setActivated] = useState(false);
+  const lastLoadedAt = useRef(0);
+  const activate = useCallback(() => {
+    setActivated(true);
+    if (lastLoadedAt.current && Date.now() - lastLoadedAt.current >= 60_000) {
+      lastLoadedAt.current = 0;
+      setReloadNonce((n) => n + 1);
+    }
+  }, []);
 
   useEffect(() => {
+    if (!activated) return;
     const controller = new AbortController();
     setLoading(true);
     setError(null);
@@ -33,6 +44,7 @@ export function useStickerCatalog(): UseStickerCatalogResult {
     })
       .then((res) => {
         if (controller.signal.aborted) return;
+        lastLoadedAt.current = Date.now();
         setStickers(res.items);
         setCategories(res.categories);
       })
@@ -47,7 +59,7 @@ export function useStickerCatalog(): UseStickerCatalogResult {
       });
 
     return () => controller.abort();
-  }, [reloadNonce, selectedCategory]);
+  }, [activated, reloadNonce, selectedCategory]);
 
   const retry = useCallback(() => {
     setReloadNonce((n) => n + 1);
@@ -61,5 +73,6 @@ export function useStickerCatalog(): UseStickerCatalogResult {
     error,
     setSelectedCategory,
     retry,
+    activate,
   };
 }

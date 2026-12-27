@@ -8,7 +8,7 @@ import { useBoothSequence } from "./useBoothSequence";
 import { useCameraCapture } from "./useCameraCapture";
 import { useLeveler } from "./useLeveler";
 import { useShotFiles } from "./useShotFiles";
-import { useStudioCatalog } from "./useStudioCatalog";
+import { useSharedStudioCatalog } from "./StudioCatalogProvider";
 import { useStudioStore } from "./useStudioStore";
 
 type Panel = "frame" | "layout" | "tools" | "beauty" | "pose" | "ghost" | "light" | null;
@@ -22,7 +22,7 @@ export function useCaptureBooth(initialDeepLink?: StudioDeepLinkParams | null) {
   const store = useStudioStore();
   const commitShot = useStudioStore((s) => s.commitShot);
   const files = useShotFiles();
-  const catalog = useStudioCatalog(initialDeepLink);
+  const catalog = useSharedStudioCatalog();
   const handleRecordingNotice = useCallback(
     (message: string, tone: "info" | "success" | "error") => {
       kittyToast[tone]({ id: "bts-recording", title: message });

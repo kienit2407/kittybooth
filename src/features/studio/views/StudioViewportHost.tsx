@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { KittyLoader } from "@/components/ui/KittyLoader";
+import { StudioCatalogProvider } from "../hooks/StudioCatalogProvider";
 import { useStudioDraftPersistence } from "../hooks/useStudioDraftPersistence";
 import { useUiSfxBridge } from "../hooks/useUiSfx";
 import type { StudioDeepLinkParams } from "../core/studio-deeplink";
@@ -42,13 +43,15 @@ export function StudioViewportHost({ initialDeepLink }: StudioViewportHostProps)
     );
   }
 
-  if (isDesktop) {
-    return <DesktopStudioShell initialDeepLink={initialDeepLink} />;
-  }
-
   return (
-    <div className="h-dvh w-full overflow-hidden">
-      <MobileStudioShell initialDeepLink={initialDeepLink} />
-    </div>
+    <StudioCatalogProvider initialDeepLink={initialDeepLink}>
+      {isDesktop ? (
+        <DesktopStudioShell initialDeepLink={initialDeepLink} />
+      ) : (
+        <div className="h-dvh w-full overflow-hidden">
+          <MobileStudioShell />
+        </div>
+      )}
+    </StudioCatalogProvider>
   );
 }

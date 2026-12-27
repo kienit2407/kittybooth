@@ -5,11 +5,9 @@ import { useEffect, useState } from "react";
 import { boothPrint } from "../../core/booth-layout";
 import { canPrintEditorSession } from "../../core/export-engine";
 import type { EditorToolTab } from "../../core/editor-types";
-import type { StudioDeepLinkParams } from "../../core/studio-deeplink";
 import { useEditorAssets } from "../../hooks/useEditorAssets";
 import { useEditorStore } from "../../hooks/useEditorStore";
-import { useStickerCatalog } from "../../hooks/useStickerCatalog";
-import { useStudioCatalog } from "../../hooks/useStudioCatalog";
+import { useSharedStickerCatalog, useSharedStudioCatalog } from "../../hooks/StudioCatalogProvider";
 import { useStudioStore } from "../../hooks/useStudioStore";
 import { EditorLiveStage } from "./EditorLiveStage";
 import { EditorSheetsHost } from "./EditorSheetsHost";
@@ -17,18 +15,18 @@ import { EditorToolDock } from "./EditorToolDock";
 import { EditorTopBar } from "./EditorTopBar";
 import { StudioErrorBoundary } from "./StudioErrorBoundary";
 
-interface MobileEditorViewProps {
-  initialDeepLink?: StudioDeepLinkParams | null;
-}
-
-function MobileEditorContent({ initialDeepLink }: MobileEditorViewProps) {
+function MobileEditorContent() {
   const [activeTab, setActiveTab] = useState<EditorToolTab | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
 
   const studio = useStudioStore();
   const editor = useEditorStore();
-  const catalog = useStudioCatalog(initialDeepLink);
-  const stickerCatalog = useStickerCatalog();
+  const catalog = useSharedStudioCatalog();
+  const stickerCatalog = useSharedStickerCatalog();
+  const activateStickers = stickerCatalog.activate;
+  useEffect(() => {
+    if (activeTab === "sticker") activateStickers();
+  }, [activeTab, activateStickers]);
 
   const assets = useEditorAssets({
     activeFrame: studio.activeFrame,
@@ -123,10 +121,10 @@ function MobileEditorContent({ initialDeepLink }: MobileEditorViewProps) {
   );
 }
 
-export function MobileEditorView(props: MobileEditorViewProps) {
+export function MobileEditorView() {
   return (
     <StudioErrorBoundary>
-      <MobileEditorContent {...props} />
+      <MobileEditorContent />
     </StudioErrorBoundary>
   );
 }

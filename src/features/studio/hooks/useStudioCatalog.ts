@@ -26,6 +26,8 @@ import { useStudioStore } from "./useStudioStore";
 // Subsequent pages fetch 24 frames (divisible by 2, 3, and 4) using exact offset so no rows are ever orphaned or skipped.
 const FIRST_PAGE_SIZE = 23;
 const NEXT_PAGE_SIZE = 24;
+// Reuse recent data for step changes, but always refresh on tab return.
+const STEP_FRESHNESS_MS = 60_000;
 
 export interface UseStudioCatalogResult {
   categories: readonly StudioCategory[];
@@ -71,6 +73,18 @@ export function useStudioCatalog(
   const [error, setError] = useState<string | null>(null);
   const [reloadNonce, setReloadNonce] = useState(0);
   useCatalogRefreshOnReturn(() => setReloadNonce((n) => n + 1));
+  const studioStep = useStudioStore((s) => s.studioStep);
+  const previousStep = useRef(studioStep);
+  const lastCategoriesAt = useRef(0);
+  const lastFramesAt = useRef(0);
+  useEffect(() => {
+    if (previousStep.current === studioStep) return;
+    previousStep.current = studioStep;
+    const oldest = Math.min(lastCategoriesAt.current, lastFramesAt.current);
+    if (oldest > 0 && Date.now() - oldest >= STEP_FRESHNESS_MS) {
+      setReloadNonce((n) => n + 1);
+    }
+  }, [studioStep]);
 
   const loadMoreControllerRef = useRef<AbortController | null>(null);
   const autoSelectedKeyRef = useRef<string | null>(null);
@@ -126,6 +140,7 @@ export function useStudioCatalog(
     fetchStudioCategories(controller.signal)
       .then((cats) => {
         if (controller.signal.aborted) return;
+        lastCategoriesAt.current = Date.now();
         setCategories(cats);
       })
       .catch(() => {
@@ -189,6 +204,7 @@ export function useStudioCatalog(
       .then((result) => {
         if (controller.signal.aborted) return;
 
+        lastFramesAt.current = Date.now();
         setFrames(result.items);
         setTotalFrames(result.total);
         setPage(result.page);

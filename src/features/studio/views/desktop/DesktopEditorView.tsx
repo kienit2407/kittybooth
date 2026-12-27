@@ -13,12 +13,10 @@ import { KittyMascot } from "@/components/ui/KittyMascot";
 import { COLOR_FILTER_PRESETS } from "../../core/color-filters";
 import { canPrintEditorSession } from "../../core/export-engine";
 import type { EditorToolTab } from "../../core/editor-types";
-import type { StudioDeepLinkParams } from "../../core/studio-deeplink";
 import type { StudioFrame } from "../../core/studio-types";
 import { useEditorAssets } from "../../hooks/useEditorAssets";
 import { useEditorStore } from "../../hooks/useEditorStore";
-import { useStickerCatalog } from "../../hooks/useStickerCatalog";
-import { useStudioCatalog } from "../../hooks/useStudioCatalog";
+import { useSharedStickerCatalog, useSharedStudioCatalog } from "../../hooks/StudioCatalogProvider";
 import { useStudioStore } from "../../hooks/useStudioStore";
 import { EditorLiveStage } from "../mobile/EditorLiveStage";
 import { FairyLightGarland, StudioBackdropAccents } from "./DesktopBoothDecor";
@@ -41,18 +39,18 @@ const TABS: ReadonlyArray<{
   { id: "date", label: "Ngày", hint: "Đóng dấu ngày chụp kỷ niệm", colorVar: "var(--kb-butter-deep)", Icon: EditorDateTabIcon },
 ];
 
-export function DesktopEditorView({
-  initialDeepLink,
-}: {
-  initialDeepLink?: StudioDeepLinkParams | null;
-}) {
+export function DesktopEditorView() {
   const [activeTab, setActiveTab] = useState<EditorToolTab>("frame");
   const [exportOpen, setExportOpen] = useState(false);
 
   const studio = useStudioStore();
   const editor = useEditorStore();
-  const catalog = useStudioCatalog(initialDeepLink);
-  const stickerCatalog = useStickerCatalog();
+  const catalog = useSharedStudioCatalog();
+  const stickerCatalog = useSharedStickerCatalog();
+  const activateStickers = stickerCatalog.activate;
+  useEffect(() => {
+    if (activeTab === "sticker") activateStickers();
+  }, [activeTab, activateStickers]);
 
   const assets = useEditorAssets({
     activeFrame: studio.activeFrame,

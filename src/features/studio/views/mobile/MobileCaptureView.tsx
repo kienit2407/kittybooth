@@ -4,7 +4,6 @@ import "../../components/capture/booth.css";
 import { useCallback, useRef, useState } from "react";
 import { kittyToast } from "@/components/ui/KittyToast";
 import { cn } from "@/lib/utils";
-import type { StudioDeepLinkParams } from "../../core/studio-deeplink";
 import {
   computeFillLightColor,
   type StudioShot,
@@ -12,7 +11,7 @@ import {
 import { useBoothSequence } from "../../hooks/useBoothSequence";
 import { useCameraCapture } from "../../hooks/useCameraCapture";
 import { useLeveler } from "../../hooks/useLeveler";
-import { useStudioCatalog } from "../../hooks/useStudioCatalog";
+import { useSharedStudioCatalog } from "../../hooks/StudioCatalogProvider";
 import { useStudioStore } from "../../hooks/useStudioStore";
 import { CameraViewfinder } from "./CameraViewfinder";
 import { CaptureSheetsHost } from "./CaptureSheetsHost";
@@ -22,11 +21,7 @@ import { StudioErrorBoundary } from "./StudioErrorBoundary";
 import { useMobileCaptureHandlers } from "./useMobileCaptureHandlers";
 import { VerticalToolbar } from "./VerticalToolbar";
 
-interface MobileCaptureViewProps {
-  initialDeepLink?: StudioDeepLinkParams | null;
-}
-
-function MobileCaptureContent({ initialDeepLink }: MobileCaptureViewProps) {
+function MobileCaptureContent() {
   const [toolbarExpanded, setToolbarExpanded] = useState(false);
   const [beautySheetOpen, setBeautySheetOpen] = useState(false);
   const [layoutSheetOpen, setLayoutSheetOpen] = useState(false);
@@ -35,7 +30,7 @@ function MobileCaptureContent({ initialDeepLink }: MobileCaptureViewProps) {
   const proceedingToEditorRef = useRef(false);
 
   const store = useStudioStore();
-  const catalog = useStudioCatalog(initialDeepLink);
+  const catalog = useSharedStudioCatalog();
 
   const handleShotCaptured = useCallback((shot: StudioShot) => {
     useStudioStore.getState().commitShot(shot);
@@ -310,10 +305,10 @@ function MobileCaptureContent({ initialDeepLink }: MobileCaptureViewProps) {
   );
 }
 
-export function MobileCaptureView(props: MobileCaptureViewProps) {
+export function MobileCaptureView() {
   return (
     <StudioErrorBoundary>
-      <MobileCaptureContent {...props} />
+      <MobileCaptureContent />
     </StudioErrorBoundary>
   );
 }

@@ -16,7 +16,7 @@ export function DesktopStudioShell({ initialDeepLink }: DesktopStudioShellProps)
   return (
     <KittyErrorBoundary fallbackTitle="Buồng chụp Desktop vừa gặp trục trặc nhỏ">
       {studioStep === "editor" ? (
-        <DesktopEditorView initialDeepLink={initialDeepLink} />
+        <DesktopEditorView />
       ) : (
         <DesktopCaptureView initialDeepLink={initialDeepLink} />
       )}
