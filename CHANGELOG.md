@@ -2,6 +2,14 @@
 
 Mỗi khi phát hành bản mới cho người dùng, thêm một mục `## vX.Y.Z (YYYY-MM-DD)` ở đầu file này với các gạch đầu dòng tiếng Việt ngắn gọn.
 
+## v0.3.0 (2026-12-27) — Hộp kỷ niệm & Cộng đồng
+- Thêm Hộp kỷ niệm tương tác kéo, ghim, chọn ảnh riêng và đổi nền; lưới ảnh masonry giữ đúng tỷ lệ.
+- Tạo video kỷ niệm dọc 9:16 từ 1–30 ảnh, chuyển trang scrapbook mượt và lưu video trên thiết bị.
+- Chia sẻ ảnh lên Cộng đồng theo tùy chọn ẩn danh, kiểm duyệt trước công khai, thả tim và báo cáo.
+- Chọn nguồn camera ngoài, hỗ trợ kết nối lại và thoát khi nguồn không phản hồi; giao diện PC/mobile gọn hơn.
+- In khổ 4×6 cho mọi khung; chọn một hoặc hai dải dọc và in qua trình duyệt.
+- Skeleton từng ảnh khi tải, giữ ổn định bố cục và cải thiện mở Studio.
+
 ## v0.2.0 (2026-12-23) — Mây trôi mượt, mèo nhõng nhẽo & Tự động cập nhật
 - Thêm cuộn mượt Lenis và dấu chân mèo pastel tự chạy theo nhịp cuộn trang.
 - Nâng cấp mây mờ trôi sinh động, sao lấp lánh và bé mèo tương tác biết nhõng nhẽo khi rê chuột hoặc chạm.

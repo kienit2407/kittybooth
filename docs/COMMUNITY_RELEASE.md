@@ -12,5 +12,5 @@ Before publishing Community:
 - Production Neon migration applied: four Community tables and indexes verified; all 273 existing frame records unchanged.
 - Dedicated private production R2 bucket created with public access disabled; owner configured scoped credentials.
 - All four new environment variable names verified in Vercel Production and local environment; no values recorded.
-- Local API read smoke: public feed HTTP 200, unauthenticated admin HTTP 401, unknown image HTTP 404. Actual production upload/publication has not been tested or deployed.
+- Local API read smoke: public feed HTTP 200, unauthenticated admin HTTP 401, unknown image HTTP 404. Owner tested real upload, approval and removal through local Studio against production DB/R2: post status removed, both image and thumbnail HEAD 404. Website deployment still pending at preparation time.
 - An earlier unused Preview branch is set to expire automatically; no Preview deployment was made. Do not use the unused Preview bucket for production.
