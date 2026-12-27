@@ -1,22 +1,12 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 import { parseStudioUrlSearchParams } from "@/features/studio/core/studio-deeplink";
-import { StudioEntryFallback } from "./StudioEntryFallback";
+import { StudioViewportHost } from "@/features/studio/views/StudioViewportHost";
 
-const StudioViewportHost = dynamic(
-  () =>
-    import("@/features/studio/views/StudioViewportHost").then(
-      (mod) => mod.StudioViewportHost,
-    ),
-  {
-    ssr: false,
-    loading: StudioEntryFallback,
-  },
-);
-
+// Capture is the required route shell; ship it with the route scripts to avoid
+// a second JavaScript request waterfall. Editor stays lazy after photo intent.
 export function StudioClientLoader() {
   const searchParams = useSearchParams();
   const initialDeepLink = useMemo(
