@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef, useState } from "react";
 import * as Popover from "@radix-ui/react-popover";
 import { BoothSettingsIcon } from "@/components/icons/BoothSettingsIcon";
 import { CloseModalIcon } from "@/components/icons/CloseModalIcon";
@@ -7,12 +8,14 @@ import { FillLightIcon } from "@/components/icons/FillLightIcon";
 import { GhostOverlayIcon } from "@/components/icons/GhostOverlayIcon";
 import { LayoutModeIcon } from "@/components/icons/LayoutModeIcon";
 import { PoseGuideIcon } from "@/components/icons/PoseGuideIcon";
+import { KittyDialog } from "@/components/ui/KittyDialog";
 import { KittyMascot } from "@/components/ui/KittyMascot";
 import { KittySlider } from "@/components/ui/KittySlider";
 import { KittySwitch } from "@/components/ui/KittySwitch";
 import { cn } from "@/lib/utils";
 import { FILL_LIGHT_PRESETS } from "../../core/studio-types";
 import type { Booth } from "../../hooks/useCaptureBooth";
+import { CameraSourcePanel } from "./CameraSourcePanel";
 import { BoothSettingsContent } from "./BoothSettingsContent";
 import { FlowLayoutContent } from "./FlowLayoutContent";
 import { PosePickerContent } from "./PosePickerContent";
@@ -352,13 +355,28 @@ export function GhostHeaderPopover({ booth: b }: { booth: Booth }) {
 }
 
 export function SettingsHeaderPopover({ booth: b }: { booth: Booth }) {
+  const [sourceOpen, setSourceOpen] = useState(false);
+  const settingsTriggerRef = useRef<HTMLButtonElement>(null);
+  const openingSourceRef = useRef(false);
+  const openCameraSource = () => {
+    openingSourceRef.current = true;
+    b.open(null);
+    setSourceOpen(true);
+  };
+  const closeCameraSource = (open: boolean) => {
+    setSourceOpen(open);
+    if (!open) openingSourceRef.current = false;
+  };
+
   return (
+    <>
     <Popover.Root
       open={b.panel === "tools"}
       onOpenChange={(next) => b.open(next ? "tools" : null)}
     >
       <Popover.Trigger asChild>
         <button
+          ref={settingsTriggerRef}
           type="button"
           disabled={b.locked}
           aria-pressed={b.panel === "tools"}
@@ -374,6 +392,9 @@ export function SettingsHeaderPopover({ booth: b }: { booth: Booth }) {
           sideOffset={12}
           collisionPadding={16}
           className={POPOVER_CARD_CLASS}
+          onCloseAutoFocus={(event) => {
+            if (openingSourceRef.current) event.preventDefault();
+          }}
         >
           <PopoverHeader
             title="Cài đặt buồng chụp."
@@ -381,10 +402,20 @@ export function SettingsHeaderPopover({ booth: b }: { booth: Booth }) {
             onClose={() => b.open(null)}
           />
           <div className="p-4">
-            <BoothSettingsContent booth={b} onClose={() => b.open(null)} />
+            <BoothSettingsContent booth={b} onClose={() => b.open(null)} onOpenCameraSource={openCameraSource} />
           </div>
         </Popover.Content>
       </Popover.Portal>
     </Popover.Root>
+    <KittyDialog open={sourceOpen} onOpenChange={closeCameraSource} title="Chọn nguồn camera"
+      onCloseAutoFocus={(event) => {
+        if (!settingsTriggerRef.current?.disabled) {
+          event.preventDefault();
+          settingsTriggerRef.current?.focus({ preventScroll: true });
+        }
+      }}>
+      <CameraSourcePanel compact camera={b.camera} locked={b.cameraSourceLocked} onClose={() => closeCameraSource(false)} />
+    </KittyDialog>
+    </>
   );
 }

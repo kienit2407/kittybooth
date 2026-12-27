@@ -20,6 +20,7 @@ interface KittyDialogProps {
   className?: string;
   nested?: boolean;
   closeDisabled?: boolean;
+  onCloseAutoFocus?: (event: Event) => void;
   headerTheme?: DialogHeaderTheme;
   mascotExpression?: MascotExpression;
 }
@@ -42,6 +43,7 @@ export function KittyDialog({
   className,
   nested = false,
   closeDisabled = false,
+  onCloseAutoFocus,
   headerTheme = "plain",
   mascotExpression = "peek",
 }: KittyDialogProps) {
@@ -67,7 +69,7 @@ export function KittyDialog({
               />
             </Dialog.Overlay>
 
-            <Dialog.Content asChild>
+            <Dialog.Content asChild onCloseAutoFocus={onCloseAutoFocus}>
               <motion.div
                 initial={{ opacity: 0, y: 16, scale: 0.97 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}

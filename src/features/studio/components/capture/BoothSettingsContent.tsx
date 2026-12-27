@@ -1,5 +1,6 @@
 "use client";
 
+import { CameraSourceIcon } from "@/components/icons/CameraSourceIcon";
 import { DownloadClipIcon } from "@/components/icons/DownloadClipIcon";
 import { RecordVideoIcon } from "@/components/icons/RecordVideoIcon";
 import { KittyButton } from "@/components/ui/KittyButton";
@@ -11,18 +12,27 @@ import type { Booth } from "../../hooks/useCaptureBooth";
 interface BoothSettingsContentProps {
   booth: Booth;
   onClose?: () => void;
+  onOpenCameraSource?: () => void;
 }
 
 export function BoothSettingsContent({
   booth,
   onClose,
+  onOpenCameraSource,
 }: BoothSettingsContentProps) {
   const { camera, files, store, sequence } = booth;
   const t = store.toolbar;
 
   return (
     <div className="booth-options">
-      <CameraSourcePanel camera={camera} locked={booth.cameraSourceLocked} onClose={onClose} />
+      {onOpenCameraSource ? (
+        <button type="button" aria-haspopup="dialog" onClick={onOpenCameraSource}
+          disabled={booth.cameraSourceLocked}
+          className="kb-hover-icon-btn group flex min-h-11 w-full items-center justify-between gap-2 rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] px-3 py-2 text-left text-sm font-bold text-[var(--kb-ink-deep)] shadow-[var(--kb-shadow-btn-neutral)] transition-colors hover:bg-[var(--kb-paper-grid)] active:translate-y-[2px] disabled:opacity-50">
+          <span className="flex min-w-0 items-center gap-2"><CameraSourceIcon className="size-5 shrink-0" />Nguồn camera</span>
+          <span aria-hidden="true" className="mr-0.5 size-2 shrink-0 rotate-[-45deg] border-r-2 border-b-2 border-[var(--kb-ink-soft)]" />
+        </button>
+      ) : <CameraSourcePanel camera={camera} locked={booth.cameraSourceLocked} onClose={onClose} />}
       <label>
         <span>Chụp liên tiếp tự động</span>
         <KittySwitch
