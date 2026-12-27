@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import Link from "next/link";
+import { StudioEntryLink } from "../StudioEntryLink";
 import { RetryActionIcon } from "@/components/icons/RetryActionIcon";
 import { StudioCameraNavIcon } from "@/components/icons/StudioCameraNavIcon";
 import { DriftingCloudLayer } from "@/components/ui/DriftingCloudLayer";
@@ -54,12 +54,12 @@ export function GalleryErrorState({
         >
           Thử tải lại
         </KittyButton>
-        <Link
+        <StudioEntryLink
           href="/studio"
           className="inline-flex min-h-11 items-center rounded-[var(--kb-radius-control)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] px-4 text-sm font-extrabold text-[var(--kb-ink-deep)]"
         >
           Vào buồng chụp
-        </Link>
+        </StudioEntryLink>
       </div>
     </section>
   );
@@ -115,7 +115,7 @@ export function GalleryEmptyState() {
       <p className="mt-1.5 max-w-sm text-sm font-semibold text-[var(--kb-ink-soft)]">
         Vào buồng chụp, chọn khung yêu thích và bấm In ảnh để lưu giữ kỷ niệm ngay tại đây.
       </p>
-      <Link
+      <StudioEntryLink
         href="/studio"
         className="kb-hover-icon-btn group mt-6 inline-flex min-h-13 items-center gap-2.5 rounded-[var(--kb-radius-pill)] bg-[var(--kb-strawberry)] px-7 font-[family-name:var(--font-display)] text-base font-extrabold text-[var(--kb-strawberry-fg)] shadow-[var(--kb-shadow-btn-primary)] transition-transform hover:-translate-y-0.5 active:translate-y-[2px]"
       >
@@ -127,7 +127,7 @@ export function GalleryEmptyState() {
           }}
         />
         <span>Chụp dải ảnh đầu tiên</span>
-      </Link>
+      </StudioEntryLink>
     </section>
   );
 }

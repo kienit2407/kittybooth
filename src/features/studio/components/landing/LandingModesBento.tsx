@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { StudioEntryLink } from "../StudioEntryLink";
 import { ArrowRightPillIcon } from "@/components/icons/ArrowRightPillIcon";
 import { DriftingCloudLayer } from "@/components/ui/DriftingCloudLayer";
 import { KittyMascot, type MascotExpression } from "@/components/ui/KittyMascot";
@@ -116,7 +116,7 @@ export function LandingModesBento() {
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {MODE_CARDS.map((card, idx) => (
-          <Link key={card.id} href={card.href} className="block">
+          <StudioEntryLink key={card.id} href={card.href} className="block">
             <article
               style={{
                 backgroundColor: card.bgVar,
@@ -164,7 +164,7 @@ export function LandingModesBento() {
                 />
               </div>
             </article>
-          </Link>
+          </StudioEntryLink>
         ))}
       </div>
     </section>

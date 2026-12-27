@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { StudioEntryLink } from "../StudioEntryLink";
 import { ArrowRightPillIcon } from "@/components/icons/ArrowRightPillIcon";
 import { RetryActionIcon } from "@/components/icons/RetryActionIcon";
 import { KittyButton } from "@/components/ui/KittyButton";
@@ -91,7 +91,7 @@ export function LandingFrameCardGrid({
         className="-mx-5 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-6 md:gap-4 md:overflow-visible md:px-0 md:pb-0"
       >
         {frames.map((frame) => (
-          <Link
+          <StudioEntryLink
             key={frame.id}
             href={`/studio?frameId=${frame.id}`}
             className="group flex w-[42%] min-w-[144px] max-w-[164px] shrink-0 snap-start flex-col rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-2.5 shadow-[var(--kb-shadow-btn-neutral)] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--kb-strawberry)]/60 md:w-auto md:min-w-0 md:max-w-none"
@@ -111,12 +111,12 @@ export function LandingFrameCardGrid({
                 {frame.slotCount} ô
               </span>
             </p>
-          </Link>
+          </StudioEntryLink>
         ))}
       </div>
 
       <div className="mt-7 flex justify-center">
-        <Link
+        <StudioEntryLink
           href="/studio"
           className="group inline-flex min-h-13 items-center gap-3 rounded-[var(--kb-radius-pill)] bg-[var(--kb-ink-deep)] pr-2.5 pl-6 font-[family-name:var(--font-display)] text-sm font-extrabold text-[var(--kb-surface-card)] shadow-[var(--kb-shadow-stamp)] transition-transform hover:-translate-y-0.5 active:translate-y-[2px] sm:min-h-14 sm:text-base"
         >
@@ -124,7 +124,7 @@ export function LandingFrameCardGrid({
           <span className="flex size-8 items-center justify-center rounded-full bg-[var(--kb-strawberry)] text-[var(--kb-surface-card)] transition-transform group-hover:translate-x-0.5 sm:size-9">
             <ArrowRightPillIcon className="size-4" />
           </span>
-        </Link>
+        </StudioEntryLink>
       </div>
     </>
   );

@@ -3,7 +3,7 @@
 import type { CSSProperties } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
-import Link from "next/link";
+import { StudioEntryLink } from "../StudioEntryLink";
 import { useRef } from "react";
 import { ArrowRightPillIcon } from "@/components/icons/ArrowRightPillIcon";
 import { StudioCameraNavIcon } from "@/components/icons/StudioCameraNavIcon";
@@ -118,9 +118,8 @@ export function LandingHeroSection() {
           </p>
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3 sm:mt-6 sm:gap-3.5">
-            <Link
+            <StudioEntryLink
               href="/studio"
-              prefetch={true}
               className="kb-hover-icon-btn group inline-flex min-h-13 items-center gap-2.5 rounded-[var(--kb-radius-pill)] bg-[var(--kb-ink-deep)] pr-2.5 pl-5 font-[family-name:var(--font-display)] text-base font-extrabold text-[var(--kb-surface-card)] shadow-[var(--kb-shadow-stamp)] transition-transform hover:-translate-y-0.5 active:translate-y-[2px] sm:min-h-14 sm:gap-3 sm:pr-3 sm:pl-6 sm:text-lg"
             >
               <StudioCameraNavIcon
@@ -135,7 +134,7 @@ export function LandingHeroSection() {
               <span className="flex size-8 items-center justify-center rounded-full bg-[var(--kb-strawberry)] text-[var(--kb-surface-card)] transition-transform group-hover:translate-x-0.5 sm:size-9">
                 <ArrowRightPillIcon className="size-4" />
               </span>
-            </Link>
+            </StudioEntryLink>
 
             <a
               href="#kho-khung"

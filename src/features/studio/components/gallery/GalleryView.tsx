@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { StudioEntryLink } from "../StudioEntryLink";
 import { useState } from "react";
 import { ClearGalleryIcon } from "@/components/icons/ClearGalleryIcon";
 import { DeleteRecordIcon } from "@/components/icons/DeleteRecordIcon";
@@ -89,7 +90,7 @@ function GalleryContent() {
             </span>
           </Link>
 
-          <Link
+          <StudioEntryLink
             href="/studio"
             className="kb-hover-icon-btn group inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-[var(--kb-radius-pill)] bg-[var(--kb-strawberry)] px-4 text-xs font-extrabold text-[var(--kb-strawberry-fg)] shadow-[var(--kb-shadow-btn-primary)] transition-transform hover:-translate-y-0.5 active:translate-y-[2px] sm:px-5 sm:text-sm"
           >
@@ -101,7 +102,7 @@ function GalleryContent() {
               }}
             />
             <span>{gallery.totalCount > 0 ? "Chụp bộ mới" : "Vào chụp"}</span>
-          </Link>
+          </StudioEntryLink>
         </header>
 
         <FairyLightGarland className="mt-1 hidden sm:block" />

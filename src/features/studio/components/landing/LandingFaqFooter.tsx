@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import { StudioEntryLink } from "../StudioEntryLink";
 import { useState } from "react";
 import { ArrowRightPillIcon } from "@/components/icons/ArrowRightPillIcon";
 import { FaqPlusIcon } from "@/components/icons/FaqPlusIcon";
@@ -160,7 +161,7 @@ export function LandingFaqFooter() {
           <p className="mt-2 max-w-md text-sm font-semibold text-[var(--kb-ink)] sm:text-base">
             Chọn khung yêu thích, rủ bạn tạo dáng và nhận ảnh nét căng ngay trong 1 phút.
           </p>
-          <Link
+          <StudioEntryLink
             href="/studio"
             className="group mt-6 inline-flex min-h-14 items-center gap-3 rounded-[var(--kb-radius-pill)] bg-[var(--kb-ink-deep)] pr-3 pl-7 font-[family-name:var(--font-display)] text-lg font-extrabold text-[var(--kb-surface-card)] shadow-[var(--kb-shadow-stamp)] transition-transform hover:-translate-y-0.5 active:translate-y-[2px]"
           >
@@ -168,7 +169,7 @@ export function LandingFaqFooter() {
             <span className="flex size-9 items-center justify-center rounded-full bg-[var(--kb-strawberry)] text-[var(--kb-surface-card)] transition-transform group-hover:translate-x-0.5">
               <ArrowRightPillIcon className="size-4" />
             </span>
-          </Link>
+          </StudioEntryLink>
         </div>
 
         {/* Giant Two-Tone Wordmark with Glowing Golden 4-Point Star replacing the dot on 'i' */}
@@ -203,9 +204,9 @@ export function LandingFaqFooter() {
               <VersionFooterBadge />
             </div>
             <div className="flex flex-wrap items-center gap-4">
-              <Link href="/studio" className="hover:text-[var(--kb-strawberry)]">
+              <StudioEntryLink href="/studio" className="hover:text-[var(--kb-strawberry)]">
                 Buồng chụp
-              </Link>
+              </StudioEntryLink>
               <Link href="/gallery" className="hover:text-[var(--kb-strawberry)]">
                 Ảnh của bạn
               </Link>
