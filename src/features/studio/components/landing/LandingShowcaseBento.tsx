@@ -56,7 +56,7 @@ export function LandingShowcaseBento() {
               style={{ "--float-dur": "4.8s", "--float-delay": "0s" } as CSSProperties}
               className="kb-float-gentle w-full max-w-[310px]"
             >
-              <div className="-rotate-2 rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-4 shadow-[var(--kb-shadow-sticker)] transition-transform duration-300 group-hover:rotate-0 group-hover:-translate-y-1">
+              <div className="-rotate-2 rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-4 shadow-[var(--kb-shadow-sticker)] kb-card-hover-tilt">
                 <div className="flex items-center justify-between text-xs font-extrabold text-[var(--kb-ink-soft)]">
                   <span>Đếm ngược tự động</span>
                   <span className="kb-tabular rounded-full bg-[var(--kb-strawberry)] px-2.5 py-0.5 text-[var(--kb-surface-card)]">
@@ -108,7 +108,7 @@ export function LandingShowcaseBento() {
               style={{ "--float-dur": "5.3s", "--float-delay": "-1.6s" } as CSSProperties}
               className="kb-float-gentle w-full max-w-[310px]"
             >
-              <div className="rotate-2 rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-4 shadow-[var(--kb-shadow-sticker)] transition-transform duration-300 group-hover:rotate-0 group-hover:-translate-y-1">
+              <div className="rotate-2 rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-4 shadow-[var(--kb-shadow-sticker)] kb-card-hover-tilt">
                 <div className="flex flex-wrap gap-1.5">
                   {SHOWCASE_FILTERS.map((preset, i) => (
                     <span
@@ -162,7 +162,7 @@ export function LandingShowcaseBento() {
               style={{ "--float-dur": "5.0s", "--float-delay": "-2.8s" } as CSSProperties}
               className="kb-float-gentle w-full max-w-[310px]"
             >
-              <div className="-rotate-1 rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-4 shadow-[var(--kb-shadow-sticker)] transition-transform duration-300 group-hover:rotate-0 group-hover:-translate-y-1">
+              <div className="-rotate-1 rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-4 shadow-[var(--kb-shadow-sticker)] kb-card-hover-tilt">
                 <div className="relative flex items-center justify-between rounded-xl bg-[var(--kb-butter-soft)] px-3.5 py-2.5">
                   <span className="font-[family-name:var(--font-display)] text-base font-extrabold text-[var(--kb-ink-deep)]">
                     Cuối tuần đi chơi nè!
@@ -220,7 +220,7 @@ export function LandingShowcaseBento() {
               style={{ "--float-dur": "4.7s", "--float-delay": "-0.9s" } as CSSProperties}
               className="kb-float-gentle w-full max-w-[310px]"
             >
-              <div className="flex rotate-2 items-center justify-between gap-2 rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-4 shadow-[var(--kb-shadow-sticker)] transition-transform duration-300 group-hover:rotate-0 group-hover:-translate-y-1">
+              <div className="flex rotate-2 items-center justify-between gap-2 rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-4 shadow-[var(--kb-shadow-sticker)] kb-card-hover-tilt">
                 <div className="flex flex-col gap-2">
                   <span className="rounded-full bg-[var(--kb-strawberry)] px-3.5 py-1 text-center text-xs font-extrabold text-[var(--kb-surface-card)]">
                     Tải HD PNG

@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useLandingMotionVisibility } from "./useLandingMotionVisibility";
+import "./landing-motion.css";
 import { KittyErrorBoundary } from "@/components/ui/KittyErrorBoundary";
 import { SmoothScrollProvider } from "@/components/ui/SmoothScrollProvider";
 import { useGalleryCount } from "../../hooks/useGalleryCount";
@@ -22,13 +24,15 @@ const DEFAULT_STATS: LandingLiveStats = {
 };
 
 export function LandingPage({ stats = DEFAULT_STATS }: { stats?: LandingLiveStats }) {
+  const landingRef = useRef<HTMLDivElement>(null);
+  useLandingMotionVisibility(landingRef);
   const [selectedCategorySlug, setSelectedCategorySlug] = useState("all");
   const galleryCount = useGalleryCount();
   const [liveFrameCount, setLiveFrameCount] = useState<number | null>(null);
 
   return (
     <KittyErrorBoundary fallbackTitle="Chưa mở được trang chủ">
-      <div className="min-h-dvh bg-[var(--kb-paper)]">
+      <div ref={landingRef} data-kb-landing-motion className="min-h-dvh bg-[var(--kb-paper)]">
         <SmoothScrollProvider />
         <ScrollPawTrail />
         <LandingNavbar galleryCount={galleryCount ?? 0} />

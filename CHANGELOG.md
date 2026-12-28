@@ -2,6 +2,13 @@
 
 Mỗi khi phát hành bản mới cho người dùng, thêm một mục `## vX.Y.Z (YYYY-MM-DD)` ở đầu file này với các gạch đầu dòng tiếng Việt ngắn gọn.
 
+## v0.3.1 (2026-12-28) — Chuyển động mượt mà
+- Nâng cấp chuyển tab, hộp thoại, bảng kéo và phản hồi khi bấm nút.
+- Thẻ ảnh nổi nhẹ khi rê chuột, giữ nguyên tỷ lệ ảnh và không cắt góc.
+- Hero có chuyển động nhả ảnh và ánh sáng nhẹ; tạm dừng hiệu ứng ngoài màn hình.
+- Giữ ổn định chiều cao popup chọn khung khi tìm kiếm, tải hoặc không có kết quả.
+- Sửa viền focus thanh nhiệt độ đèn trợ sáng, giữ chiều Ấm → Trắng → Lạnh.
+
 ## v0.3.0 (2026-12-27) — Hộp kỷ niệm & Cộng đồng
 - Thêm Hộp kỷ niệm tương tác kéo, ghim, chọn ảnh riêng và đổi nền; lưới ảnh masonry giữ đúng tỷ lệ.
 - Tạo video kỷ niệm dọc 9:16 từ 1–30 ảnh, chuyển trang scrapbook mượt và lưu video trên thiết bị.

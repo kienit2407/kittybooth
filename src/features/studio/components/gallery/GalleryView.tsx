@@ -212,7 +212,7 @@ function GalleryContent() {
               <button
                 type="button"
                 onClick={() => setSelectedRecord(record)}
-                className="relative block w-full cursor-pointer overflow-hidden rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-1.5 text-left shadow-[var(--kb-shadow-sticker)] sm:p-2.5 transition-all duration-200 hover:-translate-y-1 hover:border-[var(--kb-strawberry)]/60 active:translate-y-[1px]"
+                className="relative block w-full cursor-pointer overflow-hidden rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-1.5 text-left shadow-[var(--kb-shadow-sticker)] sm:p-2.5 kb-photo-card-hover kb-photo-card-hover--accent active:translate-y-[1px]"
               >
                 <div className="relative w-full overflow-hidden rounded-[calc(var(--kb-radius-card)-8px)] border border-[var(--kb-ink-line)]/75 bg-[var(--kb-paper)] p-1.5 sm:p-2.5">
                   <SkeletonImage
@@ -221,7 +221,7 @@ function GalleryContent() {
                     width={record.width}
                     height={record.height}
                     style={{ aspectRatio: `${record.width} / ${record.height}` }}
-                    className="block h-auto w-full rounded-[4px] object-contain shadow-[var(--kb-print-shadow)] transition-transform duration-200 group-hover:scale-[1.03]"
+                    className="block h-auto w-full rounded-[4px] object-contain shadow-[var(--kb-print-shadow)]"
                   />
                 </div>
                 {record.videoBlob && (

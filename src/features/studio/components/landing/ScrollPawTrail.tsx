@@ -2,14 +2,23 @@
 
 import {
   motion,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   type MotionValue,
 } from "motion/react";
 
+import { useSyncExternalStore } from "react";
+
 const PAW_COUNT = 12;
+const motionQuery = "(prefers-reduced-motion: reduce)";
+const subscribe = (notify: () => void) => {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener("change", notify);
+  return () => media.removeEventListener("change", notify);
+};
+const getReducedMotion = () => window.matchMedia(motionQuery).matches;
+const getServerReducedMotion = () => false;
 
 interface PawStepProps {
   index: number;
@@ -69,7 +78,11 @@ function PawStep({ index, total, progress }: PawStepProps) {
  * as the user scrolls. Driven by GPU-composited `useScroll` + `useSpring` (zero React re-renders).
  */
 export function ScrollPawTrail() {
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = useSyncExternalStore(subscribe, getReducedMotion, getServerReducedMotion);
+  return prefersReduced ? null : <AnimatedPawTrail />;
+}
+
+function AnimatedPawTrail() {
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 140,
@@ -77,12 +90,11 @@ export function ScrollPawTrail() {
     mass: 0.4,
   });
 
-  if (prefersReduced) return null;
-
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-y-20 right-3 z-[8] hidden w-12 flex-col items-center justify-between select-none md:flex lg:right-5"
+      data-kb-paw-trail
+      className="pointer-events-none fixed inset-y-20 right-3 z-[8] hidden w-12 flex-col items-center justify-between select-none motion-reduce:!hidden md:flex lg:right-5"
     >
       {Array.from({ length: PAW_COUNT }, (_, idx) => (
         <PawStep

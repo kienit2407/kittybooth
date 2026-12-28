@@ -40,6 +40,7 @@ export interface FramePickerContentProps {
   onChangeGhostOpacity?: (opacity: number) => void;
   onToggleShootExtra: (enabled: boolean) => void;
   gridClassName?: string;
+  fillAvailableHeight?: boolean;
 }
 
 const LAYOUT_FILTER_CHIPS: readonly { id: FrameLayoutFilterPreset; label: string }[] = [
@@ -71,12 +72,13 @@ export function FramePickerContent({
   onSelectFrame,
   onToggleShootExtra,
   gridClassName = "grid-cols-3 gap-2.5",
+  fillAvailableHeight = false,
 }: FramePickerContentProps) {
   const [contributeOpen, setContributeOpen] = useState(false);
   const baseSlots = activeFrame?.slots.length || activeFrame?.slotCount || 4;
 
   return (
-    <div className="space-y-3">
+    <div className={fillAvailableHeight ? "flex min-h-full flex-col gap-3" : "space-y-3"}>
       {/* Top Quick Bar: Shoot Extra + Contribute Frame */}
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         <div className="flex items-center justify-between gap-2 rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-butter-soft)]/65 p-3">
@@ -201,6 +203,7 @@ export function FramePickerContent({
         onRetry={onRetry}
         onSelectFrame={onSelectFrame}
         gridClassName={gridClassName}
+        fillAvailableHeight={fillAvailableHeight}
       />
       <ContributeFrameDialog
         open={contributeOpen}

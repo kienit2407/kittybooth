@@ -1,0 +1,13 @@
+/* Retain the exact decoration pose offscreen; resume rather than restarting loops. */
+[data-kb-landing-motion] [data-kb-loop-paused],
+[data-kb-landing-motion][data-kb-page-hidden] [data-kb-loop] {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-kb-landing-motion] [data-kb-paw-trail] { display: none !important; }
+  [data-kb-landing-motion] [data-kb-scroll-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

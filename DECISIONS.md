@@ -62,3 +62,5 @@ Do not silently reverse or deviate from locked decisions below without explicit 
 | 2026-12-27 | Year-end memory video | Local-only silent portrait recap, select 1–30 independently of board, adaptive duration, preview/cancel, export browser MP4/WebM. | No minimum beyond one photo; no audio/network dependencies; original Gallery remains unchanged. |
 
 - 2026-12-28 (owner-approved DEV): tab indicator scoped Motion layout, shared modal Motion / Vaul sheet single owner, tactile native CSS press with touch marker; no design token changes or new dependencies. Retain reduced-motion behavior and original camera geometry; stage 4/5 deferred pending owner approval.
+
+- 2026-12-28 (DEV item 4/5): photo surface hover fine pointer only, geometry unchanged; one-time hero print and scoped offscreen CSS loop pausing, no new dependency/palette/design change. Await owner A/B visual approval before release.

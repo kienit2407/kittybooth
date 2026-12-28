@@ -144,18 +144,18 @@ export function LandingModesBento() {
               </div>
 
               <div className="relative z-10 mt-5 sm:mt-6">
-                <span className="inline-flex min-h-11 items-center gap-2.5 rounded-[var(--kb-radius-pill)] bg-[var(--kb-ink-deep)] pr-2.5 pl-4 text-xs font-extrabold text-[var(--kb-surface-card)] shadow-[var(--kb-shadow-stamp)] transition-transform group-hover:translate-x-0.5 sm:text-sm">
+                <span className="inline-flex min-h-11 items-center gap-2.5 rounded-[var(--kb-radius-pill)] bg-[var(--kb-ink-deep)] pr-2.5 pl-4 text-xs font-extrabold text-[var(--kb-surface-card)] shadow-[var(--kb-shadow-stamp)] kb-card-hover-nudge sm:text-sm">
                   <span>{card.ctaLabel}</span>
                   <span
                     style={{ backgroundColor: card.pillTintVar }}
-                    className="flex size-7 items-center justify-center rounded-full text-[var(--kb-ink-deep)] transition-transform group-hover:translate-x-0.5"
+                    className="flex size-7 items-center justify-center rounded-full text-[var(--kb-ink-deep)] kb-card-hover-nudge"
                   >
                     <ArrowRightPillIcon className="size-3.5" />
                   </span>
                 </span>
               </div>
 
-              <div className="pointer-events-none absolute -right-2 -bottom-3 z-10 transition-transform duration-300 group-hover:-translate-y-3 sm:-bottom-6">
+              <div className="pointer-events-none absolute -right-2 -bottom-3 z-10 kb-card-hover-mascot sm:-bottom-6">
                 <KittyMascot
                   expression={card.mascot}
                   size={156}

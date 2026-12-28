@@ -48,7 +48,7 @@ export function DesktopCapturePanels({ booth }: { booth: Booth }) {
         description="Lọc theo khổ ảnh hoặc danh mục, bấm vào khung để dùng ngay."
         headerTheme="sky"
         mascotExpression="peek"
-        className="w-[min(960px,calc(100vw-48px))] max-w-4xl"
+        className="h-[86dvh] w-[min(960px,calc(100vw-48px))] max-w-4xl [&>.kb-scroll-contain]:[scrollbar-gutter:stable]"
       >
         <FramePickerContent
           categories={catalog.categories}
@@ -83,6 +83,7 @@ export function DesktopCapturePanels({ booth }: { booth: Booth }) {
           }
           onToggleShootExtra={(enabled) => store.setShootExtra(enabled)}
           gridClassName="grid-cols-4 lg:grid-cols-5 gap-3"
+          fillAvailableHeight
         />
       </KittyDialog>
 

@@ -3,7 +3,7 @@
 import Link from "next/link";
 
 import type { CSSProperties } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
 import { StudioEntryLink } from "../StudioEntryLink";
 import { useRef } from "react";
@@ -19,6 +19,19 @@ const HERO_STRIP_SHOTS = [
   { src: "/hero-strip-3.webp", alt: "Tạo dáng áp má thân thiết" },
   { src: "/hero-strip-4.webp", alt: "Tạo dáng ôm cằm dễ thương" },
 ] as const;
+
+function HeroStripReveal({ compact = false, play }: { compact?: boolean; play: boolean }) {
+  return (
+    <motion.div
+      initial={false}
+      animate={play ? { y: [0, -24, -24, 0], opacity: [1, 0.82, 0.82, 1] } : { y: 0, opacity: 1 }}
+      transition={{ duration: 0.8, times: [0, 0.12, 0.3, 1], ease: [0.22, 1, 0.36, 1] }}
+      data-kb-hero-print
+    >
+      <HeroStrip1x4Card compact={compact} />
+    </motion.div>
+  );
+}
 
 function HeroStrip1x4Card({ compact = false }: { compact?: boolean }) {
   return (
@@ -87,7 +100,10 @@ function HeroStrip1x4Card({ compact = false }: { compact?: boolean }) {
 
 export function LandingHeroSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const stageSeen = useInView(stageRef, { once: true, amount: 0.2 });
   const prefersReduced = useReducedMotion();
+  const playPrint = stageSeen && !prefersReduced;
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
@@ -152,7 +168,7 @@ export function LandingHeroSection() {
         </div>
 
         {/* Hero Visual Stage: Polaroid prints + Giant Mochi Cat + Authentic Vertical 1x4 Korean Strip */}
-        <div className="relative mx-auto mt-6 flex max-w-4xl items-end justify-center gap-1 pt-2 sm:mt-5 sm:gap-6 sm:pt-2">
+        <div ref={stageRef} data-kb-hero-stage className="relative mx-auto mt-6 flex max-w-4xl items-end justify-center gap-1 pt-2 sm:mt-5 sm:gap-6 sm:pt-2">
           {/* Left floating Polaroid preview (compact on Mobile, full on Desktop) */}
           <motion.div
             style={{ y: leftCardY }}
@@ -182,6 +198,18 @@ export function LandingHeroSection() {
               size={172}
               className="drop-shadow-[0_18px_24px_rgba(47,38,35,0.14)] sm:h-[270px] sm:w-[270px]"
             />
+            <motion.span
+              aria-hidden="true"
+              data-kb-hero-lens
+              initial={false}
+              animate={playPrint ? { opacity: [0, 0.88, 0], scale: [0.55, 1.15, 1.35] } : { opacity: 0, scale: 0.55 }}
+              transition={{ duration: 0.32, times: [0, 0.3, 1], ease: "easeOut" }}
+              className="pointer-events-none absolute top-[69%] left-1/2 z-40 -translate-x-1/2 -translate-y-1/2"
+            >
+              <svg width="30" height="30" viewBox="0 0 32 32" className="size-5 sm:size-8" fill="var(--kb-surface-card)">
+                <path d="M16 0C17.5 11 21 14.5 32 16C21 17.5 17.5 21 16 32C14.5 21 11 17.5 0 16C11 14.5 14.5 11 16 0Z" />
+              </svg>
+            </motion.span>
           </div>
 
           {/* Right Vertical 1x4 Korean Photo Strip (compact on Mobile, crisp full strip on Desktop) */}
@@ -190,7 +218,7 @@ export function LandingHeroSection() {
               style={{ "--float-dur": "6.1s", "--float-delay": "-2.2s" } as CSSProperties}
               className="kb-float-gentle"
             >
-              <HeroStrip1x4Card compact />
+              <HeroStripReveal compact play={playPrint} />
             </div>
           </motion.div>
           <motion.div style={{ y: rightCardY }} className="hidden shrink-0 md:block">
@@ -198,7 +226,7 @@ export function LandingHeroSection() {
               style={{ "--float-dur": "6.1s", "--float-delay": "-2.2s" } as CSSProperties}
               className="kb-float-gentle"
             >
-              <HeroStrip1x4Card />
+              <HeroStripReveal play={playPrint} />
             </div>
           </motion.div>
         </div>
