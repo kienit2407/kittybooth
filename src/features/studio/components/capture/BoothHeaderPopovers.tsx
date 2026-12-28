@@ -1,5 +1,7 @@
 "use client";
 
+import "@/components/ui/overlay-motion.css";
+
 import { useRef, useState } from "react";
 import * as Popover from "@radix-ui/react-popover";
 import { BoothSettingsIcon } from "@/components/icons/BoothSettingsIcon";
@@ -21,7 +23,7 @@ import { FlowLayoutContent } from "./FlowLayoutContent";
 import { PosePickerContent } from "./PosePickerContent";
 
 const POPOVER_CARD_CLASS =
-  "kb-scroll-contain z-[var(--z-popover)] max-h-[min(78dvh,580px)] w-[368px] animate-[kb-modal-card-in_180ms_var(--kb-ease-snappy)] overflow-x-hidden overflow-y-auto rounded-[var(--kb-radius-bento)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-0 shadow-[0_22px_44px_-20px_rgba(47,38,35,0.36),0_5px_0_var(--kb-ink-line)] outline-none";
+  "kb-scroll-contain z-[var(--z-popover)] max-h-[min(78dvh,580px)] w-[368px] kb-popover-motion overflow-x-hidden overflow-y-auto rounded-[var(--kb-radius-bento)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-0 shadow-[0_22px_44px_-20px_rgba(47,38,35,0.36),0_5px_0_var(--kb-ink-line)] outline-none";
 
 function PopoverHeader({
   title,
@@ -139,7 +141,7 @@ export function PoseHeaderPopover({ booth: b }: { booth: Booth }) {
           align="center"
           sideOffset={12}
           collisionPadding={16}
-          className="kb-scroll-contain z-[var(--z-popover)] max-h-[min(78dvh,580px)] w-[440px] animate-[kb-modal-card-in_180ms_var(--kb-ease-snappy)] overflow-x-hidden overflow-y-auto rounded-[var(--kb-radius-bento)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-0 shadow-[0_22px_44px_-20px_rgba(47,38,35,0.36),0_5px_0_var(--kb-ink-line)] outline-none"
+          className="kb-scroll-contain z-[var(--z-popover)] max-h-[min(78dvh,580px)] w-[440px] kb-popover-motion overflow-x-hidden overflow-y-auto rounded-[var(--kb-radius-bento)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-0 shadow-[0_22px_44px_-20px_rgba(47,38,35,0.36),0_5px_0_var(--kb-ink-line)] outline-none"
         >
           <PopoverHeader
             title="Gợi ý tạo dáng."
@@ -190,7 +192,7 @@ export function FillLightHeaderPopover({ booth: b }: { booth: Booth }) {
           align="center"
           sideOffset={12}
           collisionPadding={16}
-          className="z-[var(--z-popover)] w-[328px] animate-[kb-modal-card-in_180ms_var(--kb-ease-snappy)] overflow-hidden rounded-[var(--kb-radius-bento)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-0 shadow-[0_22px_44px_-20px_rgba(47,38,35,0.36),0_5px_0_var(--kb-ink-line)] outline-none"
+          className="z-[var(--z-popover)] w-[328px] kb-popover-motion overflow-hidden rounded-[var(--kb-radius-bento)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-0 shadow-[0_22px_44px_-20px_rgba(47,38,35,0.36),0_5px_0_var(--kb-ink-line)] outline-none"
         >
           <PopoverHeader
             title="Đèn trợ sáng màn hình."
@@ -234,7 +236,7 @@ export function FillLightHeaderPopover({ booth: b }: { booth: Booth }) {
                           fillLightWarmth: Number(e.currentTarget.value),
                         })
                       }
-                      className="kb-range block h-4 rounded-full border border-[var(--kb-ink-line-strong)]/60"
+                      className="kb-range kb-temperature-range block h-4 rounded-full border border-[var(--kb-ink-line-strong)]/60"
                       style={{
                         background:
                           "linear-gradient(90deg, #ffbe6b 0%, #ffffff 50%, #b8dbff 100%)",
@@ -311,7 +313,7 @@ export function GhostHeaderPopover({ booth: b }: { booth: Booth }) {
           align="center"
           sideOffset={12}
           collisionPadding={16}
-          className="z-[var(--z-popover)] w-[320px] animate-[kb-modal-card-in_180ms_var(--kb-ease-snappy)] overflow-hidden rounded-[var(--kb-radius-bento)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-0 shadow-[0_22px_44px_-20px_rgba(47,38,35,0.36),0_5px_0_var(--kb-ink-line)] outline-none"
+          className="z-[var(--z-popover)] w-[320px] kb-popover-motion overflow-hidden rounded-[var(--kb-radius-bento)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-0 shadow-[0_22px_44px_-20px_rgba(47,38,35,0.36),0_5px_0_var(--kb-ink-line)] outline-none"
         >
           <PopoverHeader
             title="Lớp khung mờ (Idol)."

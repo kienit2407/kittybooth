@@ -406,6 +406,24 @@ input[type="range"].kb-range:active::-webkit-slider-thumb {
   transform: scale(1.14);
 }
 
+/* The temperature slider's native focus outline is painted across the knob.
+   Keep keyboard focus visible on the thumb instead of across the track. */
+input[type="range"].kb-temperature-range:focus-visible {
+  outline: none;
+  border-radius: var(--kb-radius-pill);
+}
+
+input[type="range"].kb-temperature-range:focus-visible::-webkit-slider-thumb {
+  outline: 2.5px solid var(--kb-focus-ring);
+  outline-offset: 2px;
+}
+
+input[type="range"].kb-temperature-range:focus-visible::-moz-range-thumb {
+  outline: 2.5px solid var(--kb-focus-ring);
+  outline-offset: 2px;
+}
+
+
 /* ==========================================================================
    KittyBooth Signature Interactive Surfaces & Mascot / Icon Micro-Motion
    ========================================================================== */

@@ -8,6 +8,7 @@ import { LayoutModeIcon } from "@/components/icons/LayoutModeIcon";
 import { ProceedEditorIcon } from "@/components/icons/ProceedEditorIcon";
 import { ShutterStopIcon } from "@/components/icons/ShutterStopIcon";
 import { cn } from "@/lib/utils";
+import { KITTY_PRESS_TRANSITION, KITTY_PRESS_POINTERS } from "@/components/ui/kitty-press";
 import {
   getLayoutPreset,
   type CaptureFlowMode,
@@ -101,8 +102,9 @@ export function CaptureThumbZone({
         <div className="mb-2.5 flex items-center justify-between gap-2">
           <button
             type="button"
+            {...KITTY_PRESS_POINTERS}
             onClick={onOpenModeSheet}
-            className="inline-flex min-h-9 max-w-[58%] cursor-pointer items-center gap-1.5 rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] px-2 text-[11px] font-black text-[var(--kb-ink-deep)] active:scale-95"
+            className={cn("inline-flex min-h-9 max-w-[58%] cursor-pointer items-center gap-1.5 rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] px-2 text-[11px] font-black text-[var(--kb-ink-deep)] motion-safe:[&:enabled:is([data-kb-pressed=true],:focus-visible:active)]:translate-y-[2px]", KITTY_PRESS_TRANSITION)}
           >
             {flowMode === "frame-first" ? (
               <FramePickerIcon className="size-5" />
@@ -118,13 +120,15 @@ export function CaptureThumbZone({
 
           <button
             type="button"
+            {...KITTY_PRESS_POINTERS}
             aria-pressed={autoSequence}
             disabled={sequenceRunning}
             onClick={onToggleAutoSequence}
             className={cn(
-              "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-[var(--kb-radius-pill)] border px-[9px] text-[11px] font-extrabold transition-all active:scale-95 disabled:opacity-50",
+              "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-[var(--kb-radius-pill)] border px-[9px] text-[11px] font-extrabold motion-safe:[&:enabled:is([data-kb-pressed=true],:focus-visible:active)]:translate-y-[2px] disabled:opacity-50",
+              KITTY_PRESS_TRANSITION,
               autoSequence
-                ? "border-[var(--kb-butter-deep)] bg-[var(--kb-butter)] text-[var(--kb-ink-deep)] shadow-[0_2px_0_var(--kb-butter-deep)]"
+                ? "border-[var(--kb-butter-deep)] bg-[var(--kb-butter)] text-[var(--kb-ink-deep)] shadow-[0_2px_0_var(--kb-butter-deep)] [&:enabled:is([data-kb-pressed=true],:focus-visible:active)]:shadow-none"
                 : "border-[var(--kb-ink-line)] bg-[var(--kb-paper)] text-[var(--kb-ink-soft)]",
             )}
           >
@@ -162,9 +166,10 @@ export function CaptureThumbZone({
             {showStop ? (
               <button
                 type="button"
+                {...KITTY_PRESS_POINTERS}
                 onClick={onCancelSequence}
                 aria-label="Dừng chụp"
-                className="relative flex h-[70px] w-[70px] cursor-pointer items-center justify-center rounded-full border-[3px] border-[var(--kb-danger)]/55 bg-[var(--kb-surface-card)] p-1.5 shadow-[0_4px_0_var(--kb-danger-soft)] transition-transform active:translate-y-[3px] active:scale-96"
+                className={cn("relative flex h-[70px] w-[70px] cursor-pointer items-center justify-center rounded-full border-[3px] border-[var(--kb-danger)]/55 bg-[var(--kb-surface-card)] p-1.5 shadow-[0_4px_0_var(--kb-danger-soft)] motion-safe:[&:enabled:is([data-kb-pressed=true],:focus-visible:active)]:translate-y-[3px] [&:enabled:is([data-kb-pressed=true],:focus-visible:active)]:shadow-[0_1px_0_var(--kb-danger-soft)]", KITTY_PRESS_TRANSITION)}
               >
                 <svg
                   aria-hidden="true"
@@ -203,6 +208,7 @@ export function CaptureThumbZone({
             ) : (
               <button
                 type="button"
+                {...KITTY_PRESS_POINTERS}
                 disabled={isCapturing || isPrePromptIdle}
                 aria-label={
                   cameraReady
@@ -213,7 +219,8 @@ export function CaptureThumbZone({
                 }
                 onClick={onShutterPress}
                 className={cn(
-                  "group relative flex h-[70px] w-[70px] cursor-pointer items-center justify-center rounded-full border-[3px] border-[var(--kb-strawberry)]/55 bg-[var(--kb-surface-card)] p-1.5 shadow-[0_4px_0_var(--kb-strawberry-soft),0_10px_20px_-10px_rgba(201,77,97,0.45)] transition-transform active:translate-y-[3px] active:scale-96",
+                  "group relative flex h-[70px] w-[70px] cursor-pointer items-center justify-center rounded-full border-[3px] border-[var(--kb-strawberry)]/55 bg-[var(--kb-surface-card)] p-1.5 shadow-[0_4px_0_var(--kb-strawberry-soft),0_10px_20px_-10px_rgba(201,77,97,0.45)] motion-safe:[&:enabled:is([data-kb-pressed=true],:focus-visible:active)]:translate-y-[3px] [&:enabled:is([data-kb-pressed=true],:focus-visible:active)]:shadow-[0_1px_0_var(--kb-strawberry-soft),0_4px_10px_-8px_rgba(201,77,97,0.45)]",
+                  KITTY_PRESS_TRANSITION,
                   (isCapturing || isPrePromptIdle) && "pointer-events-none opacity-35",
                 )}
               >
@@ -285,9 +292,10 @@ export function CaptureThumbZone({
             {recordedClip && (
               <button
                 type="button"
+                {...KITTY_PRESS_POINTERS}
                 onClick={onDownloadClip}
                 aria-label="Tải video hậu trường vừa quay"
-                className="flex h-12 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[var(--kb-radius-control)] border border-[var(--kb-mint-deep)] bg-[var(--kb-mint-soft)] text-[var(--kb-mint-deep)] shadow-[0_2px_0_var(--kb-mint-deep)] active:translate-y-[2px]"
+                className={cn("flex h-12 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[var(--kb-radius-control)] border border-[var(--kb-mint-deep)] bg-[var(--kb-mint-soft)] text-[var(--kb-mint-deep)] shadow-[0_2px_0_var(--kb-mint-deep)] motion-safe:[&:enabled:is([data-kb-pressed=true],:focus-visible:active)]:translate-y-[2px] [&:enabled:is([data-kb-pressed=true],:focus-visible:active)]:shadow-none", KITTY_PRESS_TRANSITION)}
               >
                 <DownloadClipIcon className="h-4 w-4" />
               </button>
@@ -295,12 +303,14 @@ export function CaptureThumbZone({
 
             <button
               type="button"
+              {...KITTY_PRESS_POINTERS}
               disabled={shots.length === 0 || sequenceRunning}
               onClick={onProceedEditor}
               className={cn(
-                "flex min-h-12 cursor-pointer items-center gap-1.5 rounded-[var(--kb-radius-tile)] px-3 text-xs font-black transition-all active:translate-y-[2px]",
+                "flex min-h-12 cursor-pointer items-center gap-1.5 rounded-[var(--kb-radius-tile)] px-3 text-xs font-black motion-safe:[&:enabled:is([data-kb-pressed=true],:focus-visible:active)]:translate-y-[3px]",
+                KITTY_PRESS_TRANSITION,
                 shots.length > 0 && !sequenceRunning
-                  ? "bg-[var(--kb-butter)] text-[var(--kb-ink-deep)] shadow-[var(--kb-shadow-btn-butter)]"
+                  ? "bg-[var(--kb-butter)] text-[var(--kb-ink-deep)] shadow-[var(--kb-shadow-btn-butter)] [&:enabled:is([data-kb-pressed=true],:focus-visible:active)]:shadow-[var(--kb-shadow-btn-butter-pressed)]"
                   : "cursor-not-allowed border border-[var(--kb-ink-line)] bg-[var(--kb-paper-grid)] text-[var(--kb-ink-muted)]",
               )}
             >

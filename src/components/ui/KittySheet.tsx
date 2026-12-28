@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Drawer } from "vaul";
 import * as Dialog from "@radix-ui/react-dialog";
 import { CloseModalIcon } from "@/components/icons/CloseModalIcon";
@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { sheetSnapHeights, useSheetViewport } from "./sheet-viewport";
 import { SheetGrip } from "./SheetGrip";
 import "./kitty-sheet.css";
+import "./overlay-motion.css";
 
 // Vaul 1.1.2 does not forward modal=false to its internal Radix Root.
 function PreviewDialogScope({ enabled, open, onOpenChange, children }: { enabled: boolean; open: boolean; onOpenChange: (open: boolean) => void; children: ReactNode }) {
@@ -94,7 +95,9 @@ export function KittySheet({
   const actualHeight = heights ? heights[showExpanded ? 1 : 0] + "px" : `${(showExpanded ? expandedSnap : collapsedSnap) * 100}dvh`;
   const bodyHeight = `calc(${actualHeight} - 2px)`;
 
-  useEffect(() => { if (!open) setExpanded(false); }, [open]);
+  // Keep the selected snap point through Vaul's exit. Reopening starts at the
+  // compact snap point before paint instead of visibly collapsing during exit.
+  useLayoutEffect(() => { if (open) setExpanded(false); }, [open]);
 
   // iOS Safari safety net: ensure stale body pointer-events lock never blocks reopening sheets
   useEffect(() => {
@@ -155,10 +158,10 @@ export function KittySheet({
       <Drawer.Portal>
         <Drawer.Overlay
           className={cn(
-            "fixed inset-0 z-[var(--z-overlay)]",
+            "kb-sheet-overlay fixed inset-0 z-[var(--z-overlay)]",
             transparentOverlay
               ? "bg-transparent"
-              : "animate-[kb-modal-overlay-in_180ms_ease-out] bg-[var(--kb-scrim)] backdrop-blur-[2px]",
+              : "bg-[var(--kb-scrim)] backdrop-blur-[2px]",
             overlayClassName,
           )}
         />
@@ -174,7 +177,6 @@ export function KittySheet({
           }}
           className={cn(
             "kb-sheet kb-scroll-contain fixed inset-x-0 bottom-0 z-[var(--z-modal)] mx-auto flex w-full max-w-[520px] flex-col rounded-t-[var(--kb-radius-bento)] border-t-2 border-x-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] shadow-[var(--kb-shadow-sheet)] outline-none",
-            !expandable && "animate-[kb-slide-over-in-y_280ms_var(--kb-ease-smooth)]",
             className,
           )}
         >

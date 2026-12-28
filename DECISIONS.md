@@ -60,3 +60,5 @@ Do not silently reverse or deviate from locked decisions below without explicit 
 | 2026-12-27 | Curated Stack album | Maximum 12 per board; default latest until explicitly selected. Private imports and selection saved atomically in existing Stack IDB settings; no Gallery deletion or copying captured blobs. | Supports replacing photos, undoing uncommitted import, empty boards and independent video selection; handles local storage failures. |
 
 | 2026-12-27 | Year-end memory video | Local-only silent portrait recap, select 1–30 independently of board, adaptive duration, preview/cancel, export browser MP4/WebM. | No minimum beyond one photo; no audio/network dependencies; original Gallery remains unchanged. |
+
+- 2026-12-28 (owner-approved DEV): tab indicator scoped Motion layout, shared modal Motion / Vaul sheet single owner, tactile native CSS press with touch marker; no design token changes or new dependencies. Retain reduced-motion behavior and original camera geometry; stage 4/5 deferred pending owner approval.

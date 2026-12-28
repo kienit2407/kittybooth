@@ -9,6 +9,7 @@ import {
   computeTargetShotCount,
   formatKittyBoothFilename,
   formatShootExtraSummary,
+  FILL_LIGHT_PRESETS,
   stripFrameCategoryPrefix,
   type StudioFrame,
 } from "../studio-types";
@@ -119,11 +120,19 @@ test("clampBeautyValue and normalizeBeautyUniforms clamp boundaries cleanly", ()
   assert.deepEqual(uniforms, { smooth: 0.5, brighten: 1, rosy: 0 });
 });
 
-test("computeFillLightColor interpolates White, Warm Cream, Peach and intensity", () => {
-  assert.equal(computeFillLightColor(0, 100), "rgb(255, 255, 255)");
-  assert.equal(computeFillLightColor(50, 100), "rgb(255, 245, 220)");
-  assert.equal(computeFillLightColor(100, 100), "rgb(255, 228, 236)");
-  assert.notEqual(computeFillLightColor(50, 50), computeFillLightColor(50, 100));
+test("computeFillLightColor interpolates warm, white, cool and intensity", () => {
+  assert.deepEqual(FILL_LIGHT_PRESETS.map(({ label, warmth }) => [label, warmth]), [
+    ["Ánh ấm", 0], ["Trắng sáng", 50], ["Ánh lạnh", 100],
+  ]);
+  assert.equal(computeFillLightColor(0, 100), "rgb(255, 217, 160)");
+  assert.equal(computeFillLightColor(25, 100), "rgb(255, 236, 208)");
+  assert.equal(computeFillLightColor(50, 100), "rgb(255, 255, 255)");
+  assert.equal(computeFillLightColor(75, 100), "rgb(235, 244, 255)");
+  assert.equal(computeFillLightColor(100, 100), "rgb(214, 232, 255)");
+  assert.equal(computeFillLightColor(50, 50), "rgb(107, 107, 107)");
+  assert.equal(computeFillLightColor(100, 50), "rgb(90, 97, 107)");
+  assert.equal(computeFillLightColor(-20, 0), "rgb(107, 91, 67)");
+  assert.equal(computeFillLightColor(120, 120), "rgb(214, 232, 255)");
 });
 
 test("mapCameraError classifies permission, missing device, busy device, and unsupported errors", () => {
