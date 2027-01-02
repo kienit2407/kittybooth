@@ -91,7 +91,7 @@ export function usePrintBake({
       return;
     }
 
-    if (assets.frameLoading) {
+    if (assets.frameLoading || assets.faceArBusy) {
       setRendering(true);
       setBakeError(null);
       return;
@@ -237,6 +237,7 @@ export function usePrintBake({
     open,
     activeFrameId,
     assets.frameLoading,
+    assets.faceArBusy,
     assets.frameCorsError,
     assets.frameImage,
     retryToken,

@@ -9,7 +9,11 @@ import {
   DEFAULT_SLOT_TRANSFORM,
   type SlotTransform,
 } from "../../core/editor-types";
-import type { StudioFrame, StudioShot } from "../../core/studio-types";
+import {
+  getShotPreviewUrl,
+  type StudioFrame,
+  type StudioShot,
+} from "../../core/studio-types";
 
 interface EditorSlotsSheetProps {
   open: boolean;
@@ -83,7 +87,7 @@ export function EditorSlotsSheet({
                   {shot ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
-                      src={shot.objectUrl}
+                      src={getShotPreviewUrl(shot)}
                       alt={`Ảnh đang gán cho ô ${idx + 1}`}
                       className="h-full w-full rounded-[calc(var(--kb-radius-control)-2px)] object-cover"
                     />
@@ -128,7 +132,7 @@ export function EditorSlotsSheet({
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={shot.objectUrl}
+                    src={getShotPreviewUrl(shot)}
                     alt={`Tấm ảnh ${idx + 1}`}
                     className="h-full w-full rounded-[calc(var(--kb-radius-control)-2px)] object-cover"
                   />

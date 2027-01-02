@@ -7,7 +7,7 @@ import { DeleteShotIcon } from "@/components/icons/DeleteShotIcon";
 import { RetakeShotIcon } from "@/components/icons/RetakeShotIcon";
 import { UploadSlotPhotoIcon } from "@/components/icons/UploadSlotPhotoIcon";
 import { cn } from "@/lib/utils";
-import type { StudioShot } from "../../core/studio-types";
+import { getShotPreviewUrl, type StudioShot } from "../../core/studio-types";
 
 interface MobileShotStripProps {
   shots: readonly StudioShot[];
@@ -73,7 +73,7 @@ export function MobileShotStrip({
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={shot.objectUrl}
+                        src={getShotPreviewUrl(shot)}
                         alt={`Ảnh ô ${index + 1}`}
                         className="h-full w-full rounded-[calc(var(--kb-radius-control)-2px)] object-cover"
                       />

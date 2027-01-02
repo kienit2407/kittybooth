@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
+import { getShotPreviewUrl } from "../../core/studio-types";
 import type { Booth } from "../../hooks/useCaptureBooth";
 
 export function FilmSlot({booth: b, index, style}: { booth: Booth; index: number; style?: CSSProperties }) {
@@ -12,7 +13,7 @@ export function FilmSlot({booth: b, index, style}: { booth: Booth; index: number
       className="booth-slot" style={style}>
       {shot ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={shot.objectUrl} alt="" className="size-full object-cover"/>
+        <img src={getShotPreviewUrl(shot)} alt="" className="size-full object-cover"/>
       ) : <span>{index + 1}</span>}
     </button>
   );

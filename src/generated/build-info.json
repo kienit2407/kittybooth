@@ -1,13 +1,40 @@
 {
-  "buildId": "0.2.0-5538850",
-  "version": "0.2.0",
-  "commitSha": "55388504d346bb3f4dc275e81753831625c78808",
-  "shortSha": "5538850",
-  "branch": "main",
-  "commitCount": 11,
-  "builtAt": "2026-12-23T08:37:17.959Z",
+  "buildId": "0.4.0-aab4553",
+  "version": "0.4.0",
+  "commitSha": "aab4553fdfe65162338e0062e04bc62186456ca8",
+  "shortSha": "aab4553",
+  "builtAt": "2026-12-27T20:24:20+07:00",
+  "deploymentSha": "aab4553fdfe65162338e0062e04bc62186456ca8",
+  "deploymentShortSha": "aab4553",
+  "branch": "release/kittybooth-20261227",
+  "commitCount": 36,
   "repoUrl": "https://github.com/kienit2407/kittybooth",
   "releases": [
+    {
+      "version": "0.4.0",
+      "date": "2027-01-03",
+      "title": "Hiệu ứng khuôn mặt & Phụ kiện 3D AR",
+      "highlights": [
+        "Thêm 10 Hiệu ứng biến hóa khuôn mặt WebGL hài hước & dễ thương (Miệng bự, Mặt tí hon, Mặt méo sóng, Mắt cá 0.5x, Mắt to Chibi, Má bánh bao, V-line, Mếu dễ thương...) kèm hình minh họa trực quan và thanh chỉnh cường độ.",
+        "Thêm bộ 23 Phụ kiện 3D & Lưới mặt AR xoay tự nhiên theo đầu có che tóc chân thực (5 nón kết thiết kế Hàn Quốc, 7 mẫu kính, 2 khăn len mùa đông che cằm, khăn Babushka, Bandana Paisley, tai mèo, tai thỏ, vương miện, kẹp tóc, băng cá nhân mũi, má hồng Douyin, râu mèo), phối song song tối đa 4 vùng.",
+        "Hoạt động mượt mà ở cả Chụp trực tiếp (chống rung 60fps, lưu ảnh gốc không phá ảnh) và Chỉnh sửa không phá ảnh gốc cho từng ô hoặc áp hàng loạt toàn bộ dải ảnh, xuất đủ ảnh HD, Story 9:16 và bản in 4×6.",
+        "Nâng cấp thanh công cụ chụp Mobile dạng thu gọn/mở rộng có nhãn chữ, tách nút Hiệu ứng & Phụ kiện trên PC và thêm chuyển tab trượt mượt bằng Motion.",
+        "Thêm 2 mục quản lý Hiệu ứng mặt & Phụ kiện 3D trong trang quản trị `/admin` hỗ trợ tải tệp `.glb`/`.png`, xem trước 3 góc quay và tùy chỉnh thông số trực tiếp."
+      ]
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-27",
+      "title": "Hộp kỷ niệm & Cộng đồng",
+      "highlights": [
+        "Thêm Hộp kỷ niệm tương tác kéo, ghim, chọn ảnh riêng và đổi nền; lưới ảnh masonry giữ đúng tỷ lệ.",
+        "Tạo video kỷ niệm dọc 9:16 từ 1–30 ảnh, chuyển trang scrapbook mượt và lưu video trên thiết bị.",
+        "Chia sẻ ảnh lên Cộng đồng theo tùy chọn ẩn danh, kiểm duyệt trước công khai, thả tim và báo cáo.",
+        "Chọn nguồn camera ngoài, hỗ trợ kết nối lại và thoát khi nguồn không phản hồi; giao diện PC/mobile gọn hơn.",
+        "In khổ 4×6 cho mọi khung; chọn một hoặc hai dải dọc và in qua trình duyệt.",
+        "Skeleton từng ảnh khi tải, giữ ổn định bố cục và cải thiện mở Studio."
+      ]
+    },
     {
       "version": "0.2.0",
       "date": "2026-12-23",
@@ -33,125 +60,202 @@
   ],
   "commits": [
     {
-      "sha": "55388504d346bb3f4dc275e81753831625c78808",
-      "shortSha": "5538850",
-      "date": "2026-12-23T15:27:59+07:00",
+      "sha": "aab4553fdfe65162338e0062e04bc62186456ca8",
+      "shortSha": "aab4553",
+      "date": "2026-12-27T20:24:20+07:00",
       "author": "Trung Kien",
-      "subject": "fix: sửa lại tí tẹo",
+      "subject": "release: KittyBooth v0.3.0",
+      "body": "",
+      "category": "other",
+      "scope": null,
+      "summary": "KittyBooth v0.3.0"
+    },
+    {
+      "sha": "24f498c24feff35f709198c7d35b6f1c7480bdf0",
+      "shortSha": "24f498c",
+      "date": "2026-12-27T20:21:02+07:00",
+      "author": "Trung Kien",
+      "subject": "feat(stack): make memory recap a cinematic scrapbook",
+      "body": "",
+      "category": "feat",
+      "scope": "stack",
+      "summary": "make memory recap a cinematic scrapbook"
+    },
+    {
+      "sha": "e7aff475ac5ead1f32698b4c2c9853346bf80491",
+      "shortSha": "e7aff47",
+      "date": "2026-12-27T20:08:00+07:00",
+      "author": "Trung Kien",
+      "subject": "docs: record community production configuration",
+      "body": "",
+      "category": "other",
+      "scope": null,
+      "summary": "record community production configuration"
+    },
+    {
+      "sha": "9e8338e2f84699a2b4a515cf132e589f36a97331",
+      "shortSha": "9e8338e",
+      "date": "2026-12-27T19:50:23+07:00",
+      "author": "Trung Kien",
+      "subject": "fix(studio): open compact camera picker from desktop settings",
       "body": "",
       "category": "fix",
-      "scope": null,
-      "summary": "sửa lại tí tẹo"
+      "scope": "studio",
+      "summary": "open compact camera picker from desktop settings"
     },
     {
-      "sha": "ee73dfd87b100406146d68bf2948dba6bac47b81",
-      "shortSha": "ee73dfd",
-      "date": "2026-12-23T15:08:39+07:00",
+      "sha": "70e3444a40fda49988c68fc85bb8d3ef2ddb1876",
+      "shortSha": "70e3444",
+      "date": "2026-12-27T19:40:41+07:00",
       "author": "Trung Kien",
-      "subject": "feat(v0.2.0): nâng cấp mây trôi, cuộn mượt Lenis, tự động cập nhật và sửa lỗi mobile",
+      "subject": "feat: prepare KittyBooth Studio and memories release",
       "body": "",
       "category": "feat",
-      "scope": "v0.2.0",
-      "summary": "nâng cấp mây trôi, cuộn mượt Lenis, tự động cập nhật và sửa lỗi mobile"
+      "scope": null,
+      "summary": "prepare KittyBooth Studio and memories release"
     },
     {
-      "sha": "c3ba8ef83f92e8c433ccda33fceec19c2fcba0ce",
-      "shortSha": "c3ba8ef",
-      "date": "2026-12-23T12:36:45+07:00",
+      "sha": "e9769d8e06df33a38c5a7cfee8ff1cbd4bbff04a",
+      "shortSha": "e9769d8",
+      "date": "2026-12-27T15:30:00+07:00",
       "author": "Trung Kien",
-      "subject": "refactor(fonts): bundle all 33 Vietnamese fonts locally via next/font/local",
+      "subject": "fix(studio): load essential capture shell with route",
+      "body": "",
+      "category": "fix",
+      "scope": "studio",
+      "summary": "load essential capture shell with route"
+    },
+    {
+      "sha": "c2c1faf52352ecf41682e3352ed5f631db77bd2b",
+      "shortSha": "c2c1faf",
+      "date": "2026-12-27T15:25:30+07:00",
+      "author": "Trung Kien",
+      "subject": "fix(studio): use direct static entry on Vercel",
+      "body": "",
+      "category": "fix",
+      "scope": "studio",
+      "summary": "use direct static entry on Vercel"
+    },
+    {
+      "sha": "d634e7614d6e0a645aed6211622e864720cffad0",
+      "shortSha": "d634e76",
+      "date": "2026-12-27T15:07:49+07:00",
+      "author": "Trung Kien",
+      "subject": "perf(studio): split client schema and preload editor on photo intent",
       "body": "",
       "category": "ui",
-      "scope": "fonts",
-      "summary": "bundle all 33 Vietnamese fonts locally via next/font/local"
-    },
-    {
-      "sha": "89db1d088f2029f95f353191c75d7e0a019449f0",
-      "shortSha": "89db1d0",
-      "date": "2026-12-23T12:26:10+07:00",
-      "author": "Trung Kien",
-      "subject": "feat(studio): add community contributions, custom frames, desktop decor, and pre-deploy QA fixes",
-      "body": "",
-      "category": "feat",
       "scope": "studio",
-      "summary": "add community contributions, custom frames, desktop decor, and pre-deploy QA fixes"
+      "summary": "split client schema and preload editor on photo intent"
     },
     {
-      "sha": "0939fbc3d85dbe46876220d4cc5de42661ddaf17",
-      "shortSha": "0939fbc",
-      "date": "2026-12-23T09:51:34+07:00",
+      "sha": "e93c350db68eb004ad43465bf194f8943f0389a9",
+      "shortSha": "e93c350",
+      "date": "2026-12-27T15:05:32+07:00",
       "author": "Trung Kien",
-      "subject": "feat(studio): complete rounds 1-6 polish, cat SFX, gallery sync, and poses DB/R2 + PiP",
+      "subject": "perf(studio): share catalog across capture and editor",
       "body": "",
-      "category": "feat",
+      "category": "ui",
       "scope": "studio",
-      "summary": "complete rounds 1-6 polish, cat SFX, gallery sync, and poses DB/R2 + PiP"
+      "summary": "share catalog across capture and editor"
     },
     {
-      "sha": "0dea8ecafc08b146c88f7b207bef84999cdfed2d",
-      "shortSha": "0dea8ec",
-      "date": "2026-12-23T06:57:34+07:00",
+      "sha": "458b141f5e5abd1ed87daca9f3907425b0a0caae",
+      "shortSha": "458b141",
+      "date": "2026-12-27T14:19:30+07:00",
       "author": "Trung Kien",
-      "subject": "feat(design): add drifting sky clouds, refined cat-face/paw cursors, and 20-page DESIGN_REFERENCE",
+      "subject": "perf(studio): prefetch static capture entry without editor font downloads",
       "body": "",
-      "category": "feat",
-      "scope": "design",
-      "summary": "add drifting sky clouds, refined cat-face/paw cursors, and 20-page DESIGN_REFERENCE"
-    },
-    {
-      "sha": "297ce281303d43ef285e39451056f93f7216cc89",
-      "shortSha": "297ce28",
-      "date": "2026-12-23T06:36:57+07:00",
-      "author": "Trung Kien",
-      "subject": "feat(ui): overhaul KittyBooth visual design, mochi mascot, cat-paw cursors, and exclusive duotone icons",
-      "body": "",
-      "category": "feat",
-      "scope": "ui",
-      "summary": "overhaul KittyBooth visual design, mochi mascot, cat-paw cursors, and exclusive duotone icons"
-    },
-    {
-      "sha": "adbffdfa5c462f4d1852cf756091259a72c884e3",
-      "shortSha": "adbffdf",
-      "date": "2026-12-22T19:04:50+07:00",
-      "author": "Trung Kien",
-      "subject": "feat(studio): redesign NyanEnglish-inspired Landing and build fullwidth 3-column Desktop Studio",
-      "body": "",
-      "category": "feat",
+      "category": "ui",
       "scope": "studio",
-      "summary": "redesign NyanEnglish-inspired Landing and build fullwidth 3-column Desktop Studio"
+      "summary": "prefetch static capture entry without editor font downloads"
     },
     {
-      "sha": "f9c60c11bdf97e164ee6c4843f1b564533e5d82a",
-      "shortSha": "f9c60c1",
-      "date": "2026-12-22T18:34:21+07:00",
+      "sha": "4a6fa1fb71e0580781722c926a29ba4033264daa",
+      "shortSha": "4a6fa1f",
+      "date": "2026-12-25T10:42:25+07:00",
       "author": "Trung Kien",
-      "subject": "feat(studio): complete Phase 6 Print Reveal, HD/Story export, 24h QR, IndexedDB gallery, and 3D Bento Landing",
+      "subject": "fix(catalog): preload next page 200px before last card",
       "body": "",
-      "category": "feat",
+      "category": "fix",
+      "scope": "catalog",
+      "summary": "preload next page 200px before last card"
+    },
+    {
+      "sha": "1255dbf0f240f56ff8d8eb5c964a9d5c568daafe",
+      "shortSha": "1255dbf",
+      "date": "2026-12-25T10:31:04+07:00",
+      "author": "Trung Kien",
+      "subject": "fix(catalog): preload before actual last card in mobile sheets",
+      "body": "",
+      "category": "fix",
+      "scope": "catalog",
+      "summary": "preload before actual last card in mobile sheets"
+    },
+    {
+      "sha": "89483eea5e2c8122653e95d16e73ca11f16958e5",
+      "shortSha": "89483ee",
+      "date": "2026-12-25T10:31:04+07:00",
+      "author": "Trung Kien",
+      "subject": "fix(studio): align mobile capture pill icon sizing",
+      "body": "",
+      "category": "fix",
       "scope": "studio",
-      "summary": "complete Phase 6 Print Reveal, HD/Story export, 24h QR, IndexedDB gallery, and 3D Bento Landing"
+      "summary": "align mobile capture pill icon sizing"
     },
     {
-      "sha": "f5d53939f36efc7fc2853567832a0efa51482bc6",
-      "shortSha": "f5d5393",
-      "date": "2026-12-22T17:48:58+07:00",
+      "sha": "4e8fd6d7488c0a5b86225e57296ed7f0d4fd550a",
+      "shortSha": "4e8fd6d",
+      "date": "2026-12-25T10:28:45+07:00",
       "author": "Trung Kien",
-      "subject": "feat(studio): implement Phase 5 Mobile Studio Editor and 3-pass canvas engine",
+      "subject": "fix(catalog): publish community frames only after slot verification",
       "body": "",
-      "category": "feat",
+      "category": "fix",
+      "scope": "catalog",
+      "summary": "publish community frames only after slot verification"
+    },
+    {
+      "sha": "bc2cb1688976f6c595463a0be2d6283847f6e242",
+      "shortSha": "bc2cb16",
+      "date": "2026-12-24T23:31:37+07:00",
+      "author": "Trung Kien",
+      "subject": "fix(catalog): preload next page within 100px of list end",
+      "body": "",
+      "category": "fix",
+      "scope": "catalog",
+      "summary": "preload next page within 100px of list end"
+    },
+    {
+      "sha": "0d09776371d10523c908b6f4889dd5ebdfbf07fc",
+      "shortSha": "0d09776",
+      "date": "2026-12-24T23:22:14+07:00",
+      "author": "Trung Kien",
+      "subject": "fix(studio): polish mobile editing and capture controls",
+      "body": "Giữ camera phủ kín với vùng ngoài khung tối màu, sửa thao tác sheet và sticker, badge ô ảnh, toast và switch; thêm xóa hết ảnh phiên chụp trên mobile và desktop.",
+      "category": "fix",
       "scope": "studio",
-      "summary": "implement Phase 5 Mobile Studio Editor and 3-pass canvas engine"
+      "summary": "polish mobile editing and capture controls"
     },
     {
-      "sha": "1631e8bb8d6b58c15c62331a2d7d11ca9fcf0fa1",
-      "shortSha": "1631e8b",
-      "date": "2026-12-22T17:10:47+07:00",
+      "sha": "9ded9dcdf70e7d977247549e016554411111abc8",
+      "shortSha": "9ded9dc",
+      "date": "2026-12-24T22:43:11+07:00",
       "author": "Trung Kien",
-      "subject": "feat: complete Phases 1-4 (foundation, catalog pipeline, admin slot editor, capture engine & mobile studio UI)",
+      "subject": "fix(qr): isolate private exports and enforce 24-hour download expiry",
       "body": "",
-      "category": "feat",
-      "scope": null,
-      "summary": "complete Phases 1-4 (foundation, catalog pipeline, admin slot editor, capture engine & mobile studio UI)"
+      "category": "fix",
+      "scope": "qr",
+      "summary": "isolate private exports and enforce 24-hour download expiry"
+    },
+    {
+      "sha": "c320d254f4dcdea0f68010b6b04bd1e608341bc5",
+      "shortSha": "c320d25",
+      "date": "2026-12-24T22:42:49+07:00",
+      "author": "Trung Kien",
+      "subject": "fix(mobile): isolate sheet scrolling and keyboard layout, tab text controls",
+      "body": "",
+      "category": "fix",
+      "scope": "mobile",
+      "summary": "isolate sheet scrolling and keyboard layout, tab text controls"
     }
   ]
 }

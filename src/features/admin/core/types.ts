@@ -8,6 +8,8 @@ export type AdminTabKey =
   | "categories"
   | "stickers"
   | "poses"
+  | "face-effects"
+  | "face-accessories"
   | "submissions"
   | "community";
 

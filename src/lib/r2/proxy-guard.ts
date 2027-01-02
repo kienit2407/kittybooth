@@ -1,4 +1,10 @@
-const ALLOWED_PATH_PREFIXES = ["/frames/", "/stickers/", "/poses/"] as const;
+const ALLOWED_PATH_PREFIXES = [
+  "/frames/",
+  "/stickers/",
+  "/poses/",
+  "/accessories/",
+  "/mediapipe/",
+] as const;
 
 export function validateProxyAssetUrl(
   rawUrl: string | null,
@@ -38,7 +44,7 @@ export function validateProxyAssetUrl(
     return {
       ok: false,
       status: 403,
-      error: "Chỉ hỗ trợ tải khung, nhãn dán và mẫu dáng.",
+      error: "Chỉ hỗ trợ tải khung, nhãn dán, mẫu dáng và phụ kiện.",
     };
   }
 

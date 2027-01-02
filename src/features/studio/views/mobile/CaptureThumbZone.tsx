@@ -10,6 +10,7 @@ import { ShutterStopIcon } from "@/components/icons/ShutterStopIcon";
 import { cn } from "@/lib/utils";
 import {
   getLayoutPreset,
+  getShotPreviewUrl,
   type CaptureFlowMode,
   type CaptureLayoutPresetId,
   type RecordedVideoClip,
@@ -149,7 +150,7 @@ export function CaptureThumbZone({
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
           <div className="flex min-w-0 items-center justify-start">
             <StackedPhotoDeckButton
-              previewUrl={latestShot?.objectUrl}
+              previewUrl={latestShot ? getShotPreviewUrl(latestShot) : undefined}
               count={shots.length}
               target={targetShotCount}
               disabled={sequenceRunning}

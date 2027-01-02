@@ -2,6 +2,7 @@
 
 import { CameraSourceIcon } from "@/components/icons/CameraSourceIcon";
 import { DownloadClipIcon } from "@/components/icons/DownloadClipIcon";
+import { FlipCameraIcon } from "@/components/icons/FlipCameraIcon";
 import { RecordVideoIcon } from "@/components/icons/RecordVideoIcon";
 import { KittyButton } from "@/components/ui/KittyButton";
 import { KittySwitch } from "@/components/ui/KittySwitch";
@@ -33,6 +34,20 @@ export function BoothSettingsContent({
           <span aria-hidden="true" className="mr-0.5 size-2 shrink-0 rotate-[-45deg] border-r-2 border-b-2 border-[var(--kb-ink-soft)]" />
         </button>
       ) : <CameraSourcePanel camera={camera} locked={booth.cameraSourceLocked} onClose={onClose} />}
+      {camera.canFlipCamera && booth.ready && (
+        <KittyButton
+          variant="neutral"
+          size="sm"
+          disabled={booth.locked || camera.isRecording}
+          leftIcon={<FlipCameraIcon className="size-4" />}
+          onClick={() => {
+            void camera.flipCamera();
+            onClose?.();
+          }}
+        >
+          Đổi cam trước / sau
+        </KittyButton>
+      )}
       <label>
         <span>Chụp liên tiếp tự động</span>
         <KittySwitch

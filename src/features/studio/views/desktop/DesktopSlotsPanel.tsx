@@ -9,7 +9,11 @@ import {
   DEFAULT_SLOT_TRANSFORM,
   type SlotTransform,
 } from "../../core/editor-types";
-import type { StudioFrame, StudioShot } from "../../core/studio-types";
+import {
+  getShotPreviewUrl,
+  type StudioFrame,
+  type StudioShot,
+} from "../../core/studio-types";
 
 interface DesktopSlotsPanelProps {
   activeFrame: StudioFrame | null;
@@ -79,7 +83,7 @@ export function DesktopSlotsPanel({
                 {shot ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={shot.objectUrl}
+                    src={getShotPreviewUrl(shot)}
                     alt={`Ảnh trong Ô ${idx + 1}`}
                     className="h-full w-full rounded-[calc(var(--kb-radius-control)-2px)] object-cover"
                   />
@@ -125,7 +129,7 @@ export function DesktopSlotsPanel({
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={shot.objectUrl}
+                  src={getShotPreviewUrl(shot)}
                   alt={`Ảnh chụp ${idx + 1}`}
                   className="h-full w-full rounded-[calc(var(--kb-radius-control)-2px)] object-cover"
                 />

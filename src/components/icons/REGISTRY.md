@@ -148,3 +148,18 @@ Driven by `currentColor`, `strokeWidth={2.2}`, `strokeLinecap="round"`, `strokeL
 - `CameraRefreshIcon`: refresh the camera device list in mobile settings.
 
 | `StackAlbumMenuIcon.tsx` | Menu quản lý Hộp kỷ niệm, ba chấm tai mèo |
+
+### Face Effects & 3D AR Accessories (2027-01)
+| File | Component | Dedicated Function |
+| --- | --- | --- |
+| `FaceEffectIcon.tsx` | `FaceEffectIcon` | Capture Face Effects ("Hiệu ứng") trigger (Tier-1 duotone cat) |
+| `FaceAccessoryIcon.tsx` | `FaceAccessoryIcon` | Capture 3D AR Accessories ("Phụ kiện") trigger (Tier-1 duotone cat) |
+| `EditorEffectTabIcon.tsx` | `EditorEffectTabIcon` | Studio Editor "Hiệu ứng" dock tab |
+| `EditorAccessoryTabIcon.tsx` | `EditorAccessoryTabIcon` | Studio Editor "Phụ kiện" dock tab |
+| `ZoneHeadTopIcon.tsx` | `ZoneHeadTopIcon` | Accessory zone tab "Đầu & Tóc" (`head_top`) |
+| `ZoneEyesIcon.tsx` | `ZoneEyesIcon` | Accessory zone tab "Mắt" (`eyes`) |
+| `ZoneNeckMouthIcon.tsx` | `ZoneNeckMouthIcon` | Accessory zone tab "Cổ & Miệng" (`neck_mouth`) |
+| `ZoneCheeksNoseIcon.tsx` | `ZoneCheeksNoseIcon` | Accessory zone tab "Da mặt" (`cheeks_nose`) |
+| `ApplyAllSlotsIcon.tsx` | `ApplyAllSlotsIcon` | Editor "Áp cho tất cả ô" bulk apply button |
+| `AdminFaceEffectsTabIcon.tsx` | `AdminFaceEffectsTabIcon` | Admin "Hiệu ứng" management tab (Tier-1 duotone cat) |
+| `AdminFaceAccessoriesTabIcon.tsx` | `AdminFaceAccessoriesTabIcon` | Admin "Phụ kiện" management tab (Tier-1 duotone cat) |

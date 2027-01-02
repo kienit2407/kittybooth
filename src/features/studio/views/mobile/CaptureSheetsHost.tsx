@@ -5,6 +5,8 @@ import type { BeautyEngineMode } from "../../core/webgl-beauty";
 import type { UseStudioCatalogResult } from "../../hooks/useStudioCatalog";
 import { useStudioStore } from "../../hooks/useStudioStore";
 import { BeautyControlSheet } from "./BeautyControlSheet";
+import { FaceAccessorySheet } from "./FaceAccessorySheet";
+import { FaceEffectSheet } from "./FaceEffectSheet";
 import { FlowLayoutSheet } from "./FlowLayoutSheet";
 import { FramePickerSheet } from "./FramePickerSheet";
 import { PosePickerSheet } from "./PosePickerSheet";
@@ -12,6 +14,10 @@ import { PosePickerSheet } from "./PosePickerSheet";
 interface CaptureSheetsHostProps {
   beautyOpen: boolean;
   onBeautyOpenChange: (open: boolean) => void;
+  effectOpen: boolean;
+  onEffectOpenChange: (open: boolean) => void;
+  accessoryOpen: boolean;
+  onAccessoryOpenChange: (open: boolean) => void;
   layoutOpen: boolean;
   onLayoutOpenChange: (open: boolean) => void;
   frameOpen: boolean;
@@ -27,6 +33,10 @@ interface CaptureSheetsHostProps {
 export function CaptureSheetsHost({
   beautyOpen,
   onBeautyOpenChange,
+  effectOpen,
+  onEffectOpenChange,
+  accessoryOpen,
+  onAccessoryOpenChange,
   layoutOpen,
   onLayoutOpenChange,
   frameOpen,
@@ -61,6 +71,23 @@ export function CaptureSheetsHost({
         onChangeFillIntensity={(fillLightIntensity) =>
           store.updateToolbar({ fillLightIntensity })
         }
+      />
+
+      <FaceEffectSheet
+        open={effectOpen}
+        onOpenChange={onEffectOpenChange}
+        activeSlug={store.faceAr.effectSlug}
+        intensity={store.faceAr.effectIntensity}
+        onSelectEffect={store.setFaceEffect}
+        onChangeIntensity={store.setFaceEffectIntensity}
+      />
+
+      <FaceAccessorySheet
+        open={accessoryOpen}
+        onOpenChange={onAccessoryOpenChange}
+        activeByZone={store.faceAr.accessories}
+        onToggleAccessory={store.toggleFaceAccessory}
+        onClearAll={store.clearFaceAccessories}
       />
 
       <FlowLayoutSheet

@@ -1,12 +1,24 @@
 import {
-  BEAUTY_FRAGMENT_SHADER,
   BEAUTY_VERTEX_SHADER,
   normalizeBeautyUniforms,
 } from "./beauty-shaders";
+import type { FaceWarpParams } from "./face-ar-types";
+import type { DetectedFaceData } from "./face-landmarker";
+import {
+  FACE_WARP_FRAGMENT_SHADER,
+  packFaceWarpUniforms,
+} from "./face-warp-shaders";
 import type { BeautySettings } from "./studio-types";
 
 export { normalizeBeautyUniforms };
 export type BeautyEngineMode = "webgl" | "canvas2d";
+
+export interface FaceWarpRenderInput {
+  readonly warpParams: FaceWarpParams | null;
+  readonly warpIntensity: number;
+  readonly faces: readonly DetectedFaceData[];
+  readonly timeSec?: number;
+}
 
 interface WebGLState {
   gl: WebGLRenderingContext;
@@ -15,10 +27,19 @@ interface WebGLState {
   posBuffer: WebGLBuffer;
   uvBuffer: WebGLBuffer;
   uTexelSize: WebGLUniformLocation | null;
+  uAspect: WebGLUniformLocation | null;
   uSmooth: WebGLUniformLocation | null;
   uBrighten: WebGLUniformLocation | null;
   uRosy: WebGLUniformLocation | null;
   uMirror: WebGLUniformLocation | null;
+  uWarpActive: WebGLUniformLocation | null;
+  uFaceCount: WebGLUniformLocation | null;
+  uWarpA: WebGLUniformLocation | null;
+  uWarpB: WebGLUniformLocation | null;
+  uWarpC: WebGLUniformLocation | null;
+  uFaceEyes: WebGLUniformLocation | null;
+  uFaceNoseM: WebGLUniformLocation | null;
+  uFaceBox: WebGLUniformLocation | null;
 }
 
 function compileShader(
@@ -47,7 +68,7 @@ function initWebGL(canvas: HTMLCanvasElement): WebGLState | null {
   if (!gl) return null;
 
   const vs = compileShader(gl, gl.VERTEX_SHADER, BEAUTY_VERTEX_SHADER);
-  const fs = compileShader(gl, gl.FRAGMENT_SHADER, BEAUTY_FRAGMENT_SHADER);
+  const fs = compileShader(gl, gl.FRAGMENT_SHADER, FACE_WARP_FRAGMENT_SHADER);
   if (!vs || !fs) return null;
 
   const program = gl.createProgram();
@@ -102,17 +123,39 @@ function initWebGL(canvas: HTMLCanvasElement): WebGLState | null {
     posBuffer,
     uvBuffer,
     uTexelSize: gl.getUniformLocation(program, "u_texelSize"),
+    uAspect: gl.getUniformLocation(program, "u_aspect"),
     uSmooth: gl.getUniformLocation(program, "u_smooth"),
     uBrighten: gl.getUniformLocation(program, "u_brighten"),
     uRosy: gl.getUniformLocation(program, "u_rosy"),
     uMirror: gl.getUniformLocation(program, "u_mirror"),
+    uWarpActive: gl.getUniformLocation(program, "u_warpActive"),
+    uFaceCount: gl.getUniformLocation(program, "u_faceCount"),
+    uWarpA: gl.getUniformLocation(program, "u_warpA"),
+    uWarpB: gl.getUniformLocation(program, "u_warpB"),
+    uWarpC: gl.getUniformLocation(program, "u_warpC"),
+    uFaceEyes: gl.getUniformLocation(program, "u_faceEyes[0]"),
+    uFaceNoseM: gl.getUniformLocation(program, "u_faceNoseM[0]"),
+    uFaceBox: gl.getUniformLocation(program, "u_faceBox[0]"),
   };
 }
 
+type RenderSource = HTMLVideoElement | HTMLImageElement | HTMLCanvasElement;
+
+function getSourceDims(source: RenderSource): { w: number; h: number } {
+  if (source instanceof HTMLVideoElement) {
+    return { w: source.videoWidth, h: source.videoHeight };
+  }
+  if (source instanceof HTMLImageElement) {
+    return { w: source.naturalWidth || source.width, h: source.naturalHeight || source.height };
+  }
+  return { w: source.width, h: source.height };
+}
+
 export class BeautyCanvasRenderer {
-  private readonly canvas: HTMLCanvasElement;
+  private readonly displayCanvas: HTMLCanvasElement;
+  private readonly glCanvas: HTMLCanvasElement;
+  private readonly displayCtx2d: CanvasRenderingContext2D | null;
   private webgl: WebGLState | null = null;
-  private ctx2d: CanvasRenderingContext2D | null = null;
   private engineMode: BeautyEngineMode = "canvas2d";
   private contextLost = false;
   private disposed = false;
@@ -125,19 +168,23 @@ export class BeautyCanvasRenderer {
   private readonly handleContextRestored = () => {
     if (this.disposed) return;
     this.contextLost = false;
-    this.webgl = initWebGL(this.canvas);
+    this.webgl = initWebGL(this.glCanvas);
   };
 
   constructor(canvas: HTMLCanvasElement) {
-    this.canvas = canvas;
-    const glState = initWebGL(canvas);
+    this.displayCanvas = canvas;
+    this.displayCtx2d = canvas.getContext("2d", { alpha: false });
+    this.glCanvas = document.createElement("canvas");
+    const glState = initWebGL(this.glCanvas);
     if (glState) {
       this.webgl = glState;
       this.engineMode = "webgl";
-      canvas.addEventListener("webglcontextlost", this.handleContextLost);
-      canvas.addEventListener("webglcontextrestored", this.handleContextRestored);
+      this.glCanvas.addEventListener("webglcontextlost", this.handleContextLost);
+      this.glCanvas.addEventListener(
+        "webglcontextrestored",
+        this.handleContextRestored,
+      );
     } else {
-      this.ctx2d = canvas.getContext("2d", { alpha: false });
       this.engineMode = "canvas2d";
     }
   }
@@ -146,47 +193,68 @@ export class BeautyCanvasRenderer {
     return this.engineMode;
   }
 
-  render(
-    source: HTMLVideoElement | HTMLCanvasElement,
+  get canvasElement(): HTMLCanvasElement {
+    return this.displayCanvas;
+  }
+
+  private renderWebGLPass(
+    source: RenderSource,
+    srcW: number,
+    srcH: number,
     settings: BeautySettings,
     mirror: boolean,
-  ): void {
-    if (this.disposed) return;
+    warp?: FaceWarpRenderInput | null,
+  ): boolean {
+    if (this.engineMode !== "webgl") return false;
+    if (this.contextLost || !this.webgl || this.webgl.gl.isContextLost()) {
+      return false;
+    }
 
-    const srcW =
-      source instanceof HTMLVideoElement ? source.videoWidth : source.width;
-    const srcH =
-      source instanceof HTMLVideoElement ? source.videoHeight : source.height;
-    if (srcW <= 0 || srcH <= 0) return;
-
-    if (this.canvas.width !== srcW || this.canvas.height !== srcH) {
-      this.canvas.width = srcW;
-      this.canvas.height = srcH;
+    if (this.glCanvas.width !== srcW || this.glCanvas.height !== srcH) {
+      this.glCanvas.width = srcW;
+      this.glCanvas.height = srcH;
     }
 
     const uniforms = normalizeBeautyUniforms(settings);
+    const packed = packFaceWarpUniforms(
+      warp?.warpParams ?? null,
+      warp?.warpIntensity ?? 0,
+      warp?.faces ?? [],
+      warp?.timeSec ?? 0,
+    );
 
-    if (this.engineMode === "webgl") {
-      if (this.contextLost || !this.webgl || this.webgl.gl.isContextLost()) {
-        return;
-      }
-      const { gl } = this.webgl;
-      gl.viewport(0, 0, srcW, srcH);
-      gl.useProgram(this.webgl.program);
-      gl.bindTexture(gl.TEXTURE_2D, this.webgl.texture);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
-      gl.uniform2f(this.webgl.uTexelSize, 1 / srcW, 1 / srcH);
-      gl.uniform1f(this.webgl.uSmooth, uniforms.smooth);
-      gl.uniform1f(this.webgl.uBrighten, uniforms.brighten);
-      gl.uniform1f(this.webgl.uRosy, uniforms.rosy);
-      gl.uniform1f(this.webgl.uMirror, mirror ? 1 : 0);
-      gl.drawArrays(gl.TRIANGLES, 0, 6);
-      return;
-    }
+    const { gl } = this.webgl;
+    gl.viewport(0, 0, srcW, srcH);
+    gl.useProgram(this.webgl.program);
+    gl.bindTexture(gl.TEXTURE_2D, this.webgl.texture);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+    gl.uniform2f(this.webgl.uTexelSize, 1 / srcW, 1 / srcH);
+    gl.uniform1f(this.webgl.uAspect, srcW / Math.max(1, srcH));
+    gl.uniform1f(this.webgl.uSmooth, uniforms.smooth);
+    gl.uniform1f(this.webgl.uBrighten, uniforms.brighten);
+    gl.uniform1f(this.webgl.uRosy, uniforms.rosy);
+    gl.uniform1f(this.webgl.uMirror, mirror ? 1 : 0);
+    gl.uniform1f(this.webgl.uWarpActive, packed.active ? 1 : 0);
+    gl.uniform1i(this.webgl.uFaceCount, packed.faceCount);
+    gl.uniform4fv(this.webgl.uWarpA, packed.warpA);
+    gl.uniform4fv(this.webgl.uWarpB, packed.warpB);
+    gl.uniform4fv(this.webgl.uWarpC, packed.warpC);
+    gl.uniform4fv(this.webgl.uFaceEyes, packed.eyes);
+    gl.uniform4fv(this.webgl.uFaceNoseM, packed.noseM);
+    gl.uniform4fv(this.webgl.uFaceBox, packed.box);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+    return true;
+  }
 
-    const ctx = this.ctx2d;
-    if (!ctx) return;
-
+  private render2dFallback(
+    ctx: CanvasRenderingContext2D,
+    source: RenderSource,
+    srcW: number,
+    srcH: number,
+    settings: BeautySettings,
+    mirror: boolean,
+  ): void {
+    const uniforms = normalizeBeautyUniforms(settings);
     ctx.save();
     const brightness = 1 + uniforms.brighten * 0.16;
     const contrast = 1 - uniforms.smooth * 0.06;
@@ -208,12 +276,92 @@ export class BeautyCanvasRenderer {
     }
   }
 
+  render(
+    source: RenderSource,
+    settings: BeautySettings,
+    mirror: boolean,
+    warp?: FaceWarpRenderInput | null,
+    arOverlayCanvas?: HTMLCanvasElement | null,
+  ): void {
+    if (this.disposed) return;
+    const { w: srcW, h: srcH } = getSourceDims(source);
+    if (srcW <= 0 || srcH <= 0) return;
+
+    if (this.displayCanvas.width !== srcW || this.displayCanvas.height !== srcH) {
+      this.displayCanvas.width = srcW;
+      this.displayCanvas.height = srcH;
+    }
+
+    const ctx = this.displayCtx2d;
+    if (!ctx) return;
+
+    const didGl = this.renderWebGLPass(source, srcW, srcH, settings, mirror, warp);
+    if (didGl) {
+      ctx.drawImage(this.glCanvas, 0, 0, srcW, srcH);
+    } else {
+      this.render2dFallback(ctx, source, srcW, srcH, settings, mirror);
+    }
+
+    if (arOverlayCanvas && arOverlayCanvas.width > 0 && arOverlayCanvas.height > 0) {
+      ctx.save();
+      if (mirror) {
+        ctx.translate(srcW, 0);
+        ctx.scale(-1, 1);
+      }
+      ctx.drawImage(arOverlayCanvas, 0, 0, srcW, srcH);
+      ctx.restore();
+    }
+  }
+
+  async captureRawBeautyBlob(
+    source: RenderSource,
+    settings: BeautySettings,
+    mirror: boolean,
+    type: "image/jpeg" | "image/png" = "image/jpeg",
+    quality = 0.94,
+  ): Promise<Blob> {
+    const { w: srcW, h: srcH } = getSourceDims(source);
+    if (srcW > 0 && srcH > 0) {
+      const didGl = this.renderWebGLPass(source, srcW, srcH, settings, mirror, null);
+      if (didGl) {
+        return new Promise((resolve, reject) => {
+          this.glCanvas.toBlob(
+            (blob) => {
+              if (blob) resolve(blob);
+              else reject(new Error("Không thể xuất ảnh từ khung ngắm camera."));
+            },
+            type,
+            quality,
+          );
+        });
+      }
+      const temp = document.createElement("canvas");
+      temp.width = srcW;
+      temp.height = srcH;
+      const tctx = temp.getContext("2d", { alpha: false });
+      if (tctx) {
+        this.render2dFallback(tctx, source, srcW, srcH, settings, mirror);
+        return new Promise((resolve, reject) => {
+          temp.toBlob(
+            (blob) => {
+              if (blob) resolve(blob);
+              else reject(new Error("Không thể xuất ảnh từ khung ngắm camera."));
+            },
+            type,
+            quality,
+          );
+        });
+      }
+    }
+    return this.captureBlob(type, quality);
+  }
+
   async captureBlob(
     type: "image/jpeg" | "image/png" = "image/jpeg",
     quality = 0.94,
   ): Promise<Blob> {
     return new Promise((resolve, reject) => {
-      this.canvas.toBlob(
+      this.displayCanvas.toBlob(
         (blob) => {
           if (blob) resolve(blob);
           else reject(new Error("Không thể xuất ảnh từ khung ngắm camera."));
@@ -227,8 +375,8 @@ export class BeautyCanvasRenderer {
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
-    this.canvas.removeEventListener("webglcontextlost", this.handleContextLost);
-    this.canvas.removeEventListener(
+    this.glCanvas.removeEventListener("webglcontextlost", this.handleContextLost);
+    this.glCanvas.removeEventListener(
       "webglcontextrestored",
       this.handleContextRestored,
     );
@@ -242,6 +390,5 @@ export class BeautyCanvasRenderer {
       }
       this.webgl = null;
     }
-    this.ctx2d = null;
   }
 }

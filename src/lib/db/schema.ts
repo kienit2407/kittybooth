@@ -149,3 +149,4 @@ export type FrameSubmissionRow = typeof frameSubmissions.$inferSelect;
 export type NewFrameSubmissionRow = typeof frameSubmissions.$inferInsert;
 
 export * from "./community-schema";
+export * from "./face-ar-schema";

@@ -2,7 +2,9 @@
 
 import * as Tabs from "@radix-ui/react-tabs";
 import { useEffect, useState } from "react";
+import { EditorAccessoryTabIcon } from "@/components/icons/EditorAccessoryTabIcon";
 import { EditorDateTabIcon } from "@/components/icons/EditorDateTabIcon";
+import { EditorEffectTabIcon } from "@/components/icons/EditorEffectTabIcon";
 import { EditorFilterTabIcon } from "@/components/icons/EditorFilterTabIcon";
 import { EditorFrameTabIcon } from "@/components/icons/EditorFrameTabIcon";
 import { EditorSlotsTabIcon } from "@/components/icons/EditorSlotsTabIcon";
@@ -34,6 +36,8 @@ const TABS: ReadonlyArray<{
   { id: "frame", label: "Khung", hint: "Đổi khung hoặc màu viền Basic", colorVar: "var(--kb-strawberry)", Icon: EditorFrameTabIcon },
   { id: "slots", label: "Ô ảnh", hint: "Thay ảnh, phóng to & xoay từng ô", colorVar: "var(--kb-peach-deep)", Icon: EditorSlotsTabIcon },
   { id: "filter", label: "Bộ lọc", hint: "14 màu film Hàn Quốc & độ phủ", colorVar: "var(--kb-mint)", Icon: EditorFilterTabIcon },
+  { id: "effect", label: "Hiệu ứng", hint: "Biến hóa gương mặt hài hước & dễ thương", colorVar: "var(--kb-strawberry)", Icon: EditorEffectTabIcon },
+  { id: "accessory", label: "Phụ kiện", hint: "Đeo nón, kính, khăn 3D & má hồng tự nhiên", colorVar: "var(--kb-lavender-deep)", Icon: EditorAccessoryTabIcon },
   { id: "text", label: "Chữ", hint: "32 phông chữ tiếng Việt xinh xắn", colorVar: "var(--kb-sky)", Icon: EditorTextTabIcon },
   { id: "sticker", label: "Nhãn", hint: "48 nhãn dán mèo kéo thả tự do", colorVar: "var(--kb-lavender)", Icon: EditorStickerTabIcon },
   { id: "date", label: "Ngày", hint: "Đóng dấu ngày chụp kỷ niệm", colorVar: "var(--kb-butter-deep)", Icon: EditorDateTabIcon },
@@ -164,8 +168,18 @@ export function DesktopEditorView() {
           value={activeTab}
           orientation="vertical"
           onValueChange={(tab) => {
-            if (tab !== "slots" && editor.selectedTarget?.kind === "slot") {
+            if (
+              tab !== "slots" &&
+              tab !== "effect" &&
+              tab !== "accessory" &&
+              editor.selectedTarget?.kind === "slot"
+            ) {
               editor.setSelectedTarget(null);
+            } else if (
+              (tab === "effect" || tab === "accessory") &&
+              editor.selectedTarget?.kind !== "slot"
+            ) {
+              editor.setSelectedTarget({ kind: "slot", slotIndex: 0 });
             }
             setActiveTab(tab as EditorToolTab);
           }}
@@ -173,7 +187,7 @@ export function DesktopEditorView() {
         >
           <Tabs.List
             aria-label="Công cụ chỉnh ảnh"
-            className="kb-scroll-contain flex w-[96px] shrink-0 flex-col gap-2.5 overflow-y-auto border-r border-[var(--kb-ink-line)] bg-[var(--kb-paper)] px-2.5 py-4"
+            className="kb-scroll-contain flex w-[96px] shrink-0 flex-col gap-2 overflow-y-auto border-r border-[var(--kb-ink-line)] bg-[var(--kb-paper)] px-2.5 py-3"
           >
             {TABS.map(({ id, label, colorVar, Icon }) => {
               const isActive = activeTab === id;
@@ -185,9 +199,9 @@ export function DesktopEditorView() {
                     ["--ni-main" as string]: isActive ? "var(--kb-ink-deep)" : colorVar,
                     ["--ni-cut" as string]: isActive ? "var(--kb-butter)" : "var(--kb-surface-card)",
                   }}
-                  className="kb-hover-icon-btn group flex min-h-[68px] shrink-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-[var(--kb-radius-tile)] border-[1.5px] border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] text-[13px] font-extrabold text-[var(--kb-ink-deep)] shadow-[0_3px_0_var(--kb-ink-line-strong)] transition-all hover:-translate-y-0.5 hover:bg-[var(--kb-paper-grid)] active:translate-y-[2px] data-[state=active]:border-[var(--kb-butter-deep)] data-[state=active]:bg-[var(--kb-butter)] data-[state=active]:text-[var(--kb-butter-fg)] data-[state=active]:shadow-[0_3px_0_var(--kb-butter-deep)]"
+                  className="kb-hover-icon-btn group flex min-h-[58px] shrink-0 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-[var(--kb-radius-tile)] border-[1.5px] border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] text-[12px] font-extrabold text-[var(--kb-ink-deep)] shadow-[0_3px_0_var(--kb-ink-line-strong)] transition-all hover:-translate-y-0.5 hover:bg-[var(--kb-paper-grid)] active:translate-y-[2px] data-[state=active]:border-[var(--kb-butter-deep)] data-[state=active]:bg-[var(--kb-butter)] data-[state=active]:text-[var(--kb-butter-fg)] data-[state=active]:shadow-[0_3px_0_var(--kb-butter-deep)]"
                 >
-                  <Icon className="size-7" />
+                  <Icon className="size-6" />
                   <span>{label}</span>
                 </Tabs.Trigger>
               );

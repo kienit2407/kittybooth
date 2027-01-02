@@ -20,6 +20,8 @@ import { adminTabLabel, AdminDashboardNav } from "./AdminDashboardNav";
 import { AdminErrorBoundary } from "./AdminErrorBoundary";
 import { AdminSummaryCards } from "./AdminSummaryCards";
 import { CategoriesPanel } from "./CategoriesPanel";
+import { FaceAccessoriesAdminPanel } from "./FaceAccessoriesAdminPanel";
+import { FaceEffectsAdminPanel } from "./FaceEffectsAdminPanel";
 import { FramesPanel } from "./FramesPanel";
 import { PosesPanel } from "./PosesPanel";
 import { StickersPanel } from "./StickersPanel";
@@ -34,6 +36,8 @@ function parseTab(raw: string | null): AdminTabKey {
     raw === "categories" ||
     raw === "stickers" ||
     raw === "poses" ||
+    raw === "face-effects" ||
+    raw === "face-accessories" ||
     raw === "submissions" || raw === "community"
   ) {
     return raw;
@@ -166,6 +170,18 @@ export function AdminDashboardShell({ admin }: AdminDashboardShellProps) {
             <Tabs.Content value="poses" className="focus:outline-none">
               <AdminErrorBoundary sectionName="Quản lý Pose">
                 <PosesPanel />
+              </AdminErrorBoundary>
+            </Tabs.Content>
+
+            <Tabs.Content value="face-effects" className="focus:outline-none">
+              <AdminErrorBoundary sectionName="Hiệu ứng mặt">
+                <FaceEffectsAdminPanel />
+              </AdminErrorBoundary>
+            </Tabs.Content>
+
+            <Tabs.Content value="face-accessories" className="focus:outline-none">
+              <AdminErrorBoundary sectionName="Phụ kiện 3D">
+                <FaceAccessoriesAdminPanel />
               </AdminErrorBoundary>
             </Tabs.Content>
 

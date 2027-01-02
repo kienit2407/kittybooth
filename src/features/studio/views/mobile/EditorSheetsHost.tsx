@@ -1,12 +1,19 @@
 "use client";
 
+import { kittyToast } from "@/components/ui/KittyToast";
 import type { EditorToolTab } from "../../core/editor-types";
-import type { StudioFrame } from "../../core/studio-types";
+import {
+  cloneFaceArConfig,
+  EMPTY_FACE_AR_CONFIG,
+  type FaceAccessoryZone,
+} from "../../core/face-ar-types";
+import { getShotPreviewUrl, type StudioFrame } from "../../core/studio-types";
 import type { EditorAssetsState } from "../../hooks/useEditorAssets";
 import { useEditorStore } from "../../hooks/useEditorStore";
 import type { UseStickerCatalogResult } from "../../hooks/useStickerCatalog";
 import type { UseStudioCatalogResult } from "../../hooks/useStudioCatalog";
 import { useStudioStore } from "../../hooks/useStudioStore";
+import { EditorSlotSelectorPills } from "../../components/capture/EditorSlotSelectorPills";
 import { EditorDateStampSheet } from "./EditorDateStampSheet";
 import { deleteEditorLayerWithUndo } from "./editor-stage-undo";
 import { EditorExportReadySheet } from "./EditorExportReadySheet";
@@ -15,6 +22,8 @@ import { EditorFrameSheet } from "./EditorFrameSheet";
 import { EditorSlotsSheet } from "./EditorSlotsSheet";
 import { EditorStickerSheet } from "./EditorStickerSheet";
 import { EditorTextSheet } from "./EditorTextSheet";
+import { FaceAccessorySheet } from "./FaceAccessorySheet";
+import { FaceEffectSheet } from "./FaceEffectSheet";
 
 interface EditorSheetsHostProps {
   activeTab: EditorToolTab | null;
@@ -44,7 +53,69 @@ export function EditorSheetsHost({
     editor.selectedTarget?.kind === "slot" ? editor.selectedTarget.slotIndex : 0;
   const selectedTextId =
     editor.selectedTarget?.kind === "text" ? editor.selectedTarget.id : null;
-  const samplePhotoUrl = studio.shots[0]?.objectUrl ?? null;
+  const samplePhotoUrl = studio.shots[0] ? getShotPreviewUrl(studio.shots[0]) : null;
+
+  const activeSlotShotId = editor.slotAssignments[selectedSlotIndex];
+  const activeSlotShot =
+    (activeSlotShotId
+      ? studio.shots.find((s) => s.id === activeSlotShotId)
+      : undefined) ?? studio.shots[0];
+  const activeShotFaceAr = activeSlotShot?.faceAr ?? EMPTY_FACE_AR_CONFIG;
+  const slotCount = studio.activeFrame?.slots.length ?? 0;
+
+  const updateActiveShotEffect = (slug: string | null, defaultIntensity?: number) => {
+    if (!activeSlotShot) return;
+    const base = cloneFaceArConfig(activeSlotShot.faceAr);
+    studio.updateShotFaceAr(activeSlotShot.id, {
+      ...base,
+      effectSlug: slug,
+      effectIntensity:
+        slug === null ? base.effectIntensity : (defaultIntensity ?? 75),
+    });
+  };
+
+  const updateActiveShotIntensity = (value: number) => {
+    if (!activeSlotShot) return;
+    const base = cloneFaceArConfig(activeSlotShot.faceAr);
+    studio.updateShotFaceAr(activeSlotShot.id, {
+      ...base,
+      effectIntensity: value,
+    });
+  };
+
+  const toggleActiveShotAccessory = (
+    zone: FaceAccessoryZone,
+    slug: string | null,
+  ) => {
+    if (!activeSlotShot) return;
+    const base = cloneFaceArConfig(activeSlotShot.faceAr);
+    const current = base.accessories[zone] ?? null;
+    studio.updateShotFaceAr(activeSlotShot.id, {
+      ...base,
+      accessories: {
+        ...base.accessories,
+        [zone]: current === slug ? null : slug,
+      },
+    });
+  };
+
+  const clearActiveShotAccessories = () => {
+    if (!activeSlotShot) return;
+    const base = cloneFaceArConfig(activeSlotShot.faceAr);
+    studio.updateShotFaceAr(activeSlotShot.id, {
+      ...base,
+      accessories: {},
+    });
+  };
+
+  const handleApplyFaceArToAll = () => {
+    if (!activeSlotShot) return;
+    studio.applyFaceArToAllShots(activeSlotShot.faceAr ?? null);
+    kittyToast.success({
+      id: "editor-face-ar-all",
+      title: "Đã áp dụng cho tất cả các ô ảnh",
+    });
+  };
 
   const handleSelectFrame = (frame: StudioFrame) => {
     studio.setActiveFrame(frame, false);
@@ -94,6 +165,53 @@ export function EditorSheetsHost({
         samplePhotoUrl={samplePhotoUrl}
         onSelectFilter={editor.setFilter}
         onChangeIntensity={editor.setFilterIntensity}
+      />
+
+      <FaceEffectSheet
+        open={activeTab === "effect"}
+        onOpenChange={(open) => {
+          if (!open) onCloseTab();
+        }}
+        activeSlug={activeShotFaceAr.effectSlug}
+        intensity={activeShotFaceAr.effectIntensity}
+        onSelectEffect={updateActiveShotEffect}
+        onChangeIntensity={updateActiveShotIntensity}
+        onApplyAllSlots={slotCount > 1 ? handleApplyFaceArToAll : undefined}
+        slotLabel={`Ô ${selectedSlotIndex + 1}`}
+        headerSlot={
+          <EditorSlotSelectorPills
+            slotCount={slotCount}
+            selectedSlotIndex={selectedSlotIndex}
+            slotAssignments={editor.slotAssignments}
+            shots={studio.shots}
+            onSelectSlot={(idx) =>
+              editor.setSelectedTarget({ kind: "slot", slotIndex: idx })
+            }
+          />
+        }
+      />
+
+      <FaceAccessorySheet
+        open={activeTab === "accessory"}
+        onOpenChange={(open) => {
+          if (!open) onCloseTab();
+        }}
+        activeByZone={activeShotFaceAr.accessories}
+        onToggleAccessory={toggleActiveShotAccessory}
+        onClearAll={clearActiveShotAccessories}
+        onApplyAllSlots={slotCount > 1 ? handleApplyFaceArToAll : undefined}
+        slotLabel={`Ô ${selectedSlotIndex + 1}`}
+        headerSlot={
+          <EditorSlotSelectorPills
+            slotCount={slotCount}
+            selectedSlotIndex={selectedSlotIndex}
+            slotAssignments={editor.slotAssignments}
+            shots={studio.shots}
+            onSelectSlot={(idx) =>
+              editor.setSelectedTarget({ kind: "slot", slotIndex: idx })
+            }
+          />
+        }
       />
 
       <EditorTextSheet

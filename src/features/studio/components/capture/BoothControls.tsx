@@ -3,12 +3,14 @@
 import { BeautySparkleIcon } from "@/components/icons/BeautySparkleIcon";
 import { CameraShutterIcon } from "@/components/icons/CameraShutterIcon";
 import { DeleteShotIcon } from "@/components/icons/DeleteShotIcon";
-import { FlipCameraIcon } from "@/components/icons/FlipCameraIcon";
+import { FaceAccessoryIcon } from "@/components/icons/FaceAccessoryIcon";
+import { FaceEffectIcon } from "@/components/icons/FaceEffectIcon";
 import { FramePickerIcon } from "@/components/icons/FramePickerIcon";
 import { ProceedEditorIcon } from "@/components/icons/ProceedEditorIcon";
 import { ShutterStopIcon } from "@/components/icons/ShutterStopIcon";
 import { TimerCountdownIcon } from "@/components/icons/TimerCountdownIcon";
 import { UploadSlotPhotoIcon } from "@/components/icons/UploadSlotPhotoIcon";
+import { countActiveAccessories } from "../../core/face-ar-types";
 import type { Booth } from "../../hooks/useCaptureBooth";
 import {
   FillLightHeaderPopover,
@@ -39,6 +41,11 @@ export function CaptureFormats({ booth: b }: Props) {
 
 export function LensTools({ booth: b }: Props) {
   const { timerSeconds } = b.store.toolbar;
+  const effectActive = Boolean(
+    b.store.faceAr.effectSlug && b.store.faceAr.effectIntensity > 0,
+  );
+  const accCount = countActiveAccessories(b.store.faceAr.accessories);
+
   return (
     <>
       <button
@@ -61,22 +68,31 @@ export function LensTools({ booth: b }: Props) {
         <span>Làm đẹp</span>
       </button>
 
+      <button
+        type="button"
+        disabled={b.locked}
+        aria-pressed={b.panel === "effect" || effectActive}
+        onClick={() => b.open(b.panel === "effect" ? null : "effect")}
+      >
+        <FaceEffectIcon className="size-[22px] shrink-0" />
+        <span>Hiệu ứng</span>
+      </button>
+
+      <button
+        type="button"
+        disabled={b.locked}
+        aria-pressed={b.panel === "accessory" || accCount > 0}
+        onClick={() => b.open(b.panel === "accessory" ? null : "accessory")}
+      >
+        <FaceAccessoryIcon className="size-[22px] shrink-0" />
+        <span>{accCount > 0 ? `Phụ kiện (${accCount})` : "Phụ kiện"}</span>
+      </button>
+
       <FillLightHeaderPopover booth={b} />
 
       <PoseHeaderPopover booth={b} />
 
       {b.frameFirst && b.frame && <GhostHeaderPopover booth={b} />}
-
-      {b.camera.canFlipCamera && b.ready && (
-        <button
-          type="button"
-          disabled={b.locked || b.camera.isRecording}
-          onClick={() => void b.camera.flipCamera()}
-        >
-          <FlipCameraIcon className="size-[22px] shrink-0" />
-          <span>Đổi cam</span>
-        </button>
-      )}
 
       <SettingsHeaderPopover booth={b} />
     </>

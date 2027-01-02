@@ -8,6 +8,7 @@ import {
   computeFillLightColor,
   type StudioShot,
 } from "../../core/studio-types";
+import { countActiveAccessories } from "../../core/face-ar-types";
 import { useBoothSequence } from "../../hooks/useBoothSequence";
 import { useCameraCapture } from "../../hooks/useCameraCapture";
 import { useLeveler } from "../../hooks/useLeveler";
@@ -25,6 +26,8 @@ function MobileCaptureContent() {
   const [toolbarExpanded, setToolbarExpanded] = useState(false);
   const [sourceOpen, setSourceOpen] = useState(false);
   const [beautySheetOpen, setBeautySheetOpen] = useState(false);
+  const [effectSheetOpen, setEffectSheetOpen] = useState(false);
+  const [accessorySheetOpen, setAccessorySheetOpen] = useState(false);
   const [layoutSheetOpen, setLayoutSheetOpen] = useState(false);
   const [frameSheetOpen, setFrameSheetOpen] = useState(false);
   const [poseSheetOpen, setPoseSheetOpen] = useState(false);
@@ -53,6 +56,10 @@ function MobileCaptureContent() {
   const activeSlotIndex = store.getNextSlotIndex();
   const hasBeautyActive =
     store.beauty.smooth > 0 || store.beauty.brighten > 0 || store.beauty.rosy > 0;
+  const hasEffectActive = Boolean(
+    store.faceAr.effectSlug && store.faceAr.effectIntensity > 0,
+  );
+  const activeAccessoryCount = countActiveAccessories(store.faceAr.accessories);
 
   const fillLightActive = store.toolbar.fillLightEnabled;
   const fillColor = fillLightActive
@@ -175,6 +182,8 @@ function MobileCaptureContent() {
               flowMode={store.flowMode}
               toolbar={store.toolbar}
               hasBeautyActive={hasBeautyActive}
+              hasEffectActive={hasEffectActive}
+              activeAccessoryCount={activeAccessoryCount}
               canFlipCamera={camera.canFlipCamera && !sequence.running && !camera.isCapturing && !camera.isRecording}
               cameraReady={camera.status.kind === "ready"}
               canRecordVideo={camera.canRecordVideo}
@@ -202,6 +211,8 @@ function MobileCaptureContent() {
               }
               onCycleTimer={() => store.cycleTimer()}
               onOpenBeauty={() => setBeautySheetOpen(true)}
+              onOpenEffects={() => setEffectSheetOpen(true)}
+              onOpenAccessories={() => setAccessorySheetOpen(true)}
               onOpenPosePicker={() => setPoseSheetOpen(true)}
               onToggleGhost={() =>
                 store.updateToolbar({
@@ -286,6 +297,10 @@ function MobileCaptureContent() {
       <CaptureSheetsHost
         beautyOpen={beautySheetOpen}
         onBeautyOpenChange={setBeautySheetOpen}
+        effectOpen={effectSheetOpen}
+        onEffectOpenChange={setEffectSheetOpen}
+        accessoryOpen={accessorySheetOpen}
+        onAccessoryOpenChange={setAccessorySheetOpen}
         layoutOpen={layoutSheetOpen}
         onLayoutOpenChange={setLayoutSheetOpen}
         frameOpen={frameSheetOpen}

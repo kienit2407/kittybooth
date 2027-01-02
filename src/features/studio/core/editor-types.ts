@@ -6,6 +6,8 @@ export type EditorToolTab =
   | "frame"
   | "slots"
   | "filter"
+  | "effect"
+  | "accessory"
   | "text"
   | "sticker"
   | "date";

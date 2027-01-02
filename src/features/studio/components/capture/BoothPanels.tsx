@@ -7,7 +7,7 @@ import { BoothSettingsContent } from "./BoothSettingsContent";
 
 export function BoothPanels({ booth }: { booth: Booth }) {
   const { panel, open, files, catalog, camera, store } = booth;
-  const toggle = (name: "frame" | "tools" | "layout" | "beauty" | "pose") => (value: boolean) =>
+  const toggle = (name: "frame" | "tools" | "layout" | "beauty" | "effect" | "accessory" | "pose") => (value: boolean) =>
     open(value ? name : null);
 
   return (
@@ -29,6 +29,10 @@ export function BoothPanels({ booth }: { booth: Booth }) {
       <CaptureSheetsHost
         beautyOpen={panel === "beauty"}
         onBeautyOpenChange={toggle("beauty")}
+        effectOpen={panel === "effect"}
+        onEffectOpenChange={toggle("effect")}
+        accessoryOpen={panel === "accessory"}
+        onAccessoryOpenChange={toggle("accessory")}
         layoutOpen={panel === "layout"}
         onLayoutOpenChange={toggle("layout")}
         frameOpen={panel === "frame"}

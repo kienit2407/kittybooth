@@ -7,6 +7,7 @@ import type {
   StudioStep,
   TextLayer,
 } from "./editor-types";
+import type { ShotFaceArConfig } from "./face-ar-types";
 import type {
   CaptureFlowMode,
   CaptureLayoutPresetId,
@@ -26,10 +27,12 @@ export interface PersistedDraftShot {
   readonly slotIndex: number;
   readonly source: ShotSource;
   readonly blob: Blob;
+  readonly previewBlob?: Blob;
   readonly width: number;
   readonly height: number;
   readonly mirrored: boolean;
   readonly createdAt: number;
+  readonly faceAr?: ShotFaceArConfig;
 }
 
 export interface PersistedDraftEditorState {
@@ -65,10 +68,12 @@ export function serializeDraftShots(
     slotIndex: shot.slotIndex,
     source: shot.source,
     blob: shot.blob,
+    ...(shot.previewBlob ? { previewBlob: shot.previewBlob } : {}),
     width: shot.width,
     height: shot.height,
     mirrored: shot.mirrored,
     createdAt: shot.createdAt,
+    ...(shot.faceAr ? { faceAr: shot.faceAr } : {}),
   }));
 }
 
@@ -83,10 +88,17 @@ export function hydrateDraftShots(
       source: shot.source,
       blob: shot.blob,
       objectUrl: URL.createObjectURL(shot.blob),
+      ...(shot.previewBlob instanceof Blob && shot.previewBlob.size > 0
+        ? {
+            previewBlob: shot.previewBlob,
+            previewObjectUrl: URL.createObjectURL(shot.previewBlob),
+          }
+        : {}),
       width: shot.width,
       height: shot.height,
       mirrored: shot.mirrored,
       createdAt: shot.createdAt,
+      ...(shot.faceAr ? { faceAr: shot.faceAr } : {}),
     }))
     .sort((a, b) => a.slotIndex - b.slotIndex);
 }

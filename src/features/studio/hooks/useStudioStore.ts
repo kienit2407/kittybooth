@@ -3,6 +3,13 @@
 import { create } from "zustand";
 import type { StudioStep } from "../core/editor-types";
 import {
+  cloneFaceArConfig,
+  EMPTY_FACE_AR_CONFIG,
+  hasActiveFaceAr,
+  type FaceAccessoryZone,
+  type ShotFaceArConfig,
+} from "../core/face-ar-types";
+import {
   resolveStudioDeepLink,
   type StudioDeepLinkParams,
 } from "../core/studio-deeplink";
@@ -41,6 +48,7 @@ export interface StudioState {
   shots: StudioShot[];
   retakeSlotIndex: number | null;
   beauty: BeautySettings;
+  faceAr: ShotFaceArConfig;
   toolbar: CaptureToolbarSettings;
   selectedPoseId: string | null;
   recordedClip: RecordedVideoClip | null;
@@ -65,6 +73,15 @@ export interface StudioState {
   setBeautyField: (field: keyof BeautySettings, value: number) => void;
   setBeautyPreset: (preset: BeautySettings) => void;
   resetBeauty: () => void;
+
+  setFaceEffect: (slug: string | null, defaultIntensity?: number) => void;
+  setFaceEffectIntensity: (intensity: number) => void;
+  toggleFaceAccessory: (zone: FaceAccessoryZone, slug: string | null) => void;
+  clearFaceAccessories: () => void;
+  clearAllFaceAr: () => void;
+  updateShotFaceAr: (shotId: string, config: ShotFaceArConfig | null) => void;
+  applyFaceArToAllShots: (config: ShotFaceArConfig | null) => void;
+  setShotPreview: (shotId: string, previewBlob: Blob | null) => void;
 
   updateToolbar: (patch: Partial<CaptureToolbarSettings>) => void;
   setSelectedPoseId: (poseId: string | null) => void;
@@ -91,6 +108,7 @@ export const useStudioStore = create<StudioState>((set, get) => ({
   shots: [],
   retakeSlotIndex: null,
   beauty: { ...DEFAULT_BEAUTY_SETTINGS },
+  faceAr: { ...EMPTY_FACE_AR_CONFIG, accessories: {} },
   toolbar: { ...DEFAULT_TOOLBAR_SETTINGS },
   selectedPoseId: null,
   recordedClip: null,
@@ -169,8 +187,16 @@ export const useStudioStore = create<StudioState>((set, get) => ({
   commitShot(shot) {
     set((state) => {
       const existing = state.shots.find((s) => s.slotIndex === shot.slotIndex);
-      if (existing && existing.objectUrl !== shot.objectUrl) {
-        safeRevokeUrl(existing.objectUrl);
+      if (existing) {
+        if (existing.objectUrl !== shot.objectUrl) {
+          safeRevokeUrl(existing.objectUrl);
+        }
+        if (
+          existing.previewObjectUrl &&
+          existing.previewObjectUrl !== shot.previewObjectUrl
+        ) {
+          safeRevokeUrl(existing.previewObjectUrl);
+        }
       }
 
       const nextShots = existing
@@ -205,6 +231,7 @@ export const useStudioStore = create<StudioState>((set, get) => ({
 
     if (!options?.deferRevoke) {
       safeRevokeUrl(current.objectUrl);
+      safeRevokeUrl(current.previewObjectUrl);
     }
 
     set((state) => ({
@@ -230,12 +257,14 @@ export const useStudioStore = create<StudioState>((set, get) => ({
     const stillPresent = get().shots.some((s) => s.id === shot.id);
     if (!stillPresent) {
       safeRevokeUrl(shot.objectUrl);
+      safeRevokeUrl(shot.previewObjectUrl);
     }
   },
 
   clearShots() {
     for (const shot of get().shots) {
       safeRevokeUrl(shot.objectUrl);
+      safeRevokeUrl(shot.previewObjectUrl);
     }
     const prevClip = get().recordedClip;
     if (prevClip) safeRevokeUrl(prevClip.objectUrl);
@@ -267,6 +296,124 @@ export const useStudioStore = create<StudioState>((set, get) => ({
 
   resetBeauty() {
     set({ beauty: { smooth: 0, brighten: 0, rosy: 0 } });
+  },
+
+  setFaceEffect(slug, defaultIntensity) {
+    set((state) => ({
+      faceAr: {
+        ...state.faceAr,
+        effectSlug: slug,
+        effectIntensity:
+          slug === null
+            ? state.faceAr.effectIntensity
+            : clampBeautyValue(defaultIntensity ?? 75),
+      },
+    }));
+  },
+
+  setFaceEffectIntensity(intensity) {
+    set((state) => ({
+      faceAr: {
+        ...state.faceAr,
+        effectIntensity: clampBeautyValue(intensity),
+      },
+    }));
+  },
+
+  toggleFaceAccessory(zone, slug) {
+    set((state) => {
+      const current = state.faceAr.accessories[zone] ?? null;
+      const nextSlug = current === slug ? null : slug;
+      return {
+        faceAr: {
+          ...state.faceAr,
+          accessories: {
+            ...state.faceAr.accessories,
+            [zone]: nextSlug,
+          },
+        },
+      };
+    });
+  },
+
+  clearFaceAccessories() {
+    set((state) => ({
+      faceAr: {
+        ...state.faceAr,
+        accessories: {},
+      },
+    }));
+  },
+
+  clearAllFaceAr() {
+    set({
+      faceAr: { ...EMPTY_FACE_AR_CONFIG, accessories: {} },
+    });
+  },
+
+  updateShotFaceAr(shotId, config) {
+    const normalized =
+      config && hasActiveFaceAr(config) ? cloneFaceArConfig(config) : undefined;
+    set((state) => ({
+      shots: state.shots.map((shot) => {
+        if (shot.id !== shotId) return shot;
+        if (!normalized && shot.previewObjectUrl) {
+          safeRevokeUrl(shot.previewObjectUrl);
+          return {
+            ...shot,
+            faceAr: undefined,
+            previewBlob: undefined,
+            previewObjectUrl: undefined,
+          };
+        }
+        return { ...shot, faceAr: normalized };
+      }),
+    }));
+  },
+
+  applyFaceArToAllShots(config) {
+    const normalized =
+      config && hasActiveFaceAr(config) ? cloneFaceArConfig(config) : undefined;
+    set((state) => ({
+      shots: state.shots.map((shot) => {
+        if (!normalized && shot.previewObjectUrl) {
+          safeRevokeUrl(shot.previewObjectUrl);
+          return {
+            ...shot,
+            faceAr: undefined,
+            previewBlob: undefined,
+            previewObjectUrl: undefined,
+          };
+        }
+        return {
+          ...shot,
+          faceAr: normalized ? cloneFaceArConfig(normalized) : undefined,
+        };
+      }),
+    }));
+  },
+
+  setShotPreview(shotId, previewBlob) {
+    set((state) => ({
+      shots: state.shots.map((shot) => {
+        if (shot.id !== shotId) return shot;
+        if (shot.previewObjectUrl) {
+          safeRevokeUrl(shot.previewObjectUrl);
+        }
+        if (!previewBlob) {
+          return {
+            ...shot,
+            previewBlob: undefined,
+            previewObjectUrl: undefined,
+          };
+        }
+        return {
+          ...shot,
+          previewBlob,
+          previewObjectUrl: URL.createObjectURL(previewBlob),
+        };
+      }),
+    }));
   },
 
   updateToolbar(patch) {

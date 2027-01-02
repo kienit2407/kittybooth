@@ -21,7 +21,15 @@ import {
   BeautyCanvasRenderer,
   type BeautyEngineMode,
 } from "../core/webgl-beauty";
+import type { Face3dAccessoryRenderer } from "../core/face-3d-renderer";
+import {
+  resolveActiveAccessoriesForConfig,
+  resolveActiveEffectForConfig,
+} from "../core/face-ar-processor";
+import { hasActiveFaceAr } from "../core/face-ar-types";
+import type { DetectedFaceData } from "../core/face-landmarker";
 import { useCountdownTrigger } from "./useCountdownTrigger";
+import { useFaceArCatalogStore } from "./useFaceArCatalog";
 import { useStudioStore } from "./useStudioStore";
 import { useVideoRecording } from "./useVideoRecording";
 
@@ -62,6 +70,13 @@ export function useCameraCapture(
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const rendererRef = useRef<BeautyCanvasRenderer | null>(null);
+  const ar3dRef = useRef<Face3dAccessoryRenderer | null>(null);
+  const ar3dLoadingRef = useRef(false);
+  const arFacesRef = useRef<DetectedFaceData[]>([]);
+  const arSmoothFacesRef = useRef<DetectedFaceData[]>([]);
+  const arLastFaceHitRef = useRef(0);
+  const arDetectBusyRef = useRef(false);
+  const arLastDetectTsRef = useRef(0);
   const audioRef = useRef<CaptureAudioEngine | null>(null);
   const rafRef = useRef<number | null>(null);
   const isMountedRef = useRef(true);
@@ -147,7 +162,7 @@ export function useCameraCapture(
 
   const startRenderLoop = useCallback(() => {
     stopRenderLoop();
-    const tick = () => {
+    const tick = (nowMs: number) => {
       if (!isMountedRef.current) return;
       const video = videoRef.current;
       const canvas = canvasRef.current;
@@ -156,8 +171,122 @@ export function useCameraCapture(
           rendererRef.current = new BeautyCanvasRenderer(canvas);
           setEngineMode(rendererRef.current.mode);
         }
-        const { beauty, toolbar } = useStudioStore.getState();
-        rendererRef.current.render(video, beauty, toolbar.mirror);
+        const { beauty, toolbar, faceAr } = useStudioStore.getState();
+        const arActive = hasActiveFaceAr(faceAr);
+
+        if (!arActive) {
+          if (arFacesRef.current.length > 0) arFacesRef.current = [];
+          if (arSmoothFacesRef.current.length > 0) arSmoothFacesRef.current = [];
+          rendererRef.current.render(video, beauty, toolbar.mirror);
+        } else {
+          const catalog = useFaceArCatalogStore.getState();
+          if (!catalog.loaded && !catalog.loading) {
+            void catalog.ensureLoaded();
+          }
+
+          const activeEffect = resolveActiveEffectForConfig(faceAr, catalog.effects);
+          const activeAccessories = resolveActiveAccessoriesForConfig(
+            faceAr,
+            catalog.accessories,
+          );
+
+          if (
+            catalog.loaded &&
+            !arDetectBusyRef.current &&
+            nowMs - arLastDetectTsRef.current >= 28
+          ) {
+            arDetectBusyRef.current = true;
+            arLastDetectTsRef.current = nowMs;
+            void import("../core/face-landmarker")
+              .then((m) => m.detectVideoFaces(video, performance.now()))
+              .then((faces) => {
+                if (!isMountedRef.current) return;
+                if (faces.length > 0) {
+                  arLastFaceHitRef.current = performance.now();
+                  arFacesRef.current = faces;
+                } else if (performance.now() - arLastFaceHitRef.current > 160) {
+                  arFacesRef.current = [];
+                }
+              })
+              .catch(() => {})
+              .finally(() => {
+                arDetectBusyRef.current = false;
+              });
+          }
+
+          let arOverlay: HTMLCanvasElement | null = null;
+          if (activeAccessories.length > 0) {
+            if (!ar3dRef.current && !ar3dLoadingRef.current) {
+              ar3dLoadingRef.current = true;
+              void import("../core/face-3d-renderer")
+                .then(async ({ Face3dAccessoryRenderer: Cls }) => {
+                  if (!isMountedRef.current) return;
+                  const inst = new Cls();
+                  await inst.ensureInitialized();
+                  if (!isMountedRef.current) {
+                    inst.dispose();
+                    return;
+                  }
+                  ar3dRef.current = inst;
+                })
+                .catch(() => {})
+                .finally(() => {
+                  ar3dLoadingRef.current = false;
+                });
+            } else if (ar3dRef.current && arFacesRef.current.length > 0) {
+              arOverlay = ar3dRef.current.render(
+                video.videoWidth,
+                video.videoHeight,
+                arFacesRef.current,
+                activeAccessories,
+                true,
+              );
+            }
+          }
+
+          const rawFaces = arFacesRef.current;
+          const prevSmooth = arSmoothFacesRef.current;
+          const smoothedFaces: DetectedFaceData[] = rawFaces.map((face, idx) => {
+            const prev = prevSmooth[idx];
+            if (!prev) return face;
+            const a = face.anchors;
+            const p = prev.anchors;
+            const dx = Math.hypot(
+              a.nose[0] - p.nose[0],
+              a.nose[1] - p.nose[1],
+            );
+            const alpha = dx < 0.0025 ? 0.14 : dx > 0.025 ? 0.7 : 0.28;
+            const mix = (oldV: number, newV: number) => oldV + (newV - oldV) * alpha;
+            return {
+              ...face,
+              anchors: {
+                leftEye: [mix(p.leftEye[0], a.leftEye[0]), mix(p.leftEye[1], a.leftEye[1])],
+                rightEye: [mix(p.rightEye[0], a.rightEye[0]), mix(p.rightEye[1], a.rightEye[1])],
+                nose: [mix(p.nose[0], a.nose[0]), mix(p.nose[1], a.nose[1])],
+                mouth: [mix(p.mouth[0], a.mouth[0]), mix(p.mouth[1], a.mouth[1])],
+                faceCenter: [mix(p.faceCenter[0], a.faceCenter[0]), mix(p.faceCenter[1], a.faceCenter[1])],
+                faceRadiusX: mix(p.faceRadiusX, a.faceRadiusX),
+                faceRadiusY: mix(p.faceRadiusY, a.faceRadiusY),
+              },
+            };
+          });
+          arSmoothFacesRef.current = smoothedFaces;
+
+          rendererRef.current.render(
+            video,
+            beauty,
+            toolbar.mirror,
+            activeEffect
+              ? {
+                  warpParams: activeEffect.shaderParams,
+                  warpIntensity: faceAr.effectIntensity,
+                  faces: smoothedFaces,
+                  timeSec: nowMs * 0.001,
+                }
+              : null,
+            arOverlay,
+          );
+        }
       }
       rafRef.current = requestAnimationFrame(tick);
     };
@@ -418,6 +547,8 @@ export function useCameraCapture(
       stopRenderLoop();
       rendererRef.current?.dispose();
       rendererRef.current = null;
+      ar3dRef.current?.dispose();
+      ar3dRef.current = null;
       detachTrackEndedRef.current?.();
       detachTrackEndedRef.current = null;
       stopMediaStream(streamRef.current);

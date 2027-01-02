@@ -8,7 +8,7 @@ import { UploadSlotPhotoIcon } from "@/components/icons/UploadSlotPhotoIcon";
 import { KittyButton } from "@/components/ui/KittyButton";
 import { KittySheet } from "@/components/ui/KittySheet";
 import { cn } from "@/lib/utils";
-import type { StudioShot } from "../../core/studio-types";
+import { getShotPreviewUrl, type StudioShot } from "../../core/studio-types";
 import { MobileShotSlotMenu } from "./MobileShotSlotMenu";
 
 interface MobileShotsSheetProps {
@@ -100,7 +100,7 @@ export function MobileShotsSheet({
       x: e.clientX,
       y: e.clientY,
       active: false,
-      previewUrl: shot.objectUrl,
+      previewUrl: getShotPreviewUrl(shot),
     };
     dragRef.current = initial;
   };
@@ -213,7 +213,7 @@ export function MobileShotsSheet({
                   <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[12px] bg-[var(--kb-paper-grid)]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={shot.objectUrl}
+                      src={getShotPreviewUrl(shot)}
                       alt={`Ảnh ô ${index + 1}`}
                       draggable={false}
                       className="pointer-events-none size-full object-cover"

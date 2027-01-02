@@ -1,4 +1,5 @@
 import type { FrameSlot } from "@/lib/frame-slot-schema";
+import type { ShotFaceArConfig } from "./face-ar-types";
 
 export type CaptureFlowMode = "shoot-first" | "frame-first";
 
@@ -94,10 +95,17 @@ export interface StudioShot {
   readonly source: ShotSource;
   readonly blob: Blob;
   readonly objectUrl: string;
+  readonly previewBlob?: Blob;
+  readonly previewObjectUrl?: string;
   readonly width: number;
   readonly height: number;
   readonly mirrored: boolean;
   readonly createdAt: number;
+  readonly faceAr?: ShotFaceArConfig;
+}
+
+export function getShotPreviewUrl(shot: StudioShot): string {
+  return shot.previewObjectUrl ?? shot.objectUrl;
 }
 
 export interface BeautySettings {

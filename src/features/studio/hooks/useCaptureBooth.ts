@@ -11,7 +11,17 @@ import { useShotFiles } from "./useShotFiles";
 import { useSharedStudioCatalog } from "./StudioCatalogProvider";
 import { useStudioStore } from "./useStudioStore";
 
-type Panel = "frame" | "layout" | "tools" | "beauty" | "pose" | "ghost" | "light" | null;
+type Panel =
+  | "frame"
+  | "layout"
+  | "tools"
+  | "beauty"
+  | "effect"
+  | "accessory"
+  | "pose"
+  | "ghost"
+  | "light"
+  | null;
 export type Booth = ReturnType<typeof useCaptureBooth>;
 
 export function useCaptureBooth(initialDeepLink?: StudioDeepLinkParams | null) {

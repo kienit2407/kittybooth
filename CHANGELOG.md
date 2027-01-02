@@ -2,6 +2,13 @@
 
 Mỗi khi phát hành bản mới cho người dùng, thêm một mục `## vX.Y.Z (YYYY-MM-DD)` ở đầu file này với các gạch đầu dòng tiếng Việt ngắn gọn.
 
+## v0.4.0 (2027-01-03) — Hiệu ứng khuôn mặt & Phụ kiện 3D AR
+- Thêm 10 Hiệu ứng biến hóa khuôn mặt WebGL hài hước & dễ thương (Miệng bự, Mặt tí hon, Mặt méo sóng, Mắt cá 0.5x, Mắt to Chibi, Má bánh bao, V-line, Mếu dễ thương...) kèm hình minh họa trực quan và thanh chỉnh cường độ.
+- Thêm bộ 23 Phụ kiện 3D & Lưới mặt AR xoay tự nhiên theo đầu có che tóc chân thực (5 nón kết thiết kế Hàn Quốc, 7 mẫu kính, 2 khăn len mùa đông che cằm, khăn Babushka, Bandana Paisley, tai mèo, tai thỏ, vương miện, kẹp tóc, băng cá nhân mũi, má hồng Douyin, râu mèo), phối song song tối đa 4 vùng.
+- Hoạt động mượt mà ở cả Chụp trực tiếp (chống rung 60fps, lưu ảnh gốc không phá ảnh) và Chỉnh sửa không phá ảnh gốc cho từng ô hoặc áp hàng loạt toàn bộ dải ảnh, xuất đủ ảnh HD, Story 9:16 và bản in 4×6.
+- Nâng cấp thanh công cụ chụp Mobile dạng thu gọn/mở rộng có nhãn chữ, tách nút Hiệu ứng & Phụ kiện trên PC và thêm chuyển tab trượt mượt bằng Motion.
+- Thêm 2 mục quản lý Hiệu ứng mặt & Phụ kiện 3D trong trang quản trị `/admin` hỗ trợ tải tệp `.glb`/`.png`, xem trước 3 góc quay và tùy chỉnh thông số trực tiếp.
+
 ## v0.3.0 (2026-12-27) — Hộp kỷ niệm & Cộng đồng
 - Thêm Hộp kỷ niệm tương tác kéo, ghim, chọn ảnh riêng và đổi nền; lưới ảnh masonry giữ đúng tỷ lệ.
 - Tạo video kỷ niệm dọc 9:16 từ 1–30 ảnh, chuyển trang scrapbook mượt và lưu video trên thiết bị.

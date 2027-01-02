@@ -57,28 +57,28 @@
 
 @media (max-width: 1279px) {
   .desk-header {
-    gap: 10px;
-    padding: 8px 14px;
+    gap: 8px;
+    padding: 8px 12px;
   }
 
   .desk-toolbar-dock {
-    padding: 3.5px 5px;
+    padding: 3px 4px;
   }
 
   .desk-toolbar-dock .booth-tools {
-    gap: 5px;
+    gap: 4px;
   }
 
   .desk-toolbar-dock .booth-tools button {
-    min-height: 38px;
-    gap: 5px;
-    padding: 0 10px;
-    font-size: 12.5px;
+    min-height: 36px;
+    gap: 4px;
+    padding: 0 8px;
+    font-size: 12px;
   }
 
   .desk-toolbar-dock .booth-tools button > svg {
-    width: 19px;
-    height: 19px;
+    width: 17px;
+    height: 17px;
   }
 }
 

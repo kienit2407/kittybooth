@@ -8,16 +8,16 @@ import {
   type StickerLayer,
   type TextLayer,
 } from "../core/editor-types";
+import {
+  faceArConfigSignature,
+  hasActiveFaceAr,
+} from "../core/face-ar-types";
 import type { StudioFrame, StudioShot } from "../core/studio-types";
+import { useFaceArCatalogStore } from "./useFaceArCatalog";
+import { useStudioStore } from "./useStudioStore";
 
 const IMAGE_LOAD_TIMEOUT_MS = 12_000;
 const MAX_CACHED_FRAMES = 24;
-
-/**
- * Remembers remote origins (e.g. R2 public bucket missing www origin CORS) that
- * already rejected anonymous CORS in this session so subsequent frame clicks go
- * straight to the fast same-origin Edge proxy without double-downloading.
- */
 const corsBlockedOrigins = new Set<string>();
 
 function getRemoteOrigin(src: string): string | null {
@@ -66,17 +66,9 @@ function buildProxyUrl(src: string, attempt = 0): string {
   return attempt > 0 ? `${base}&r=${attempt}` : base;
 }
 
-/**
- * Loads an image safely for Canvas 2D export without tainting.
- * Uses direct CORS when supported; remembers blocked origins and switches straight
- * to the same-origin Edge proxy with 1 automatic retry & hard timeout so loading
- * can never hang indefinitely.
- */
 async function loadCanvasSafeImage(src: string): Promise<HTMLImageElement> {
   const origin = getRemoteOrigin(src);
-  if (!origin) {
-    return loadHtmlImage(src, false);
-  }
+  if (!origin) return loadHtmlImage(src, false);
 
   if (!corsBlockedOrigins.has(origin)) {
     try {
@@ -101,6 +93,7 @@ export interface EditorAssetsState {
   readonly shotImagesById: ReadonlyMap<string, LoadedImageSource>;
   readonly stickerImagesByUrl: ReadonlyMap<string, HTMLImageElement>;
   readonly assetsVersion: number;
+  readonly faceArBusy: boolean;
   readonly resolveCanvasFont: (fontId: EditorFontId) => string;
 }
 
@@ -117,12 +110,28 @@ export function useEditorAssets(params: {
   const [frameCorsError, setFrameCorsError] = useState(false);
   const [frameRetrySeq, setFrameRetrySeq] = useState(0);
   const [assetsVersion, setAssetsVersion] = useState(0);
+  const [faceArBusy, setFaceArBusy] = useState(false);
 
   const frameCacheRef = useRef<Map<string, HTMLImageElement>>(new Map());
-  const shotCacheRef = useRef<Map<string, { url: string; item: LoadedImageSource }>>(
-    new Map(),
-  );
+  const rawShotCacheRef = useRef<
+    Map<string, { url: string; img: HTMLImageElement; item: LoadedImageSource }>
+  >(new Map());
+  const processedShotCacheRef = useRef<
+    Map<string, { sig: string; item: LoadedImageSource }>
+  >(new Map());
   const stickerCacheRef = useRef<Map<string, HTMLImageElement>>(new Map());
+
+  const faceArCatalog = useFaceArCatalogStore();
+  const anyShotHasFaceAr = useMemo(
+    () => shots.some((s) => hasActiveFaceAr(s.faceAr)),
+    [shots],
+  );
+
+  useEffect(() => {
+    if (anyShotHasFaceAr && !faceArCatalog.loaded && !faceArCatalog.loading) {
+      void faceArCatalog.ensureLoaded();
+    }
+  }, [anyShotHasFaceAr, faceArCatalog]);
 
   const retryFrameLoad = useCallback(() => {
     const url = activeFrame?.imageUrl;
@@ -148,7 +157,6 @@ export function useEditorAssets(params: {
       : `"${option.label}", ${option.fallbackFamily}`;
   }, []);
 
-  // 1. Load active raw PNG frame cleanly (clear previous frame immediately to avoid aspect stretch)
   useEffect(() => {
     const imageUrl = activeFrame?.imageUrl;
     if (!imageUrl) {
@@ -168,7 +176,6 @@ export function useEditorAssets(params: {
     }
 
     let cancelled = false;
-    // Drop previous frame image immediately so switching 4-slot -> 6-slot never stretches the old PNG.
     setFrameImage(null);
     setFrameLoading(true);
     setFrameCorsError(false);
@@ -198,20 +205,20 @@ export function useEditorAssets(params: {
     };
   }, [activeFrame?.imageUrl, frameRetrySeq]);
 
-  // 2. Load shot object URLs into cached HTMLImageElements
   useEffect(() => {
     let cancelled = false;
     const validIds = new Set(shots.map((s) => s.id));
     let removedAny = false;
-    for (const key of shotCacheRef.current.keys()) {
+    for (const key of rawShotCacheRef.current.keys()) {
       if (!validIds.has(key)) {
-        shotCacheRef.current.delete(key);
+        rawShotCacheRef.current.delete(key);
+        processedShotCacheRef.current.delete(key);
         removedAny = true;
       }
     }
 
     const pending = shots.filter((shot) => {
-      const cached = shotCacheRef.current.get(shot.id);
+      const cached = rawShotCacheRef.current.get(shot.id);
       return !cached || cached.url !== shot.objectUrl;
     });
 
@@ -225,8 +232,9 @@ export function useEditorAssets(params: {
         loadHtmlImage(shot.objectUrl, false)
           .then((img) => {
             if (cancelled) return;
-            shotCacheRef.current.set(shot.id, {
+            rawShotCacheRef.current.set(shot.id, {
               url: shot.objectUrl,
+              img,
               item: {
                 source: img,
                 width: img.naturalWidth || shot.width || 1000,
@@ -234,9 +242,7 @@ export function useEditorAssets(params: {
               },
             });
           })
-          .catch(() => {
-            // Skip broken object URL cleanly
-          }),
+          .catch(() => {}),
       ),
     ).then(() => {
       if (!cancelled) setAssetsVersion((v) => v + 1);
@@ -247,7 +253,98 @@ export function useEditorAssets(params: {
     };
   }, [shots]);
 
-  // 3. Load active sticker SVG/PNG URLs with CORS / Edge proxy fallback
+  const faceArSigKey = useMemo(
+    () =>
+      shots
+        .map((s) => `${s.id}:${s.objectUrl}:${faceArConfigSignature(s.faceAr)}`)
+        .join(";;"),
+    [shots],
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const toProcess: Array<{
+      shot: StudioShot;
+      raw: { img: HTMLImageElement; item: LoadedImageSource };
+      sig: string;
+    }> = [];
+
+    let clearedAny = false;
+    for (const shot of shots) {
+      const sig = faceArConfigSignature(shot.faceAr);
+      if (sig === "none") {
+        if (processedShotCacheRef.current.delete(shot.id)) {
+          clearedAny = true;
+        }
+        continue;
+      }
+      const existing = processedShotCacheRef.current.get(shot.id);
+      if (existing && existing.sig === sig) continue;
+      const raw = rawShotCacheRef.current.get(shot.id);
+      if (!raw) continue;
+      toProcess.push({ shot, raw, sig });
+    }
+
+    if (clearedAny) {
+      setAssetsVersion((v) => v + 1);
+    }
+
+    if (toProcess.length === 0 || !faceArCatalog.loaded) {
+      return;
+    }
+
+    setFaceArBusy(true);
+    void import("../core/face-ar-processor")
+      .then(async ({ processShotWithFaceAr }) => {
+        for (const entry of toProcess) {
+          if (cancelled) return;
+          const processed = await processShotWithFaceAr({
+            shotId: entry.shot.id,
+            source: entry.raw.img,
+            width: entry.raw.item.width,
+            height: entry.raw.item.height,
+            config: entry.shot.faceAr,
+            effectsCatalog: faceArCatalog.effects,
+            accessoriesCatalog: faceArCatalog.accessories,
+          });
+          if (cancelled) return;
+          processedShotCacheRef.current.set(entry.shot.id, {
+            sig: entry.sig,
+            item: processed,
+          });
+          setAssetsVersion((v) => v + 1);
+          if (processed.source instanceof HTMLCanvasElement) {
+            const shotId = entry.shot.id;
+            processed.source.toBlob(
+              (blob) => {
+                if (!cancelled && blob) {
+                  useStudioStore.getState().setShotPreview(shotId, blob);
+                }
+              },
+              "image/jpeg",
+              0.84,
+            );
+          }
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setFaceArBusy(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    faceArSigKey,
+    shots,
+    assetsVersion,
+    faceArCatalog.loaded,
+    faceArCatalog.effects,
+    faceArCatalog.accessories,
+  ]);
+
   useEffect(() => {
     let cancelled = false;
     const uniqueUrls = Array.from(new Set(stickerLayers.map((l) => l.imageUrl)));
@@ -260,9 +357,7 @@ export function useEditorAssets(params: {
           .then((img) => {
             if (!cancelled) stickerCacheRef.current.set(url, img);
           })
-          .catch(() => {
-            // Ignore failing sticker asset without breaking render
-          }),
+          .catch(() => {}),
       ),
     ).then(() => {
       if (!cancelled) setAssetsVersion((v) => v + 1);
@@ -273,7 +368,6 @@ export function useEditorAssets(params: {
     };
   }, [stickerLayers]);
 
-  // 4. Actively load Vietnamese fonts used by text layers + listen to loadingdone
   const activeFontKey = Array.from(new Set(textLayers.map((l) => l.fontId)))
     .sort()
     .join(",");
@@ -286,7 +380,6 @@ export function useEditorAssets(params: {
     };
 
     document.fonts.addEventListener("loadingdone", bump);
-
     const fontIds = activeFontKey
       ? (activeFontKey.split(",") as EditorFontId[])
       : [];
@@ -299,10 +392,7 @@ export function useEditorAssets(params: {
         .catch(() => []);
     });
 
-    if (loads.length > 0) {
-      void Promise.all(loads).then(bump);
-    }
-
+    if (loads.length > 0) void Promise.all(loads).then(bump);
     return () => {
       cancelled = true;
       document.fonts.removeEventListener("loadingdone", bump);
@@ -312,8 +402,9 @@ export function useEditorAssets(params: {
   const shotImagesById = useMemo(() => {
     void assetsVersion;
     const map = new Map<string, LoadedImageSource>();
-    for (const [id, entry] of shotCacheRef.current.entries()) {
-      map.set(id, entry.item);
+    for (const [id, entry] of rawShotCacheRef.current.entries()) {
+      const processed = processedShotCacheRef.current.get(id);
+      map.set(id, processed ? processed.item : entry.item);
     }
     return map;
   }, [assetsVersion]);
@@ -326,6 +417,7 @@ export function useEditorAssets(params: {
     shotImagesById,
     stickerImagesByUrl: stickerCacheRef.current,
     assetsVersion,
+    faceArBusy,
     resolveCanvasFont,
   };
 }

@@ -3,6 +3,8 @@
 import { AdminCommunityTabIcon } from "@/components/icons/AdminCommunityTabIcon";
 import * as Tabs from "@radix-ui/react-tabs";
 import { AdminCategoriesTabIcon } from "@/components/icons/AdminCategoriesTabIcon";
+import { AdminFaceAccessoriesTabIcon } from "@/components/icons/AdminFaceAccessoriesTabIcon";
+import { AdminFaceEffectsTabIcon } from "@/components/icons/AdminFaceEffectsTabIcon";
 import { AdminPosesTabIcon } from "@/components/icons/AdminPosesTabIcon";
 import { AdminShieldNavIcon } from "@/components/icons/AdminShieldNavIcon";
 import { AdminStickersTabIcon } from "@/components/icons/AdminStickersTabIcon";
@@ -15,6 +17,8 @@ const items = [
   { value: "categories", label: "Danh mục", Icon: AdminCategoriesTabIcon, color: "var(--kb-butter-deep)" },
   { value: "stickers", label: "Sticker", Icon: AdminStickersTabIcon, color: "var(--kb-mint)" },
   { value: "poses", label: "Quản lý Pose", Icon: AdminPosesTabIcon, color: "var(--kb-lavender)" },
+  { value: "face-effects", label: "Hiệu ứng mặt", Icon: AdminFaceEffectsTabIcon, color: "var(--kb-strawberry)" },
+  { value: "face-accessories", label: "Phụ kiện 3D", Icon: AdminFaceAccessoriesTabIcon, color: "var(--kb-lavender-deep)" },
   { value: "submissions", label: "Khung đóng góp", Icon: AdminSubmissionsTabIcon, color: "var(--kb-sky)" },
   { value: "community", label: "Ảnh cộng đồng", Icon: AdminCommunityTabIcon, color: "var(--kb-mint)" },
 ] as const;

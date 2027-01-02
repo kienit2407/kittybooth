@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { boothPrint } from "../../core/booth-layout";
 import { canPrintEditorSession } from "../../core/export-engine";
 import type { EditorToolTab } from "../../core/editor-types";
+import { countActiveAccessories } from "../../core/face-ar-types";
 import { useEditorAssets } from "../../hooks/useEditorAssets";
 import { useEditorStore } from "../../hooks/useEditorStore";
 import { useSharedStickerCatalog, useSharedStudioCatalog } from "../../hooks/StudioCatalogProvider";
@@ -94,14 +95,31 @@ function MobileEditorContent() {
         }}
         activeTab={activeTab}
         onSelectTab={(tab) => {
-          if (tab !== "slots" && editor.selectedTarget?.kind === "slot") {
+          if (
+            tab !== "slots" &&
+            tab !== "effect" &&
+            tab !== "accessory" &&
+            editor.selectedTarget?.kind === "slot"
+          ) {
             editor.setSelectedTarget(null);
+          } else if (
+            (tab === "effect" || tab === "accessory") &&
+            editor.selectedTarget?.kind !== "slot"
+          ) {
+            editor.setSelectedTarget({ kind: "slot", slotIndex: 0 });
           }
           setActiveTab(tab);
         }}
         hasFilter={
           editor.activeFilterId !== "original" && editor.filterIntensity > 0
         }
+        hasFaceEffect={studio.shots.some(
+          (s) => Boolean(s.faceAr?.effectSlug && s.faceAr.effectIntensity > 0),
+        )}
+        faceAccessoryCount={studio.shots.reduce(
+          (max, s) => Math.max(max, countActiveAccessories(s.faceAr?.accessories)),
+          0,
+        )}
         textCount={editor.textLayers.length}
         stickerCount={editor.stickerLayers.length}
         dateStampEnabled={editor.dateStamp.enabled}

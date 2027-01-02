@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { kittyToast } from "@/components/ui/KittyToast";
 import { canCommitCapture } from "../core/booth-sequence";
 import type { CaptureAudioEngine } from "../core/capture-audio";
+import { cloneFaceArConfig, hasActiveFaceAr } from "../core/face-ar-types";
 import type { StudioShot } from "../core/studio-types";
 import type { BeautyCanvasRenderer } from "../core/webgl-beauty";
 import { useStudioStore } from "./useStudioStore";
@@ -134,16 +135,29 @@ export function useCountdownTrigger({
           if (isMountedRef.current) setFlashActive(false);
         }, 180);
 
-        const { beauty, toolbar } = useStudioStore.getState();
-        if (videoRef.current && videoRef.current.readyState >= 2) {
-          rendererRef.current.render(videoRef.current, beauty, toolbar.mirror);
-        }
+        const { beauty, toolbar, faceAr } = useStudioStore.getState();
         const { width, height } = canvasRef.current;
         const { mirror } = toolbar;
-        const blob = await rendererRef.current.captureBlob("image/jpeg", 0.94);
+        const arActive = hasActiveFaceAr(faceAr);
+        const previewBlob = arActive
+          ? await rendererRef.current.captureBlob("image/jpeg", 0.86)
+          : undefined;
+        const blob =
+          videoRef.current && videoRef.current.readyState >= 2
+            ? await rendererRef.current.captureRawBeautyBlob(
+                videoRef.current,
+                beauty,
+                mirror,
+                "image/jpeg",
+                0.94,
+              )
+            : await rendererRef.current.captureBlob("image/jpeg", 0.94);
         if (!isCurrent()) return null;
 
         const objectUrl = URL.createObjectURL(blob);
+        const previewObjectUrl = previewBlob
+          ? URL.createObjectURL(previewBlob)
+          : undefined;
 
         const shot: StudioShot = {
           id: `cam-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
@@ -151,10 +165,14 @@ export function useCountdownTrigger({
           source: "camera",
           blob,
           objectUrl,
+          ...(previewBlob && previewObjectUrl
+            ? { previewBlob, previewObjectUrl }
+            : {}),
           width,
           height,
           mirrored: mirror,
           createdAt: Date.now(),
+          ...(arActive ? { faceAr: cloneFaceArConfig(faceAr) } : {}),
         };
 
         onShotCaptured?.(shot);

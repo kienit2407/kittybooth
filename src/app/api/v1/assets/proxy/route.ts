@@ -5,6 +5,8 @@ export const dynamic = "force-dynamic";
 export const preferredRegion = ["sin1", "hkg1"];
 
 const ALLOWED_IMAGE_MIME_RE = /^image\/(png|webp|jpeg|svg\+xml)(\s*;.*)?$/i;
+const ALLOWED_AR_ASSET_MIME_RE =
+  /^(image\/(png|webp|jpeg|svg\+xml)|model\/gltf-binary|application\/octet-stream|application\/wasm|(application|text)\/javascript)(\s*;.*)?$/i;
 const MAX_PROXY_BYTES = 20 * 1024 * 1024;
 const FETCH_TIMEOUT_MS = 12_000;
 
@@ -51,9 +53,15 @@ export async function GET(request: Request) {
     }
 
     const contentType = upstream.headers.get("content-type") ?? "";
-    if (!ALLOWED_IMAGE_MIME_RE.test(contentType)) {
+    const isArPath =
+      check.url.pathname.startsWith("/accessories/") ||
+      check.url.pathname.startsWith("/mediapipe/");
+    const mimeOk = isArPath
+      ? ALLOWED_AR_ASSET_MIME_RE.test(contentType)
+      : ALLOWED_IMAGE_MIME_RE.test(contentType);
+    if (!mimeOk) {
       return NextResponse.json(
-        { error: "Định dạng ảnh không hợp lệ." },
+        { error: "Định dạng tài nguyên không hợp lệ." },
         { status: 415 },
       );
     }
