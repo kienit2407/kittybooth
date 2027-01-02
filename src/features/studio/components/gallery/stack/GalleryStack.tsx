@@ -1,5 +1,7 @@
 "use client";
 
+import "@/components/ui/overlay-motion.css";
+
 import { useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import * as Popover from "@radix-ui/react-popover";
@@ -83,7 +85,7 @@ function StackPage({ items, onOpen }: Props) {
           <Popover.Portal>
             <Popover.Content align="end" sideOffset={8}
               onCloseAutoFocus={event => { if (albumMode || videoOpen) event.preventDefault(); }}
-              className="z-[var(--z-popover)] grid w-[230px] gap-1 rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-2 shadow-[var(--kb-shadow-card)] animate-[kb-modal-card-in_180ms_var(--kb-ease-snappy)] outline-none">
+              className="z-[var(--z-popover)] grid w-[230px] gap-1 rounded-[var(--kb-radius-card)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-2 shadow-[var(--kb-shadow-card)] kb-popover-motion outline-none">
               <button type="button" onClick={() => openAlbum("arrange")} className="min-h-11 rounded-[var(--kb-radius-control)] px-3 text-left text-sm font-extrabold hover:bg-[var(--kb-paper-grid)]">Sắp xếp hộp kỷ niệm</button>
               <button type="button" onClick={() => openAlbum("import")} className="min-h-11 rounded-[var(--kb-radius-control)] px-3 text-left text-sm font-extrabold hover:bg-[var(--kb-paper-grid)]">Thêm ảnh riêng</button>
               <button type="button" disabled={allItems.length === 0}

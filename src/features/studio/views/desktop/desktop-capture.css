@@ -108,6 +108,10 @@
   box-shadow: 0 3px 0 var(--kb-butter-deep);
 }
 
+.desk-toolbar-dock .booth-tools button[aria-pressed="true"]:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--kb-butter-deep);
+}
+
 .desk-stage {
   display: grid;
   min-height: 0;

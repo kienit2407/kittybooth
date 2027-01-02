@@ -1,0 +1,41 @@
+/* Radix Presence keeps closed popovers mounted until this distinct exit ends.
+ * Animate the surface only; Radix still positions its outer popper wrapper. */
+.kb-popover-motion {
+  transform-origin: var(--radix-popover-content-transform-origin, center);
+}
+
+.kb-popover-motion[data-state="open"] {
+  animation: kb-popover-enter 180ms var(--kb-ease-snappy) both;
+}
+
+.kb-popover-motion[data-state="closed"] {
+  pointer-events: none;
+  animation: kb-popover-exit 150ms var(--kb-ease-snappy) both;
+}
+
+@keyframes kb-popover-enter {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes kb-popover-exit {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(6px) scale(0.97); }
+}
+
+/* The document already reserves its scrollbar gutter. Suppress Radix's second
+ * margin compensation while these overlays hold the scroll lock. */
+@supports (scrollbar-gutter: stable) {
+  html:has([data-kb-dialog-overlay], .kb-sheet-overlay) body[data-scroll-locked] {
+    margin-right: 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kb-popover-motion[data-state],
+  .kb-sheet[data-vaul-drawer],
+  .kb-sheet-overlay[data-vaul-overlay] {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

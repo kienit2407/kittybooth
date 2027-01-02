@@ -1,13 +1,13 @@
 {
-  "buildId": "0.4.0-aab4553",
+  "buildId": "0.4.0-64828e3",
   "version": "0.4.0",
-  "commitSha": "aab4553fdfe65162338e0062e04bc62186456ca8",
-  "shortSha": "aab4553",
-  "builtAt": "2026-12-27T20:24:20+07:00",
-  "deploymentSha": "aab4553fdfe65162338e0062e04bc62186456ca8",
-  "deploymentShortSha": "aab4553",
+  "commitSha": "64828e36694435b197961055f34b7981f22e307a",
+  "shortSha": "64828e3",
+  "builtAt": "2027-01-03T00:38:47+07:00",
+  "deploymentSha": "64828e36694435b197961055f34b7981f22e307a",
+  "deploymentShortSha": "64828e3",
   "branch": "release/kittybooth-20261227",
-  "commitCount": 36,
+  "commitCount": 37,
   "repoUrl": "https://github.com/kienit2407/kittybooth",
   "releases": [
     {
@@ -17,9 +17,21 @@
       "highlights": [
         "Thêm 10 Hiệu ứng biến hóa khuôn mặt WebGL hài hước & dễ thương (Miệng bự, Mặt tí hon, Mặt méo sóng, Mắt cá 0.5x, Mắt to Chibi, Má bánh bao, V-line, Mếu dễ thương...) kèm hình minh họa trực quan và thanh chỉnh cường độ.",
         "Thêm bộ 23 Phụ kiện 3D & Lưới mặt AR xoay tự nhiên theo đầu có che tóc chân thực (5 nón kết thiết kế Hàn Quốc, 7 mẫu kính, 2 khăn len mùa đông che cằm, khăn Babushka, Bandana Paisley, tai mèo, tai thỏ, vương miện, kẹp tóc, băng cá nhân mũi, má hồng Douyin, râu mèo), phối song song tối đa 4 vùng.",
-        "Hoạt động mượt mà ở cả Chụp trực tiếp (chống rung 60fps, lưu ảnh gốc không phá ảnh) và Chỉnh sửa không phá ảnh gốc cho từng ô hoặc áp hàng loạt toàn bộ dải ảnh, xuất đủ ảnh HD, Story 9:16 và bản in 4×6.",
+        "Hoạt động mượt mà ở cả Chụp trực tiếp (chống rung 60fps, lưu ảnh gốc không phá ảnh, hiện ngay hiệu ứng trên dải chụp) và Chỉnh sửa không phá ảnh gốc cho từng ô hoặc áp hàng loạt toàn bộ dải ảnh, xuất đủ ảnh HD, Story 9:16 và bản in 4×6.",
         "Nâng cấp thanh công cụ chụp Mobile dạng thu gọn/mở rộng có nhãn chữ, tách nút Hiệu ứng & Phụ kiện trên PC và thêm chuyển tab trượt mượt bằng Motion.",
         "Thêm 2 mục quản lý Hiệu ứng mặt & Phụ kiện 3D trong trang quản trị `/admin` hỗ trợ tải tệp `.glb`/`.png`, xem trước 3 góc quay và tùy chỉnh thông số trực tiếp."
+      ]
+    },
+    {
+      "version": "0.3.1",
+      "date": "2026-12-28",
+      "title": "Chuyển động mượt mà",
+      "highlights": [
+        "Nâng cấp chuyển tab, hộp thoại, bảng kéo và phản hồi khi bấm nút.",
+        "Thẻ ảnh nổi nhẹ khi rê chuột, giữ nguyên tỷ lệ ảnh và không cắt góc.",
+        "Hero có chuyển động nhả ảnh và ánh sáng nhẹ; tạm dừng hiệu ứng ngoài màn hình.",
+        "Giữ ổn định chiều cao popup chọn khung khi tìm kiếm, tải hoặc không có kết quả.",
+        "Sửa viền focus thanh nhiệt độ đèn trợ sáng, giữ chiều Ấm → Trắng → Lạnh."
       ]
     },
     {
@@ -59,6 +71,17 @@
     }
   ],
   "commits": [
+    {
+      "sha": "64828e36694435b197961055f34b7981f22e307a",
+      "shortSha": "64828e3",
+      "date": "2027-01-03T00:38:47+07:00",
+      "author": "Trung Kien",
+      "subject": "release: KittyBooth v0.4.0 face effects and 3D AR accessories",
+      "body": "",
+      "category": "other",
+      "scope": null,
+      "summary": "KittyBooth v0.4.0 face effects and 3D AR accessories"
+    },
     {
       "sha": "aab4553fdfe65162338e0062e04bc62186456ca8",
       "shortSha": "aab4553",
@@ -245,17 +268,6 @@
       "category": "fix",
       "scope": "qr",
       "summary": "isolate private exports and enforce 24-hour download expiry"
-    },
-    {
-      "sha": "c320d254f4dcdea0f68010b6b04bd1e608341bc5",
-      "shortSha": "c320d25",
-      "date": "2026-12-24T22:42:49+07:00",
-      "author": "Trung Kien",
-      "subject": "fix(mobile): isolate sheet scrolling and keyboard layout, tab text controls",
-      "body": "",
-      "category": "fix",
-      "scope": "mobile",
-      "summary": "isolate sheet scrolling and keyboard layout, tab text controls"
     }
   ]
 }

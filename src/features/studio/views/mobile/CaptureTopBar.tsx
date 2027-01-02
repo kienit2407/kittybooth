@@ -6,6 +6,7 @@ import { SoundMutedIcon } from "@/components/icons/SoundMutedIcon";
 import { SoundOnIcon } from "@/components/icons/SoundOnIcon";
 import type { CaptureFlowMode } from "../../core/studio-types";
 import { cn } from "@/lib/utils";
+import { KittyTabIndicator, KittyTabMotionGroup } from "@/components/ui/KittyTabMotion";
 
 interface CaptureTopBarProps {
   flowMode: CaptureFlowMode;
@@ -54,20 +55,22 @@ export function CaptureTopBar({
         aria-label="Chọn luồng chụp ảnh"
         className="flex min-w-0 flex-1 items-center justify-center"
       >
-        <div className="inline-flex rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper-grid)]/80 p-1">
+        <KittyTabMotionGroup>
+        <div className="isolate inline-flex rounded-[var(--kb-radius-pill)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper-grid)]/80 p-1">
           <button
             type="button"
             role="tab"
             aria-selected={flowMode === "shoot-first"}
             onClick={() => onChangeFlow("shoot-first")}
             className={cn(
-              "min-h-9 cursor-pointer rounded-[var(--kb-radius-pill)] px-3 text-xs font-extrabold transition-all",
+              "relative min-h-9 cursor-pointer rounded-[var(--kb-radius-pill)] px-3 text-xs font-extrabold transition-colors",
               flowMode === "shoot-first"
-                ? "bg-[var(--kb-butter)] text-[var(--kb-ink-deep)] shadow-[0_2px_0_var(--kb-butter-deep)]"
+                ? "text-[var(--kb-ink-deep)]"
                 : "text-[var(--kb-ink-soft)]",
             )}
           >
-            Chụp trước
+            {flowMode === "shoot-first" && <KittyTabIndicator className="inset-0 rounded-[var(--kb-radius-pill)] bg-[var(--kb-butter)] shadow-[0_2px_0_var(--kb-butter-deep)]" />}
+            <span className="relative z-10">Chụp trước</span>
           </button>
           <button
             type="button"
@@ -75,15 +78,17 @@ export function CaptureTopBar({
             aria-selected={flowMode === "frame-first"}
             onClick={() => onChangeFlow("frame-first")}
             className={cn(
-              "min-h-9 cursor-pointer rounded-[var(--kb-radius-pill)] px-3 text-xs font-extrabold transition-all",
+              "relative min-h-9 cursor-pointer rounded-[var(--kb-radius-pill)] px-3 text-xs font-extrabold transition-colors",
               flowMode === "frame-first"
-                ? "bg-[var(--kb-strawberry)] text-[var(--kb-strawberry-fg)] shadow-[0_2px_0_var(--kb-strawberry-deep)]"
+                ? "text-[var(--kb-strawberry-fg)]"
                 : "text-[var(--kb-ink-soft)]",
             )}
           >
-            Chụp theo khung
+            {flowMode === "frame-first" && <KittyTabIndicator className="inset-0 rounded-[var(--kb-radius-pill)] bg-[var(--kb-strawberry)] shadow-[0_2px_0_var(--kb-strawberry-deep)]" />}
+            <span className="relative z-10">Chụp theo khung</span>
           </button>
         </div>
+        </KittyTabMotionGroup>
       </div>
 
       <div className="flex shrink-0 items-center gap-1.5">

@@ -1,5 +1,7 @@
 "use client";
 
+import "@/components/ui/overlay-motion.css";
+
 import * as Popover from "@radix-ui/react-popover";
 import { useState } from "react";
 import { DeleteShotIcon } from "@/components/icons/DeleteShotIcon";
@@ -50,7 +52,7 @@ export function MobileShotSlotMenu({
           sideOffset={6}
           collisionPadding={12}
           onPointerDown={(e) => e.stopPropagation()}
-          className="z-[var(--z-popover)] w-[168px] origin-top-right animate-[kb-modal-card-in_160ms_var(--kb-ease-snappy)] rounded-[var(--kb-radius-tile)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-1.5 shadow-[0_18px_36px_-18px_rgba(47,38,35,0.36),0_3px_0_var(--kb-ink-line)] outline-none"
+          className="z-[var(--z-popover)] w-[168px] origin-top-right kb-popover-motion rounded-[var(--kb-radius-tile)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-1.5 shadow-[0_18px_36px_-18px_rgba(47,38,35,0.36),0_3px_0_var(--kb-ink-line)] outline-none"
         >
           <div className="flex flex-col gap-1">
             <button

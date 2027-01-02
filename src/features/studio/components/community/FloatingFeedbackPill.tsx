@@ -1,5 +1,7 @@
 "use client";
 
+import "@/components/ui/overlay-motion.css";
+
 import * as Popover from "@radix-ui/react-popover";
 import { useState } from "react";
 import { CloseModalIcon } from "@/components/icons/CloseModalIcon";
@@ -61,7 +63,7 @@ export function FloatingFeedbackPill() {
           align="end"
           sideOffset={10}
           collisionPadding={12}
-          className="z-[var(--z-popover)] w-[292px] animate-[kb-modal-card-in_160ms_var(--kb-ease-snappy)] overflow-hidden rounded-[var(--kb-radius-bento)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-0 shadow-[0_22px_44px_-20px_rgba(47,38,35,0.36),0_5px_0_var(--kb-ink-line)] outline-none"
+          className="z-[var(--z-popover)] w-[292px] kb-popover-motion overflow-hidden rounded-[var(--kb-radius-bento)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-0 shadow-[0_22px_44px_-20px_rgba(47,38,35,0.36),0_5px_0_var(--kb-ink-line)] outline-none"
         >
           <div
             className="flex items-start justify-between gap-2 border-b border-[var(--kb-ink-line)]/70 px-3.5 py-3"

@@ -111,10 +111,10 @@
   font-weight: 800;
   box-shadow: 0 3px 0 var(--kb-ink-line-strong);
   transition:
-    transform var(--kb-dur-fast) var(--kb-ease-spring),
+    transform 190ms var(--kb-ease-spring),
     background-color var(--kb-dur-fast) ease,
     border-color var(--kb-dur-fast) ease,
-    box-shadow var(--kb-dur-fast) ease;
+    box-shadow 190ms ease-out;
 }
 
 .booth-tools button > svg,
@@ -139,6 +139,8 @@
 .booth-tools a:active {
   transform: translateY(2px);
   box-shadow: 0 1px 0 var(--kb-ink-line-strong);
+  transition-duration: 75ms;
+  transition-timing-function: ease-out;
 }
 
 .booth-tools button[aria-pressed="true"] {
@@ -152,6 +154,10 @@
   background: var(--kb-butter);
   filter: brightness(1.02);
   box-shadow: 0 4.5px 0 var(--kb-butter-deep);
+}
+
+.booth-tools button[aria-pressed="true"]:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--kb-butter-deep);
 }
 
 .booth-tools button:disabled {
@@ -169,6 +175,11 @@
 
 .booth-tools button.booth-cta-edit:hover:not(:disabled) {
   filter: brightness(1.02);
+}
+
+.booth-tools button.booth-cta-edit:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: var(--kb-shadow-btn-butter-pressed);
 }
 
 /* --- Primary Tactile 3D Shutter Button with Nyan-Style Cat Ears --- */
@@ -190,8 +201,8 @@
   font-weight: 800;
   box-shadow: var(--kb-shadow-btn-primary);
   transition:
-    transform var(--kb-dur-fast) var(--kb-ease-spring),
-    box-shadow var(--kb-dur-fast) ease,
+    transform 190ms var(--kb-ease-spring),
+    box-shadow 190ms ease-out,
     background-color var(--kb-dur-fast) ease;
 }
 
@@ -251,6 +262,8 @@
 .booth-shutter:active:not(:disabled) {
   transform: translateY(3px);
   box-shadow: var(--kb-shadow-btn-primary-pressed);
+  transition-duration: 75ms;
+  transition-timing-function: ease-out;
 }
 
 .booth-shutter[data-stop="true"] {
@@ -265,6 +278,26 @@
   background: var(--kb-butter);
   color: var(--kb-butter-fg);
   box-shadow: var(--kb-shadow-btn-butter);
+}
+
+.booth-shutter[data-stop="true"]:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--kb-film-muted);
+}
+
+.booth-shutter[data-ready-edit="true"]:active:not(:disabled) {
+  box-shadow: var(--kb-shadow-btn-butter-pressed);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booth-tools button:hover:not(:disabled),
+  .booth-tools a:hover,
+  .booth-tools button:active:not(:disabled),
+  .booth-tools a:active,
+  .booth-tools button.booth-cta-edit:active:not(:disabled),
+  .booth-shutter:hover:not(:disabled),
+  .booth-shutter:active:not(:disabled) {
+    transform: none;
+  }
 }
 
 .booth-shutter:disabled {

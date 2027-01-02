@@ -1,5 +1,7 @@
 "use client";
 
+import "@/components/ui/overlay-motion.css";
+
 import { PhotoSlotBadge } from "@/features/studio/components/PhotoSlotBadge";
 import { useState } from "react";
 import * as Popover from "@radix-ui/react-popover";
@@ -87,7 +89,7 @@ export function MobileShotStrip({
                       align="center"
                       sideOffset={10}
                       collisionPadding={12}
-                      className="z-[var(--z-popover)] w-[176px] animate-[kb-modal-card-in_160ms_var(--kb-ease-snappy)] rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-1.5 shadow-[0_18px_36px_-18px_rgba(47,38,35,0.34),0_2px_0_rgba(47,38,35,0.06)] outline-none"
+                      className="z-[var(--z-popover)] w-[176px] kb-popover-motion rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-1.5 shadow-[0_18px_36px_-18px_rgba(47,38,35,0.34),0_2px_0_rgba(47,38,35,0.06)] outline-none"
                     >
                       <p className="kb-tabular px-2.5 pt-1 pb-1.5 text-[11px] font-black text-[var(--kb-ink-soft)]">
                         Ảnh <PhotoSlotBadge index={index} />

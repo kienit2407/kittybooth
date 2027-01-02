@@ -2,7 +2,8 @@
 
 import type { ReactNode } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import "./overlay-motion.css";
 import { CloseModalIcon } from "@/components/icons/CloseModalIcon";
 import { DriftingCloudLayer } from "@/components/ui/DriftingCloudLayer";
 import { KittyMascot, type MascotExpression } from "@/components/ui/KittyMascot";
@@ -50,20 +51,22 @@ export function KittyDialog({
   const overlayZ = nested ? "z-[var(--z-popover)]" : "z-[var(--z-overlay)]";
   const contentZ = nested ? "z-[var(--z-popover)]" : "z-[var(--z-modal)]";
   const isIllustrated = headerTheme !== "plain";
+  const reduce = useReducedMotion();
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <AnimatePresence>
         {open && (
-          <Dialog.Portal forceMount>
+          <Dialog.Portal key="kitty-dialog" forceMount>
             <Dialog.Overlay asChild>
               <motion.div
-                initial={{ opacity: 0 }}
+                data-kb-dialog-overlay=""
+                initial={reduce ? false : { opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.18, ease: "easeOut" }}
+                transition={{ duration: reduce ? 0 : 0.18, ease: "easeOut" }}
                 className={cn(
-                  "fixed inset-0 h-dvh w-screen animate-[kb-modal-overlay-in_180ms_ease-out] bg-[var(--kb-scrim)]",
+                  "fixed inset-0 h-dvh bg-[var(--kb-scrim)]",
                   overlayZ,
                 )}
               />
@@ -71,15 +74,15 @@ export function KittyDialog({
 
             <Dialog.Content asChild onCloseAutoFocus={onCloseAutoFocus}>
               <motion.div
-                initial={{ opacity: 0, y: 16, scale: 0.97 }}
+                initial={reduce ? false : { opacity: 0, y: 16, scale: 0.97 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 10, scale: 0.97 }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.97 }}
                 transition={{
-                  duration: 0.22,
+                  duration: reduce ? 0 : 0.22,
                   ease: [0.32, 0.72, 0, 1],
                 }}
                 className={cn(
-                  "fixed top-1/2 left-1/2 flex max-h-[86dvh] w-[min(448px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 animate-[kb-modal-card-in_220ms_var(--kb-ease-snappy)] flex-col overflow-hidden rounded-[var(--kb-radius-bento)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] shadow-[0_26px_52px_-20px_rgba(47,38,35,0.38),0_5px_0_var(--kb-ink-line)] outline-none",
+                  "fixed top-1/2 left-1/2 flex max-h-[86dvh] w-[min(448px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[var(--kb-radius-bento)] border-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] shadow-[0_26px_52px_-20px_rgba(47,38,35,0.38),0_5px_0_var(--kb-ink-line)] outline-none",
                   contentZ,
                   className,
                 )}

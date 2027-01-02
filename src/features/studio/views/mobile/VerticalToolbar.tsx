@@ -1,5 +1,7 @@
 "use client";
 
+import "@/components/ui/overlay-motion.css";
+
 import { useState, type ReactNode } from "react";
 import * as Popover from "@radix-ui/react-popover";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -19,6 +21,7 @@ import { RecordVideoIcon } from "@/components/icons/RecordVideoIcon";
 import { TimerCountdownIcon } from "@/components/icons/TimerCountdownIcon";
 import { KittySlider } from "@/components/ui/KittySlider";
 import { KittySwitch } from "@/components/ui/KittySwitch";
+import { KITTY_PRESS_POINTERS, KITTY_PRESS_TRANSITION } from "@/components/ui/kitty-press";
 import { cn } from "@/lib/utils";
 import {
   FILL_LIGHT_PRESETS,
@@ -56,8 +59,10 @@ interface VerticalToolbarProps {
   onChangeGhostOpacity?: (opacity: number) => void;
 }
 
-const TOOL_DISC =
-  "kb-hover-icon-btn relative flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-[1.5px] p-1 shadow-xs backdrop-blur-md transition-[background-color,border-color,transform] active:scale-92 disabled:opacity-45";
+const TOOL_DISC = cn(
+  "kb-hover-icon-btn relative flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-[1.5px] p-1 shadow-xs backdrop-blur-md motion-safe:[&:enabled:is([data-kb-pressed=true],:focus-visible:active)]:translate-y-[2px] [&:enabled:is([data-kb-pressed=true],:focus-visible:active)]:shadow-none disabled:opacity-45",
+  KITTY_PRESS_TRANSITION,
+);
 const TOOL_NEUTRAL =
   "border-[var(--kb-surface-card)]/85 bg-[var(--kb-surface-card)]/78 text-[var(--kb-ink-deep)]";
 const LABEL_PILL =
@@ -98,6 +103,7 @@ function ToolDiscButton({
   return (
     <button
       type="button"
+      {...KITTY_PRESS_POINTERS}
       disabled={disabled}
       aria-label={label}
       aria-pressed={active}
@@ -137,12 +143,14 @@ function SettingsGridButton({
   return (
     <button
       type="button"
+      {...KITTY_PRESS_POINTERS}
       disabled={disabled}
       aria-label={label}
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "kb-hover-icon-btn flex min-h-11 w-full cursor-pointer flex-col items-center justify-center gap-0.5 rounded-[var(--kb-radius-control)] border px-2 py-1.5 text-center transition-colors disabled:opacity-45",
+        "kb-hover-icon-btn flex min-h-11 w-full cursor-pointer flex-col items-center justify-center gap-0.5 rounded-[var(--kb-radius-control)] border px-2 py-1.5 text-center motion-safe:[&:enabled:is([data-kb-pressed=true],:focus-visible:active)]:translate-y-[2px] disabled:opacity-45",
+        KITTY_PRESS_TRANSITION,
         danger
           ? "border-[var(--kb-danger-edge)] bg-[var(--kb-danger)] text-[var(--kb-strawberry-fg)]"
           : active
@@ -230,6 +238,7 @@ export function VerticalToolbar({
               <Popover.Trigger asChild>
                 <button
                   type="button"
+                  {...KITTY_PRESS_POINTERS}
                   aria-label="Đèn trợ sáng"
                   aria-pressed={toolbar.fillLightEnabled}
                   className={cn(
@@ -248,7 +257,7 @@ export function VerticalToolbar({
                   align="center"
                   sideOffset={10}
                   collisionPadding={12}
-                  className="z-[var(--z-popover)] w-[256px] animate-[kb-modal-card-in_160ms_var(--kb-ease-snappy)] rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-3 shadow-[var(--kb-shadow-soft)] outline-none"
+                  className="kb-popover-motion z-[var(--z-popover)] w-[256px] rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-3 shadow-[var(--kb-shadow-soft)] outline-none"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
@@ -282,7 +291,7 @@ export function VerticalToolbar({
                               onChange={(e) =>
                                 onChangeFillWarmth?.(Number(e.currentTarget.value))
                               }
-                              className="kb-range block h-4 rounded-full border border-[var(--kb-ink-line-strong)]/60"
+                              className="kb-range kb-temperature-range block h-4 rounded-full border border-[var(--kb-ink-line-strong)]/60"
                               style={{
                                 background:
                                   "linear-gradient(90deg, #ffbe6b 0%, #ffffff 50%, #b8dbff 100%)",
@@ -389,6 +398,7 @@ export function VerticalToolbar({
                       <Popover.Trigger asChild>
                         <button
                           type="button"
+                          {...KITTY_PRESS_POINTERS}
                           aria-label="Chỉnh lớp khung mờ"
                           aria-pressed={toolbar.ghostOverlayEnabled}
                           className={cn(
@@ -407,7 +417,7 @@ export function VerticalToolbar({
                           align="center"
                           sideOffset={10}
                           collisionPadding={12}
-                          className="z-[var(--z-popover)] w-[240px] animate-[kb-modal-card-in_160ms_var(--kb-ease-snappy)] rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-3 shadow-[var(--kb-shadow-soft)] outline-none"
+                          className="kb-popover-motion z-[var(--z-popover)] w-[240px] rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-3 shadow-[var(--kb-shadow-soft)] outline-none"
                         >
                           <div className="space-y-2.5">
                             <div className="flex items-center justify-between gap-2">
@@ -448,6 +458,7 @@ export function VerticalToolbar({
                 <Popover.Trigger asChild>
                   <button
                     type="button"
+                    {...KITTY_PRESS_POINTERS}
                     aria-label="Cài đặt buồng chụp"
                     aria-expanded={settingsOpen}
                     className={cn(
@@ -466,7 +477,7 @@ export function VerticalToolbar({
                     align="end"
                     sideOffset={10}
                     collisionPadding={12}
-                    className="z-[var(--z-popover)] w-[228px] animate-[kb-modal-card-in_160ms_var(--kb-ease-snappy)] rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-2.5 shadow-[var(--kb-shadow-soft)] outline-none"
+                    className="kb-popover-motion z-[var(--z-popover)] w-[228px] rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-2.5 shadow-[var(--kb-shadow-soft)] outline-none"
                   >
                     <p className="mb-2 px-1 text-[11px] font-black text-[var(--kb-ink-soft)]">
                       Cài đặt buồng chụp
@@ -511,11 +522,13 @@ export function VerticalToolbar({
 
       <button
         type="button"
+        {...KITTY_PRESS_POINTERS}
         aria-label={expanded ? "Thu gọn công cụ" : "Mở rộng công cụ"}
         aria-expanded={expanded}
         onClick={() => onExpandedChange(!expanded)}
         className={cn(
-          "kb-hover-icon-btn relative flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-[1.5px] shadow-xs backdrop-blur-md transition-transform active:scale-92",
+          "kb-hover-icon-btn relative flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-[1.5px] shadow-xs backdrop-blur-md motion-safe:[&:enabled:is([data-kb-pressed=true],:focus-visible:active)]:translate-y-[2px]",
+          KITTY_PRESS_TRANSITION,
           expanded
             ? "border-[var(--kb-butter-deep)] bg-[var(--kb-butter-soft)]/92 text-[var(--kb-ink-deep)]"
             : TOOL_NEUTRAL,

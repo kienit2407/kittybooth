@@ -28,7 +28,7 @@ export function LandingFrameCardGrid({
 }: LandingFrameCardGridProps) {
   if (loading) {
     return (
-      <div className="-mx-5 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-6 md:gap-4 md:overflow-visible md:px-0 md:pb-0">
+      <div className="-mx-5 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pt-2 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:mt-5 md:grid md:grid-cols-6 md:gap-4 md:overflow-visible md:px-0 md:pt-0 md:pb-0">
         {Array.from({ length: 6 }).map((_, idx) => (
           <div
             key={idx}
@@ -90,23 +90,23 @@ export function LandingFrameCardGrid({
     <>
       <div
         data-testid="landing-frames-strip"
-        className="-mx-5 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-6 md:gap-4 md:overflow-visible md:px-0 md:pb-0"
+        className="-mx-5 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pt-2 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:mt-5 md:grid md:grid-cols-6 md:gap-4 md:overflow-visible md:px-0 md:pt-0 md:pb-0"
       >
         {frames.map((frame) => (
           <StudioEntryLink
             key={frame.id}
             href={`/studio?frameId=${frame.id}`}
-            className="group flex w-[42%] min-w-[144px] max-w-[164px] shrink-0 snap-start flex-col rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-2.5 shadow-[var(--kb-shadow-btn-neutral)] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--kb-strawberry)]/60 md:w-auto md:min-w-0 md:max-w-none"
+            className="group flex w-[42%] min-w-[144px] max-w-[164px] shrink-0 snap-start flex-col rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-2.5 shadow-[var(--kb-shadow-btn-neutral)] kb-photo-card-hover kb-photo-card-hover--accent md:w-auto md:min-w-0 md:max-w-none"
           >
             <div className="relative aspect-[2/3] w-full overflow-hidden rounded-[var(--kb-radius-tile)] bg-[var(--kb-paper-grid)] p-2">
               <SkeletonImage
                 src={frame.thumbnailUrl}
                 alt={frame.name}
                 loading="lazy"
-                className="h-full w-full object-contain drop-shadow-sm transition-transform duration-200 group-hover:scale-[1.04]"
+                className="h-full w-full object-contain drop-shadow-sm"
               />
             </div>
-            <p className="mt-2.5 flex items-center gap-1.5 px-0.5 text-xs font-extrabold text-[var(--kb-ink-deep)] group-hover:text-[var(--kb-strawberry)] sm:text-sm">
+            <p className="mt-2.5 flex items-center gap-1.5 px-0.5 text-xs font-extrabold text-[var(--kb-ink-deep)] kb-photo-card-hover-label sm:text-sm">
               <span className="min-w-0 flex-1 truncate">{frame.name}</span>
               <span className="kb-tabular shrink-0 rounded-full bg-[var(--kb-paper-grid)] px-2 py-0.5 text-[10px] font-extrabold text-[var(--kb-ink-soft)]">
                 {frame.slotCount} ô

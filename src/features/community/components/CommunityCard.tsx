@@ -5,7 +5,7 @@ import { CommunityShareLinkIcon } from "@/components/icons/CommunityShareLinkIco
 import { SkeletonImage } from "@/components/ui/SkeletonImage";
 import type { CommunityPost } from "../core/types";
 export function CommunityCard({post,busy,onOpen,onLike,onShare}:{post:CommunityPost;busy:boolean;onOpen:()=>void;onLike:()=>void;onShare:()=>void}){
-  return <article className="community-card group relative min-w-0 rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-2 shadow-[var(--kb-shadow-btn-neutral)] md:p-3">
+  return <article className="community-card kb-photo-card-hover group relative min-w-0 rounded-[var(--kb-radius-card)] border border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] p-2 shadow-[var(--kb-shadow-btn-neutral)] md:p-3">
     <button type="button" aria-label={`Xem ảnh của ${post.nickname??"Ẩn danh"}`} onClick={onOpen} className="relative block w-full cursor-zoom-in overflow-hidden rounded-[var(--kb-radius-control)] bg-[var(--kb-paper-grid)]" style={{aspectRatio:`${post.width}/${post.height}`}}>
       <SkeletonImage src={`/api/v1/community/${post.id}/image?thumb=1`} alt={`Ảnh photobooth của ${post.nickname??"Ẩn danh"}`} width={post.width} height={post.height} loading="lazy" className="absolute inset-0 h-full w-full object-contain"/>
     </button>

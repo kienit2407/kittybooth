@@ -12,6 +12,7 @@ import { EditorStickerTabIcon } from "@/components/icons/EditorStickerTabIcon";
 import { EditorTextTabIcon } from "@/components/icons/EditorTextTabIcon";
 import { DriftingCloudLayer } from "@/components/ui/DriftingCloudLayer";
 import { KittyMascot } from "@/components/ui/KittyMascot";
+import { KittyTabContentFade, KittyTabIndicator, KittyTabMotionGroup } from "@/components/ui/KittyTabMotion";
 import { COLOR_FILTER_PRESETS } from "../../core/color-filters";
 import { canPrintEditorSession } from "../../core/export-engine";
 import type { EditorToolTab } from "../../core/editor-types";
@@ -185,9 +186,10 @@ export function DesktopEditorView() {
           }}
           className="z-10 flex w-[clamp(528px,44vw,680px)] shrink-0 border-l-2 border-[var(--kb-ink-line)] bg-[var(--kb-surface-studio-panel)] shadow-[-12px_0_32px_-24px_rgba(47,38,35,0.22)]"
         >
+          <KittyTabMotionGroup>
           <Tabs.List
             aria-label="Công cụ chỉnh ảnh"
-            className="kb-scroll-contain flex w-[96px] shrink-0 flex-col gap-2 overflow-y-auto border-r border-[var(--kb-ink-line)] bg-[var(--kb-paper)] px-2.5 py-3"
+            className="kb-scroll-contain isolate flex w-[96px] shrink-0 flex-col gap-2 overflow-y-auto border-r border-[var(--kb-ink-line)] bg-[var(--kb-paper)] px-2.5 py-3"
           >
             {TABS.map(({ id, label, colorVar, Icon }) => {
               const isActive = activeTab === id;
@@ -199,14 +201,16 @@ export function DesktopEditorView() {
                     ["--ni-main" as string]: isActive ? "var(--kb-ink-deep)" : colorVar,
                     ["--ni-cut" as string]: isActive ? "var(--kb-butter)" : "var(--kb-surface-card)",
                   }}
-                  className="kb-hover-icon-btn group flex min-h-[58px] shrink-0 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-[var(--kb-radius-tile)] border-[1.5px] border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] text-[12px] font-extrabold text-[var(--kb-ink-deep)] shadow-[0_3px_0_var(--kb-ink-line-strong)] transition-all hover:-translate-y-0.5 hover:bg-[var(--kb-paper-grid)] active:translate-y-[2px] data-[state=active]:border-[var(--kb-butter-deep)] data-[state=active]:bg-[var(--kb-butter)] data-[state=active]:text-[var(--kb-butter-fg)] data-[state=active]:shadow-[0_3px_0_var(--kb-butter-deep)]"
+                  className="kb-hover-icon-btn group relative flex min-h-[58px] shrink-0 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-[var(--kb-radius-tile)] border-[1.5px] border-[var(--kb-ink-line)] bg-[var(--kb-surface-card)] text-[12px] font-extrabold text-[var(--kb-ink-deep)] shadow-[0_3px_0_var(--kb-ink-line-strong)] transition-all hover:-translate-y-0.5 hover:bg-[var(--kb-paper-grid)] active:translate-y-[2px] data-[state=active]:text-[var(--kb-butter-fg)]"
                 >
-                  <Icon className="size-6" />
-                  <span>{label}</span>
+                  {isActive && <KittyTabIndicator className="inset-[-1.5px] rounded-[var(--kb-radius-tile)] border-[1.5px] border-[var(--kb-butter-deep)] bg-[var(--kb-butter)] shadow-[0_3px_0_var(--kb-butter-deep)]" />}
+                  <Icon className="relative z-10 size-6" />
+                  <span className="relative z-10">{label}</span>
                 </Tabs.Trigger>
               );
             })}
           </Tabs.List>
+          </KittyTabMotionGroup>
           <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-[var(--kb-surface-card)]">
             <div
               className="relative flex shrink-0 items-center gap-2.5 overflow-hidden border-b border-[var(--kb-ink-line)] px-5 py-3"
@@ -235,12 +239,14 @@ export function DesktopEditorView() {
             </div>
 
             <Tabs.Content key={activeTab} value={activeTab} className="kb-scroll-contain min-w-0 flex-1 overflow-y-auto p-5">
+              <KittyTabContentFade>
               <DesktopEditorTools
                 tab={activeTab}
                 catalog={catalog}
                 stickerCatalog={stickerCatalog}
                 onSelectFrame={handleSelectFrame}
               />
+              </KittyTabContentFade>
             </Tabs.Content>
           </div>
         </Tabs.Root>

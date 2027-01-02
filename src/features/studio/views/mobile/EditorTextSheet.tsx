@@ -6,6 +6,7 @@ import { AddTextLayerIcon } from "@/components/icons/AddTextLayerIcon";
 import { DeleteLayerIcon } from "@/components/icons/DeleteLayerIcon";
 import { KittyButton } from "@/components/ui/KittyButton";
 import { KittySheet } from "@/components/ui/KittySheet";
+import { KittyTabContentFade, KittyTabIndicator, KittyTabMotionGroup } from "@/components/ui/KittyTabMotion";
 import { cn } from "@/lib/utils";
 import type { TextLayer } from "../../core/editor-types";
 import { EditorTextStyleControls } from "./EditorTextStyleControls";
@@ -55,17 +56,20 @@ export function EditorTextSheet({
       title="Chữ"
       description="Kéo chữ trên ảnh để di chuyển."
       headerBottom={activeLayer && (
-        <Tabs.List aria-label="Chỉnh chữ" className="grid grid-cols-3 gap-1 rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-1">
+        <KittyTabMotionGroup>
+        <Tabs.List aria-label="Chỉnh chữ" className="isolate grid grid-cols-3 gap-1 rounded-[var(--kb-radius-tile)] border border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-1">
           {([
             ["content", "Nội dung"],
             ["font", "Phông chữ"],
             ["style", "Kiểu chữ"],
           ] as const).map(([value, label]) => (
-            <Tabs.Trigger key={value} value={value} className="min-h-10 rounded-[var(--kb-radius-control)] px-1 text-xs font-extrabold text-[var(--kb-ink-soft)] transition-colors data-[state=active]:bg-[var(--kb-strawberry)] data-[state=active]:text-[var(--kb-strawberry-fg)] data-[state=active]:shadow-[0_2px_0_var(--kb-strawberry-deep)]">
-              {label}
+            <Tabs.Trigger key={value} value={value} className="relative min-h-10 rounded-[var(--kb-radius-control)] px-1 text-xs font-extrabold text-[var(--kb-ink-soft)] transition-colors data-[state=active]:text-[var(--kb-strawberry-fg)]">
+              {tab === value && <KittyTabIndicator className="inset-0 rounded-[var(--kb-radius-control)] bg-[var(--kb-strawberry)] shadow-[0_2px_0_var(--kb-strawberry-deep)]" />}
+              <span className="relative z-10">{label}</span>
             </Tabs.Trigger>
           ))}
         </Tabs.List>
+        </KittyTabMotionGroup>
       )}
       headerRight={activeLayer && (
         <KittyButton
@@ -123,6 +127,7 @@ export function EditorTextSheet({
         ) : (
           <div className="space-y-3.5">
             <Tabs.Content value="content" className="outline-none">
+            <KittyTabContentFade>
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <input
@@ -175,13 +180,13 @@ export function EditorTextSheet({
                 </span>
               </div>
             </div>
-
+            </KittyTabContentFade>
             </Tabs.Content>
             <Tabs.Content value="font" className="outline-none">
-              <EditorTextStyleControls section="font" layer={activeLayer} onUpdate={patch => onUpdateText(activeLayer.id, patch)} />
+              <KittyTabContentFade><EditorTextStyleControls section="font" layer={activeLayer} onUpdate={patch => onUpdateText(activeLayer.id, patch)} /></KittyTabContentFade>
             </Tabs.Content>
             <Tabs.Content value="style" className="outline-none">
-              <EditorTextStyleControls section="style" layer={activeLayer} onUpdate={patch => onUpdateText(activeLayer.id, patch)} />
+              <KittyTabContentFade><EditorTextStyleControls section="style" layer={activeLayer} onUpdate={patch => onUpdateText(activeLayer.id, patch)} /></KittyTabContentFade>
             </Tabs.Content>
           </div>
         )}

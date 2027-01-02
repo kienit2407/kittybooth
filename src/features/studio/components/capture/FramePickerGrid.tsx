@@ -26,6 +26,7 @@ interface FramePickerGridProps {
   onRetry: () => void;
   onSelectFrame: (frame: StudioFrame) => void;
   gridClassName: string;
+  fillAvailableHeight?: boolean;
 }
 
 export function FramePickerGrid({
@@ -41,10 +42,11 @@ export function FramePickerGrid({
   onRetry,
   onSelectFrame,
   gridClassName,
+  fillAvailableHeight = false,
 }: FramePickerGridProps) {
   if (error) {
     return (
-      <div className="flex flex-col items-center rounded-[var(--kb-radius-tile)] border border-[var(--kb-danger)]/30 bg-[var(--kb-danger-soft)]/50 p-5 text-center">
+      <div className={cn("flex flex-col items-center rounded-[var(--kb-radius-tile)] border border-[var(--kb-danger)]/30 bg-[var(--kb-danger-soft)]/50 p-5 text-center", fillAvailableHeight && "flex-1 justify-center")}>
         <KittyMascot expression="oops" size={72} />
         <p className="mt-2 text-sm font-black text-[var(--kb-ink-deep)]">
           Chưa tải được kho khung ảnh
@@ -78,7 +80,7 @@ export function FramePickerGrid({
 
   if (frames.length === 0) {
     return (
-      <div className="flex flex-col items-center rounded-[var(--kb-radius-tile)] border-2 border-dashed border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-5 text-center">
+      <div className={cn("flex flex-col items-center rounded-[var(--kb-radius-tile)] border-2 border-dashed border-[var(--kb-ink-line)] bg-[var(--kb-paper)] p-5 text-center", fillAvailableHeight && "flex-1 justify-center")}>
         <KittyMascot expression="peek" size={68} />
         <p className="mt-2 text-sm font-black text-[var(--kb-ink-deep)]">
           Không tìm thấy khung phù hợp
@@ -110,10 +112,10 @@ export function FramePickerGrid({
               type="button"
               onClick={() => onSelectFrame(frame)}
               className={cn(
-                "group flex cursor-pointer flex-col overflow-hidden rounded-[var(--kb-radius-tile)] border-2 bg-[var(--kb-paper)] p-1.5 text-left transition-all",
+                "group flex cursor-pointer flex-col overflow-hidden rounded-[var(--kb-radius-tile)] border-2 bg-[var(--kb-paper)] p-1.5 text-left kb-photo-card-hover kb-photo-card-hover--compact",
                 selected
                   ? "border-[var(--kb-strawberry)] ring-2 ring-[var(--kb-strawberry-soft)]"
-                  : "border-[var(--kb-ink-line)] hover:border-[var(--kb-strawberry)]",
+                  : "border-[var(--kb-ink-line)] kb-photo-card-hover--accent-solid",
               )}
             >
               <div className="bg-kb-paper-grid relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-[var(--kb-radius-control)] p-1">
